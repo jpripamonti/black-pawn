@@ -12,10 +12,12 @@
 //   Ludus.Theory.search(text, color, max)  -> { total, lines }: every word in the English or the Spanish name (or the ECO
 //                                          code), accents and case ignored; only lines where that side has a move
 //   Ludus.Theory.movesText(sans, lang)     "1.e4 e5 2.Cf3" with the piece letters the person reads
+//   Ludus.Theory.bookMove(sans, fen)       the move that ends `sans` and reaches `fen` -> null (not in the book) |
+//                                          { name ("" without one), lines (how many lines go through it) }
 //   Ludus.Theory.createRun({ line, color, mode })   one pass over a line, no DOM (see below)
 //
 // A run: mode "learn" shows every move of the person's side before it is played; "recall" asks for it.
-//   run.fen() run.ply() run.done() run.yourTurn() run.lastMove() run.legal()
+//   run.fen() run.ply() run.done() run.yourTurn() run.lastMove()
 //   run.shown()      -> null | { from, to, san }: the move on show (always in "learn"; in "recall" after SHOW_AFTER
 //                       mistakes or reveal())
 //   run.reply()      plays the other side's move -> { from, to, san, move } | null
@@ -118,17 +120,14 @@
     return sans.map((san, ply) => `${ply % 2 ? "" : `${ply / 2 + 1}.`}${localizeSan(san, lang)}`).join(" ");
   }
 
-  // The name of another book move: the one of the position it reaches, else the shortest dataset line that starts with these
-  // very moves, else "" (lines get there only by another move order). null: not a book move.
-  function bookName(sans, fen) {
+  // The book move that ends `sans`. Its name: the one of the position it reaches, else of the shortest dataset line that
+  // starts with these very moves, else "" (lines get there only by another move order).
+  function bookMove(sans, fen) {
     const here = L().Openings.entry(fen);
-    if (!here) return null;
-    if (here.named) return here.name;
-    let best = null;
-    prepared.lines.forEach((item) => {
-      if (item.sans.length > sans.length && (!best || item.sans.length < best.sans.length) && sans.every((san, i) => item.sans[i] === san)) best = item;
-    });
-    return best ? best.name : "";
+    if (!here || !prepare()) return null;
+    const through = prepared.lines.filter((item) => item.sans.length >= sans.length && sans.every((san, i) => item.sans[i] === san));
+    const shortest = through.reduce((best, item) => (best && best.sans.length <= item.sans.length ? best : item), null);
+    return { name: here.named ? here.name : shortest ? shortest.name : "", lines: through.length };
   }
 
   function createRun(options) {
@@ -163,8 +162,6 @@
       done,
       yourTurn,
       lastMove: () => last,
-      legal: () => (yourTurn() ? chess.generateMoves().map((move) => ({ from: square(move.from), to: square(move.to), capture: Boolean(move.capture || move.enPassant) })) : []),
-      checkSquare: () => (chess.inCheck(chess.turn) ? square(chess.board.indexOf(chess.turn === "w" ? "K" : "k")) : null),
       shown() {
         if (!yourTurn() || !(learn || revealed)) return null;
         const move = expected();
@@ -183,8 +180,8 @@
         const san = moveToSan(chess, move);
         const next = chess.clone();
         next.makeMove(move);
-        const name = bookName(item.sans.slice(0, ply).concat(san), next.fen());
-        if (name !== null) return { kind: "book", san, name };
+        const book = bookMove(item.sans.slice(0, ply).concat(san), next.fen());
+        if (book) return { kind: "book", san, name: book.name };
         mistakes += 1;
         if (mistakes >= SHOW_AFTER) revealed = true;
         return { kind: "wrong", san, shown: learn || revealed };
@@ -209,6 +206,7 @@
     ownMoves,
     search,
     movesText,
+    bookMove,
     createRun,
   };
 });

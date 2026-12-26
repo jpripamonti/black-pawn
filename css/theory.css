@@ -2,12 +2,12 @@
    Screen "theory" (js/ui/theory.js): opening lines to learn by heart.
    Every class starts with .theory-. Built on css/system.css (.btn, .field, .segmented) and css/board.css.
 
-   Layout
-     list   one column of rows: what is due, side, search, openings that open into their lines, the person's lines
-     line   phone: name, board, message, button, moves (the board never moves between two moves); from 900px the board on the left and the rest beside it
+   One column of rows: what is due, side, search, openings that open into their lines, the person's lines. The line on the
+   board is css/practice.css.
    ========================================================================== */
 
 .theory { display: grid; gap: var(--space-6); max-width: 52rem; min-width: 0; }
+.theory-up { margin: 0 0 var(--space-2) calc(var(--space-3) * -1); }
 .theory-sub { margin-top: var(--space-3); max-width: 60ch; line-height: 1.55; text-wrap: pretty; }
 .theory-loading { margin: 0; color: var(--color-text-muted); }
 .theory-error { display: grid; justify-items: start; gap: var(--space-3); }
@@ -59,40 +59,5 @@
 .theory-line-moves { margin: 0; color: var(--color-text-muted); font-size: var(--text-sm); line-height: 1.5; }
 .theory-line-status { margin: 0; color: var(--color-text-muted); font-size: var(--text-sm); }
 .theory-line-status.is-due { color: var(--color-accent); font-weight: 650; }
-.theory-line-actions, .theory-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+.theory-line-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
 .theory-line-actions .btn { min-height: var(--hit); }
-
-/* ── One line on the board ── */
-.theory-run {
-  --theory-board: min(100%, 30rem, max(15rem, calc(100vh - 22rem)));
-  display: grid;
-  gap: var(--space-4);
-  min-width: 0;
-}
-@supports (height: 1dvh) { .theory-run { --theory-board: min(100%, 30rem, max(15rem, calc(100dvh - 22rem))); } }
-.theory-run-head { display: grid; justify-items: start; gap: 4px; }
-.theory-back { margin-left: calc(var(--space-3) * -1); }
-.theory-run-title { margin: 0; font-family: var(--font-display); font-size: var(--text-xl); font-weight: var(--display-weight); line-height: 1.2; letter-spacing: var(--display-tracking); overflow-wrap: anywhere; }
-.theory-run-title:focus, .theory-done-title:focus { outline: none; }
-.theory-run-mode, .theory-count { margin: 0; color: var(--color-text-muted); font-size: var(--text-sm); }
-.theory-stage { display: grid; justify-items: center; gap: var(--space-3); min-width: 0; }
-.theory-board { position: relative; width: var(--theory-board); aspect-ratio: 1 / 1; min-width: 0; isolation: isolate; }
-/* Two lines are always kept for the message, so the button does not jump between moves. */
-.theory-say { min-height: 2.8em; margin: 0; font-weight: 650; line-height: 1.4; text-wrap: pretty; }
-.theory-say[hidden] { display: none; }
-.theory-say.is-wrong { padding-left: var(--space-3); border-left: 3px solid var(--color-danger); }
-.theory-say.is-book { padding-left: var(--space-3); border-left: 3px solid var(--color-info); }
-.theory-aside { display: grid; align-content: start; gap: var(--space-3); min-width: 0; }
-.theory-panel { display: grid; justify-items: start; gap: var(--space-3); }
-.theory-panel:empty { display: none; }
-.theory-panel p { margin: 0; line-height: 1.45; }
-.theory-panel .btn[aria-disabled="true"] { opacity: 0.55; cursor: default; }
-.theory-done-title { margin: 0; font-family: var(--font-display); font-size: var(--text-2xl); font-weight: var(--display-weight); line-height: 1.15; letter-spacing: var(--display-tracking); }
-.theory-points { color: var(--color-accent); font-size: var(--text-lg); font-weight: 700; }
-.theory-played { min-height: 1.5em; margin: 0; font-size: var(--text-base); line-height: 1.6; }
-
-@media (min-width: 900px) {
-  .theory-run { --theory-board: min(100%, max(20rem, calc(100vh - 19rem))); grid-template-columns: minmax(0, 34rem) minmax(16rem, 1fr); column-gap: var(--space-8); }
-  .theory-run-head { grid-column: 1 / -1; }
-  .theory-stage { justify-items: start; }
-}

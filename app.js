@@ -183,8 +183,6 @@ const MAX_TURN_TIME_SECONDS = 360;
 // legal moves can be solved by elimination, so it teaches nothing; raising the minimum to 6 drops about 5% of own-game positions and
 // none of the 260 classic ones (all have 11+).
 const MIN_LEGAL_MOVES_FOR_CANDIDATE = 6;
-// "Your openings" (js/openings.js, js/ui/openings.js): the opening phase is the person's moves up to this move number.
-const OPENING_MAX_MOVE = 12;
 const LOCAL_FALLBACK_MAX_DEPTH = 3;
 // The backup engine gives the page back to the browser after this many milliseconds of work (see createLocalSlicer).
 const LOCAL_SLICE_MS = 12;
@@ -972,13 +970,6 @@ Ludus.i18n.register({
     "core.toast.achievements": "Logros desbloqueados: {names}",
     "core.toast.achievementsMany": "{n} logros desbloqueados",
     "core.session.own": "Tus partidas: {user}",
-    "core.session.openings": "Tus aperturas: {user}",
-    "core.session.openingsFamily": "{family}: {user}",
-    "core.openings.heading": "Entrená tus aperturas en 2 pasos",
-    "core.openings.wizard": "Vas a repasar las jugadas de apertura (hasta la jugada {max}) en las que te equivocaste.",
-    "core.openings.wizardFamily": "Vas a repasar las jugadas de apertura (hasta la jugada {max}) en las que te equivocaste, en tus partidas de {family}.",
-    "core.openings.noGames": "Entre tus partidas descargadas no hay jugadas tuyas de apertura para esa elección. Probá con otra apertura o descargá más partidas.",
-    "core.openings.noMistakes": "No encontramos errores en tus primeras {max} jugadas de estas partidas. Jugadas revisadas: {analyzed}/{total}.",
     "core.wizard.heading.2": "Armemos tu sesión en 2 pasos",
     "core.session.default.own": "Tus partidas",
     "core.session.default.classic": "Partidas clásicas",
@@ -1059,13 +1050,6 @@ Ludus.i18n.register({
     "core.toast.achievements": "Achievements unlocked: {names}",
     "core.toast.achievementsMany": "{n} achievements unlocked",
     "core.session.own": "Your games: {user}",
-    "core.session.openings": "Your openings: {user}",
-    "core.session.openingsFamily": "{family}: {user}",
-    "core.openings.heading": "Train your openings in 2 steps",
-    "core.openings.wizard": "You will replay your opening moves (up to move {max}) where you went wrong.",
-    "core.openings.wizardFamily": "You will replay your opening moves (up to move {max}) where you went wrong, in your games of the {family}.",
-    "core.openings.noGames": "Your downloaded games have no opening moves of yours for that choice. Try another opening or download more games.",
-    "core.openings.noMistakes": "We found no mistakes in your first {max} moves of these games. Moves checked: {analyzed}/{total}.",
     "core.wizard.heading.2": "Build your session in 2 steps",
     "core.session.default.own": "Your games",
     "core.session.default.classic": "Classic games",
@@ -1392,9 +1376,6 @@ const STATE = {
     sourceError: null,
     // The person (see consentKey) whose games are asked for again although a copy is here, or "".
     freshGamesFor: "",
-    // Set by Ludus.game.openOwnGamesSetup({ openings }) from the openings screen: the session trains only the person's
-    // moves of the opening phase (moves 1..OPENING_MAX_MOVE), of one family and colour when given. null: every move.
-    openings: null,
   },
   // The round clock. intervalId is the handle of the pending tick (null when no clock is
   // counting down: untimed, stopped, or paused under a question); pausedMs is what a round has
@@ -3733,7 +3714,7 @@ function wizardVisibleSteps() {
 function renderWizardHeading() {
   const headingEl = document.querySelector("#setup-wizard .wizard-header h2");
   if (!headingEl) return;
-  const key = STATE.setupWizard.openings ? "core.openings.heading" : STATE.setupWizard.skipModeStep ? "core.wizard.heading.2" : "wizard.heading";
+  const key = STATE.setupWizard.skipModeStep ? "core.wizard.heading.2" : "wizard.heading";
   headingEl.setAttribute("data-i18n", key);
   headingEl.textContent = t(key);
 }
@@ -4262,15 +4243,7 @@ function openOwnGamesSetup(options = {}) {
     ];
   }
   const skipModeStep = mode === "solo" || (mode === "duel" && Boolean(nameA) && Boolean(nameB));
-  // From the openings screen: a solo session of the opening phase (of one family and colour when given), and the
-  // provider and user of the games that screen showed (the saved download then serves the session without the network).
-  const openings = opts.openings && typeof opts.openings === "object" && mode !== "duel"
-    ? {
-      family: typeof opts.openings.family === "string" ? opts.openings.family.slice(0, 120) : "",
-      color: opts.openings.color === "w" || opts.openings.color === "b" ? opts.openings.color : "",
-    }
-    : null;
-  STATE.setupWizard.openings = openings;
+  // The provider and user of games the person already chose elsewhere.
   if (opts.provider === "lichess" || opts.provider === "chesscom") {
     setSourceMode(opts.provider);
     STATE.setupWizard.platform = opts.provider;
@@ -4285,9 +4258,7 @@ function openOwnGamesSetup(options = {}) {
   openSetupFromLanding({
     format: mode,
     skipModeStep,
-    statusMessage: openings
-      ? (openings.family ? t("core.openings.wizardFamily", { family: openingDisplayName(openings.family), max: OPENING_MAX_MOVE }) : t("core.openings.wizard", { max: OPENING_MAX_MOVE }))
-      : t("wizard.status.modeSourceOptions"),
+    statusMessage: t("wizard.status.modeSourceOptions"),
   });
   STATE.setupWizard.profileIds = mode === "duel" && Array.isArray(opts.profileIds)
     ? [0, 1].map((index) => (typeof opts.profileIds[index] === "string" ? opts.profileIds[index] : null))
@@ -6351,11 +6322,9 @@ function evalLossPctForPly(game, ply) {
 // already played (their rounds or their notebook): seeing a played position again is the notebook's job (its spaced
 // repetition), so they are only a last resort when nothing new is left. Moves an earlier session cleared, and moves the
 // evals clear even with the lowest threshold a position can get (an endgame's), are left out.
-// options: { verdictFor(gameIdx, ply), alreadyPlayed(fen), thresholdCp, stats, plyFilter(gameIdx, ply) }: a plyFilter
-// that says false leaves the move out entirely (an openings session looks only at the opening phase).
+// options: { verdictFor(gameIdx, ply), alreadyPlayed(fen), thresholdCp, stats }
 function buildRandomCandidateQueue(games, targetName, options = {}) {
   const verdictFor = typeof options.verdictFor === "function" ? options.verdictFor : () => null;
-  const plyFilter = typeof options.plyFilter === "function" ? options.plyFilter : null;
   const alreadyPlayed = typeof options.alreadyPlayed === "function" ? options.alreadyPlayed : () => false;
   const baseCp = clamp(Number(options.thresholdCp) || 150, 50, 800);
   const minScreenPct = lossPctForCp(Math.round(baseCp * 0.75)) * MISTAKE_SCREEN_FACTOR;
@@ -6369,7 +6338,6 @@ function buildRandomCandidateQueue(games, targetName, options = {}) {
     for (let ply = 0; ply < game.sanMoves.length; ply += 1) {
       const mover = whiteMovesAtPly(game, ply) ? "w" : "b";
       if (mover !== playerColor) continue;
-      if (plyFilter && !plyFilter(gameIdx, ply)) continue;
       stats.playerMoves += 1;
       const known = verdictFor(gameIdx, ply);
       if (known && known.verdict === "clean") {
@@ -6618,9 +6586,6 @@ async function evaluateCandidateForMistake(candidate, ctx) {
         phase: adaptive.phase,
         gameIndex: candidate.gameIdx + 1,
       };
-      // An openings session: the coach also names the opening and what the book plays here (Ludus.Openings).
-      const openingContext = openingContextFor(ctx, candidate.gameIdx, beforeFen);
-      if (openingContext) position.opening = openingContext;
       // The analysis that confirmed the mistake is the round's reference (see verifyMistakeCandidate).
       if (verified) {
         position.reference = {
@@ -8123,8 +8088,6 @@ function buildRoundContext(kind, position, evaluation) {
     // Who made the move of the game and what its notes say (a classic brings a note in both languages).
     masterName: evaluation.master && !(STATE.session && STATE.session.kind === "own") ? gameMoveAuthorName() : "",
     masterNote: position.classic && position.classic.note ? { es: position.classic.note.es || "", en: position.classic.note.en || "" } : null,
-    // An openings-session position: the opening and the book moves from here (openingContextFor).
-    opening: position.opening && typeof position.opening === "object" ? position.opening : null,
     lines: evaluation.linesView,
     answers,
     assessment: primary.assessment,
@@ -10303,7 +10266,7 @@ async function startSessionPipeline() {
     if (!firstSearch.mistake) {
       // The moves cleared without a search (an earlier session, the server's evals) were analysed too.
       const cleared = (ctx.queueStats?.knownClean || 0) + (ctx.queueStats?.evalCleared || 0);
-      sendWizardBackToSourceStep(ctx.openings ? "core.openings.noMistakes" : "provider.noUsefulMistakes", { analyzed: ctx.analyzed + cleared, total: ctx.total + cleared, max: OPENING_MAX_MOVE }, { actions: ["user", "platform"] });
+      sendWizardBackToSourceStep("provider.noUsefulMistakes", { analyzed: ctx.analyzed + cleared, total: ctx.total + cleared }, { actions: ["user", "platform"] });
       return;
     }
 
@@ -10458,40 +10421,6 @@ function parsePgnSourcesToGames(sources) {
     .filter((game) => game.validStartFen);
 }
 
-// An openings session (STATE.setupWizard.openings): the opening of every game (Ludus.Openings, loaded here) and which
-// moves the search may look at: the person's moves 1..OPENING_MAX_MOVE, of the chosen family and colour when given.
-// Returns null for an ordinary session. When the openings data cannot be loaded the search still looks at the opening
-// phase of the games of that colour (the training that was asked for), only without names or a family.
-async function openingsSearchScope(games, targetName) {
-  const focus = STATE.setupWizard.openings;
-  if (!focus) return null;
-  const openings = ludusModule("Openings");
-  let loaded = false;
-  try {
-    if (openings) {
-      await openings.load();
-      loaded = true;
-    }
-  } catch (error) {
-    console.warn("[Ludus] the openings data could not be loaded", error);
-  }
-  const classifications = games.map((game) => (loaded ? openings.classifyGame(game) : null));
-  const family = loaded && typeof focus.family === "string" ? focus.family : "";
-  const color = focus.color === "w" || focus.color === "b" ? focus.color : "";
-  const maxPly = OPENING_MAX_MOVE * 2;
-  return {
-    family,
-    color,
-    classifications,
-    plyFilter(gameIdx, ply) {
-      if (ply >= maxPly) return false;
-      if (color && getPlayerColor(games[gameIdx].tags, targetName) !== color) return false;
-      if (family && !(classifications[gameIdx] && classifications[gameIdx].family === family)) return false;
-      return true;
-    },
-  };
-}
-
 // Every saved download that is still fresh (any provider and user), newest first.
 async function readFreshCachedRemotePgns() {
   return (await readAllSaved(REMOTE_PGN_CACHE_STORE))
@@ -10528,12 +10457,11 @@ function gameResultFor(resultTag, color) {
   return null;
 }
 
-// Ludus.game.openingsReport({ provider?, username? }) for the openings screen: the games of the chosen account (by
-// default this tab's download, or else the newest saved one), each with its opening (Ludus.Openings.classifyGame), the
-// person's colour and result, and how many of the person's moves 1..OPENING_MAX_MOVE the mistake search has already
-// confirmed as mistakes (its verdicts, with the current settings). An account that is not (or no longer) downloaded
-// falls back to the default. -> { status: "empty" } | { status: "ok", provider, username, player, fetchedAt, maxMove,
-// accounts: [{ provider, username, fetchedAt }], games: [...] }. Rejects when the openings data cannot be loaded.
+// Ludus.game.openingsReport({ provider?, username? }) for "where I left the book" (js/ui/book.js): the games of the chosen
+// account (by default this tab's download, or else the newest saved one), each with its opening and where it left the book
+// (Ludus.Openings.classifyGame). An account that is not (or no longer) downloaded falls back to the default.
+// -> { status: "empty" } | { status: "ok", provider, username, fetchedAt, accounts: [{ provider, username, fetchedAt }],
+// games: [{ color, result, opening, sanMoves, opponent, year }] }. Rejects when the openings data cannot be loaded.
 async function ownOpeningsReport(choice) {
   const openings = ludusModule("Openings");
   if (!openings) throw new Error("Ludus.Openings is missing");
@@ -10544,27 +10472,24 @@ async function ownOpeningsReport(choice) {
   const picked = wanted || accounts[0];
   if (!picked) return { status: "empty" };
   const source = picked.source;
-  const fetchedAt = picked.fetchedAt;
   await openings.load();
   const games = parsePgnSourcesToGames([source]);
   const target = resolveTargetPlayerName(games, source.username);
   if (!games.length || !target.name) return { status: "empty" };
-  const config = getEffectiveAnalysisConfig();
-  const verdictCtx = { verdictSignature: mistakeVerdictSignature({ thresholdCp: config.thresholdCp, moveTimeMs: config.moveTimeMs }) };
-  await loadMistakeVerdicts(verdictCtx.verdictSignature);
-  const maxPly = OPENING_MAX_MOVE * 2;
   const rows = [];
   for (let index = 0; index < games.length; index += 1) {
-    const game = games[index];
-    const color = getPlayerColor(game.tags, target.name);
+    const { tags, startFen, sanMoves } = games[index];
+    const color = getPlayerColor(tags, target.name);
     if (!color) continue;
-    game.verdictKey = mistakeVerdictGameKey(game);
-    let earlyMistakes = 0;
-    for (let ply = color === "w" ? 0 : 1; ply < Math.min(maxPly, game.sanMoves.length); ply += 2) {
-      const known = readMistakeVerdict(verdictCtx, game, ply);
-      if (known && known.verdict === "mistake") earlyMistakes += 1;
-    }
-    rows.push({ color, result: gameResultFor(game.tags.Result, color), opening: openings.classifyGame(game), earlyMistakes });
+    const year = /^\d{4}/.exec(cleanTagValue(tags.UTCDate || tags.Date));
+    rows.push({
+      color,
+      result: gameResultFor(tags.Result, color),
+      opening: openings.classifyGame({ startFen, sanMoves }),
+      sanMoves,
+      opponent: cleanTagValue(color === "w" ? tags.Black : tags.White),
+      year: year ? year[0] : "",
+    });
     // Naming a long list replays every game: the page stays responsive meanwhile.
     if (index % 25 === 24) await yieldToUi();
   }
@@ -10572,11 +10497,61 @@ async function ownOpeningsReport(choice) {
     status: "ok",
     provider: getRemoteProvider(source),
     username: String(source.username || target.name),
-    player: target.name,
-    fetchedAt,
-    maxMove: OPENING_MAX_MOVE,
+    fetchedAt: picked.fetchedAt,
     accounts: accounts.map((account) => ({ provider: account.provider, username: account.username, fetchedAt: account.fetchedAt })),
     games: rows,
+  };
+}
+
+// Ludus.game.downloadGames({ provider, username }): the person's newest games, without a session (the same consent, limits
+// and errors as any download). -> { status: "ready" } | { status: "stopped" } (they said no, or cancelled) |
+// { status: "failed", message, field? }, the message in the page language.
+async function downloadGames({ provider, username } = {}) {
+  const site = provider === "chesscom" ? "chesscom" : "lichess";
+  const user = sanitizeWizardUsername(username);
+  if (offlineJob || isSessionActive() || STATE.ui.setupAnalyzing) return { status: "failed", message: t("offline.error.busy") };
+  if (!remoteUsernameIsValid(user, site)) return { status: "failed", message: usernameRuleText(site), field: "username" };
+  const token = beginSessionWork();
+  // The downloads read the site and the person from the wizard, like a session.
+  setSourceMode(site);
+  STATE.setupWizard.platform = site;
+  if (onlineUserInputEl) onlineUserInputEl.value = user;
+  STATE.setupWizard.username = user;
+  STATE.setupWizard.freshGamesFor = consentKey(site, user);
+  let downloaded = false;
+  try {
+    downloaded = await (site === "chesscom" ? fetchChessComPgn() : fetchLichessPgn());
+  } finally {
+    STATE.setupWizard.freshGamesFor = "";
+  }
+  const failure = STATE.setupWizard.downloadFailure;
+  setDownloadFailure(null);
+  if (!isCurrentSessionWork(token) || (failure && failure.kind === "consent")) return { status: "stopped" };
+  if (failure) return { status: "failed", message: t(failure.key, failure.params) };
+  return downloaded ? { status: "ready" } : { status: "stopped" };
+}
+
+const JUDGE_FINE_CP = 50; // up to half a pawn, another move is simply another move
+
+// Ludus.game.judgeMove({ fen, uci }): what the strong engine thinks of one move, by the rule of the training with the
+// person's games. -> { verdict: "fine" | "worse" | "bad" | "unknown", lossCp } ("worse": it gives something up, less than
+// what counts as a mistake; "unknown": no strong engine, or no answer).
+async function judgeMove({ fen, uci }) {
+  void ensureStockfishLoading();
+  await waitForEngineToLoad();
+  if (isUsingFallbackEngine()) return { verdict: "unknown", lossCp: 0 };
+  const board = new Chess(fen);
+  const { multiPv, movetimeMs } = getRoundEvaluationPlan(board, { fen }, 1);
+  const root = await analyzePosition(fen, { multiPv, movetimeMs });
+  const best = root.lines[0];
+  let played = root.lines.find((line) => lineFirstUci(line) === uci);
+  if (best && !played) played = (await analyzePosition(fen, { searchMoves: [uci], multiPv: 1, movetimeMs })).lines[0];
+  if (root.aborted || root.source !== "stockfish" || !best || !played) return { verdict: "unknown", lossCp: 0 };
+  const lossPct = winLossPct(lineMoverScore(best), lineMoverScore(played));
+  const { thresholdPct } = adaptiveThreshold(getEffectiveAnalysisConfig().thresholdCp, board);
+  return {
+    verdict: lossPct >= thresholdPct ? "bad" : lossPct >= Math.min(thresholdPct, lossPctForCp(JUDGE_FINE_CP)) ? "worse" : "fine",
+    lossCp: Math.max(0, lineMoverScore(best) - lineMoverScore(played)),
   };
 }
 
@@ -10814,35 +10789,6 @@ async function searchOfflinePositions(job, games) {
   return { status: "ready", ready: ready.size, exhausted: ready.size < target, signature };
 }
 
-// An opening name in the page language (Openings.displayName); the English one, the key, when that is not possible.
-function openingDisplayName(name) {
-  const openings = ludusModule("Openings");
-  return openings && typeof openings.displayName === "function" ? openings.displayName(name, Ludus.i18n.lang()) : name;
-}
-
-// What the coach shows about the opening of an openings-session position: { eco, name, family, inBook, leftMove,
-// leftByMe, continuations: [{ uci, san, eco, name }] } (Openings.bookContext), or null outside such a session.
-function openingContextFor(ctx, gameIdx, fen) {
-  const openings = ludusModule("Openings");
-  if (!ctx || !ctx.openings || !openings || !openings.isLoaded()) return null;
-  try {
-    const context = openings.bookContext(fen, ctx.openings.classifications[gameIdx]);
-    if (!context) return null;
-    const mover = String(fen).split(" ")[1] === "b" ? "b" : "w";
-    return {
-      eco: context.eco,
-      name: context.name,
-      family: context.family,
-      inBook: context.inBook,
-      leftMove: context.leftMove,
-      leftByMe: context.leftBy ? context.leftBy === mover : null,
-      continuations: context.continuations.map((entry) => ({ uci: entry.uci, san: entry.san, eco: entry.eco, name: entry.name })),
-    };
-  } catch (error) {
-    return null;
-  }
-}
-
 async function loadCandidateAnalysisContext(effectiveConfig) {
   const sources = await getActivePgnTextSources();
   const allGames = parsePgnSourcesToGames(sources);
@@ -10878,19 +10824,17 @@ async function loadCandidateAnalysisContext(effectiveConfig) {
   const verdictCtx = { verdictSignature };
   const alreadyPlayed = playedPositionTest();
   const queueStats = {};
-  const openingsScope = await openingsSearchScope(allGames, playerName);
   const candidates = buildRandomCandidateQueue(allGames, playerName, {
     thresholdCp: threshold,
     verdictFor: (gameIdx, ply) => readMistakeVerdict(verdictCtx, allGames[gameIdx], ply),
     alreadyPlayed,
     stats: queueStats,
-    plyFilter: openingsScope ? openingsScope.plyFilter : null,
   });
   const uniqueGameCount = new Set(candidates.map((c) => c.gameIdx)).size;
   // Every move of the person already cleared (by an earlier session or by the server's evals) is not "nothing to
   // analyse": the search simply finds nothing new, as it would have after screening them all again.
   if (queueStats.playerMoves === 0) {
-    sendWizardBackToSourceStep(openingsScope ? "core.openings.noGames" : "provider.noAnalyzablePositions", openingsScope ? { max: OPENING_MAX_MOVE } : {});
+    sendWizardBackToSourceStep("provider.noAnalyzablePositions");
     return null;
   }
 
@@ -10915,7 +10859,6 @@ async function loadCandidateAnalysisContext(effectiveConfig) {
     usedGameIndices: new Set(),
     uniqueGameCount,
     repeatMistakes: [],
-    openings: openingsScope,
   };
   STATE.analysisContext = ctx;
   return ctx;
@@ -10945,11 +10888,7 @@ function enterPlayModeWithFirstPosition(firstMistake, ctx) {
   STATE.session = {
     id: Ludus.util.uid("s_"),
     kind: "own",
-    title: ctx.openings
-      ? (ctx.openings.family
-        ? t("core.session.openingsFamily", { family: openingDisplayName(ctx.openings.family), user: gameMoveAuthorName() })
-        : t("core.session.openings", { user: gameMoveAuthorName() }))
-      : t("core.session.own", { user: gameMoveAuthorName() }),
+    title: t("core.session.own", { user: gameMoveAuthorName() }),
     mode: duel ? "duel" : "solo",
     names: duel ? [duelPlayerName(0), duelPlayerName(1)] : null,
     profileIds: duel
@@ -11656,7 +11595,7 @@ function registerServiceWorker() {
 
 // ---------- Boot: shell, screens, router, public API ----------
 
-const SCREEN_NAMES = ["landing", "home", "classics", "notebook", "progress", "museum", "settings", "account", "openings", "theory"];
+const SCREEN_NAMES = ["landing", "home", "classics", "notebook", "progress", "museum", "settings", "account", "openings", "theory", "book"];
 
 function registerRouterScreen(name, container, screen) {
   const router = ludusModule("router");
@@ -11790,7 +11729,10 @@ function exposeGameApi() {
     leave: leaveSession,
     openOwnGamesSetup,
     openingsReport: ownOpeningsReport,
-    // The words of a square for another board of the app (the opening theory screen).
+    downloadGames,
+    cancelDownload: abortActiveRemoteDownload,
+    judgeMove,
+    // The words of a square for another board of the app (js/ui/practice-board.js).
     describeSquare: squareDescription,
     // Playing the person's own games without a connection (home): see "Without a connection" above.
     offline: {

@@ -1,4 +1,4 @@
-// Browser end-to-end check of «Teoría de aperturas» (js/ui/theory.js, js/theory.js, Ludus.Profile.theory), at the size of an
+// Browser end-to-end check of «Aprender teoría» (js/ui/theory.js, js/theory.js, Ludus.Profile.theory), at the size of an
 // iPhone (375x812), in both languages, with normal and very large text.
 //
 // Playwright is NOT a project dependency and this script is not part of `npm test`. Run it by hand:
@@ -11,7 +11,7 @@
 //   LUDUS_CHROMIUM    chrome binary if Playwright has none of its own
 //   LUDUS_E2E_SHOTS   directory for screenshots (none are saved when unset)
 //
-// The journey: home -> the theory card -> an opening -> learn a line with arrows (the first moves by touch, one by keyboard) ->
+// The journey: home -> openings -> learn theory -> an opening -> learn a line with arrows (the first moves by touch, one by keyboard) ->
 // the same line without help, with a slip, a move of another opening and a move shown -> tomorrow -> remove and undo -> Back
 // and Forward -> search -> a due line on home and in the list -> clean review: points -> offline, from a cold start -> English.
 // Fails on any console error, page error, sideways scroll or small button.
@@ -60,16 +60,16 @@ async function fits(page, where) {
   assert.deepStrictEqual(problems, [], where);
 }
 
-const say = (page) => page.locator(`${SCREEN} .theory-say`).innerText();
+const say = (page) => page.locator(`${SCREEN} .practice-say`).innerText();
 const square = (page, name) => page.locator(`${SCREEN} .square[data-square="${name}"]`);
 const waitSay = (page, pattern) => page.waitForFunction(([selector, source]) => {
-  const node = document.querySelector(`${selector} .theory-say`);
+  const node = document.querySelector(`${selector} .practice-say`);
   return Boolean(node) && new RegExp(source).test(node.textContent);
 }, [SCREEN, pattern.source]);
 
 // The person's moves of the line on screen: [{ from, to }], and whether it is their turn.
 const plan = (page) => page.evaluate((selector) => {
-  const run = document.querySelector(`${selector} .theory-run`);
+  const run = document.querySelector(`${selector} .practice`);
   const line = Ludus.Theory.line(run.dataset.line);
   const { Chess, sanToMove } = Ludus.chess;
   const chess = new Chess();
@@ -83,7 +83,7 @@ const plan = (page) => page.evaluate((selector) => {
 
 const yourTurn = (page, ply) => page.waitForFunction(([selector, from]) => {
   const cell = document.querySelector(`${selector} .square[data-square="${from}"]`);
-  return cell && cell.querySelector(".bd-piece:not(.bd-leaving)") && !/^(Juega el rival|The other side is)/.test(document.querySelector(`${selector} .theory-say`).textContent);
+  return cell && cell.querySelector(".bd-piece:not(.bd-leaving)") && !/^(Juega el rival|The other side is)/.test(document.querySelector(`${selector} .practice-say`).textContent);
 }, [SCREEN, ply.from]);
 
 async function move(page, ply) {
@@ -114,15 +114,12 @@ async function main() {
     const toast = page.getByRole("button", { name: "Cerrar" });
     await toast.first().waitFor({ timeout: 15000 }).then(() => toast.first().click(), () => {});
 
-    step("home: two cards, and neither is called just «Aperturas»");
-    const titles = await page.locator("#screen-home .home-mode-title").allInnerTexts();
-    assert.ok(titles.includes("Teoría de aperturas") && titles.includes("Tus aperturas") && !titles.includes("Aperturas"), titles.join(", "));
-    await page.locator('#screen-home [data-mode="theory"]').scrollIntoViewIfNeeded();
-    await shot(page, "es-1-inicio");
-    await page.locator('#screen-home [data-mode="theory"]').click();
+    step("home, the openings, learn theory");
+    await page.locator('#screen-home [data-mode="openings"]').click();
+    await page.locator('#screen-openings [data-openings="theory"]').click();
     await page.locator(`${SCREEN} .theory-opening`).first().waitFor();
     assert.strictEqual(await page.locator(`${SCREEN} .theory-opening`).count(), 10);
-    assert.match(await page.title(), /Teoría de aperturas/);
+    assert.match(await page.title(), /Aprender teoría/);
     assert.strictEqual(await page.evaluate(() => location.hash), "#/theory");
     await fits(page, "list");
     await shot(page, "es-2-lista");
@@ -134,7 +131,7 @@ async function main() {
     await fits(page, "lines");
     await shot(page, "es-3-lineas");
     await row.locator("button").first().click();
-    await page.locator(`${SCREEN} .theory-run[data-mode="learn"]`).waitFor();
+    await page.locator(`${SCREEN} .practice[data-mode="learn"]`).waitFor();
     const moves = await plan(page);
     const mine = moves.filter((ply) => ply.side === "w");
     assert.strictEqual(await page.locator(`${SCREEN} .bd-arrow`).count(), 1, "the move has its arrow");
@@ -153,14 +150,14 @@ async function main() {
     await square(page, "d2").focus();
     for (const key of ["Enter", "ArrowUp", "ArrowUp", "Enter"]) await page.keyboard.press(key);
     for (const ply of mine.slice(3)) await move(page, ply);
-    await page.locator(`${SCREEN} .theory-done-title`).waitFor();
-    await page.waitForFunction((selector) => document.activeElement && document.activeElement.matches(`${selector} .theory-done-title`), SCREEN);
+    await page.locator(`${SCREEN} .practice-done-title`).waitFor();
+    await page.waitForFunction((selector) => document.activeElement && document.activeElement.matches(`${selector} .practice-done-title`), SCREEN);
     await fits(page, "learned");
     assert.strictEqual(await page.evaluate(() => Ludus.Profile.active() && Ludus.Profile.stats().level.xp), 0, "no points for learning");
 
     step("without help: no arrow, a slip, another opening's move, a move shown");
-    await page.locator(`${SCREEN} .theory-panel .btn-primary`).click();
-    await page.locator(`${SCREEN} .theory-run[data-mode="recall"]`).waitFor();
+    await page.locator(`${SCREEN} .practice-panel .btn-primary`).click();
+    await page.locator(`${SCREEN} .practice[data-mode="recall"]`).waitFor();
     assert.strictEqual(await page.locator(`${SCREEN} .bd-arrow`).count(), 0);
     await move(page, { from: "h2", to: "h4" });
     await page.waitForTimeout(50);
@@ -175,11 +172,11 @@ async function main() {
     await shot(page, "es-6-tambien-teoria");
     await move(page, mine[1]);
     await yourTurn(page, mine[2]);
-    await page.locator(`${SCREEN} .theory-panel button`).click();
+    await page.locator(`${SCREEN} .practice-panel button`).click();
     assert.strictEqual(await page.locator(`${SCREEN} .bd-arrow`).count(), 1);
     for (const ply of mine.slice(2)) await move(page, ply);
-    await page.locator(`${SCREEN} .theory-done-title`).waitFor();
-    const panel = await page.locator(`${SCREEN} .theory-panel`).innerText();
+    await page.locator(`${SCREEN} .practice-done-title`).waitFor();
+    const panel = await page.locator(`${SCREEN} .practice-panel`).innerText();
     assert.ok(/Recordaste \d de 6 jugadas/.test(panel) && /mañana/.test(panel) && /puntos/.test(panel), panel);
     await fits(page, "result");
     await shot(page, "es-7-resultado");
@@ -188,8 +185,8 @@ async function main() {
     await page.goBack();
     await page.locator(`${SCREEN} .theory-mine .theory-line`).waitFor();
     await page.goForward();
-    await page.locator(`${SCREEN} .theory-run`).waitFor();
-    await page.locator(`${SCREEN} .theory-back`).click();
+    await page.locator(`${SCREEN} .practice`).waitFor();
+    await page.locator(`${SCREEN} .practice-back`).click();
     await page.locator(`${SCREEN} .theory-mine .theory-line`).waitFor();
     await page.locator(`${SCREEN} .theory-mine .theory-line button`).last().click();
     await page.waitForFunction(() => Ludus.Profile.theory.counts().total === 0);
@@ -217,16 +214,19 @@ async function main() {
     await page.waitForFunction(() => window.Ludus && Ludus.router && Ludus.router.current() === "theory");
     await page.locator(`${SCREEN} .theory-due.is-due`).waitFor();
     await page.evaluate(() => Ludus.router.show("home"));
-    assert.match(await page.locator('#screen-home [data-mode="theory"]').innerText(), /1 línea para repasar hoy/);
-    await page.locator('#screen-home [data-mode="theory"]').scrollIntoViewIfNeeded();
+    assert.match(await page.locator('#screen-home [data-mode="openings"]').innerText(), /1 línea para repasar hoy/);
+    await page.locator('#screen-home [data-mode="openings"]').scrollIntoViewIfNeeded();
     await shot(page, "es-9-inicio-con-repaso");
-    await page.locator('#screen-home [data-mode="theory"]').click();
+    await page.locator('#screen-home [data-mode="openings"]').click();
+    assert.match(await page.locator('#screen-openings [data-openings="theory"]').innerText(), /1 línea para repasar hoy/);
+    await shot(page, "es-9b-aperturas-con-repaso");
+    await page.locator('#screen-openings [data-openings="theory"]').click();
     await shot(page, "es-10-lista-con-repaso");
     await page.locator(`${SCREEN} .theory-due .btn-primary`).click();
     for (const ply of mine) await move(page, ply);
-    await page.locator(`${SCREEN} .theory-done-title`).waitFor();
+    await page.locator(`${SCREEN} .practice-done-title`).waitFor();
     assert.strictEqual(await page.evaluate(() => Ludus.Profile.theory.list()[0].box), 2);
-    assert.match(await page.locator(`${SCREEN} .theory-points`).innerText(), /\+60 puntos/);
+    assert.match(await page.locator(`${SCREEN} .practice-points`).innerText(), /\+60 puntos/);
     await shot(page, "es-11-recordada");
 
     step("English, and without a connection from a cold start");
@@ -249,7 +249,7 @@ async function main() {
     await fits(page, "English line");
     await shot(page, "en-3-learn");
     for (const ply of black) await move(page, ply);
-    await page.locator(`${SCREEN} .theory-done-title`).waitFor();
+    await page.locator(`${SCREEN} .practice-done-title`).waitFor();
     await shot(page, "en-4-learned");
     await context.setOffline(false);
     assert.strictEqual(await page.evaluate(() => Ludus.Openings.displayName("Scotch Game: Meitner Variation", "es")), "Apertura Escocesa: Variante Meitner");
@@ -263,7 +263,7 @@ async function main() {
       await fits(page, `${language} list, large text`);
       await shot(page, `${language}-large-1-list`, { fullPage: true });
       await page.locator(`${SCREEN} .theory-opening .theory-line button`).first().click();
-      await page.locator(`${SCREEN} .theory-run`).waitFor();
+      await page.locator(`${SCREEN} .practice`).waitFor();
       await page.waitForTimeout(700);
       await fits(page, `${language} line, large text`);
       await shot(page, `${language}-large-2-line`);

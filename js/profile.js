@@ -11,7 +11,8 @@
 //   sessions      <= 200 SessionRecords, oldest first
 //   notebook      <= 1000 cards; id = "c_" + hash(FEN without move counters), so one
 //                 position is one card on every device
-//   theory        <= 1000 opening lines being learned (js/theory.js), one per line and side:
+//   theory        <= 1000 opening lines being learned (js/theory.js) and positions where the person left the book
+//                 (js/openings.js departures, ids "d_…"), one per line or position and side:
 //                 { id: "<w|b>:<line id>", box, due, createdAt, updatedAt, reviews, lapses, off? };
 //                 `off`: taken out by hand (kept, so that no other copy brings it back)
 //   achievements  { id: unlockedAt }
@@ -124,7 +125,7 @@
   const ID_RE = /^[A-Za-z0-9_.:-]{1,64}$/;
   const PROFILE_ID_RE = /^[A-Za-z0-9_-]{1,40}$/;
   const CARD_ID_RE = /^c_[0-9a-f]{14}$/;
-  const THEORY_ID_RE = /^[wb]:t_[0-9a-f]{14}$/;
+  const THEORY_ID_RE = /^[wb]:[td]_[0-9a-f]{14}$/;
   const UCI_RE = /^[a-h][1-8][a-h][1-8][qrbn]?$/;
   const SAN_RE = /^[A-Za-z0-9+#=!?-]{1,16}$/;
   const TAG_RE = /^[a-z][a-z0-9_]{0,39}$/;
@@ -2695,9 +2696,18 @@
 
     // Every line in the reviews, the first one due first.
     function theoryList(profileId) {
+      return theoryEntries("t_", profileId);
+    }
+
+    // The positions of "where I left the book" that were practised: the same boxes, days and points, apart from the lines.
+    function theoryPositions(profileId) {
+      return theoryEntries("d_", profileId);
+    }
+
+    function theoryEntries(prefix, profileId) {
       const target = resolveRead(profileId);
       if (!target) return [];
-      return readData(target).theory.filter((entry) => !entry.off).sort((a, b) => a.due - b.due || (a.id < b.id ? -1 : 1)).map(publicTheory);
+      return readData(target).theory.filter((entry) => !entry.off && entry.id.startsWith(prefix, 2)).sort((a, b) => a.due - b.due || (a.id < b.id ? -1 : 1)).map(publicTheory);
     }
 
     function theoryCounts(profileId) {
@@ -3331,7 +3341,7 @@
         remove: notebookRemove,
         counts: notebookCounts,
       },
-      theory: { list: theoryList, counts: theoryCounts, add: theoryAdd, record: theoryRecord, remove: theoryRemove },
+      theory: { list: theoryList, positions: theoryPositions, counts: theoryCounts, add: theoryAdd, record: theoryRecord, remove: theoryRemove },
       achievements: {
         catalog,
         unlocked: unlockedList,

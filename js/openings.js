@@ -14,12 +14,16 @@
 //   Ludus.Openings.classifyGame(game)     game = { startFen?, sanMoves } -> null (not from the initial position, or
 //                                         nothing named) | { eco, name, family, ply, leftPly, leftBy }: the deepest named
 //                                         position the game reached in its first MAX_SCAN_PLY plies (ply = 0-based
-//                                         index of the move that reached it), and the first move that left the
-//                                         book (leftPly, -1 when it never did in those plies) with its mover ("w"|"b")
-//   Ludus.Openings.continuations(fen)     -> [{ uci, san, eco, name, family }]: the legal moves that stay in the book
-//   Ludus.Openings.bookContext(fen, cls)  -> { eco, name, family, inBook, leftMove, leftBy, continuations } for the coach
+//                                         index of the move that reached it), and the move that left the book for
+//                                         good, when the book had a move to play there: left = null | { ply, by: "w"|"b",
+//                                         fen (before it), san, uci }. null too when the list just ends (it is a list of
+//                                         named lines, not all theory). A detour that comes back by another move order
+//                                         did not leave it.
+//   Ludus.Openings.continuations(fen)     -> [{ uci, san, eco, name, family }]: every legal move that stays in the book
+//   Ludus.Openings.departures(games)      the positions where the person left the book themself, each once with every game
+//                                         it happened in (below)
 //   Ludus.Openings.names()                -> [{ eco, family, name }] in dataset order (js/theory.js joins them with the moves)
-//   Ludus.Openings.groupByFamily(games)   -> per family and colour: games, results, early mistakes, where the book ends
+//   Ludus.Openings.groupByFamily(games)   -> per family and colour: games, results, where the person left the book
 //
 // Everything but load() is synchronous and returns null / [] until the data is loaded. Pure logic: no DOM access.
 (function (root, factory) {
@@ -32,9 +36,8 @@
 
   const DATA_PATH = "js/data/openings.data.js";
   const DATA_VERSION = 1;
-  // Names are looked for in the first 20 moves; after that a "named position" is a coincidence.
+  // Longer than the longest line of the dataset (36 plies, held by a test): after that a book position is a coincidence.
   const MAX_SCAN_PLY = 40;
-  const MAX_CONTINUATIONS = 8;
 
   let prepared = null;
   let loadPromise = null;
@@ -190,29 +193,26 @@
   function classifyGame(game) {
     if (!prepare() || !game || !Array.isArray(game.sanMoves)) return null;
     if (!isStandardStart(game.startFen)) return null;
-    const { Chess, sanToMove } = chessApi();
+    const { Chess, sanToMove, moveToSan, moveToUci } = chessApi();
     const chess = new Chess();
     let deepest = null;
-    let leftPly = -1;
-    let leftBy = null;
+    let out = null; // the first move out of the book since the last book position
     const limit = Math.min(game.sanMoves.length, MAX_SCAN_PLY);
     for (let ply = 0; ply < limit; ply += 1) {
       const move = sanToMove(game.sanMoves[ply], chess);
       if (!move) break;
-      const mover = chess.turn;
+      const before = out ? null : { ply, by: chess.turn, fen: chess.fen(), san: moveToSan(chess, move), uci: moveToUci(move) };
       chess.makeMove(move);
       const found = entry(chess.fen());
       if (!found) {
-        if (leftPly === -1) {
-          leftPly = ply;
-          leftBy = mover;
-        }
+        out = out || before;
         continue;
       }
+      out = null;
       if (found.named) deepest = { eco: found.eco, name: found.name, family: found.family, ply };
     }
     if (!deepest) return null;
-    return { eco: deepest.eco, name: deepest.name, family: deepest.family, ply: deepest.ply, leftPly, leftBy };
+    return Object.assign(deepest, { left: out && continuations(out.fen).length ? out : null });
   }
 
   // The legal moves that keep the position in the book, the named ones first.
@@ -234,84 +234,57 @@
       out.push({ uci: moveToUci(move), san: moveToSan(chess, move), eco: found.eco, name: found.name, family: found.family });
     });
     out.sort((a, b) => (Number(Boolean(b.name)) - Number(Boolean(a.name))) || (a.san < b.san ? -1 : a.san > b.san ? 1 : 0));
-    return out.slice(0, MAX_CONTINUATIONS);
+    return out;
   }
 
-  // What the coach tells after a move of an opening session: the opening of the game, whether this position is
-  // still in the book (then the moves the book plays here), and otherwise where the game left it.
-  function bookContext(fen, classification) {
-    if (!prepare()) return null;
-    const here = entry(fen);
-    const cls = classification && typeof classification === "object" ? classification : null;
-    const name = (here && here.named ? here.name : "") || (cls ? cls.name : "");
-    if (!name && !here) return null;
-    const eco = (here && here.named ? here.eco : "") || (cls ? cls.eco : "");
-    return {
-      eco,
-      name,
-      family: familyOf(name),
-      inBook: Boolean(here),
-      leftMove: cls && cls.leftPly >= 0 ? Math.floor(cls.leftPly / 2) + 1 : 0,
-      leftBy: cls && cls.leftPly >= 0 ? cls.leftBy : null,
-      continuations: here ? continuations(fen) : [],
-    };
-  }
+  const leftByPlayer = (game) => Boolean(game.opening && game.opening.left && game.opening.left.by === game.color);
 
-  // games: [{ color: "w"|"b", result: "win"|"draw"|"loss"|null, opening: classifyGame(...)|null, earlyMistakes }]
-  // -> [{ family, color, games, wins, draws, losses, earlyMistakes, gamesWithEarlyMistake, leftMove, leftByMe,
-  //       leftCount, inBookToEnd, variations: [{ name, eco, games }] }], most played first.
+  // games: [{ color: "w"|"b", result: "win"|"draw"|"loss"|null, opening: classifyGame(...)|null }]
+  // -> [{ family, color, games, wins, draws, losses, leftByMe, leftByThem, leftMove (the move number where the person left
+  //       it most often, 0: never), variations: [{ name, eco, games }] }], most played first.
   function groupByFamily(games) {
     const groups = new Map();
     (Array.isArray(games) ? games : []).forEach((game) => {
       if (!game || !game.opening || (game.color !== "w" && game.color !== "b")) return;
-      const family = game.opening.family || familyOf(game.opening.name);
-      if (!family) return;
+      const { family, name, eco, left } = game.opening;
       const id = `${game.color}|${family}`;
-      let group = groups.get(id);
-      if (!group) {
-        group = {
-          family, color: game.color, games: 0, wins: 0, draws: 0, losses: 0, earlyMistakes: 0, gamesWithEarlyMistake: 0,
-          leftMove: 0, leftByMe: 0, leftCount: 0, inBookToEnd: 0, variations: [], _moves: new Map(), _variations: new Map(),
-        };
-        groups.set(id, group);
-      }
+      if (!groups.has(id)) groups.set(id, { family, color: game.color, games: 0, wins: 0, draws: 0, losses: 0, leftByMe: 0, leftByThem: 0, moves: new Map(), names: new Map() });
+      const group = groups.get(id);
       group.games += 1;
       if (game.result === "win") group.wins += 1;
       else if (game.result === "draw") group.draws += 1;
       else if (game.result === "loss") group.losses += 1;
-      const mistakes = Math.max(0, Number(game.earlyMistakes) || 0);
-      group.earlyMistakes += mistakes;
-      if (mistakes > 0) group.gamesWithEarlyMistake += 1;
-      const opening = game.opening;
-      if (Number.isInteger(opening.leftPly) && opening.leftPly >= 0) {
-        const move = Math.floor(opening.leftPly / 2) + 1;
-        group._moves.set(move, (group._moves.get(move) || 0) + 1);
-        group.leftCount += 1;
-        if (opening.leftBy === game.color) group.leftByMe += 1;
-      } else {
-        group.inBookToEnd += 1;
+      if (leftByPlayer(game)) {
+        const move = Math.floor(left.ply / 2) + 1;
+        group.leftByMe += 1;
+        group.moves.set(move, (group.moves.get(move) || 0) + 1);
+      } else if (left) {
+        group.leftByThem += 1;
       }
-      const variation = group._variations.get(opening.name) || { name: opening.name, eco: opening.eco || "", games: 0 };
+      const variation = group.names.get(name) || { name, eco: eco || "", games: 0 };
       variation.games += 1;
-      group._variations.set(opening.name, variation);
+      group.names.set(name, variation);
     });
-    const out = Array.from(groups.values()).map((group) => {
-      // The move where the book ends most often (the earlier one on a tie).
-      let best = 0;
-      let bestCount = 0;
-      group._moves.forEach((count, move) => {
-        if (count > bestCount || (count === bestCount && move < best)) {
-          best = move;
-          bestCount = count;
-        }
-      });
-      const variations = Array.from(group._variations.values())
-        .sort((a, b) => b.games - a.games || (a.name < b.name ? -1 : a.name > b.name ? 1 : 0));
-      const { _moves, _variations, ...rest } = group;
-      return Object.assign(rest, { leftMove: best, leftMoveCount: bestCount, variations });
+    return Array.from(groups.values()).map(({ moves, names, ...group }) => Object.assign(group, {
+      // The earlier move on a tie.
+      leftMove: Array.from(moves).sort((a, b) => b[1] - a[1] || a[0] - b[0]).map(([move]) => move)[0] || 0,
+      variations: Array.from(names.values()).sort((a, b) => b.games - a.games || (a.name < b.name ? -1 : 1)),
+    })).sort((a, b) => b.games - a.games || (a.family < b.family ? -1 : a.family > b.family ? 1 : 0));
+  }
+
+  // games: the same, each with sanMoves and what the caller wants to know about it later.
+  // -> [{ id, color, fen, sans (the moves before it), family, name, games: [{ san, uci, game }] }]: a position the person left
+  // the book from in several games is one, with the ones that happened most first. id = "d_" + a hash of the position.
+  function departures(games) {
+    const found = new Map();
+    (Array.isArray(games) ? games : []).forEach((game) => {
+      if (!game || !leftByPlayer(game)) return;
+      const { left, family, name } = game.opening;
+      const id = `d_${hashString(positionKey(left.fen))}`;
+      if (!found.has(id)) found.set(id, { id, color: game.color, fen: left.fen, sans: game.sanMoves.slice(0, left.ply), family, name, games: [] });
+      found.get(id).games.push({ san: left.san, uci: left.uci, game });
     });
-    out.sort((a, b) => b.games - a.games || b.earlyMistakes - a.earlyMistakes || (a.family < b.family ? -1 : a.family > b.family ? 1 : 0));
-    return out;
+    return Array.from(found.values()).sort((a, b) => b.games.length - a.games.length || a.sans.length - b.sans.length || (a.id < b.id ? -1 : 1));
   }
 
   return {
@@ -326,8 +299,8 @@
     entry,
     classifyGame,
     continuations,
-    bookContext,
     groupByFamily,
+    departures,
     count: () => (prepare() ? prepare().count : 0),
     names: () => (prepare() ? prepare().names : []),
   };

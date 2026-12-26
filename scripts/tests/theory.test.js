@@ -182,6 +182,31 @@ test("the two sides of a line are two reviews, and a practised day counts for th
   assert.strictEqual(p.theory.record(id, "b", { own: 5, remembered: 5, clean: true }).bonusXp, 0, "once a day");
 });
 
+test("positions where the person left the book: the same reviews, apart from the lines and their count", () => {
+  const { p } = profileEnv();
+  const id = "d_0123456789abcd";
+  const saved = p.theory.record(id, "w", { own: 1, remembered: 1, clean: true });
+  assert.deepStrictEqual([saved.xpGained, saved.wasDue], [10, true]);
+  assert.strictEqual(p.theory.record(id, "w", { own: 1, remembered: 1, clean: true }).xpGained, 0, "again the same day: no points");
+  assert.deepStrictEqual(p.theory.positions().map((entry) => [entry.lineId, entry.color, entry.box]), [[id, "w", 1]]);
+  assert.deepStrictEqual([p.theory.list().length, p.theory.counts().total], [0, 0]);
+});
+
+test("bookMove: the name of the position, or of the line that goes on through those moves, and how many go through it", () => {
+  const fenAfter = (moves) => {
+    const chess = new Chess();
+    moves.forEach((san) => chess.makeMove(sanToMove(san, chess)));
+    return chess.fen();
+  };
+  const book = (moves) => Theory.bookMove(moves.split(" "), fenAfter(moves.split(" ")));
+  const name = (moves) => (book(moves) || { name: null }).name;
+  assert.ok(book("e4 e5 Nf3 Nc6").lines > book("e4 e5 Nf3 Nf6").lines && book("e4 e5 Nf3 Nf6").lines > book("e4 e5 Nf3 f6").lines, "the main moves come first");
+  assert.strictEqual(name("e4 e5 f4"), "King's Gambit");
+  assert.strictEqual(name("e4 e5 Nf3 h5"), null);
+  const long = lineOf(SCOTCH);
+  long.sans.forEach((san, i) => assert.ok(name(long.sans.slice(0, i + 1).join(" ")), `${i}`));
+});
+
 test("taken out: it does not come back from an older copy; the export carries the reviews", () => {
   const one = profileEnv();
   const id = lineOf(SCOTCH).id;

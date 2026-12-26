@@ -156,14 +156,12 @@
       "home.offline.exhausted.one": "Revisamos todas las jugadas de tus partidas guardadas y hay 1 posición lista. Cuando juegues más partidas, prepará de nuevo.",
       "home.offline.saved": "No pudimos bajar partidas nuevas, así que usamos las que ya tenías.",
       "home.section.more": "Más para explorar",
+      "home.mode.openings.title": "Aperturas",
+      "home.mode.openings.body": "Aprendé teoría de memoria y volvé a las posiciones donde te fuiste del libro en tus partidas.",
+      "home.mode.openings.due": "Tenés {n} líneas para repasar hoy.",
+      "home.mode.openings.due.one": "Tenés 1 línea para repasar hoy.",
       "home.mode.own.title": "Tus partidas",
       "home.mode.own.body": "Traemos tus partidas de Lichess o Chess.com y encontramos dónde te equivocaste.",
-      "home.mode.theory.title": "Teoría de aperturas",
-      "home.mode.theory.body": "Aprendé de memoria las jugadas de las aperturas más conocidas y repasalas antes de olvidarlas.",
-      "home.mode.theory.due": "Tenés {n} líneas para repasar hoy.",
-      "home.mode.theory.due.one": "Tenés 1 línea para repasar hoy.",
-      "home.mode.openings.title": "Tus aperturas",
-      "home.mode.openings.body": "Qué aperturas jugás, cómo te va con cada una y dónde salís del libro. Entrená tus errores de las primeras jugadas.",
       "home.mode.classics.title": "Partidas clásicas",
       "home.mode.classics.body": "Posiciones clave de las grandes partidas de la historia, con la jugada del maestro.",
       "home.mode.review.title": "Repasar tus errores",
@@ -346,14 +344,12 @@
       "home.offline.exhausted.one": "We checked all the moves of your saved games and 1 position is ready. After you play more games, prepare again.",
       "home.offline.saved": "We could not download new games, so we used the ones you already had.",
       "home.section.more": "More to explore",
+      "home.mode.openings.title": "Openings",
+      "home.mode.openings.body": "Learn theory by heart and go back to the positions of your games where you left the book.",
+      "home.mode.openings.due": "You have {n} lines to review today.",
+      "home.mode.openings.due.one": "You have 1 line to review today.",
       "home.mode.own.title": "Your games",
       "home.mode.own.body": "We fetch your Lichess or Chess.com games and find where you went wrong.",
-      "home.mode.theory.title": "Opening theory",
-      "home.mode.theory.body": "Learn the moves of the best-known openings by heart and review them before you forget them.",
-      "home.mode.theory.due": "You have {n} lines to review today.",
-      "home.mode.theory.due.one": "You have 1 line to review today.",
-      "home.mode.openings.title": "Your openings",
-      "home.mode.openings.body": "Which openings you play, how each one goes for you and where you leave the book. Train your mistakes of the first moves.",
       "home.mode.classics.title": "Classic games",
       "home.mode.classics.body": "Key positions from the great games of history, with the master's move.",
       "home.mode.review.title": "Review your mistakes",
@@ -1250,15 +1246,6 @@
 
     const cards = [
       modeCard({
-        key: "theory",
-        iconName: "lightbulb",
-        title: t("home.mode.theory.title"),
-        body: theoryDue > 0 ? tCount("home.mode.theory.due", theoryDue) : t("home.mode.theory.body"),
-        tone: theoryDue > 0 ? "due" : null,
-        onClick: () => go("theory"),
-        extra: theoryDue > 0 ? countBadge(theoryDue, t("home.mode.review.badge")) : null,
-      }),
-      modeCard({
         key: "own",
         iconName: "download",
         title: t("home.mode.own.title"),
@@ -1269,8 +1256,10 @@
         key: "openings",
         iconName: "rook",
         title: t("home.mode.openings.title"),
-        body: t("home.mode.openings.body"),
+        body: theoryDue > 0 ? tCount("home.mode.openings.due", theoryDue) : t("home.mode.openings.body"),
+        tone: theoryDue > 0 ? "due" : null,
         onClick: () => go("openings"),
+        extra: theoryDue > 0 ? countBadge(theoryDue, t("home.mode.review.badge")) : null,
       }),
       modeCard({
         key: "classics",
@@ -1302,9 +1291,9 @@
     // What helps most goes first: the review while something is due; for someone new, what needs nothing from them.
     const played = data.stats && data.stats.totalPositions > 0;
     const order = due > 0
-      ? ["review", "own", "openings", "theory", "classics", "duel"]
-      : played ? ["own", "openings", "theory", "classics", "review", "duel"] : ["classics", "own", "theory", "openings", "duel", "review"];
-    const place = (card) => (theoryDue > 0 && card.getAttribute("data-mode") === "theory" ? (due > 0 ? 0.5 : -1) : order.indexOf(card.getAttribute("data-mode")));
+      ? ["review", "own", "openings", "classics", "duel"]
+      : played ? ["own", "openings", "classics", "review", "duel"] : ["classics", "own", "openings", "duel", "review"];
+    const place = (card) => (theoryDue > 0 && card.getAttribute("data-mode") === "openings" ? (due > 0 ? 0.5 : -1) : order.indexOf(card.getAttribute("data-mode")));
     cards.sort((a, b) => place(a) - place(b));
     return h("section", { class: "home-section", "aria-labelledby": "home-modes-title" },
       h("h2", { class: "home-h2", id: "home-modes-title" }, t("home.section.modes")),

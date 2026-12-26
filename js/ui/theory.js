@@ -1,4 +1,4 @@
-// Screen "theory" («Teoría de aperturas»): learn opening lines by heart. The person picks a side and an opening of a short
+// Screen "theory" («Aprender teoría», one of the two parts of «Aperturas», js/ui/openings.js): learn opening lines by heart. The person picks a side and an opening of a short
 // list (or searches the 3,865 named lines), the app shows each move with an arrow and they repeat it, and then the same line
 // comes back without help, further and further apart. It says nothing about ideas or plans: the dataset (CC0) has names and
 // moves only. Contract: docs/ARCHITECTURE.md section 19; styles in css/theory.css (prefix .theory-).
@@ -7,8 +7,9 @@
 //   Ludus.Screens.theory.show()      the list. A line being trained is a sub-state of the router ({ line, color, mode }), so
 //                                    Back returns to the list and Forward starts that line again.
 //   Ludus.Screens.theory.hide()      drops the line on the board and its timers.
+//   Ludus.Screens.theory.find(name, color)   goes to the screen with the lines of that opening found.
 //
-// Lines and moves: Ludus.Theory (js/theory.js). What is due, boxes and points: Ludus.Profile.theory. Board: Ludus.Board.
+// Lines and moves: Ludus.Theory (js/theory.js). What is due, boxes and points: Ludus.Profile.theory. Board: Ludus.PracticeBoard.
 // Pure helpers under `helpers`, for scripts/tests/theory.test.js.
 (function (root, factory) {
   const api = factory(root);
@@ -34,7 +35,7 @@
 
   const TEXT = {
     es: {
-      "theory.title": "Teoría de aperturas",
+      "theory.title": "Aprender teoría",
       "theory.sub": "Elegí una línea, mirá cada jugada y repetila. Después te la preguntamos sin ayuda, cada vez más espaciada, hasta que la sepas de memoria.",
       "theory.loading": "Cargando las aperturas…",
       "theory.error": "No pudimos cargar las aperturas. Probá de nuevo.",
@@ -107,7 +108,7 @@
       "theory.repeat": "Hacerla otra vez",
     },
     en: {
-      "theory.title": "Opening theory",
+      "theory.title": "Learn theory",
       "theory.sub": "Pick a line, watch each move and repeat it. Then we ask you for it without help, further and further apart, until you know it by heart.",
       "theory.loading": "Loading the openings…",
       "theory.error": "We could not load the openings. Try again.",
@@ -203,7 +204,7 @@
   const state = {
     container: null, visible: false, status: "idle", token: 0,
     color: "w", query: "", open: "",
-    run: null, // { line, color, mode, game, selected, message, tone, board, refs, timer, outcome }
+    run: null, // { line, color, mode, game, message, tone, board (Ludus.PracticeBoard), reveal, timer, outcome }
     returnTo: "", offs: [],
   };
 
@@ -365,6 +366,7 @@
 
   function listNode() {
     const parts = [h("header", { class: "theory-head" },
+      h("button", { type: "button", class: "btn btn-ghost theory-up", onclick: () => L().router.show("openings") }, icon("chevron-left"), h("span", { class: "btn-label" }, t("openings.title"))),
       h("h1", { class: "screen-title", "data-screen-title": "", tabindex: "-1" }, t("theory.title")),
       h("p", { class: "screen-sub theory-sub" }, t("theory.sub")))];
     if (state.status === "error") {
@@ -414,7 +416,7 @@
 
   function startRun(line, color, mode) {
     endRun();
-    state.run = { line, color, mode, game: theory().createRun({ line, color, mode }), selected: null, message: "", tone: "", board: null, refs: {}, timer: null, outcome: null };
+    state.run = { line, color, mode, game: theory().createRun({ line, color, mode }), message: "", tone: "", board: null, timer: null, outcome: null };
     render();
     if (typeof root.scrollTo === "function") root.scrollTo(0, 0);
     focusTitle(state.container);
@@ -438,8 +440,8 @@
       say(t("theory.say.wait"));
       run.timer = root.setTimeout(() => {
         const played = game.reply();
-        feedback(played.move);
         ask(played);
+        run.board.feedback(played.move);
       }, REPLY_MS);
     } else {
       const shown = game.shown();
@@ -449,17 +451,12 @@
     paint();
   }
 
-  function feedback(move) {
-    L().Board.feedback(L().Board.feedbackKind(move, Boolean(state.run.game.checkSquare())));
-  }
-
   function play(from, to) {
     const run = state.run;
     const answer = run.game.play(from, to);
-    run.selected = null;
     if (answer.kind === "right") {
-      feedback(answer.move);
       ask(null);
+      run.board.feedback(answer.move);
       return;
     }
     const played = answer.san ? san(answer.san) : "";
@@ -469,18 +466,6 @@
     paint();
   }
 
-  function onSquare(square) {
-    const run = state.run;
-    if (!run || !run.game.yourTurn()) return;
-    const legal = run.game.legal();
-    if (run.selected && legal.some((move) => move.from === run.selected && move.to === square)) {
-      play(run.selected, square);
-      return;
-    }
-    run.selected = square !== run.selected && legal.some((move) => move.from === square) ? square : null;
-    paintBoard();
-  }
-
   function finish() {
     const run = state.run;
     const result = run.game.result();
@@ -488,27 +473,27 @@
     run.outcome = { result, saved };
     if (!saved) L().ui.toast(t("theory.storage"), { kind: "error" });
     paint();
-    const heading = run.refs.panel.querySelector("h2");
+    const heading = run.board.refs.panel.querySelector("h2");
     if (heading) heading.focus({ preventScroll: true });
   }
 
   function outcomeNodes() {
     const { line, color, mode, outcome } = state.run;
     const { result, saved } = outcome;
-    const heading = (text) => h("h2", { class: "theory-done-title", tabindex: "-1" }, text);
+    const heading = (text) => h("h2", { class: "practice-done-title", tabindex: "-1" }, text);
     const back = button("ghost", t("theory.back"), null, closeRun);
     if (mode === "learn") {
       const entry = savedLine(line, color);
       return [heading(t("theory.done.learn")), h("p", null, [t("theory.done.learnBody"), entry && entry.due <= Date.now() ? t("theory.done.learnPoints", { n: MOVE_POINTS }) : ""].filter(Boolean).join(" ")),
-        h("div", { class: "theory-actions" }, button("primary", t("theory.now"), "play", () => openRun(line, color, "recall")), back)];
+        h("div", { class: "practice-actions" }, button("primary", t("theory.now"), "play", () => openRun(line, color, "recall")), back)];
     }
     const next = dueLines().find((item) => item.line !== line || item.entry.color !== color);
     const points = saved ? [saved.xpGained ? t("theory.points", { n: saved.xpGained }) : "", saved.bonusXp ? t("theory.streak", { n: saved.bonusXp }) : ""].filter(Boolean).join(" · ") : "";
     return [
       heading(result.clean ? t("theory.done.clean") : t("theory.done.partial", { n: result.remembered, own: result.own })),
-      points ? h("p", { class: "theory-points" }, points) : null,
+      points ? h("p", { class: "practice-points" }, points) : null,
       saved ? h("p", null, t(saved.wasDue || !result.clean ? "theory.done.next" : "theory.done.early", { when: whenText(saved.due, Date.now()) })) : null,
-      h("div", { class: "theory-actions" },
+      h("div", { class: "practice-actions" },
         next ? button("primary", t("theory.next"), "arrow-right", () => openRun(next.line, next.entry.color, "recall")) : null,
         result.clean ? null : button(next ? "secondary" : "primary", t("theory.again"), "eye", () => openRun(line, color, "learn")),
         button("secondary", t("theory.repeat"), "refresh", () => openRun(line, color, "recall")),
@@ -519,79 +504,45 @@
   // Built once per line; paint() changes only what moves, so the focus stays on the board.
   function runNode() {
     const run = state.run;
-    const { refs } = run;
     const name = display(run.line.name);
-    refs.board = h("div", { class: "board" });
-    refs.arrows = h("svg:svg", { class: "board-arrows", "aria-hidden": "true", focusable: "false" });
-    refs.wrap = h("div", { class: "board-wrap theory-board" }, refs.board, refs.arrows);
-    refs.message = h("p", { class: "theory-say", role: "status" });
-    refs.panel = h("div", { class: "theory-panel" });
-    refs.moves = h("p", { class: "theory-played" });
-    refs.count = h("p", { class: "theory-count" });
-    refs.title = t("theory.board", { name });
-    return h("div", { class: "theory-run", "data-mode": run.mode, "data-line": run.line.id },
-      h("header", { class: "theory-run-head" },
-        button("ghost", t("theory.back"), "chevron-left", closeRun, { class: "btn btn-ghost theory-back" }),
-        h("h1", { class: "theory-run-title", "data-screen-title": "", tabindex: "-1" }, name),
-        h("p", { class: "theory-run-mode" }, `${t(`theory.mode.${run.mode}`)} · ${t(`theory.side.${run.color}`)}`)),
-      h("div", { class: "theory-stage" }, refs.wrap),
-      h("div", { class: "theory-aside" }, refs.message, refs.panel, refs.count, refs.moves));
-  }
-
-  function mountBoard() {
-    const run = state.run;
-    const { refs } = run;
-    run.board = L().Board.create({
-      el: refs.board, arrowsEl: refs.arrows, wrapEl: refs.wrap, orientation: run.color,
-      onSquare,
-      onMove: (from, to) => play(from, to),
-      onCancel: () => {
-        run.selected = null;
-        paintBoard();
-      },
-      describe: (info) => (L().game && L().game.describeSquare ? L().game.describeSquare(info) : info.square),
+    run.reveal = null;
+    run.board = L().PracticeBoard.create({
+      color: run.color,
+      attrs: { "data-mode": run.mode, "data-line": run.line.id },
+      back: { label: t("theory.back"), onClick: closeRun },
+      title: name,
+      mode: `${t(`theory.mode.${run.mode}`)} · ${t(`theory.side.${run.color}`)}`,
+      label: t("theory.board", { name }),
+      onMove: play,
     });
-    run.board.build(run.color);
-  }
-
-  function paintBoard() {
-    const run = state.run;
-    const { game } = run;
-    const shown = game.shown();
-    const arrow = shown && { from: shown.from, to: shown.to };
-    run.board.render({
-      pieces: game.fen(), turn: game.fen().split(" ")[1], interactive: game.yourTurn(), selected: run.selected,
-      targets: run.selected ? game.legal().filter((move) => move.from === run.selected).map((move) => ({ square: move.to, capture: move.capture })) : [],
-      lastMove: game.lastMove(), check: game.checkSquare(), hint: arrow, marks: {},
-      arrows: arrow ? [Object.assign({ kind: "hint" }, arrow)] : [],
-      label: run.refs.title, lang: lang(),
-    });
+    return run.board.el;
   }
 
   function paint() {
     const run = state.run;
-    const { refs, game } = run;
-    paintBoard();
-    refs.message.className = `theory-say${run.tone ? ` is-${run.tone}` : ""}`;
+    const { game, board } = run;
+    const { refs } = board;
+    const shown = game.shown();
+    board.paint({ fen: game.fen(), yours: game.yourTurn(), lastMove: game.lastMove(), arrows: shown ? [{ from: shown.from, to: shown.to }] : [] });
+    board.say(run.message, run.tone);
     refs.message.hidden = Boolean(run.outcome);
-    if (refs.message.textContent !== run.message) refs.message.textContent = run.message;
     refs.count.textContent = t("theory.moves.count", { n: Math.min(Math.floor(game.ply() / 2) + 1, Math.ceil(run.line.sans.length / 2)), total: Math.ceil(run.line.sans.length / 2) });
     refs.moves.textContent = theory().movesText(run.line.sans.slice(0, game.ply()), lang());
     if (run.outcome) {
       clear(refs.panel);
       outcomeNodes().filter(Boolean).forEach((node) => refs.panel.appendChild(node));
     } else if (run.mode === "recall") {
-      if (!refs.reveal) {
-        refs.reveal = button("secondary", t("theory.reveal"), "eye", () => {
+      if (!run.reveal) {
+        run.reveal = button("secondary", t("theory.reveal"), "eye", () => {
           if (!game.yourTurn()) return;
           game.reveal();
           say(t("theory.say.shown", { next: san(game.shown().san) }));
           paint();
         });
-        refs.panel.appendChild(refs.reveal);
+        refs.panel.appendChild(run.reveal);
       }
       // Never `disabled`: the focus of the person who just pressed it would be lost.
-      refs.reveal.setAttribute("aria-disabled", String(!game.yourTurn() || Boolean(game.shown())));
+      run.reveal.setAttribute("aria-disabled", String(!game.yourTurn() || Boolean(game.shown())));
     }
   }
 
@@ -619,7 +570,7 @@
     clear(state.container);
     if (state.run) {
       state.container.appendChild(runNode());
-      mountBoard();
+      state.run.board.mount();
       return;
     }
     state.container.appendChild(listNode());
@@ -639,7 +590,6 @@
         if (state.run) {
           const run = state.run;
           if (run.board) run.board.destroy();
-          run.refs = {};
           const shown = run.game.shown();
           say(shown ? t("theory.say.learn", { san: san(shown.san) }) : run.game.yourTurn() ? t("theory.say.start") : t("theory.say.wait"));
           if (run.game.yourTurn() && !shown && run.game.lastMove()) say(t("theory.say.turn", { san: san(run.line.sans[run.game.ply() - 1]) }));
@@ -657,6 +607,12 @@
       render();
       void load();
       if (state.status === "ok") render();
+    },
+    find(name, color) {
+      state.query = display(name);
+      state.color = color;
+      state.open = "";
+      L().router.show("theory");
     },
     hide() {
       state.visible = false;
