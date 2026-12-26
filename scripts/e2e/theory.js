@@ -116,7 +116,7 @@ async function main() {
 
     step("home: two cards, and neither is called just «Aperturas»");
     const titles = await page.locator("#screen-home .home-mode-title").allInnerTexts();
-    assert.ok(titles.includes("Teoría de aperturas") && titles.includes("Errores en tus aperturas") && !titles.includes("Aperturas"), titles.join(", "));
+    assert.ok(titles.includes("Teoría de aperturas") && titles.includes("Tus aperturas") && !titles.includes("Aperturas"), titles.join(", "));
     await page.locator('#screen-home [data-mode="theory"]').scrollIntoViewIfNeeded();
     await shot(page, "es-1-inicio");
     await page.locator('#screen-home [data-mode="theory"]').click();

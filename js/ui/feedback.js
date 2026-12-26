@@ -69,7 +69,6 @@
       "feedback.screen.game": "Partida",
       "feedback.screen.setup": "Armar una sesión",
       "feedback.screen.landing": "Bienvenida",
-      "feedback.screen.openings": "Errores en tus aperturas",
       "feedback.screen.theory": "Teoría de aperturas",
     },
     en: {
@@ -114,7 +113,6 @@
       "feedback.screen.game": "Game",
       "feedback.screen.setup": "Set up a session",
       "feedback.screen.landing": "Welcome",
-      "feedback.screen.openings": "Mistakes in your openings",
       "feedback.screen.theory": "Opening theory",
     },
   };

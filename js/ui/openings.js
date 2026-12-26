@@ -66,8 +66,8 @@
 
   const TEXT = {
     es: {
-      "openings.title": "Errores en tus aperturas",
-      "openings.heading": "Errores en tus aperturas",
+      "openings.title": "Tus aperturas",
+      "openings.heading": "Cómo te va en la apertura",
       "openings.sub": "Qué aperturas jugás, cómo te va con cada una y en cuáles te equivocás temprano.",
       "openings.loading": "Leyendo tus partidas…",
       "openings.error": "No pudimos leer las aperturas. Probá de nuevo en un rato.",
@@ -87,7 +87,7 @@
       "openings.stat.leave": "Salís del libro, casi siempre, en la jugada",
       "openings.stat.none": "-",
       "openings.note": "Los errores cuentan solo las jugadas que el motor ya revisó: se suman a medida que entrenás.",
-      "openings.train.all": "Entrenar mis errores",
+      "openings.train.all": "Entrenar mis aperturas",
       "openings.train": "Entrenar",
       "openings.train.aria": "Entrenar tus errores en {family} con {color}",
       "openings.color.w": "Con blancas",
@@ -108,8 +108,8 @@
       "openings.provider.chesscom": "Chess.com",
     },
     en: {
-      "openings.title": "Mistakes in your openings",
-      "openings.heading": "Mistakes in your openings",
+      "openings.title": "Your openings",
+      "openings.heading": "How your openings go",
       "openings.sub": "Which openings you play, how each one goes and where you go wrong early.",
       "openings.loading": "Reading your games…",
       "openings.error": "We could not read the openings. Try again in a while.",
@@ -129,7 +129,7 @@
       "openings.stat.leave": "You usually leave the book on move",
       "openings.stat.none": "-",
       "openings.note": "Mistakes count only the moves the engine has already checked: they add up as you train.",
-      "openings.train.all": "Train my mistakes",
+      "openings.train.all": "Train my openings",
       "openings.train": "Train",
       "openings.train.aria": "Train your mistakes in the {family} with {color}",
       "openings.color.w": "With White",
