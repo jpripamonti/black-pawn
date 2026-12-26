@@ -362,11 +362,11 @@ body[data-screen="game"] .sh-banner-region { display: none; }
 /* ── Width steps: what the header shows as room grows ──
    (rem = 16px at the default text size)
    45rem+    labels only, avatar-only chip
-   56rem+    chip with the player's name and the streak pill
+   60rem+    chip with the player's name and the streak pill
    68rem+    the wordmark next to the brand mark
    74rem+    the chip also shows level title and XP bar
    80rem+    icons in front of the nav labels */
-@container sh (min-width: 56.25rem) {
+@container sh (min-width: 60rem) {
   .sh-streak { display: inline-flex; }
   .sh-profile-text { display: grid; }
   .sh-profile-caret { display: inline-grid; }

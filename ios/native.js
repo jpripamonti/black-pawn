@@ -104,6 +104,22 @@
     signOut: (revoke) => ask("google", "signOut", { revoke: Boolean(revoke) }),
   };
 
+  // Voice feedback (js/ui/feedback.js; ios/App/App/Feedback.swift).
+  let heard = null;
+  root.LudusNative.feedback = {
+    status: () => ask("feedback", "status"), // { mail, version }
+    record: (seconds) => ask("feedback", "record", { seconds }), // { error: "denied" | "failed" } or {}
+    stop: () => ask("feedback", "stop"), // { seconds }
+    play: () => ask("feedback", "play"),
+    stopPlaying: () => ask("feedback", "stopPlaying"),
+    discard: () => ask("feedback", "discard"),
+    send: (mail) => ask("feedback", "send", mail), // { result: "sent" | "saved" | "cancelled" | "failed" }
+    share: (mail) => ask("feedback", "share", mail), // { result: "shared" | "cancelled" | "failed" }
+    settings: () => ask("feedback", "settings"),
+    onEvent(fn) { heard = fn; },
+    emit(event) { if (heard) heard(event); },
+  };
+
   // Only in a build with the iCloud permission (the native side sets LUDUS_ICLOUD before the page starts).
   if (root.LUDUS_ICLOUD === true) {
     let listener = null;

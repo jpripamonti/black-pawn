@@ -17,6 +17,9 @@ What to paste in App Store Connect. The app is free, with no purchases and no ad
   device in a way that lets the developer or its partners read it beyond the request, and what Apple itself collects need not
   be declared. A copy in the person's own iCloud or Google Drive cannot be read by the developer, so the answer stays the
   same. That is our reading: Apple's page does not name the case of a person's own cloud.
+- The Feedback button does not change that answer, as we read it: on that same page (read on 2026-12-26), data from optional feedback
+  need not be declared when it is infrequent, unrelated to the app's main purpose, not used for ads or tracking, and sent each time by
+  the person, who sees what is sent and their own name or account. Here it is an email the person sees and sends from their account.
 - Decided by the owner on 2026-12-25: publish with Stockfish, with Lichess and with Chess.com (relying on its page for
   developers, without writing to them first).
 - Cloud wording: the descriptions below are for the version with iCloud (`docs/IOS_APP.md`), which still has to be tried on a real
@@ -27,7 +30,7 @@ What to paste in App Store Connect. The app is free, with no purchases and no ad
 - Encryption: only the system's HTTPS (already declared in `Info.plist`).
 
 - App Store Connect: app 6852209738, SKU `blackpawn`, languages English (U.S.) and Spanish (Mexico). Version 1.0: build 1 (tag `ios-1.0`,
-  2026-12-25) and build 2, with offline play (commit `bf4df2f`, uploaded on 2026-12-26, no tag yet). The reviewer notes cannot be saved while the contact (telephone included) is
+  2026-12-25) and build 2, with offline play (commit `bf4df2f`, uploaded on 2026-12-26, no tag yet). Build 3 adds the Feedback button and is not uploaded yet. The reviewer notes cannot be saved while the contact (telephone included) is
   empty, and a failed save blocks the whole page: save the other changes first. The lists of its forms ignore values set by script: focus them and type the first letters.
 - Loaded there on 2026-12-25: free; 173 countries (all but mainland China, which asks for a security assessment and a declaration
   about AI content, and Vietnam, which asks for a [game licence](https://developer.apple.com/news/?id=06h4gf33)); not offered on Macs or Apple Vision Pro (never tried there); "Data Not Collected"; third-party content, with the rights; not a trader (the whole account); age 9+
@@ -103,7 +106,7 @@ To try it without a connection: on the home screen, under "Play without a connec
 Only downloading games needs the internet. Everything else works offline: the chess engine, "Classic games",
 "Notebook", "Progress", "Duel" and "History and curiosities".
 
-External services: the public game downloads of Lichess and Chess.com, used only when the person asks for their own games, and the person's own iCloud, if they choose it. There is no server of ours, no analytics, no ads and no AI service. There are no purchases. The app works the same in every region, in Spanish and English.
+External services: the public game downloads of Lichess and Chess.com, used only when the person asks for their own games, and the person's own iCloud, if they choose it. The "Feedback" button at the top of every screen records a voice message, or takes a written one, and opens an email to us that the person sends from their own Mail app; the microphone is used for nothing else. There is no server of ours, no analytics, no ads and no AI service. There are no purchases. The app works the same in every region, in Spanish and English.
 
 The engine is Stockfish 18 (GPL-3.0). The full source code of the app is at https://github.com/jpripamonti/ludus_scaccorum
 

@@ -50,10 +50,12 @@ final class SafeAreaContainerViewController: UIViewController {
 }
 
 /// The trainer's web view plus what the page cannot do alone on iOS (its side is ios/native.js): a copy of the progress
-/// outside web storage, which iOS may clear, haptic feedback, the progress file in iCloud and the Google sign-in.
+/// outside web storage, which iOS may clear, haptic feedback, the progress file in iCloud, the Google sign-in
+/// and voice feedback.
 final class TrainerViewController: CAPBridgeViewController, WKScriptMessageHandler, WKScriptMessageHandlerWithReply {
     private var icloud: ICloudFile?
     private lazy var google = GoogleSignIn(view: webView)
+    private lazy var feedback = Feedback(host: self) { [weak self] event in self?.tellPage(event, on: "feedback") }
     private var leaving = UIBackgroundTaskIdentifier.invalid
 
     override func capacitorDidLoad() {
@@ -67,7 +69,7 @@ final class TrainerViewController: CAPBridgeViewController, WKScriptMessageHandl
         NotificationCenter.default.addObserver(self, selector: #selector(shareTextSize), name: UIContentSizeCategory.didChangeNotification, object: nil)
         guard ICloudFile.isBuiltIn else { return }
         controller.addUserScript(WKUserScript(source: "window.LUDUS_ICLOUD = true;", injectionTime: .atDocumentStart, forMainFrameOnly: true))
-        icloud = ICloudFile { [weak self] event in self?.tellPage(event) }
+        icloud = ICloudFile { [weak self] event in self?.tellPage(event, on: "icloud") }
         let center = NotificationCenter.default
         center.addObserver(self, selector: #selector(willLeave), name: UIApplication.willResignActiveNotification, object: nil)
         center.addObserver(self, selector: #selector(stay), name: UIApplication.didBecomeActiveNotification, object: nil)
@@ -82,9 +84,9 @@ final class TrainerViewController: CAPBridgeViewController, WKScriptMessageHandl
         webView?.evaluateJavaScript("window.Ludus && Ludus.Settings && Ludus.Settings.setSystemTextScale(\(scale))")
     }
 
-    private func tellPage(_ event: [String: Any]) {
+    private func tellPage(_ event: [String: Any], on part: String) {
         guard let data = try? JSONSerialization.data(withJSONObject: event) else { return }
-        webView?.evaluateJavaScript("window.LudusNative && LudusNative.icloud && LudusNative.icloud.emit(\(String(decoding: data, as: UTF8.self)))")
+        webView?.evaluateJavaScript("window.LudusNative && LudusNative.\(part) && LudusNative.\(part).emit(\(String(decoding: data, as: UTF8.self)))")
     }
 
     /// A few seconds more in the background, so the page can finish writing to iCloud.
@@ -112,6 +114,8 @@ final class TrainerViewController: CAPBridgeViewController, WKScriptMessageHandl
             icloud.handle(body) { replyHandler($0, nil) }
         case "google":
             Task { @MainActor in replyHandler(await google.handle(body), nil) }
+        case "feedback":
+            Task { @MainActor in replyHandler(await feedback.handle(body), nil) }
         default:
             replyHandler(nil, "unknown")
         }

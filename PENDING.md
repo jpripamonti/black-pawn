@@ -10,5 +10,6 @@
 - [ ] Con la pregunta de salir de una partida abierta, un segundo Atrás no la cancela (`showConfirmModal` en `app.js`).
 - [ ] Unión Europea: la cuenta de Apple quedó declarada «no comerciante» el 25/12/2026. Antes de publicar una app paga en la misma cuenta: pasar la cuenta a comerciante (Business > Compliance > Digital Services Act) y dejar Black Pawn como no comerciante (App Compliance).
 - [ ] Modo sin conexión: probarlo en un iPhone real con el modo avión puesto (en el simulador no se puede cortar la red).
-- [ ] App Store, antes de enviar: poner una etiqueta a la compilación 2 (`bf4df2f`), confirmar que iCloud guarda en un iPhone real y el visto bueno del dueño para mandarla a revisión.
+- [ ] Botón «Opinar»: probar en un iPhone real que el correo salga con el audio adjunto y que se escuche al recibirlo (el simulador no tiene Mail).
+- [ ] App Store, antes de enviar: subir la compilación 3 (con «Opinar»), elegirla en la ficha, actualizar las notas del revisor (`docs/APP_STORE.md`), ponerle una etiqueta, confirmar que iCloud guarda en un iPhone real y el visto bueno del dueño para mandarla a revisión.
 - [ ] Primera actualización de la app de iPhone: tabla de posiciones con Game Center (puntos, rachas y tabla semanal; aparecer es una elección de cada persona). Los perfiles públicos con la evolución de cada uno se evalúan después, si la gente usa la tabla.

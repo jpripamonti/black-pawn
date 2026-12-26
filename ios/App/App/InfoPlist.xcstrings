@@ -1,0 +1,13 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "NSMicrophoneUsageDescription" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "To record the voice message you choose to send as feedback." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Para grabar el audio que elijas mandar con tu opinión." } }
+      }
+    }
+  },
+  "version" : "1.0"
+}

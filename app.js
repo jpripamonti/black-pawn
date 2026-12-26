@@ -3306,11 +3306,17 @@ function resumeRoundTimer() {
   announcePlay(t(secondsLeft === 1 ? "core.clock.resumed.one" : "core.clock.resumed", { seconds: secondsLeft }));
 }
 
-// The clock sleeps while a question ("Back to the start?") covers the board: css/coach.css hides the pieces meanwhile.
+function feedbackIsOpen() {
+  const feedback = window.Ludus && window.Ludus.Feedback;
+  return Boolean(feedback && feedback.isOpen());
+}
+
+// The clock sleeps while a question ("Back to the start?") or the feedback sheet covers the board: css/coach.css and
+// css/feedback.css hide the pieces meanwhile.
 // It does NOT stop when the app is minimised or the phone is locked, as in a real game: stopping would give free time to
 // think. Without a clock, the time away is only left out of the time the round is said to have taken.
 function roundClockMustSleep() {
-  return consentModalOpen || (isUntimedSession() && pageIsHidden());
+  return consentModalOpen || feedbackIsOpen() || (isUntimedSession() && pageIsHidden());
 }
 
 function syncRoundClockPause() {
@@ -11432,6 +11438,7 @@ document.addEventListener("pointerdown", (event) => {
 }, true);
 document.addEventListener("keydown", () => noteInputKind("keyboard"), true);
 document.addEventListener("visibilitychange", syncRoundClockPause);
+if (window.Ludus && window.Ludus.bus) window.Ludus.bus.on("feedback:changed", syncRoundClockPause);
 // Closing the tab or reloading in the middle of a session with answers asks first (desktop browsers).
 window.addEventListener("beforeunload", onBeforeUnload);
 if (handoffOverlayEl) {
@@ -11857,6 +11864,7 @@ function bootCore() {
   try {
     const shell = ludusModule("shell");
     if (shell && typeof shell.mount === "function") shell.mount(document.querySelector(".app"));
+    if (window.Ludus && window.Ludus.Feedback) window.Ludus.Feedback.mount();
   } catch (error) {
     console.error("[Ludus] the shell failed to mount", error);
   }

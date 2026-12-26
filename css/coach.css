@@ -577,16 +577,17 @@ body:has(#consent-overlay:not(.hidden)) .co-play[data-phase="thinking"] .board {
   /* A duel scoreboard needs a row of its own under the header */
   .co-play[data-mode="duel"] { --co-head-h: calc(84px + 1.5625rem); }
   .co-play[data-mode="duel"] .co-head {
-    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-columns: auto minmax(0, 1fr) auto auto;
     grid-template-areas:
-      "exit info stats"
-      "duel duel duel"
-      "dots dots dots";
+      "exit info say stats"
+      "duel duel duel duel"
+      "dots dots dots dots";
   }
   .co-play[data-mode="duel"] .co-duel { grid-area: duel; justify-content: space-between; margin-top: 4px; }
   .co-play[data-mode="duel"] .co-head-stats { display: contents; }
   .co-play[data-mode="duel"] .co-clock { grid-area: stats; }
   .co-play[data-mode="duel"] .co-sound { display: none; }
+  .co-play[data-mode="duel"] .co-feedback { grid-area: say; }
   .co-play[data-mode="duel"] .co-duel-name { max-width: 12ch; }
 }
 /* The title is the page's h1: when there is no room for it, it stays for a screen reader (never display: none). */

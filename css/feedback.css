@@ -1,0 +1,91 @@
+/* ==========================================================================
+   Feedback: the button in the header and in the play screen, and its sheet. Prefix .fb- (js/ui/feedback.js).
+   ========================================================================== */
+
+.fb-open {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: var(--hit);
+  min-height: var(--hit);
+  padding: 0 10px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--color-text);
+  font-family: var(--font-ui);
+  font-size: var(--text-base);
+  font-weight: 650;
+  cursor: pointer;
+}
+.fb-open:hover { background: var(--color-surface-3); }
+.fb-open[hidden] { display: none; }
+/* The word gives way before the rest of the header does (js/ui/feedback.js keeps the name for a screen reader): where the
+   navigation or the wordmark needs the room, and on a phone's screens that also show the language switch. */
+@media (min-width: 720px) {
+  .sh-header .fb-open-label { display: none; }
+  @container sh (min-width: 62rem) and (max-width: 68.74rem) { .sh-header .fb-open-label { display: inline; } }
+  @container sh (min-width: 77rem) { .sh-header .fb-open-label { display: inline; } }
+}
+@media (max-width: 719px) {
+  body[data-shell="on"]:is([data-screen="settings"], [data-screen="account"]) .sh-header .fb-open { padding: 0; }
+  body[data-shell="on"]:is([data-screen="settings"], [data-screen="account"]) .sh-header .fb-open-label { display: none; }
+  /* A narrow phone or big text: the name of the screen keeps its room; Home is one tab away. */
+  @container sh (max-width: 22rem) {
+    body[data-titled="yes"] .sh-header .fb-open { padding: 0; }
+    body[data-titled="yes"] .sh-header .fb-open-label { display: none; }
+    body[data-shell="on"]:is([data-screen="settings"], [data-screen="account"]) .sh-brand { display: none; }
+  }
+}
+
+/* The board is not on show while the clock waits (as with the question before leaving). */
+body:has(.modal-backdrop:not(.is-closing) .fb-sheet) .co-play[data-phase="thinking"] .board { visibility: hidden; }
+
+.fb-body { display: grid; gap: var(--space-4); padding-bottom: var(--space-2); }
+.fb-body:focus { outline: none; }
+.fb-body p { margin: 0; }
+.fb-lead { font-size: var(--text-md); line-height: var(--lh-normal); text-align: center; text-wrap: pretty; }
+.fb-hint { color: var(--color-text-muted); font-size: var(--text-sm); line-height: var(--lh-normal); text-align: center; text-wrap: pretty; }
+.fb-other { justify-self: center; }
+.fb-send { width: 100%; }
+.fb-row { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-2); }
+.fb-row .btn { flex: 1 1 9rem; }
+
+.fb-record {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-1);
+  padding: var(--space-3);
+  border: 0;
+  border-radius: var(--radius-xl);
+  background: transparent;
+  color: var(--color-text);
+  font-family: var(--font-ui);
+  cursor: pointer;
+}
+.fb-mic {
+  display: grid;
+  place-items: center;
+  width: 96px;
+  height: 96px;
+  margin-bottom: var(--space-2);
+  border-radius: 50%;
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+}
+.fb-record:active .fb-mic { transform: scale(0.96); }
+.fb-record:disabled { background: transparent; opacity: 0.6; }
+.fb-record-label { font-size: var(--text-lg); font-weight: 700; }
+
+.fb-live { display: grid; justify-items: center; gap: var(--space-2); padding: var(--space-4) 0; }
+.fb-live-label { display: inline-flex; align-items: center; gap: var(--space-2); font-weight: 650; }
+.fb-dot { width: 12px; height: 12px; border-radius: 50%; background: var(--color-blunder); animation: fb-pulse 1.2s ease-in-out infinite; }
+@keyframes fb-pulse { 50% { opacity: 0.25; } }
+@media (prefers-reduced-motion: reduce) { .fb-dot { animation: none; } }
+.fb-time { font-size: var(--text-2xl); font-weight: 700; font-variant-numeric: tabular-nums; }
+
+.fb-text { width: 100%; min-height: 8rem; padding: var(--space-3); line-height: var(--lh-normal); resize: vertical; }
+.fb-address { display: grid; gap: var(--space-2); padding: var(--space-3); border-radius: var(--radius-lg); background: var(--color-surface-3); font-size: var(--text-sm); }
+.fb-mail { font-weight: 700; overflow-wrap: anywhere; user-select: all; -webkit-user-select: all; }

@@ -34,6 +34,7 @@ There is no npm dependency: Xcode fetches Capacitor through Swift Package Manage
 | Google sign-in | Google refuses it inside a web view, so `GoogleSignIn.swift` opens the system's sign-in sheet and keeps the session in the Keychain. Shown only when `googleIosClientId` in `config.js` is filled in (`docs/GOOGLE_SIGNIN.md`, step 7). |
 | Progress | Every localStorage key is also copied to `Application Support/progress-backup.json`, and restored before the page starts if web storage was cleared. Web storage wins while it still has `ludus.native.v1`. |
 | Download of the progress file | Goes through the system share sheet. |
+| Feedback | `Feedback.swift` records with the microphone (AAC, mono, 32 kbps: about 0.25 MB a minute), stops at 5 minutes, on a call or when the app goes to the background, and opens Mail with the file attached. Without an account in Mail (always so in the simulator) it opens the share sheet. The reason for the microphone is in `InfoPlist.xcstrings`, in both languages. |
 | Vibration | `navigator.vibrate` is provided on top of the iPhone's haptics. |
 | Text size, zoom | The page starts at the iPhone's text size (up to 200%) and follows it if it changes; a pinch zooms (`zoomEnabled`). |
 | Shared links and the notices link | Point to the website (`Ludus.config.publicUrl`). |
