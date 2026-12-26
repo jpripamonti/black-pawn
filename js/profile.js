@@ -11,6 +11,9 @@
 //   sessions      <= 200 SessionRecords, oldest first
 //   notebook      <= 1000 cards; id = "c_" + hash(FEN without move counters), so one
 //                 position is one card on every device
+//   theory        <= 1000 opening lines being learned (js/theory.js), one per line and side:
+//                 { id: "<w|b>:<line id>", box, due, createdAt, updatedAt, reviews, lapses, off? };
+//                 `off`: taken out by hand (kept, so that no other copy brings it back)
 //   achievements  { id: unlockedAt }
 //   daily         { lastDate, streak, best, history: { "YYYY-MM-DD": accuracy } }
 //   days          sorted "YYYY-MM-DD" list of days with activity (local time), <= 800;
@@ -66,6 +69,7 @@
     xpLog: 4000,
     xpFold: 8000, // older XP events kept in short form (see "folded events")
     removed: 1000, // notebook cards taken out by hand
+    theory: 1000, // opening lines being learned (js/theory.js)
     dailyHistory: 120,
     cardHistory: 20,
     lines: 3,
@@ -106,6 +110,7 @@
   const DAILY_STREAK_XP_STEP = 5;
   const DAILY_STREAK_XP_DAYS = 7;
   const PERFECT_SESSION_XP = 50;
+  const THEORY_MOVE_XP = 10; // per move of a due opening line remembered at the first try
   const PERFECT_SESSION_MIN_POSITIONS = 5;
 
   const QUALITY_CODES = Object.freeze(["brilliant", "great", "perfect", "very_good", "good", "interesting", "dubious", "bad", "blunder", "no_move"]);
@@ -119,6 +124,7 @@
   const ID_RE = /^[A-Za-z0-9_.:-]{1,64}$/;
   const PROFILE_ID_RE = /^[A-Za-z0-9_-]{1,40}$/;
   const CARD_ID_RE = /^c_[0-9a-f]{14}$/;
+  const THEORY_ID_RE = /^[wb]:t_[0-9a-f]{14}$/;
   const UCI_RE = /^[a-h][1-8][a-h][1-8][qrbn]?$/;
   const SAN_RE = /^[A-Za-z0-9+#=!?-]{1,16}$/;
   const TAG_RE = /^[a-z][a-z0-9_]{0,39}$/;
@@ -848,6 +854,7 @@
       xpFloor: { upTo: 0, xp: 0, rounds: 0, bonuses: 0 },
       xpFold: { upTo: 0, items: "" },
       removed: {},
+      theory: [],
       updatedAt: now || 0,
     };
   }
@@ -1023,6 +1030,39 @@
     return out;
   }
 
+  function sanitizeTheory(raw, ctx) {
+    if (!isObject(raw) || typeof raw.id !== "string" || !THEORY_ID_RE.test(raw.id)) return null;
+    const updatedAt = tsIn(raw.updatedAt, ctx);
+    if (updatedAt === null) return null;
+    const box = intIn(raw.box, 0, LEITNER_DAYS.length - 1, 0);
+    const entry = {
+      id: raw.id,
+      box,
+      due: finite(raw.due) ? Math.min(Math.max(MIN_TS, Math.floor(raw.due)), updatedAt + MAX_DUE_AHEAD_DAYS * DAY_MS) : updatedAt,
+      createdAt: Math.min(tsOrClamp(raw.createdAt, ctx, updatedAt), updatedAt),
+      updatedAt,
+      reviews: intIn(raw.reviews, 0, 1e6, 0),
+      lapses: intIn(raw.lapses, 0, 1e6, 0),
+    };
+    if (raw.off === true) entry.off = true;
+    return entry;
+  }
+
+  function mergeTheory(a, b) {
+    const createdAt = Math.min(a.createdAt, b.createdAt);
+    const left = Object.assign({}, a, { createdAt });
+    const right = Object.assign({}, b, { createdAt });
+    if (left.updatedAt !== right.updatedAt) return left.updatedAt > right.updatedAt ? left : right;
+    return pickCanonical(left, right);
+  }
+
+  // The lines touched last stay when there are more than the cap; stored by id.
+  function capTheory(list) {
+    const byId = (a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
+    const kept = list.length <= CAPS.theory ? list : list.slice().sort((a, b) => b.updatedAt - a.updatedAt || byId(a, b)).slice(0, CAPS.theory);
+    return kept.slice().sort(byId);
+  }
+
   // A removed card is gone unless something happened to it later. Then it is as
   // new: nothing from before the removal stays in it, whatever the order in which
   // the copies of the card and the removal arrive.
@@ -1054,6 +1094,7 @@
     data.xpLog = sanitizeLedger(src.xpLog, ctx);
     sanitizeFold(src, data, ctx);
     data.removed = sanitizeRemoved(src.removed, ctx);
+    data.theory = uniqueById(sanitizeList(src.theory, CAPS.inputCards, (item) => sanitizeTheory(item, ctx), ctx));
     data.updatedAt = tsOrClamp(src.updatedAt, ctx, 0);
     return finalizeData(data);
   }
@@ -1144,6 +1185,7 @@
     applyRemovals(data);
     data.notebook = capCards(data.notebook);
     if (!isSortedBy(data.notebook, cardOrder)) data.notebook.sort(cardOrder);
+    data.theory = capTheory(data.theory);
     const days = Array.from(new Set(data.days)).sort();
     data.days = days.length > CAPS.days ? days.slice(days.length - CAPS.days) : days;
     data.daily = normalizeDaily(data.daily);
@@ -1307,6 +1349,7 @@
     out.rounds = unionById([a.rounds, b.rounds], pickCanonical);
     out.sessions = unionById([a.sessions, b.sessions], pickCanonical);
     out.notebook = unionById([a.notebook, b.notebook], mergeCards);
+    out.theory = unionById([a.theory, b.theory], mergeTheory);
     out.achievements = mergeAchievements(a.achievements, b.achievements);
     out.daily = mergeDaily(a.daily, b.daily);
     out.days = Array.from(new Set(a.days.concat(b.days)));
@@ -1394,6 +1437,7 @@
     each(data.rounds, "round", "ts");
     each(data.sessions, "session", "ts");
     each(data.notebook, "card", "updatedAt");
+    each(data.theory, "theory", "updatedAt");
     if (isObject(data.removed)) Object.keys(data.removed).forEach((id) => add(`card:${id}`, data.removed[id]));
     if (isObject(data.xpLog)) Object.keys(data.xpLog).forEach((key) => Array.isArray(data.xpLog[key]) && add(`xp:${key}`, data.xpLog[key][1]));
     if (isObject(data.xpFloor)) add("floor", data.xpFloor.upTo);
@@ -2013,7 +2057,7 @@
     // The name a first profile gets by itself, in either language.
     const isDefaultName = (name) => [defaultName(), tr("profile.defaultName", null, "es"), tr("profile.defaultName", null, "en")].some((item) => nameKey(item) === nameKey(name));
 
-    const hasProgress = (data) => Boolean(data.rounds.length || data.sessions.length || data.notebook.length || data.xp);
+    const hasProgress = (data) => Boolean(data.rounds.length || data.sessions.length || data.notebook.length || data.theory.length || data.xp);
 
     // ----- index -----
 
@@ -2325,6 +2369,20 @@
       return Object.assign({ ok: true, profileId: id, unlocked: tx.unlocked.map((achievementId) => achievementEntry(ACHIEVEMENTS.find((def) => def.id === achievementId), undefined, tr)), level: after }, extra);
     }
 
+    // The day of `ts` counts as a day of training; returns the bonus of the streak, paid once per day.
+    function markDay(data, ts, now) {
+      const dayKey = dateKeyOf(ts);
+      if (data.days.includes(dayKey)) return 0;
+      data.days.push(dayKey);
+      data.days.sort();
+      const today = dateKeyOf(now);
+      const streaks = dayKey === today ? computeStreaks(data.days, today) : null;
+      if (!streaks || streaks.current < 2) return 0;
+      const bonus = Math.min(STREAK_BONUS_MAX, streaks.current * STREAK_BONUS_STEP);
+      data.xpLog[`b:streak:${dayKey}`] = [bonus, now];
+      return bonus;
+    }
+
     function recordRound(input) {
       lastError = "";
       const id = resolveWrite(input && input.profileId);
@@ -2353,19 +2411,7 @@
         data.rounds.push(round);
         gained = roundXp(round);
         data.xpLog[`r:${round.id}`] = [gained, round.ts];
-        const today = dateKeyOf(ctx.now);
-        const dayKey = dateKeyOf(round.ts);
-        if (!data.days.includes(dayKey)) {
-          data.days.push(dayKey);
-          data.days.sort();
-          if (dayKey === today) {
-            const streaks = computeStreaks(data.days, today);
-            if (streaks.current >= 2) {
-              bonusXp = Math.min(STREAK_BONUS_MAX, streaks.current * STREAK_BONUS_STEP);
-              data.xpLog[`b:streak:${dayKey}`] = [bonusXp, ctx.now];
-            }
-          }
-        }
+        bonusXp = markDay(data, round.ts, ctx.now);
         card = applyRoundToNotebook(data, round, ctx.now);
         state.notebook = Boolean(card && !card.practice);
       });
@@ -2641,6 +2687,88 @@
       return result;
     }
 
+    // ----- opening theory -----
+    // A line is learned from one side: `color` + the line id of js/theory.js. The ones taken out (`off`) are not listed.
+
+    const theoryId = (lineId, color) => `${color}:${lineId}`;
+    const publicTheory = (entry) => ({ lineId: entry.id.slice(2), color: entry.id[0], box: entry.box, due: entry.due, createdAt: entry.createdAt, reviews: entry.reviews, lapses: entry.lapses });
+
+    // Every line in the reviews, the first one due first.
+    function theoryList(profileId) {
+      const target = resolveRead(profileId);
+      if (!target) return [];
+      return readData(target).theory.filter((entry) => !entry.off).sort((a, b) => a.due - b.due || (a.id < b.id ? -1 : 1)).map(publicTheory);
+    }
+
+    function theoryCounts(profileId) {
+      const now = nowMs();
+      const lines = theoryList(profileId);
+      return { total: lines.length, due: lines.filter((entry) => entry.due <= now).length };
+    }
+
+    // Runs fn(entry, data, now) on the line's entry, made when it is new; false when it could not be stored.
+    function withTheory(lineId, color, fn) {
+      lastError = "";
+      const id = theoryId(lineId, color);
+      if (!THEORY_ID_RE.test(id)) return fail("invalid-line");
+      const target = resolveWrite();
+      if (!target) return lastError ? false : fail("no-profile");
+      const now = nowMs();
+      const xpBefore = readData(target).xp;
+      const tx = mutate(target, (data) => {
+        let entry = data.theory.find((item) => item.id === id);
+        if (!entry) {
+          entry = { id, box: 0, due: now, createdAt: now, updatedAt: now, reviews: 0, lapses: 0 };
+          data.theory.push(entry);
+        }
+        fn(entry, data, now);
+        entry.updatedAt = Math.max(now, entry.updatedAt + 1);
+      });
+      if (!tx) return false;
+      const result = fromMutation(tx, target, {});
+      result.levelUp = result.level.level > levelInfo(xpBefore).level;
+      return result;
+    }
+
+    // The line was shown move by move: it waits in the reviews (due now when it is new).
+    function theoryAdd(lineId, color) {
+      return withTheory(lineId, color, (entry) => {
+        delete entry.off;
+      });
+    }
+
+    // One pass without help: result = Theory.createRun(...).result(). Clean and due: one box up. Clean and early: practice,
+    // nothing moves. Not clean: back tomorrow. Points only when it was due.
+    function theoryRecord(lineId, color, result) {
+      let xpGained = 0;
+      let bonusXp = 0;
+      let wasDue = false;
+      let due = 0;
+      const out = withTheory(lineId, color, (entry, data, now) => {
+        delete entry.off;
+        wasDue = entry.due <= now;
+        if (wasDue) {
+          xpGained = clamp(Math.round(Number(result.remembered) || 0), 0, 20) * THEORY_MOVE_XP;
+          if (xpGained) data.xpLog[`b:theory:${entry.id}:${dateKeyOf(now)}`] = [xpGained, now];
+        }
+        if (wasDue || !result.clean) {
+          entry.box = result.clean ? Math.min(LEITNER_DAYS.length - 1, entry.box + 1) : 1;
+          entry.due = dueAt(entry.box, now);
+          entry.reviews += 1;
+          if (!result.clean) entry.lapses += 1;
+        }
+        due = entry.due;
+        bonusXp = markDay(data, now, now);
+      });
+      return out && Object.assign(out, { xpGained, bonusXp, wasDue, due });
+    }
+
+    function theoryRemove(lineId, color) {
+      return Boolean(withTheory(lineId, color, (entry) => {
+        entry.off = true;
+      }));
+    }
+
     // ----- achievements -----
 
     function catalog(lang) {
@@ -2865,6 +2993,7 @@
         entry.data.rounds.forEach((item) => ids.add(`round:${item.id}`).add(`xp:r:${item.id}`));
         entry.data.sessions.forEach((item) => ids.add(`session:${item.id}`));
         entry.data.notebook.forEach((item) => ids.add(`card:${item.id}`));
+        entry.data.theory.forEach((item) => ids.add(`theory:${item.id}`));
         Object.keys(entry.data.removed).forEach((id) => ids.add(`card:${id}`));
         Object.keys(entry.data.xpLog).forEach((key) => ids.add(`xp:${key}`));
         if (entry.data.xpFloor.upTo) ids.add("floor");
@@ -3202,6 +3331,7 @@
         remove: notebookRemove,
         counts: notebookCounts,
       },
+      theory: { list: theoryList, counts: theoryCounts, add: theoryAdd, record: theoryRecord, remove: theoryRemove },
       achievements: {
         catalog,
         unlocked: unlockedList,

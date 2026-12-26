@@ -1,4 +1,4 @@
-// Browser end-to-end check of "Your openings" (js/ui/openings.js, js/openings.js and the openings session of app.js),
+// Browser end-to-end check of "Mistakes in your openings" (js/ui/openings.js, js/openings.js and the openings session of app.js),
 // in Chromium with the real Stockfish Worker and the Lichess request intercepted (the network is never touched).
 //
 // Playwright is NOT a project dependency and this script is not part of `npm test`. Run it by hand:
@@ -12,7 +12,7 @@
 //   LUDUS_E2E_SHOTS   directory for screenshots (none are saved when unset)
 //
 // The journey: home -> the openings card -> the empty state (nothing downloaded) -> its button opens the own-games
-// wizard as an openings session ("Train your openings in 2 steps") -> download with consent -> the first position is a
+// wizard as an openings session ("Train the mistakes in your openings in 2 steps") -> download with consent -> the first position is a
 // mistake of the opening phase (move 12 or earlier) and carries its opening -> the best move -> the coach names the
 // opening -> home -> the openings screen now lists the games by colour and family, with the mistake the session confirmed
 // -> a family's "Train" opens the wizard focused on it, with the provider and user of the download. Desktop and phone
@@ -121,13 +121,13 @@ async function main() {
     await page.locator('#screen-home .home-mode[data-mode="openings"]').click();
     assert.strictEqual(await page.evaluate(() => Ludus.router.current()), "openings");
     await page.locator("#screen-openings .openings-empty").waitFor({ state: "visible" });
-    assert.match(await page.title(), /Your openings/);
+    assert.match(await page.title(), /Mistakes in your openings/);
     await shot(page, "openings-01-empty");
 
     step("the empty state's button opens the wizard as an openings session");
     await page.locator("#screen-openings .openings-empty button").click();
     assert.strictEqual(await page.evaluate(() => Ludus.router.current()), "setup");
-    assert.strictEqual((await page.locator("#setup-wizard .wizard-header h2").textContent()).trim(), "Train your openings in 2 steps");
+    assert.strictEqual((await page.locator("#setup-wizard .wizard-header h2").textContent()).trim(), "Train the mistakes in your openings in 2 steps");
     await page.locator("#online-user-input").fill("TestUser");
     await page.locator("#wizard-next-btn").click();
     await page.locator('#wizard-step-3 [data-size="custom"]').click();
@@ -147,7 +147,7 @@ async function main() {
     }));
     assert.ok(first.move <= 12, `move ${first.move}`);
     assert.ok(first.opening && first.opening.name, JSON.stringify(first.opening));
-    assert.match(first.title, /^Your openings: TestUser/);
+    assert.match(first.title, /^Mistakes in your openings: TestUser/);
     await page.locator(`#board .square[data-square="${first.best.slice(0, 2)}"]`).click();
     await page.locator(`#board .square[data-square="${first.best.slice(2, 4)}"]`).click();
     await page.locator("#coach-panel .co-opening").waitFor({ state: "visible", timeout: 60000 });
@@ -207,7 +207,7 @@ async function main() {
     await page.evaluate(() => Ludus.router.show("openings"));
     await page.evaluate(() => Ludus.i18n.setLanguage("es"));
     await page.locator("#screen-openings .openings-card").first().waitFor({ state: "visible" });
-    assert.match(await page.locator("#screen-openings .openings-title").innerText(), /Cómo te va en la apertura/);
+    assert.match(await page.locator("#screen-openings .openings-title").innerText(), /Errores en tus aperturas/);
     assert.match(await page.locator("#screen-openings .openings-color").first().innerText(), /Con blancas/);
 
     if (problems.length) throw new Error(`problems:\n${problems.join("\n")}`);

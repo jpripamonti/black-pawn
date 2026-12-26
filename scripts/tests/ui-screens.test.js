@@ -214,12 +214,12 @@ test("home: first run is designed (greeting, five modes, disabled review, daily,
   const root = els.homeEl;
   assert.strictEqual(text(findAll(root, byClass("home-greeting"))[0]), "¡Hola! ¿Empezamos?");
   const modes = findAll(root, (el) => el.hasAttribute("data-mode"));
-  assert.deepStrictEqual(modes.map((el) => el.getAttribute("data-mode")), ["classics", "own", "openings", "duel", "review"]);
+  assert.deepStrictEqual(modes.map((el) => el.getAttribute("data-mode")), ["classics", "own", "theory", "openings", "duel", "review"]);
   const review = modes.find(byData("data-mode", "review"));
   assert.strictEqual(review.tagName, "DIV", "with nothing to review the card is not a button");
   assert.ok(review.classList.contains("is-disabled"));
   assert.ok(text(review).includes("Todavía no hay errores para repasar"));
-  assert.ok(modes.filter((m) => m.tagName === "BUTTON").length === 4);
+  assert.ok(modes.filter((m) => m.tagName === "BUTTON").length === 5);
   assert.ok(findAll(root, byClass("home-daily")).length === 1);
   assert.strictEqual(findAll(root, byClass("mini-board")).length, 1, "the daily position is drawn");
   assert.ok(findAll(root, byClass("home-fact-text"))[0].textContent.length > 20);
@@ -631,7 +631,7 @@ test("shell: nav, aria-current, notebook badge, streak, language labels, hidden 
   // The phone's header: a short name for the account, a name for the openings, and "More" as their tab.
   const title = () => text(findAll(els.header, (el) => el.getAttribute("id") === "shell-title")[0]);
   const more = findAll(doc.body, byClass("sh-more"))[0];
-  [["openings", "Aperturas"], ["account", "Perfiles"]].forEach(([id, name]) => {
+  [["openings", "Errores"], ["theory", "Teoría"], ["account", "Perfiles"]].forEach(([id, name]) => {
     if (!Ludus.router.show(id)) {
       Ludus.router.register(id, { el: doc.createElement("section") });
       Ludus.router.show(id);

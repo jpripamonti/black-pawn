@@ -1,6 +1,6 @@
 "use strict";
 
-// "Your openings": Ludus.Openings (js/openings.js) over the bundled Lichess dataset (js/data/openings.data.js), the
+// "Mistakes in your openings": Ludus.Openings (js/openings.js) over the bundled Lichess dataset (js/data/openings.data.js), the
 // openings session of the own-games pipeline (app.js: the mistake search restricted to the opening phase, of one
 // family and colour; the positions carry the opening and the book moves for the coach), the report the openings
 // screen draws (app.js ownOpeningsReport, from the saved download and the mistake verdicts) and the screen itself
@@ -63,8 +63,8 @@ function test(name, fn) {
 // ---------------------------------------------------------------- the module
 
 test("the data file is what scripts/build-openings.js makes of data/openings/ (no stale or hand-edited data)", () => {
-  const { buildData, render, OUT_FILE } = require(path.join(repoRoot, "scripts", "build-openings.js"));
-  assert.strictEqual(fs.readFileSync(OUT_FILE, "utf8"), render(buildData()), "run node scripts/build-openings.js");
+  const { OUTPUTS } = require(path.join(repoRoot, "scripts", "build-openings.js"));
+  OUTPUTS.forEach(({ file, body }) => assert.strictEqual(fs.readFileSync(file, "utf8"), body(), "run node scripts/build-openings.js"));
 });
 
 test("positionKey: move counters do not count, and an en passant square only when a capture en passant is possible", async () => {
@@ -293,7 +293,7 @@ test("an openings session looks only at the person's moves up to move 12, and it
   const e5 = found.find((m) => m.gameMoveSan === "e5");
   assert.strictEqual(e5.opening.family, "Sicilian Defense");
   // The session's title names it.
-  assert.strictEqual(env.run("t(\"core.session.openings\", { user: \"Ana\" })"), "Your openings: Ana");
+  assert.strictEqual(env.run("t(\"core.session.openings\", { user: \"Ana\" })"), "Mistakes in your openings: Ana");
 });
 
 test("one family and colour: only those games are searched", async () => {
@@ -389,7 +389,7 @@ test("the wizard opened from the openings screen: solo, the provider and user of
   assert.deepStrictEqual(JSON.parse(JSON.stringify(env.run("STATE.setupWizard.openings"))), { family: "Sicilian Defense", color: "b" });
   assert.strictEqual(env.run("getRemoteProviderModeFromUi()"), "chesscom");
   assert.strictEqual(env.run("getConfiguredRemoteUsername()"), "Ana_82");
-  assert.strictEqual(env.run("t(STATE.setupWizard.openings ? \"core.openings.heading\" : \"wizard.heading\")"), "Train your openings in 2 steps");
+  assert.strictEqual(env.run("t(STATE.setupWizard.openings ? \"core.openings.heading\" : \"wizard.heading\")"), "Train the mistakes in your openings in 2 steps");
   env.context.Ludus.game.openOwnGamesSetup({ mode: "solo" });
   assert.strictEqual(env.run("STATE.setupWizard.openings"), null);
   // A duel is never an openings session.

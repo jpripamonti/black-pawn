@@ -158,8 +158,12 @@
       "home.section.more": "Más para explorar",
       "home.mode.own.title": "Tus partidas",
       "home.mode.own.body": "Traemos tus partidas de Lichess o Chess.com y encontramos dónde te equivocaste.",
-      "home.mode.openings.title": "Tus aperturas",
-      "home.mode.openings.body": "Qué aperturas jugás, cómo te va con cada una y dónde salís del libro. Entrená tus errores de las primeras jugadas.",
+      "home.mode.theory.title": "Teoría de aperturas",
+      "home.mode.theory.body": "Aprendé de memoria las jugadas de las aperturas más conocidas y repasalas antes de olvidarlas.",
+      "home.mode.theory.due": "Tenés {n} líneas para repasar hoy.",
+      "home.mode.theory.due.one": "Tenés 1 línea para repasar hoy.",
+      "home.mode.openings.title": "Errores en tus aperturas",
+      "home.mode.openings.body": "Qué aperturas jugás en tus partidas, cómo te va con cada una y en qué primeras jugadas te equivocás.",
       "home.mode.classics.title": "Partidas clásicas",
       "home.mode.classics.body": "Posiciones clave de las grandes partidas de la historia, con la jugada del maestro.",
       "home.mode.review.title": "Repasar tus errores",
@@ -344,8 +348,12 @@
       "home.section.more": "More to explore",
       "home.mode.own.title": "Your games",
       "home.mode.own.body": "We fetch your Lichess or Chess.com games and find where you went wrong.",
-      "home.mode.openings.title": "Your openings",
-      "home.mode.openings.body": "Which openings you play, how each one goes for you and where you leave the book. Train your mistakes of the first moves.",
+      "home.mode.theory.title": "Opening theory",
+      "home.mode.theory.body": "Learn the moves of the best-known openings by heart and review them before you forget them.",
+      "home.mode.theory.due": "You have {n} lines to review today.",
+      "home.mode.theory.due.one": "You have 1 line to review today.",
+      "home.mode.openings.title": "Mistakes in your openings",
+      "home.mode.openings.body": "Which openings you play in your games, how each one goes for you and which first moves go wrong.",
       "home.mode.classics.title": "Classic games",
       "home.mode.classics.body": "Key positions from the great games of history, with the master's move.",
       "home.mode.review.title": "Review your mistakes",
@@ -617,13 +625,14 @@
 
   function readProfileData() {
     const Profile = L().Profile;
-    const data = { profile: null, profiles: [], stats: null, counts: { total: 0, due: 0, cleared: 0 }, dailyStatus: null };
+    const data = { profile: null, profiles: [], stats: null, counts: { total: 0, due: 0, cleared: 0 }, theoryDue: 0, dailyStatus: null };
     if (!Profile) return data;
     try {
       data.profile = typeof Profile.ensureActive === "function" ? Profile.ensureActive() : Profile.active();
       data.profiles = Profile.list();
       data.stats = Profile.stats();
       if (Profile.notebook && Profile.notebook.counts) data.counts = Profile.notebook.counts();
+      if (Profile.theory) data.theoryDue = Profile.theory.counts().due;
       if (Profile.daily && Profile.daily.status) data.dailyStatus = Profile.daily.status(localDateKey());
     } catch (error) {
       logError("[Ludus.home] reading the profile failed", error);
@@ -1236,7 +1245,19 @@
         ? (total === 1 ? t("home.mode.review.clear.one") : t("home.mode.review.clear", { n: total }))
         : t("home.mode.review.empty");
 
+    const theoryDue = data.theoryDue;
+    const countBadge = (n, words) => h("span", { class: "home-mode-count" }, h("span", { class: "badge badge-count", "aria-hidden": "true" }, n > 99 ? "99+" : String(n)), h("span", { class: "sr-only" }, words));
+
     const cards = [
+      modeCard({
+        key: "theory",
+        iconName: "lightbulb",
+        title: t("home.mode.theory.title"),
+        body: theoryDue > 0 ? tCount("home.mode.theory.due", theoryDue) : t("home.mode.theory.body"),
+        tone: theoryDue > 0 ? "due" : null,
+        onClick: () => go("theory"),
+        extra: theoryDue > 0 ? countBadge(theoryDue, t("home.mode.review.badge")) : null,
+      }),
       modeCard({
         key: "own",
         iconName: "download",
@@ -1267,7 +1288,7 @@
         disabled: total === 0,
         onClick: () => go("notebook"),
         extra: due > 0
-          ? h("span", { class: "home-mode-count" }, h("span", { class: "badge badge-count", "aria-hidden": "true" }, today > 99 ? "99+" : String(today)), h("span", { class: "sr-only" }, t("home.mode.review.badge")))
+          ? countBadge(today, t("home.mode.review.badge"))
           : null,
       }),
       modeCard({
@@ -1281,9 +1302,10 @@
     // What helps most goes first: the review while something is due; for someone new, what needs nothing from them.
     const played = data.stats && data.stats.totalPositions > 0;
     const order = due > 0
-      ? ["review", "own", "openings", "classics", "duel"]
-      : played ? ["own", "openings", "classics", "review", "duel"] : ["classics", "own", "openings", "duel", "review"];
-    cards.sort((a, b) => order.indexOf(a.getAttribute("data-mode")) - order.indexOf(b.getAttribute("data-mode")));
+      ? ["review", "own", "openings", "theory", "classics", "duel"]
+      : played ? ["own", "openings", "theory", "classics", "review", "duel"] : ["classics", "own", "theory", "openings", "duel", "review"];
+    const place = (card) => (theoryDue > 0 && card.getAttribute("data-mode") === "theory" ? (due > 0 ? 0.5 : -1) : order.indexOf(card.getAttribute("data-mode")));
+    cards.sort((a, b) => place(a) - place(b));
     return h("section", { class: "home-section", "aria-labelledby": "home-modes-title" },
       h("h2", { class: "home-h2", id: "home-modes-title" }, t("home.section.modes")),
       h("div", { class: "home-modes" }, cards));

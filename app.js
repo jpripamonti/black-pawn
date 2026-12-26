@@ -183,7 +183,7 @@ const MAX_TURN_TIME_SECONDS = 360;
 // legal moves can be solved by elimination, so it teaches nothing; raising the minimum to 6 drops about 5% of own-game positions and
 // none of the 260 classic ones (all have 11+).
 const MIN_LEGAL_MOVES_FOR_CANDIDATE = 6;
-// "Your openings" (js/openings.js, js/ui/openings.js): the opening phase is the person's moves up to this move number.
+// "Mistakes in your openings" (js/openings.js, js/ui/openings.js): the opening phase is the person's moves up to this move number.
 const OPENING_MAX_MOVE = 12;
 const LOCAL_FALLBACK_MAX_DEPTH = 3;
 // The backup engine gives the page back to the browser after this many milliseconds of work (see createLocalSlicer).
@@ -972,9 +972,9 @@ Ludus.i18n.register({
     "core.toast.achievements": "Logros desbloqueados: {names}",
     "core.toast.achievementsMany": "{n} logros desbloqueados",
     "core.session.own": "Tus partidas: {user}",
-    "core.session.openings": "Tus aperturas: {user}",
+    "core.session.openings": "Errores en tus aperturas: {user}",
     "core.session.openingsFamily": "{family}: {user}",
-    "core.openings.heading": "Entrená tus aperturas en 2 pasos",
+    "core.openings.heading": "Entrená los errores de tus aperturas en 2 pasos",
     "core.openings.wizard": "Vas a repasar las jugadas de apertura (hasta la jugada {max}) en las que te equivocaste.",
     "core.openings.wizardFamily": "Vas a repasar las jugadas de apertura (hasta la jugada {max}) en las que te equivocaste, en tus partidas de {family}.",
     "core.openings.noGames": "Entre tus partidas descargadas no hay jugadas tuyas de apertura para esa elección. Probá con otra apertura o descargá más partidas.",
@@ -1059,9 +1059,9 @@ Ludus.i18n.register({
     "core.toast.achievements": "Achievements unlocked: {names}",
     "core.toast.achievementsMany": "{n} achievements unlocked",
     "core.session.own": "Your games: {user}",
-    "core.session.openings": "Your openings: {user}",
+    "core.session.openings": "Mistakes in your openings: {user}",
     "core.session.openingsFamily": "{family}: {user}",
-    "core.openings.heading": "Train your openings in 2 steps",
+    "core.openings.heading": "Train the mistakes in your openings in 2 steps",
     "core.openings.wizard": "You will replay your opening moves (up to move {max}) where you went wrong.",
     "core.openings.wizardFamily": "You will replay your opening moves (up to move {max}) where you went wrong, in your games of the {family}.",
     "core.openings.noGames": "Your downloaded games have no opening moves of yours for that choice. Try another opening or download more games.",
@@ -6925,7 +6925,10 @@ function buildBoard() {
 // What a screen reader says for a square: the piece, then everything that is true of the square. Colour is never
 // the only carrier: every highlight has words here.
 function describeBoardSquare(info) {
-  if (!STATE.board) return info.square;
+  return STATE.board ? squareDescription(info) : info.square;
+}
+
+function squareDescription(info) {
   const parts = [];
   if (info.selected) parts.push(t("board.selected"));
   if (info.capture) parts.push(t("board.captureTarget"));
@@ -11653,7 +11656,7 @@ function registerServiceWorker() {
 
 // ---------- Boot: shell, screens, router, public API ----------
 
-const SCREEN_NAMES = ["landing", "home", "classics", "notebook", "progress", "museum", "settings", "account", "openings"];
+const SCREEN_NAMES = ["landing", "home", "classics", "notebook", "progress", "museum", "settings", "account", "openings", "theory"];
 
 function registerRouterScreen(name, container, screen) {
   const router = ludusModule("router");
@@ -11787,6 +11790,8 @@ function exposeGameApi() {
     leave: leaveSession,
     openOwnGamesSetup,
     openingsReport: ownOpeningsReport,
+    // The words of a square for another board of the app (the opening theory screen).
+    describeSquare: squareDescription,
     // Playing the person's own games without a connection (home): see "Without a connection" above.
     offline: {
       status: offlineStatus,

@@ -1,0 +1,98 @@
+/* ==========================================================================
+   Screen "theory" (js/ui/theory.js): opening lines to learn by heart.
+   Every class starts with .theory-. Built on css/system.css (.btn, .field, .segmented) and css/board.css.
+
+   Layout
+     list   one column of rows: what is due, side, search, openings that open into their lines, the person's lines
+     line   phone: name, board, message, button, moves (the board never moves between two moves); from 900px the board on the left and the rest beside it
+   ========================================================================== */
+
+.theory { display: grid; gap: var(--space-6); max-width: 52rem; min-width: 0; }
+.theory-sub { margin-top: var(--space-3); max-width: 60ch; line-height: 1.55; text-wrap: pretty; }
+.theory-loading { margin: 0; color: var(--color-text-muted); }
+.theory-error { display: grid; justify-items: start; gap: var(--space-3); }
+.theory-error p { margin: 0; }
+.theory-h2 { margin: 0; font-family: var(--font-display); font-size: var(--text-2xl); font-weight: var(--display-weight); line-height: 1.1; letter-spacing: var(--display-tracking); }
+
+.theory-due { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3) var(--space-5); padding: var(--space-4) 0; border-block: 1px solid var(--color-hairline-strong); }
+.theory-due.is-due { padding: var(--space-4) var(--space-5); border: 0; border-radius: var(--radius-lg); background: var(--color-accent-bg); }
+.theory-due-text { margin: 0; line-height: 1.4; }
+.theory-due.is-due .theory-due-text { font-size: var(--text-lg); font-weight: 650; }
+
+.theory-side { display: grid; justify-items: start; gap: 6px; }
+.theory-side .field-label { margin: 0; }
+.theory-search { max-width: 30rem; }
+.theory-search .field-hint { margin: 0; }
+.theory-results, .theory-mine { display: grid; gap: var(--space-3); min-width: 0; }
+.theory-found { margin: 0; color: var(--color-text-muted); }
+
+/* ── Openings and lines: rows, not cards ── */
+.theory-openings, .theory-lines { margin: 0; padding: 0; border-bottom: 1px solid var(--color-hairline-strong); list-style: none; }
+.theory-opening-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 2px var(--space-3);
+  width: 100%;
+  min-height: 64px;
+  padding: var(--space-3) 0;
+  border: 0;
+  border-top: 1px solid var(--color-hairline-strong);
+  background: transparent;
+  color: var(--color-text);
+  font: inherit;
+  letter-spacing: 0;
+  text-align: left;
+  cursor: pointer;
+}
+@media (hover: hover) { .theory-opening-head:hover { background: var(--color-accent-bg); } }
+.theory-opening-name { font-size: var(--text-lg); font-weight: 700; line-height: 1.25; }
+.theory-opening-count { grid-row: 2; color: var(--color-text-muted); font-size: var(--text-sm); }
+.theory-opening-mark { grid-column: 2; grid-row: 1 / span 2; display: grid; color: var(--color-text-muted); transition: transform var(--dur-2) var(--ease-out); }
+.theory-opening-head[aria-expanded="true"] .theory-opening-mark { transform: rotate(180deg); }
+.theory-opening .theory-lines { margin-left: var(--space-4); border-bottom: 0; }
+.theory-lines[hidden] { display: none; }
+
+.theory-line { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2) var(--space-4); padding: var(--space-4) 0; border-top: 1px solid var(--color-hairline); }
+.theory-line-text { display: grid; flex: 1 1 18rem; gap: 4px; min-width: 0; }
+.theory-line-name { margin: 0; font-family: var(--font-ui); font-size: var(--text-base); font-weight: 700; line-height: 1.35; letter-spacing: 0; overflow-wrap: anywhere; }
+.theory-line-moves { margin: 0; color: var(--color-text-muted); font-size: var(--text-sm); line-height: 1.5; }
+.theory-line-status { margin: 0; color: var(--color-text-muted); font-size: var(--text-sm); }
+.theory-line-status.is-due { color: var(--color-accent); font-weight: 650; }
+.theory-line-actions, .theory-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+.theory-line-actions .btn { min-height: var(--hit); }
+
+/* ── One line on the board ── */
+.theory-run {
+  --theory-board: min(100%, 30rem, max(15rem, calc(100vh - 22rem)));
+  display: grid;
+  gap: var(--space-4);
+  min-width: 0;
+}
+@supports (height: 1dvh) { .theory-run { --theory-board: min(100%, 30rem, max(15rem, calc(100dvh - 22rem))); } }
+.theory-run-head { display: grid; justify-items: start; gap: 4px; }
+.theory-back { margin-left: calc(var(--space-3) * -1); }
+.theory-run-title { margin: 0; font-family: var(--font-display); font-size: var(--text-xl); font-weight: var(--display-weight); line-height: 1.2; letter-spacing: var(--display-tracking); overflow-wrap: anywhere; }
+.theory-run-title:focus, .theory-done-title:focus { outline: none; }
+.theory-run-mode, .theory-count { margin: 0; color: var(--color-text-muted); font-size: var(--text-sm); }
+.theory-stage { display: grid; justify-items: center; gap: var(--space-3); min-width: 0; }
+.theory-board { position: relative; width: var(--theory-board); aspect-ratio: 1 / 1; min-width: 0; isolation: isolate; }
+/* Two lines are always kept for the message, so the button does not jump between moves. */
+.theory-say { min-height: 2.8em; margin: 0; font-weight: 650; line-height: 1.4; text-wrap: pretty; }
+.theory-say[hidden] { display: none; }
+.theory-say.is-wrong { padding-left: var(--space-3); border-left: 3px solid var(--color-danger); }
+.theory-say.is-book { padding-left: var(--space-3); border-left: 3px solid var(--color-info); }
+.theory-aside { display: grid; align-content: start; gap: var(--space-3); min-width: 0; }
+.theory-panel { display: grid; justify-items: start; gap: var(--space-3); }
+.theory-panel:empty { display: none; }
+.theory-panel p { margin: 0; line-height: 1.45; }
+.theory-panel .btn[aria-disabled="true"] { opacity: 0.55; cursor: default; }
+.theory-done-title { margin: 0; font-family: var(--font-display); font-size: var(--text-2xl); font-weight: var(--display-weight); line-height: 1.15; letter-spacing: var(--display-tracking); }
+.theory-points { color: var(--color-accent); font-size: var(--text-lg); font-weight: 700; }
+.theory-played { min-height: 1.5em; margin: 0; font-size: var(--text-base); line-height: 1.6; }
+
+@media (min-width: 900px) {
+  .theory-run { --theory-board: min(100%, max(20rem, calc(100vh - 19rem))); grid-template-columns: minmax(0, 34rem) minmax(16rem, 1fr); column-gap: var(--space-8); }
+  .theory-run-head { grid-column: 1 / -1; }
+  .theory-stage { justify-items: start; }
+}

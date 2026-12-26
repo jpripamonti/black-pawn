@@ -1549,7 +1549,7 @@
 
     function isBlank(id) {
       const data = JSON.parse(getProfile().exportJSON(id)).profiles[0].data;
-      return !(data.rounds.length || data.sessions.length || data.notebook.length || data.xp);
+      return !(data.rounds.length || data.sessions.length || data.notebook.length || (data.theory && data.theory.length) || data.xp);
     }
 
     // Back to "only on this device". The progress stays here; `removeCopy` also deletes the file in iCloud.

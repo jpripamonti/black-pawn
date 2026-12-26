@@ -312,7 +312,7 @@ test("hub: someone new gets an easy hand-picked position, from the button and fr
     assert.strictEqual(spec.positions[0].classic.difficulty, 1);
   });
   // What needs nothing from the person goes first, the empty review last, and there is no row for empty numbers.
-  assert.deepStrictEqual(findAll(root, dataMode).map(dataMode), ["classics", "own", "openings", "duel", "review"]);
+  assert.deepStrictEqual(findAll(root, dataMode).map(dataMode), ["classics", "own", "theory", "openings", "duel", "review"]);
   assert.strictEqual(findAll(root, (el) => el.getAttribute("data-fkey") === "tile-progress").length, 0);
 });
 

@@ -18,6 +18,7 @@
 //                                         book (leftPly, -1 when it never did in those plies) with its mover ("w"|"b")
 //   Ludus.Openings.continuations(fen)     -> [{ uci, san, eco, name, family }]: the legal moves that stay in the book
 //   Ludus.Openings.bookContext(fen, cls)  -> { eco, name, family, inBook, leftMove, leftBy, continuations } for the coach
+//   Ludus.Openings.names()                -> [{ eco, family, name }] in dataset order (js/theory.js joins them with the moves)
 //   Ludus.Openings.groupByFamily(games)   -> per family and colour: games, results, early mistakes, where the book ends
 //
 // Everything but load() is synchronous and returns null / [] until the data is loaded. Pure logic: no DOM access.
@@ -328,5 +329,6 @@
     bookContext,
     groupByFamily,
     count: () => (prepare() ? prepare().count : 0),
+    names: () => (prepare() ? prepare().names : []),
   };
 });

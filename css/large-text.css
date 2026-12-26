@@ -35,6 +35,12 @@ html[data-text="large"] .co-duel-avatar { font-size: 13px; }
   html[data-text="large"] .progress-session-nums { display: grid; gap: var(--space-1); }
   html[data-text="large"] .progress-session-num { grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: var(--space-3); }
 
+  /* ── Opening theory: the board first, then what to do; the name of the line below them ── */
+  html[data-text="large"] .theory-run-head { display: contents; }
+  html[data-text="large"] .theory-run-title { order: 1; }
+  html[data-text="large"] .theory-run-mode { order: 2; }
+  html[data-text="large"] .theory-back { justify-self: start; }
+
   /* ── Classics ── */
   html[data-text="large"] .classics-card-title { font-size: min(1.85rem, 11vw); overflow-wrap: anywhere; }
 
