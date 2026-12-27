@@ -387,7 +387,7 @@ function screenEnv({ language = "en", report = null, reportError = null, saved =
   sandbox.navigator = { languages: [language], language };
   sandbox.localStorage = createFakeLocalStorage(new Map());
   const context = vm.createContext(sandbox);
-  ["js/ludus.js", "js/chess.js", "js/openings.js", "js/theory.js", "js/data/openings.data.js", "js/data/theory.data.js", "js/ui/kit.js", "js/ui/openings.js", "js/ui/theory.js", "js/ui/book.js"].forEach((rel) => {
+  ["js/ludus.js", "js/chess.js", "js/openings.js", "js/theory.js", "js/data/openings.data.js", "js/data/theory.data.js", "js/data/ideas.data.js", "js/ui/kit.js", "js/ui/openings.js", "js/ui/theory.js", "js/ui/book.js"].forEach((rel) => {
     vm.runInContext(fs.readFileSync(path.join(repoRoot, rel), "utf8"), context, { filename: rel });
   });
   const Ludus = context.Ludus;

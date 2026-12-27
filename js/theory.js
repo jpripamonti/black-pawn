@@ -1,13 +1,18 @@
 // Ludus.Theory: opening theory to learn by heart. The lines are the ones of the Lichess "chess-openings" dataset (CC0):
 // their names come from js/data/openings.data.js and their moves from js/data/theory.data.js, both written by
-// scripts/build-openings.js. The app adds no ideas or plans to them: the dataset has none.
+// scripts/build-openings.js. The ideas behind the short list are the app's own words (js/data/ideas.data.js).
 //
-//   Ludus.Theory.load()                    lazy, idempotent -> Promise<void> (both data files); the rest is synchronous
+//   Ludus.Theory.load()                    lazy, idempotent -> Promise<void> (the data files); the rest is synchronous
 //                                          and gives null / [] until then
 //   Ludus.Theory.count()                   how many lines there are
 //   Ludus.Theory.line(id | index)          -> null | { id, index, eco, name, family, sans }
 //                                          id = "t_" + a hash of the moves: it survives a new version of the dataset
-//   Ludus.Theory.featured(color)           -> [{ family, color, lines }], the short list of data/openings/theory.json
+//   Ludus.Theory.featured(color)           -> [{ family, color, lines, against }], the short list of data/openings/theory.json;
+//                                          against: the other side chooses that opening
+//   Ludus.Theory.about(family, color, lang)   what each side wants in an opening of the short list
+//   Ludus.Theory.plan(line, color, lang)      what to do where that line ends
+//   Ludus.Theory.why(sans, color, lang, family)   the reason of the last of those moves, one of that side; the words of `family`
+//                                          first. The three give "" when nothing is written, and name moves as the person reads them
 //   Ludus.Theory.ownMoves(line, color)     how many of its moves that side plays
 //   Ludus.Theory.search(text, color, max)  -> { total, lines }: every word in the English or the Spanish name (or the ECO
 //                                          code), accents and case ignored; only lines where that side has a move
@@ -36,6 +41,7 @@
   "use strict";
 
   const DATA_PATH = "js/data/theory.data.js";
+  const IDEAS_PATH = "js/data/ideas.data.js";
   const DATA_VERSION = 1;
   const SHOW_AFTER = 2; // mistakes on one move before the line's move is shown
 
@@ -63,10 +69,16 @@
   }
 
   function loadData() {
-    if (L().TheoryData) return Promise.resolve();
-    if (root.document && L().util && typeof L().util.loadScript === "function") return L().util.loadScript(DATA_PATH);
+    if (root.document && L().util && typeof L().util.loadScript === "function") {
+      return Promise.all([
+        L().TheoryData ? null : L().util.loadScript(DATA_PATH),
+        // The lines can be learned without their ideas.
+        L().IdeasData ? null : L().util.loadScript(IDEAS_PATH).catch((error) => root.console.error("[Ludus.Theory] the ideas could not be loaded", error)),
+      ]);
+    }
     return new Promise((resolve) => {
-      require("./data/theory.data.js"); // Node: tests and tools
+      if (!L().TheoryData) require("./data/theory.data.js"); // Node: tests and tools
+      if (!L().IdeasData) require("./data/ideas.data.js");
       resolve();
     });
   }
@@ -99,7 +111,40 @@
     if (!data) return [];
     return data.featured
       .filter((entry) => !color || entry[1] === color)
-      .map(([family, side, indexes]) => ({ family, color: side, lines: indexes.map((index) => data.lines[index]) }));
+      .map(([family, side, indexes, against]) => ({ family, color: side, against: Boolean(against), lines: indexes.map((index) => data.lines[index]) }));
+  }
+
+  // ---------- Ideas ----------
+
+  const ideasOf = (family, color) => (L().IdeasData && L().IdeasData.openings[`${color}:${family}`]) || null;
+
+  // A move inside a text is written "[Nf3]".
+  function words(text, lang) {
+    if (!text) return "";
+    return text[lang === "en" ? 1 : 0].replace(/\[([^\]]+)\]/g, (match, san) => L().chess.localizeSan(san, lang));
+  }
+
+  function about(family, color, lang) {
+    const ideas = ideasOf(family, color);
+    return ideas ? words(ideas.about, lang) : "";
+  }
+
+  // The first text that `pick` finds, in the opening asked for and then in the others of that side.
+  function firstIdea(color, family, pick) {
+    const all = L().IdeasData ? L().IdeasData.openings : {};
+    const keys = [`${color}:${family}`].concat(Object.keys(all).filter((key) => key.startsWith(`${color}:`)));
+    const key = keys.find((one) => all[one] && pick(all[one]));
+    return key ? pick(all[key]) : null;
+  }
+
+  function plan(item, color, lang) {
+    const moves = item.sans.join(" ");
+    return words(firstIdea(color, item.family, (ideas) => ideas.plan[moves]), lang);
+  }
+
+  function why(sans, color, lang, family) {
+    const moves = sans.join(" ");
+    return words(firstIdea(color, family, (ideas) => ideas.why[moves]), lang);
   }
 
   const plain = (text) => String(text || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/['’]/g, "").toLowerCase();
@@ -203,6 +248,9 @@
     count: () => (prepare() ? prepared.lines.length : 0),
     line,
     featured,
+    about,
+    plan,
+    why,
     ownMoves,
     search,
     movesText,

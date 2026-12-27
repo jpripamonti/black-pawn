@@ -1,0 +1,78 @@
+{
+  "family": "English Opening",
+  "color": "b",
+  "about": {
+    "es": "El blanco presiona la casilla d5 desde el costado y suele poner el alfil en g2. Vos ocupás el centro con [e5], o respondés con [c5] y buscás [d5] pronto. Las dos líneas te dejan una posición pareja, con lugar para tus piezas. Te conviene si querés sacar las piezas de forma clara, sin memorizar mucho.",
+    "en": "White presses on the d5 square from the side and usually puts a bishop on g2. You take the centre with [e5], or answer with [c5] and aim for an early [d5]. Both lines give you a level position with room for your pieces. It suits you if you want a clear way to bring your pieces out, without much to memorise."
+  },
+  "lines": [
+    {
+      "moves": "c4 e5 Nc3 Nf6 Nf3 Nc6 g3 Bb4 Bg2 Bxc3 dxc3 d6 O-O O-O",
+      "plan": {
+        "es": "Frená la clavada [Bg5] con [h6] y poné el alfil en e6 para atacar c4. Con [Qd7] y [Bh3] buscás cambiar el alfil de g2, que protege al rey blanco. Mantené el centro cerrado: el blanco tiene los dos alfiles.",
+        "en": "Stop the [Bg5] pin with [h6] and put your bishop on e6 to attack c4. With [Qd7] and [Bh3] you aim to trade the g2 bishop, which protects White's king. Keep the centre closed: White has both bishops."
+      }
+    },
+    {
+      "moves": "c4 c5 Nf3 Nf6 Nc3 d5 cxd5 Nxd5 g3 Nc6 Bg2 Nc7",
+      "plan": {
+        "es": "Tu meta es poner un peón en e5, que junto con el de c5 frena [d4]. Llevá el alfil a e7, enrocá y sostené e5 con [f6]. Si el blanco juega [Qa4] y clava tu caballo de c6, respondé [Bd7] antes de avanzar.",
+        "en": "Your goal is a pawn on e5, which holds back [d4] together with the c5 pawn. Put the bishop on e7, castle and support e5 with [f6]. If White plays [Qa4] and pins your c6 knight, answer [Bd7] before you advance."
+      }
+    }
+  ],
+  "why": {
+    "c4 e5": {
+      "es": "Ocupás el centro, controlás d4 y le abrís la salida al alfil de f8.",
+      "en": "You take space in the centre, control d4 and open the way out for the f8 bishop."
+    },
+    "c4 e5 Nc3 Nf6": {
+      "es": "Disputás d5, la casilla que el blanco controla con el peón de c4 y el caballo de c3.",
+      "en": "You contest d5, the square White controls with the c4 pawn and the c3 knight."
+    },
+    "c4 e5 Nc3 Nf6 Nf3 Nc6": {
+      "es": "Defendés el peón de e5, que el caballo de f3 acaba de atacar.",
+      "en": "You defend the e5 pawn, which the f3 knight has just attacked."
+    },
+    "c4 e5 Nc3 Nf6 Nf3 Nc6 g3 Bb4": {
+      "es": "Amenazás cambiar el caballo de c3, que controla d5 y e4, y dejás libre el camino para enrocar.",
+      "en": "You threaten to trade the c3 knight, which controls d5 and e4, and clear the way to castle."
+    },
+    "c4 e5 Nc3 Nf6 Nf3 Nc6 g3 Bb4 Bg2 Bxc3": {
+      "es": "Eliminás el caballo antes de que salte a d5 y le dejás al blanco peones doblados en la columna c.",
+      "en": "You remove the knight before it jumps to d5 and leave White with doubled pawns on the c-file."
+    },
+    "c4 e5 Nc3 Nf6 Nf3 Nc6 g3 Bb4 Bg2 Bxc3 dxc3 d6": {
+      "es": "Reforzás el peón de e5 y le abrís la diagonal al alfil de c8.",
+      "en": "You strengthen the e5 pawn and open the diagonal of the c8 bishop."
+    },
+    "c4 c5": {
+      "es": "Controlás d4 desde el costado, igual que el blanco controla d5 con su peón de c4.",
+      "en": "You control d4 from the side, just as White controls d5 with the c4 pawn."
+    },
+    "c4 c5 Nf3 Nf6": {
+      "es": "Controlás d5 también con el caballo, para poder avanzar ahí el peón de d7.",
+      "en": "The knight adds to your control of d5, so that you can push the d7 pawn there."
+    },
+    "c4 c5 Nf3 Nf6 Nc3 d5": {
+      "es": "Ofrecés cambiar el peón de c4, que controla el centro, y le abrís el camino al alfil de c8.",
+      "en": "You offer to trade off the c4 pawn, which controls the centre, and open the way for the c8 bishop."
+    },
+    "c4 c5 Nf3 Nf6 Nc3 d5 cxd5 Nxd5": {
+      "es": "Retomás con el caballo, porque si lo hacés con la dama, el caballo de c3 te la come.",
+      "en": "You recapture with the knight, because if you use the queen, the c3 knight takes it."
+    },
+    "c4 c5 Nf3 Nf6 Nc3 d5 cxd5 Nxd5 g3 Nc6": {
+      "es": "Controlás d4 con otra pieza y preparás el avance [e5].",
+      "en": "You add another piece to the control of d4 and prepare the advance [e5]."
+    },
+    "c4 c5 Nf3 Nf6 Nc3 d5 cxd5 Nxd5 g3 Nc6 Bg2 Nc7": {
+      "es": "Evitás el cambio de caballos en d5 y preparás [e5], que junto con el peón de c5 va a controlar d4.",
+      "en": "You avoid the knight trade on d5 and prepare [e5], which will control d4 together with the c5 pawn."
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/English_Opening",
+    "https://exeterchessclub.org.uk/node/840"
+  ]
+}

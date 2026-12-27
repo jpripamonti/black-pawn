@@ -1,0 +1,105 @@
+{
+  "family": "King's Indian Attack",
+  "color": "w",
+  "about": {
+    "es": "Armás casi siempre lo mismo: caballo en f3, alfil en g2, enroque, peón en d3 y después [e4]. El negro ocupa el centro y busca espacio en el flanco de dama. Con el centro cerrado por [e5], vos atacás al rey. Te conviene si preferís aprender un esquema y sus planes antes que muchas variantes.",
+    "en": "You nearly always build the same set-up: knight on f3, bishop on g2, castled king, pawn on d3 and then [e4]. Black takes the centre and looks for space on the queenside. Once [e5] closes the centre, you attack the king. It suits you if you would rather learn one set-up and its plans than many variations."
+  },
+  "lines": [
+    {
+      "moves": "e4 e6 d3 d5 Nd2 Nf6 Ngf3 c5 g3 Nc6 Bg2 Be7 O-O O-O Re1",
+      "plan": {
+        "es": "Avanzá [e5] para echar al caballo de f6, que defiende a su rey. Después atacá ese flanco con [h4], el caballo de d2 por f1 a h2 y el alfil de c1 a f4. Si la dama negra va a c7 y presiona e5, defendelo con [Qe2].",
+        "en": "Push [e5] to chase away the f6 knight, which defends its king. Then attack on that side with [h4], the d2 knight through f1 to h2 and the c1 bishop to f4. If the black queen goes to c7 and presses e5, defend it with [Qe2]."
+      }
+    },
+    {
+      "moves": "Nf3 Nf6 g3 d5 Bg2 c6 O-O Bf5 d3 e6 Nbd2",
+      "plan": {
+        "es": "Prepará [e4] con [Qe1]: así el peón llega bien defendido y ataca al alfil de f5. Después podés seguir con [e5] para ganar espacio. Si el otro alfil negro está en d6, ese avance lo ataca junto con el caballo de f6.",
+        "en": "Prepare [e4] with [Qe1]: that way the pawn arrives well defended and attacks the f5 bishop. Then you can go on with [e5] to gain space. If Black's other bishop is on d6, that advance attacks it together with the f6 knight."
+      }
+    },
+    {
+      "moves": "Nf3 d5 g3 c5 Bg2 Nf6 O-O e6 d3",
+      "plan": {
+        "es": "Jugá primero [Nbd2] y después [e4]: así, si se cambian los peones en e4, el caballo tapa la columna d y no se cambian las damas. Seguí con [Re1] y, si podés sostenerlo, [e5] para ganar espacio cerca del rey negro. El negro avanza en el flanco de dama con [b5].",
+        "en": "Play [Nbd2] first and then [e4]: that way, if the pawns are exchanged on e4, the knight blocks the d-file and the queens stay on. Continue with [Re1] and, if you can hold it, [e5] to gain space near Black's king. Black advances on the queenside with [b5]."
+      }
+    }
+  ],
+  "why": {
+    "e4 e6 d3": {
+      "es": "Sostenés e4 de antemano: cuando el negro juegue [d5], no vas a tener que cambiar ni avanzar el peón.",
+      "en": "You support e4 in advance: when Black plays [d5], you will not have to exchange the pawn or push it."
+    },
+    "e4 e6 d3 d5 Nd2": {
+      "es": "Defendés e4 y tapás la columna d: si el negro cambia peones en e4, no puede cambiar también las damas.",
+      "en": "You defend e4 and block the d-file: if Black trades pawns on e4, the queens cannot be traded as well."
+    },
+    "e4 e6 d3 d5 Nd2 Nf6 Ngf3": {
+      "es": "Sacás el caballo de g1, porque el de d2 cuida e4, y desde f3 apoya el futuro avance [e5].",
+      "en": "You bring out the g1 knight, because the one on d2 guards e4, and from f3 it supports the later advance [e5]."
+    },
+    "e4 e6 d3 d5 Nd2 Nf6 Ngf3 c5 g3": {
+      "es": "El peón de d3 le corta la diagonal al alfil de f1, así que le abrís otra por g2.",
+      "en": "The d3 pawn cuts off the f1 bishop's diagonal, so you open another one through g2."
+    },
+    "e4 e6 d3 d5 Nd2 Nf6 Ngf3 c5 g3 Nc6 Bg2": {
+      "es": "El alfil protege la zona donde vas a enrocar y va a sostener e4 cuando el caballo salga de f3.",
+      "en": "The bishop protects the area where you will castle and will support e4 once the knight leaves f3."
+    },
+    "e4 e6 d3 d5 Nd2 Nf6 Ngf3 c5 g3 Nc6 Bg2 Be7 O-O": {
+      "es": "Ponés al rey a salvo y dejás la torre a un paso de e1, desde donde va a apoyar el peón de e.",
+      "en": "You make the king safe and leave the rook one step from e1, where it will back up the e-pawn."
+    },
+    "e4 e6 d3 d5 Nd2 Nf6 Ngf3 c5 g3 Nc6 Bg2 Be7 O-O O-O Re1": {
+      "es": "La torre apoya al peón de e, que quiere avanzar a e5 y echar al caballo de f6.",
+      "en": "The rook backs up the e-pawn, which wants to advance to e5 and chase the f6 knight away."
+    },
+    "Nf3": {
+      "es": "Controlás d4 y e5, y si el negro pone ya un peón en e5 sin defensa, lo podés tomar.",
+      "en": "You control d4 and e5, and if Black puts an undefended pawn on e5 now, you can take it."
+    },
+    "Nf3 Nf6 g3": {
+      "es": "Le hacés lugar al alfil en g2, desde donde apunta al centro y protege al rey después del enroque.",
+      "en": "You make room for the bishop on g2, where it aims at the centre and protects the king after castling."
+    },
+    "Nf3 Nf6 g3 d5 Bg2": {
+      "es": "El alfil queda detrás del caballo, listo para presionar d5 cuando ese caballo se mueva.",
+      "en": "The bishop sits behind the knight, ready to press on d5 when that knight moves."
+    },
+    "Nf3 Nf6 g3 d5 Bg2 c6 O-O": {
+      "es": "Resguardás al rey antes de abrir el centro con [e4].",
+      "en": "You get the king to safety before opening the centre with [e4]."
+    },
+    "Nf3 Nf6 g3 d5 Bg2 c6 O-O Bf5 d3": {
+      "es": "Le quitás la casilla e4 al alfil y al caballo negros, y empezás a preparar tu propio [e4].",
+      "en": "You take the e4 square away from Black's bishop and knight, and start preparing your own [e4]."
+    },
+    "Nf3 Nf6 g3 d5 Bg2 c6 O-O Bf5 d3 e6 Nbd2": {
+      "es": "Sumás un apoyo para [e4], el avance que va a atacar al alfil de f5.",
+      "en": "You add support for [e4], the advance that will attack the f5 bishop."
+    },
+    "Nf3 d5 g3": {
+      "es": "Preparás la salida del alfil a g2, en la diagonal del peón de d5, sin mover todavía tus peones centrales.",
+      "en": "You prepare to put the bishop on g2, on the same diagonal as the d5 pawn, without moving your centre pawns yet."
+    },
+    "Nf3 d5 g3 c5 Bg2": {
+      "es": "El alfil queda apuntando a d5 por detrás del caballo y te permite enrocar enseguida.",
+      "en": "The bishop aims at d5 from behind the knight and lets you castle straight away."
+    },
+    "Nf3 d5 g3 c5 Bg2 Nf6 O-O": {
+      "es": "Resguardás al rey y liberás la torre, que después va a e1 para apoyar el peón de e.",
+      "en": "You tuck the king away and free the rook, which later goes to e1 to support the e-pawn."
+    },
+    "Nf3 d5 g3 c5 Bg2 Nf6 O-O e6 d3": {
+      "es": "Le quitás la casilla e4 al caballo negro y preparás tu avance [e4].",
+      "en": "You take the e4 square away from Black's knight and prepare your own advance [e4]."
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/King%27s_Indian_Attack",
+    "https://www.chess.com/openings/Kings-Indian-Attack"
+  ]
+}

@@ -22,6 +22,8 @@
 .practice-board { position: relative; width: var(--practice-board); aspect-ratio: 1 / 1; min-width: 0; isolation: isolate; }
 /* Two lines are always kept for the message, so the button does not jump between moves. */
 .practice-say { min-height: 2.8em; margin: 0; font-weight: 650; line-height: 1.4; text-wrap: pretty; }
+/* Learning has no button: the reason goes right under the move. */
+.practice[data-mode="learn"] .practice-say { min-height: 0; }
 .practice-say[hidden] { display: none; }
 .practice-say.is-wrong { padding-left: var(--space-3); border-left: 3px solid var(--color-danger); }
 .practice-say.is-book { padding-left: var(--space-3); border-left: 3px solid var(--color-info); }
@@ -31,6 +33,13 @@
 .practice-panel p { margin: 0; line-height: 1.45; }
 .practice-panel .btn[aria-disabled="true"] { opacity: 0.55; cursor: default; }
 .practice-done-title { margin: 0; font-family: var(--font-display); font-size: var(--text-2xl); font-weight: var(--display-weight); line-height: 1.15; letter-spacing: var(--display-tracking); }
+/* The reason of the move on show: under the button, which does not move when it comes. */
+.practice-note { max-width: 60ch; margin: 0; line-height: 1.5; text-wrap: pretty; }
+.practice-note:empty { display: none; }
+.practice-plan { display: grid; gap: 4px; max-width: 60ch; }
+.practice-plan h3 { margin: 0; font-family: var(--font-ui); font-size: var(--text-base); font-weight: 700; line-height: 1.35; letter-spacing: 0; }
+.practice-plan p { line-height: 1.5; text-wrap: pretty; }
+.practice-plan-hint { color: var(--color-text-muted); font-size: var(--text-sm); line-height: 1.45; }
 .practice-points { color: var(--color-accent); font-size: var(--text-lg); font-weight: 700; }
 .practice-played { min-height: 1.5em; margin: 0; font-size: var(--text-base); line-height: 1.6; }
 

@@ -1,0 +1,78 @@
+{
+  "family": "London System",
+  "color": "w",
+  "about": {
+    "es": "Sacás el alfil a f4 y recién después jugás [e3], así no queda encerrado. Con [d4] y [Nf3] controlás e5 y armás una posición firme. El negro busca romper con [c5] o [e5] y atacar b2, que el alfil dejó sin defensa. Te conviene si preferís repetir un mismo esquema antes que estudiar muchas variantes.",
+    "en": "You bring the bishop to f4 and only then play [e3], so it is not shut in. With [d4] and [Nf3] you control e5 and build a firm position. Black tries to break with [c5] or [e5] and to attack b2, which the bishop left undefended. It suits you if you prefer one familiar set-up to learning many variations."
+  },
+  "lines": [
+    {
+      "moves": "d4 Nf6 Nf3 g6 Bf4 Bg7 e3 d6 Bd3",
+      "plan": {
+        "es": "Jugá [h3] para que el alfil de f4 pueda ir a h2, enrocá y armá un centro firme con [c3] y [Nbd2]. Si el negro prepara [e5], por ejemplo con [Nbd7], llevá el alfil de d3 a e2: el peón seguiría a e4 y atacaría d3 y f3 a la vez.",
+        "en": "Play [h3] so that the f4 bishop can go to h2, castle and build a firm centre with [c3] and [Nbd2]. If Black prepares [e5], for example with [Nbd7], move the d3 bishop to e2: the pawn would go on to e4 and attack d3 and f3 at once."
+      }
+    },
+    {
+      "moves": "d4 Nf6 Nf3 g6 Bf4 Bg7 e3 d6 h3 c5 Be2",
+      "plan": {
+        "es": "Jugá primero [c3] para sostener d4, después [O-O], y llevá el otro caballo a d2. Si el negro ataca b2 con [Qb6], podés defenderlo con [Qc1]. El negro quiere cambiar en d4 y empujar [e5] para echar a tu alfil, que tiene libre la casilla h2.",
+        "en": "Play [c3] first to support d4, then [O-O], and bring the other knight to d2. If Black attacks b2 with [Qb6], you can defend it with [Qc1]. Black wants to trade on d4 and push [e5] to chase your bishop, which has h2 available."
+      }
+    },
+    {
+      "moves": "d4 Nf6 Nf3 d5 Bf4 c5 e3 Qb6 Nc3",
+      "plan": {
+        "es": "Buscá [Nb5], que amenaza [Nc7+] y sirve aunque el negro capture en b2. Si lo frena con [a6] o [Bd7], cambiá con [dxc5]; si cierra con [c4], defendé b2 con [Rb1]. Después sacá el alfil de f1 y enrocá, con todas las piezas listas para el centro.",
+        "en": "Aim for [Nb5], which threatens [Nc7+] and works even after Black takes b2. If Black stops it with [a6] or [Bd7], trade with [dxc5]; if Black closes with [c4], defend b2 with [Rb1]. Then bring out the f1 bishop and castle, with your pieces ready for the centre."
+      }
+    }
+  ],
+  "why": {
+    "d4": {
+      "es": "Ocupás el centro, controlás e5 y c5, y le abrís el camino al alfil de c1.",
+      "en": "You take the centre, control e5 and c5, and open the way for the bishop on c1."
+    },
+    "d4 Nf6 Nf3": {
+      "es": "Defendés d4 y sumás control sobre e5, para que al negro le cueste avanzar su peón a esa casilla.",
+      "en": "You defend d4 and add control of e5, so that Black finds it hard to push a pawn to that square."
+    },
+    "d4 Nf6 Nf3 g6 Bf4": {
+      "es": "Sacás el alfil antes de jugar [e3], porque ese peón le cerraría la salida desde c1.",
+      "en": "You bring the bishop out before playing [e3], because that pawn would block its way out from c1."
+    },
+    "d4 Nf6 Nf3 g6 Bf4 Bg7 e3": {
+      "es": "Reforzás d4, que está en la diagonal del alfil de g7, y le abrís la salida a tu alfil de f1.",
+      "en": "You strengthen d4, which lies on the g7 bishop's diagonal, and open the way out for your bishop on f1."
+    },
+    "d4 Nf6 Nf3 g6 Bf4 Bg7 e3 d6 Bd3": {
+      "es": "El alfil controla e4, donde el caballo negro querría instalarse, y te deja listo para [O-O].",
+      "en": "The bishop controls e4, where Black's knight would like to settle, and leaves you ready for [O-O]."
+    },
+    "d4 Nf6 Nf3 g6 Bf4 Bg7 e3 d6 h3": {
+      "es": "Le dejás al alfil la casilla h2 para que no te lo cambien con [Nh5], y además impedís [Bg4].",
+      "en": "You give the bishop the h2 square so that [Nh5] cannot force its exchange, and you also prevent [Bg4]."
+    },
+    "d4 Nf6 Nf3 g6 Bf4 Bg7 e3 d6 h3 c5 Be2": {
+      "es": "En e2 el alfil no queda expuesto a un peón negro en e4, que desde ahí atacaría d3 y f3, y ya podés jugar [O-O].",
+      "en": "On e2 the bishop is not exposed to a black pawn on e4, which would attack d3 and f3 from there, and you can now play [O-O]."
+    },
+    "d4 Nf6 Nf3 d5 Bf4": {
+      "es": "El alfil sale antes de [e3], apunta a c7 y suma control sobre e5.",
+      "en": "The bishop comes out before [e3], aims at c7 and adds control of e5."
+    },
+    "d4 Nf6 Nf3 d5 Bf4 c5 e3": {
+      "es": "Sostenés d4, atacado por el peón de c5, y abrís la diagonal del alfil de f1.",
+      "en": "You support d4, attacked by the pawn on c5, and open the diagonal of the bishop on f1."
+    },
+    "d4 Nf6 Nf3 d5 Bf4 c5 e3 Qb6 Nc3": {
+      "es": "Dejás b2 como carnada: si el negro juega [Qxb2], seguís con [Nb5] y amenazás [Nc7+], que ataca al rey y a la torre.",
+      "en": "You leave b2 as bait: if Black plays [Qxb2], you follow with [Nb5] and threaten [Nc7+], hitting king and rook."
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/London_System",
+    "https://www.chess.com/openings/London-System",
+    "https://en.chessbase.com/post/the-london-system-an-opening-for-you"
+  ]
+}

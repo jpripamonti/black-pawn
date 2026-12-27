@@ -1,0 +1,105 @@
+{
+  "family": "English Opening",
+  "color": "w",
+  "about": {
+    "es": "Peleás por la casilla d5 desde el costado: el peón de c4, el caballo de c3 y el alfil de g2 apuntan hacia ahí. El negro busca espacio en el centro con [e5], [c5] o [d5]. Te conviene si preferís sacar las piezas con calma y ganar terreno en el flanco de dama antes que atacar al rey enseguida.",
+    "en": "You fight for the d5 square from the side: the c4 pawn, the c3 knight and the g2 bishop all point that way. Black looks for space in the centre with [e5], [c5] or [d5]. It suits you if you prefer to bring your pieces out calmly and gain ground on the queenside rather than attack the king at once."
+  },
+  "lines": [
+    {
+      "moves": "c4 e5 g3 Nf6 Bg2 d5 cxd5 Nxd5 Nf3 Nc6 d3 Be7 O-O O-O",
+      "plan": {
+        "es": "Sacá el caballo con [Nc3], que ataca al de d5. Si el negro lo defiende con [Be6], abrí el centro con [d4]. Si lo retira a b6, desarrollá con [Be3]. Una torre va bien en c1, en la columna que abriste. El negro suele avanzar el peón de f.",
+        "en": "Bring the knight out with [Nc3], hitting the one on d5. If Black defends it with [Be6], open the centre with [d4]. If it retreats to b6, develop with [Be3]. A rook belongs on c1, on the file you opened. Black often advances the f-pawn."
+      }
+    },
+    {
+      "moves": "c4 c5 Nc3 Nc6 g3 g6 Bg2 Bg7 Nf3 e5 O-O Nge7 d3",
+      "plan": {
+        "es": "Buscá [b4], preparado con [a3] y [Rb1], para abrir el flanco de dama. Si el negro lo frena con [a5], llevá el caballo de f3 a c2, pasando por e1, para apoyarlo. El negro sueña con [d5]: respondé [cxd5] y tu alfil de g2 gana diagonal.",
+        "en": "Aim for [b4], prepared by [a3] and [Rb1], to open the queenside. If Black holds it up with [a5], take the f3 knight to c2 by way of e1 to support it. Black dreams of [d5]: reply [cxd5] and your g2 bishop gets a longer diagonal."
+      }
+    },
+    {
+      "moves": "c4 Nf6 Nc3 d5 cxd5 Nxd5 Nf3 g6 g3 Bg7 Bg2 e5",
+      "plan": {
+        "es": "Enrocá y jugá [d3], que frena el avance del peón de e5. Después poné el alfil en d2 y una torre en c1, y buscá llevar un caballo a c5 pasando por e4. Tu presión va por la columna c y la diagonal del alfil de g2, contra el flanco de dama.",
+        "en": "Castle and play [d3], which holds back the e5 pawn. Then put the bishop on d2 and a rook on c1, and look to bring a knight to c5 by way of e4. Your pressure runs down the c-file and the g2 bishop's diagonal, against the queenside."
+      }
+    }
+  ],
+  "why": {
+    "c4": {
+      "es": "Controlás d5 con un peón del costado y guardás los peones centrales para más adelante.",
+      "en": "You control d5 with a pawn from the side and keep your central pawns for later."
+    },
+    "c4 e5 g3": {
+      "es": "Hacés lugar para el alfil en g2, desde donde va a mirar las casillas centrales e4 y d5.",
+      "en": "You make room for the bishop on g2, where it will watch the central squares e4 and d5."
+    },
+    "c4 e5 g3 Nf6 Bg2": {
+      "es": "El alfil se suma al peón de c4 en el control de d5, la casilla donde el negro quiere avanzar.",
+      "en": "The bishop joins the c4 pawn in controlling d5, the square where Black wants to advance."
+    },
+    "c4 e5 g3 Nf6 Bg2 d5 cxd5": {
+      "es": "Cambiás un peón del costado por uno central: te quedan los peones de d y e contra uno solo en el centro.",
+      "en": "You swap a side pawn for a central one: you keep the d- and e-pawns against a single centre pawn."
+    },
+    "c4 e5 g3 Nf6 Bg2 d5 cxd5 Nxd5 Nf3": {
+      "es": "Atacás el peón de e5, y si avanza a e4 lo ganás con [Qa4+], que ataca al rey y al peón a la vez.",
+      "en": "You attack the e5 pawn, and if it goes to e4 you win it with [Qa4+], hitting king and pawn at once."
+    },
+    "c4 e5 g3 Nf6 Bg2 d5 cxd5 Nxd5 Nf3 Nc6 d3": {
+      "es": "Cubrís e4 para que el negro no pueda echar a tu caballo de f3 avanzando el peón de e5.",
+      "en": "You cover e4 so that Black cannot chase your f3 knight away by pushing the e5 pawn."
+    },
+    "c4 e5 g3 Nf6 Bg2 d5 cxd5 Nxd5 Nf3 Nc6 d3 Be7 O-O": {
+      "es": "Sacás al rey del centro antes de que se abra, porque más adelante podés querer jugar [d4].",
+      "en": "You take the king out of the centre before it opens, since you may want to play [d4] later."
+    },
+    "c4 c5 Nc3": {
+      "es": "Sumás el caballo al control de d5, para que al negro le cueste más avanzar un peón ahí.",
+      "en": "The knight joins the control of d5, so it is harder for Black to push a pawn there."
+    },
+    "c4 c5 Nc3 Nc6 g3 g6 Bg2": {
+      "es": "Con el peón de c4, el caballo de c3 y ahora este alfil, ya son tres los que controlan d5.",
+      "en": "The c4 pawn, the c3 knight and now this bishop all control d5."
+    },
+    "c4 c5 Nc3 Nc6 g3 g6 Bg2 Bg7 Nf3": {
+      "es": "Preparás el enroque y también [d4], el avance que el negro intenta frenar con su próxima jugada.",
+      "en": "You prepare to castle and also [d4], the advance that Black tries to stop with the next move."
+    },
+    "c4 c5 Nc3 Nc6 g3 g6 Bg2 Bg7 Nf3 e5 O-O": {
+      "es": "Dejás al rey a salvo en el flanco de rey, porque tus peones van a avanzar del otro lado.",
+      "en": "You put the king safely on the kingside, because your pawns will be advancing on the other side."
+    },
+    "c4 c5 Nc3 Nc6 g3 g6 Bg2 Bg7 Nf3 e5 O-O Nge7 d3": {
+      "es": "Frenás el avance del peón de e5 a e4 y le abrís el camino al alfil de c1.",
+      "en": "You stop the e5 pawn from advancing to e4 and open the way for the c1 bishop."
+    },
+    "c4 Nf6 Nc3": {
+      "es": "Controlás d5 y también e4, así que amenazás ocupar el centro con [e4].",
+      "en": "You control d5 and also e4, so you are ready to take the centre with [e4]."
+    },
+    "c4 Nf6 Nc3 d5 cxd5": {
+      "es": "Cambiás tu peón del costado por uno central, y si el caballo retoma en d5, el tuyo de c3 ya lo ataca.",
+      "en": "You swap your side pawn for a central one, and if the knight recaptures on d5, yours on c3 already attacks it."
+    },
+    "c4 Nf6 Nc3 d5 cxd5 Nxd5 Nf3": {
+      "es": "Controlás d4 y e5: preparás tu propio [d4] y hacés más difícil que el negro ponga un peón en e5.",
+      "en": "You control d4 and e5: you prepare your own [d4] and make it harder for Black to put a pawn on e5."
+    },
+    "c4 Nf6 Nc3 d5 cxd5 Nxd5 Nf3 g6 g3": {
+      "es": "Preparás la salida del alfil a g2, en la misma diagonal que el caballo negro de d5 y el peón de b7.",
+      "en": "You prepare to put the bishop on g2, on the same diagonal as Black's d5 knight and b7 pawn."
+    },
+    "c4 Nf6 Nc3 d5 cxd5 Nxd5 Nf3 g6 g3 Bg7 Bg2": {
+      "es": "El alfil espera detrás de tu caballo: apenas ese caballo salga de f3, va a atacar al caballo de d5.",
+      "en": "The bishop waits behind your knight: as soon as that knight leaves f3, it will attack the knight on d5."
+    }
+  },
+  "sources": [
+    "https://exeterchessclub.org.uk/node/840",
+    "https://en.wikipedia.org/wiki/English_Opening"
+  ]
+}

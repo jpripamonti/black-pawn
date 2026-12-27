@@ -1,0 +1,73 @@
+{
+  "family": "Pirc Defense",
+  "color": "b",
+  "about": {
+    "es": "Dejás que el blanco ocupe el centro con peones, enrocás rápido y después atacás ese centro con [c5] o [e5], ayudado por el alfil de g7. El blanco tiene más espacio y puede usarlo para ir contra tu rey. Te conviene si no te molesta empezar con menos lugar y preferís contraatacar.",
+    "en": "You let White fill the centre with pawns, castle quickly and then hit that centre with [c5] or [e5], helped by the bishop on g7. White has more space and can use it to go for your king. It suits you if you do not mind starting with less room and prefer to counterattack."
+  },
+  "lines": [
+    {
+      "moves": "e4 d6 d4 Nf6 Nc3 g6 Nf3 Bg7 Be2 O-O O-O c6",
+      "plan": {
+        "es": "Jugá [Nbd7] y [Qc7] para preparar [e5], tu avance principal en el centro. Si el blanco te deja, ganá espacio con [b5]. Lo normal es que lo frene con [a4] y que juegue [h3] para que tu alfil no vaya a g4. Después de [e5], llevá una torre a e8.",
+        "en": "Play [Nbd7] and [Qc7] to prepare [e5], your main push in the centre. If White lets you, gain space with [b5]. White usually holds that back with [a4] and plays [h3] to keep your bishop out of g4. After [e5], bring a rook to e8."
+      }
+    },
+    {
+      "moves": "e4 d6 d4 Nf6 Nc3 g6 f4 Bg7 Nf3 O-O Bd3",
+      "plan": {
+        "es": "Atacá d4 con [c5]: querés romper el centro blanco y abrirle la diagonal a tu alfil de g7. Después sacá el caballo de b8, por c6 o por a6. Lo más molesto es que el blanco cambie en c5 y avance [e5]: ahí tu caballo de f6 salta a d5.",
+        "en": "Attack d4 with [c5]: you want to break up White's centre and open the diagonal for your g7 bishop. Then bring out the b8 knight, to c6 or a6. The most awkward reply is a trade on c5 followed by [e5]: your f6 knight then jumps to d5."
+      }
+    },
+    {
+      "moves": "e4 d6 d4 Nf6 Nc3 g6 Be3 c6 Qd2",
+      "plan": {
+        "es": "Avanzá [b5]. Si el blanco descuida e4, echá al caballo con [b4] y tomá ese peón. Si lo defiende o juega [a3], seguí con [Nbd7] y [e5]. El blanco quiere cambiar tu alfil con [Bh6]: podés dejarlo en f8 unas jugadas y no apurarte a enrocar.",
+        "en": "Push [b5]. If White leaves e4 undefended, chase the knight with [b4] and take that pawn. If White defends it or plays [a3], go on with [Nbd7] and [e5]. White wants to trade your bishop with [Bh6]: leave it on f8 for a few moves and do not hurry to castle."
+      }
+    }
+  ],
+  "why": {
+    "e4 d6": {
+      "es": "Controlás e5: si el blanco avanza ahí cuando tu caballo esté en f6, vas a poder tomar ese peón.",
+      "en": "You control e5: if White pushes there once your knight is on f6, you will be able to take that pawn."
+    },
+    "e4 d6 d4 Nf6": {
+      "es": "Atacás e4 antes de que el blanco lo haya defendido, y lo obligás a ocuparse de ese peón.",
+      "en": "You attack e4 before White has defended it, and force White to deal with that pawn."
+    },
+    "e4 d6 d4 Nf6 Nc3 g6": {
+      "es": "Preparás [Bg7]: desde ahí el alfil va a apuntar a e5 y d4, el centro del blanco.",
+      "en": "You prepare [Bg7]: from there the bishop will point at e5 and d4, White's centre."
+    },
+    "e4 d6 d4 Nf6 Nc3 g6 Nf3 Bg7": {
+      "es": "El alfil mira hacia d4 por detrás de tu caballo, y ya podés enrocar.",
+      "en": "The bishop looks towards d4 from behind your knight, and you can now castle."
+    },
+    "e4 d6 d4 Nf6 Nc3 g6 Nf3 Bg7 Be2 O-O": {
+      "es": "Sacás al rey de la columna e antes de abrir el centro con [e5].",
+      "en": "You take the king off the e-file before opening the centre with [e5]."
+    },
+    "e4 d6 d4 Nf6 Nc3 g6 Nf3 Bg7 Be2 O-O O-O c6": {
+      "es": "Preparás [b5] y le abrís a la dama la casilla c7, desde donde apoya el avance [e5].",
+      "en": "You prepare [b5] and open the c7 square for the queen, from which it supports the [e5] push."
+    },
+    "e4 d6 d4 Nf6 Nc3 g6 f4 Bg7": {
+      "es": "Si el blanco avanza [e5], podés retirarte con [Nfd7] y después atacar su centro con [c5].",
+      "en": "If White pushes [e5], you can step back with [Nfd7] and then attack the centre with [c5]."
+    },
+    "e4 d6 d4 Nf6 Nc3 g6 f4 Bg7 Nf3 O-O": {
+      "es": "Ponés al rey a salvo antes de que se abra el centro, sea con tu [c5] o con el [e5] del blanco.",
+      "en": "You get the king out of the middle before the centre opens, whether by your [c5] or by White's [e5]."
+    },
+    "e4 d6 d4 Nf6 Nc3 g6 Be3 c6": {
+      "es": "Preparás [b5], que gana espacio y después permite echar al caballo de c3 con [b4].",
+      "en": "You prepare [b5], which gains space and later lets you chase the knight from c3 with [b4]."
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Pirc_Defence",
+    "https://www.chess.com/openings/Pirc-Defense"
+  ]
+}

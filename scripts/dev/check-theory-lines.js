@@ -10,6 +10,7 @@
 "use strict";
 
 const fs = require("fs");
+const os = require("os");
 const path = require("path");
 const { spawn } = require("child_process");
 
@@ -22,7 +23,7 @@ const OUT_FILE = path.join(ROOT, "data", "openings", "theory-check.json");
 const at = process.argv.indexOf("--depth");
 const DEPTH = at === -1 ? 18 : Number(process.argv[at + 1]);
 
-const ENGINES = 4; // searches at the same time, one thread each
+const ENGINES = Math.max(1, Math.min(8, os.cpus().length - 2)); // searches at the same time, one thread each
 
 function startEngine() {
   const child = spawn(process.execPath, [path.join(ROOT, "vendor", "stockfish-18-lite-single.js")], { stdio: ["pipe", "pipe", "inherit"] });

@@ -1,0 +1,90 @@
+{
+  "family": "Caro-Kann Defense",
+  "color": "w",
+  "about": {
+    "es": "El negro prepara [d5] con [c6]: quiere un centro firme y sacar el alfil de c8 antes de cerrarlo con [e6]. Vos elegís: ganar espacio con [e5], perseguir ese alfil o cambiar en d5 y buscar una posición simple. Te conviene si preferís sacar las piezas con calma antes que atacar enseguida.",
+    "en": "Black prepares [d5] with [c6], wanting a firm centre and the bishop on c8 out before closing it in with [e6]. You choose: gain space with [e5], chase that bishop, or trade on d5 for a simple position. It suits you if you would rather bring out the pieces calmly than attack at once."
+  },
+  "lines": [
+    {
+      "moves": "e4 c6 d4 d5 e5 Bf5 c3 e6 Be2",
+      "plan": {
+        "es": "Jugá [Nf3] y enrocá corto. El negro va a atacar tu cadena de peones con [c5] o con [f6]. Si juega [c5] y cambia en d4, retomá con [cxd4]: mantenés el centro y dejás libre la casilla c3 para el caballo de b1.",
+        "en": "Play [Nf3] and castle kingside. Black will attack your pawn chain with [c5] or [f6]. If Black plays [c5] and trades on d4, take back with [cxd4]: you keep your centre and free the c3 square for the knight on b1."
+      }
+    },
+    {
+      "moves": "e4 c6 d4 d5 Nd2 dxe4 Nxe4 Bf5 Ng3 Bg6 h4 h6 Nf3 Nd7 h5",
+      "plan": {
+        "es": "Después de [Bh7], cambiá los alfiles con [Bd3] y retomá con la dama. Seguí con [Bd2], el enroque largo y [Ne4]. El negro termina de sacar las piezas y ataca d4 con [c5]. Ojo con el peón de h5: en un final puede quedar débil.",
+        "en": "After [Bh7], trade bishops with [Bd3] and take back with the queen. Go on with [Bd2], queenside castling and [Ne4]. Black finishes bringing out the pieces and hits d4 with [c5]. Watch the h5 pawn: it can become weak in an endgame."
+      }
+    },
+    {
+      "moves": "e4 c6 d4 d5 exd5 cxd5 Bd3 Nc6 c3 Nf6 Bf4",
+      "plan": {
+        "es": "Poné los caballos en d2 y f3, enrocá corto y llevá una torre a e1. La casilla clave es e5: un caballo ahí apoya el ataque contra el rey. Si el negro saca temprano [Bg4] o [Qb6], respondé [Qb3], que cuida b2 y ataca d5.",
+        "en": "Put the knights on d2 and f3, castle kingside and bring a rook to e1. The key square is e5: a knight there supports an attack on the king. If Black plays an early [Bg4] or [Qb6], answer [Qb3], which guards b2 and attacks d5."
+      }
+    }
+  ],
+  "why": {
+    "e4 c6 d4": {
+      "es": "Aprovechás que [c6] no toca el centro: ponés dos peones ahí y abrís el camino al alfil de c1.",
+      "en": "Since [c6] does not touch the centre, you put two pawns there and open the way for the bishop on c1."
+    },
+    "e4 c6 d4 d5 e5": {
+      "es": "Sacás el peón del ataque, ganás espacio y le quitás la casilla f6 al caballo negro.",
+      "en": "You move the pawn out of attack, gain space and take the f6 square away from the black knight."
+    },
+    "e4 c6 d4 d5 e5 Bf5 c3": {
+      "es": "Reforzás d4 antes de que el negro lo ataque con [c5], para poder retomar con un peón si cambia ahí.",
+      "en": "You strengthen d4 before Black attacks it with [c5], so that you can take back with a pawn after a trade there."
+    },
+    "e4 c6 d4 d5 e5 Bf5 c3 e6 Be2": {
+      "es": "Preparás el enroque corto y, cuando juegues [Nf3], el alfil en e2 evita que [Bg4] clave ese caballo contra tu dama.",
+      "en": "You prepare to castle kingside and, once you play [Nf3], the bishop on e2 stops [Bg4] from pinning that knight to your queen."
+    },
+    "e4 c6 d4 d5 Nd2": {
+      "es": "Defendés e4 con el caballo sin tapar el peón de c2, que después puede ir a c3 para apoyar d4.",
+      "en": "You defend e4 with the knight without blocking the pawn on c2, which can later go to c3 to support d4."
+    },
+    "e4 c6 d4 d5 Nd2 dxe4 Nxe4 Bf5 Ng3": {
+      "es": "Sacás el caballo del ataque del alfil y, al mismo tiempo, atacás ese alfil: el negro tiene que ocuparse de él.",
+      "en": "You move the knight out of the bishop's attack and hit that bishop at the same time, so Black has to deal with it."
+    },
+    "e4 c6 d4 d5 Nd2 dxe4 Nxe4 Bf5 Ng3 Bg6 h4": {
+      "es": "Amenazás [h5], que dejaría al alfil de g6 sin ninguna casilla segura.",
+      "en": "You threaten [h5], which would leave the bishop on g6 without a single safe square."
+    },
+    "e4 c6 d4 d5 Nd2 dxe4 Nxe4 Bf5 Ng3 Bg6 h4 h6 Nf3": {
+      "es": "Preparás [Ne5], que volvería a atacar al alfil de g6.",
+      "en": "You prepare [Ne5], which would attack the bishop on g6 again."
+    },
+    "e4 c6 d4 d5 Nd2 dxe4 Nxe4 Bf5 Ng3 Bg6 h4 h6 Nf3 Nd7 h5": {
+      "es": "Echás al alfil a h7 y ganás espacio en el flanco de rey antes de proponer el cambio con [Bd3].",
+      "en": "You push the bishop back to h7 and gain space on the kingside before offering the trade with [Bd3]."
+    },
+    "e4 c6 d4 d5 exd5": {
+      "es": "Simplificás el centro: después de [cxd5], ya no tenés un peón en la columna e y tus torres la van a poder usar.",
+      "en": "You simplify the centre: after [cxd5], you no longer have a pawn on the e-file and your rooks will be able to use it."
+    },
+    "e4 c6 d4 d5 exd5 cxd5 Bd3": {
+      "es": "Controlás f5 para que el alfil de c8 no salga por ahí: si juega [Bf5], lo capturás.",
+      "en": "You control f5 so that the bishop on c8 cannot come out there: if it goes to [Bf5], you capture it."
+    },
+    "e4 c6 d4 d5 exd5 cxd5 Bd3 Nc6 c3": {
+      "es": "Defendés d4: lo ataca el caballo de c6 y tu dama ya no lo cuida, porque el alfil de d3 le tapa la columna.",
+      "en": "You defend d4: the knight on c6 attacks it and your queen no longer guards it, because the bishop on d3 blocks the file."
+    },
+    "e4 c6 d4 d5 exd5 cxd5 Bd3 Nc6 c3 Nf6 Bf4": {
+      "es": "Sacás el alfil antes de que un caballo en d2 lo tape, y desde f4 controla e5 y d6.",
+      "en": "You bring the bishop out before a knight on d2 blocks it in, and from f4 it controls e5 and d6."
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Caro%E2%80%93Kann_Defence",
+    "https://en.wikibooks.org/wiki/Chess_Opening_Theory/1._e4/1...c6/2._d4/2...d5/3._e5/3...Bf5",
+    "https://www.chess.com/article/view/more-ways-to-battle-the-caro-kann"
+  ]
+}

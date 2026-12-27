@@ -78,21 +78,67 @@ test("the lines: every named line of the dataset, legal, each with its own id", 
   assert.strictEqual(ids.size, Theory.count());
 });
 
-test("the short list: 20 openings, half for each side, and Stockfish finds nothing bad in the moves it teaches", () => {
+test("the short list: 37 openings, and Stockfish finds nothing bad in the moves it teaches", () => {
   const check = readJson("data/openings/theory-check.json");
   assert.ok(check.depth >= 18);
   const list = [...Theory.featured("w"), ...Theory.featured("b")];
-  assert.strictEqual(list.length, 20);
-  assert.strictEqual(Theory.featured("w").length, 10);
+  assert.deepStrictEqual([Theory.featured("w").length, Theory.featured("b").length], [17, 20]);
+  assert.strictEqual(new Set(list.map(({ family, color }) => `${color}:${family}`)).size, list.length);
+  // A gambit and some sharp defences give something away: theory.json says how much ("limits").
+  const limits = new Map(readJson("data/openings/theory.json").openings.map((opening) => [`${opening.color}:${opening.family}`, opening.limits]));
   list.forEach(({ family, color, lines }) => {
+    const limit = Object.assign({ loss: 60, end: color === "w" ? -30 : -90 }, limits.get(`${color}:${family}`));
+    assert.ok(limit.loss <= 110 && limit.end >= -120, family);
     assert.ok(lines.length >= 1 && lines.length <= 4, family);
     lines.forEach((line) => {
       const seen = check.lines[`${color} ${line.sans.join(" ")}`];
       assert.ok(seen, `run node scripts/dev/check-theory-lines.js: ${line.name}`);
-      assert.ok(seen.loss <= 60, `${line.name}: a move of the person loses ${seen.loss}`);
-      assert.ok(seen.end >= (color === "w" ? -30 : -90), `${line.name}: ends at ${seen.end}`);
+      assert.ok(seen.loss <= limit.loss, `${line.name}: a move of the person loses ${seen.loss}`);
+      assert.ok(seen.end >= limit.end, `${line.name}: ends at ${seen.end}`);
     });
   });
+});
+
+test("the ideas: every line of the short list says how it goes on, its key moves say why, and the moves read in each language", () => {
+  [...Theory.featured("w"), ...Theory.featured("b")].forEach(({ family, color, lines }) => {
+    ["es", "en"].forEach((lang) => {
+      assert.ok(Theory.about(family, color, lang), `${family} ${lang}`);
+      lines.forEach((line) => {
+        assert.ok(Theory.plan(line, color, lang), `${line.name} ${lang}`);
+        const reasons = line.sans.map((san, ply) => ((ply % 2 === 0) === (color === "w") ? Theory.why(line.sans.slice(0, ply + 1), color, lang, family) : "")).filter(Boolean);
+        assert.ok(reasons.length >= 3, `${line.name} ${lang}: ${reasons.length} reasons`);
+        reasons.concat(Theory.about(family, color, lang), Theory.plan(line, color, lang)).forEach((text) => {
+          assert.ok(!/[[\]]/.test(text), text);
+          if (lang === "es") assert.ok(!/\b[QBN][a-h]?x?[a-h][1-8]/.test(text), text);
+        });
+      });
+    });
+  });
+  const line = lineOf(SCOTCH);
+  assert.strictEqual(Theory.why(["e4", "e5", "Nf3", "Nc6", "d4"], "b", "es"), "", "not a move of that side");
+  assert.strictEqual(Theory.plan(line, "w", "es") === Theory.plan(line, "w", "en"), false);
+  const far = Theory.search("zukertort", "b", 1).lines[0];
+  assert.deepStrictEqual([Theory.plan(far, "b", "es"), Theory.about("Nope", "w", "es")], ["", ""]);
+});
+
+test("the ideas: the checker catches a move that is not marked, one that differs between languages, and a reason for a rival's move", () => {
+  const { files, read } = require(path.join(repoRoot, "scripts/lib/ideas.js"));
+  const good = JSON.parse(fs.readFileSync(files().find((file) => file.endsWith("w-scotch-game.json")), "utf8"));
+  const file = path.join(require("os").tmpdir(), `ideas-${process.pid}.json`);
+  const problemsOf = (change) => {
+    const copy = JSON.parse(JSON.stringify(good));
+    change(copy);
+    fs.writeFileSync(file, JSON.stringify(copy));
+    return read(file).problems.join("\n");
+  };
+  try {
+    assert.strictEqual(problemsOf(() => {}), "");
+    assert.match(problemsOf((data) => { data.about.es = "Sacá el caballo con Cf3."; }), /square brackets/);
+    assert.match(problemsOf((data) => { data.about = { es: "Jugá [Nf3].", en: "Play [Nc3]." }; }), /differ/);
+    assert.match(problemsOf((data) => { data.why["e4 e5"] = { es: "Porque sí.", en: "Because." }; }), /not the start of a line/);
+  } finally {
+    fs.rmSync(file, { force: true });
+  }
 });
 
 test("search: Spanish or English, without accents, the name before its variations, and only lines where that side moves", () => {

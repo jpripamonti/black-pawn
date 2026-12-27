@@ -1,0 +1,95 @@
+{
+  "family": "King's Indian Defense",
+  "color": "b",
+  "about": {
+    "es": "Dejás que el blanco ocupe el centro con peones, enrocás pronto y después lo atacás, casi siempre con [e5]. El blanco tiene más espacio y suele avanzar en el flanco de dama. Si el centro se cierra, vos atacás a su rey con [f5]. Te conviene si te gusta atacar y no te molesta jugar un rato con menos espacio.",
+    "en": "You let White fill the centre with pawns, castle early and then attack that centre, usually with [e5]. White has more space and tends to advance on the queenside. If the centre closes, you attack White's king with [f5]. It suits you if you like attacking and do not mind having less space for a while."
+  },
+  "lines": [
+    {
+      "moves": "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5 O-O Nc6",
+      "plan": {
+        "es": "Si el blanco cierra con [d5], llevá el caballo a e7. Después pasá el de f6 a e8 y avanzá [f5]. Con [f4] y [g5] seguís el ataque contra su rey. El blanco va a empujar [c5] para abrir el flanco de dama, así que no pierdas tiempo.",
+        "en": "If White closes the centre with [d5], take the knight to e7. Then move the f6 knight to e8 and push [f5]. With [f4] and [g5] you keep attacking White's king. White will push [c5] to open the queenside, so do not waste time."
+      }
+    },
+    {
+      "moves": "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O Be3 e5 d5 c6",
+      "plan": {
+        "es": "Abrí la columna c con [cxd5] y prepará [b5] con [a6], para atacar en el flanco de dama, donde el blanco suele enrocar. Llevá el otro caballo a d7. Si el blanco frena [b5] con [a4], cambiá de plan: mové el caballo de f6 y buscá [f5].",
+        "en": "Open the c-file with [cxd5] and prepare [b5] with [a6], to attack on the queenside, where White often castles. Bring the other knight to d7. If White stops [b5] with [a4], change plans: move the f6 knight and aim for [f5]."
+      }
+    },
+    {
+      "moves": "d4 Nf6 c4 g6 Nf3 Bg7 g3 O-O Bg2 d6 O-O Nbd7 Nc3 e5",
+      "plan": {
+        "es": "Si el blanco juega [e4], podés cambiar con [exd4] y presionar ese peón con [Re8] y [Nc5]. Con [a5] evitás que [b4] eche al caballo de c5. Jugá [c6] para cuidar d5. El blanco tiene más espacio y va a apuntar a tu peón de d6.",
+        "en": "If White plays [e4], you can exchange with [exd4] and press on that pawn with [Re8] and [Nc5]. With [a5] you stop [b4] from chasing the knight off c5. Play [c6] to guard d5. White has more space and will aim at your d6 pawn."
+      }
+    }
+  ],
+  "why": {
+    "d4 Nf6": {
+      "es": "El caballo controla e4 y d5, y por ahora impide que el blanco ponga gratis otro peón en e4.",
+      "en": "The knight controls e4 and d5, and for now it stops White from putting a second pawn on e4 for free."
+    },
+    "d4 Nf6 c4 g6": {
+      "es": "Preparás [Bg7], para que el alfil apunte al centro por la diagonal larga.",
+      "en": "You prepare [Bg7], so that the bishop aims at the centre along the long diagonal."
+    },
+    "d4 Nf6 c4 g6 Nc3 Bg7": {
+      "es": "El alfil queda en la diagonal de d4 y e5, y ya podés enrocar.",
+      "en": "The bishop stands on the diagonal of d4 and e5, and you can already castle."
+    },
+    "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6": {
+      "es": "Controlás e5 para que el peón blanco no avance gratis y eche a tu caballo de f6.",
+      "en": "You control e5 so that White's pawn cannot advance for free and chase your knight off f6."
+    },
+    "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O": {
+      "es": "Preparás [e5]: si después se cambian las damas en d8, recapturás con la torre y no con el rey.",
+      "en": "You prepare [e5]: if the queens are then exchanged on d8, you recapture with the rook and not the king."
+    },
+    "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5": {
+      "es": "Atacás d4, y si el blanco cambia peones y damas y juega [Nxe5], recuperás el peón con [Nxe4].",
+      "en": "You attack d4, and if White exchanges pawns and queens and plays [Nxe5], you win the pawn back with [Nxe4]."
+    },
+    "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5 O-O Nc6": {
+      "es": "Atacás d4 por segunda vez para que el blanco decida qué hacer en el centro, y si avanza [d5] tenés la casilla e7.",
+      "en": "You attack d4 a second time so that White has to decide what to do in the centre, and if [d5] comes you have the e7 square."
+    },
+    "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O": {
+      "es": "Ponés el rey a salvo y traés la torre a f8, desde donde va a apoyar el avance [f5].",
+      "en": "You make your king safe and bring the rook to f8, where it will support the advance [f5]."
+    },
+    "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O Be3 e5": {
+      "es": "Atacás d4, y si el blanco cambia peones y damas, tu torre queda en d8 y ningún peón blanco puede defender d4.",
+      "en": "You attack d4, and if White exchanges pawns and queens, your rook lands on d8 and no white pawn can defend d4."
+    },
+    "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O Be3 e5 d5 c6": {
+      "es": "Atacás el peón de d5 para abrir la columna c con [cxd5] y tener juego en el flanco donde el blanco suele enrocar.",
+      "en": "You attack the d5 pawn to open the c-file with [cxd5] and get play on the side where White often castles."
+    },
+    "d4 Nf6 c4 g6 Nf3 Bg7": {
+      "es": "El alfil apunta a d4 y e5, aunque por ahora tu caballo de f6 le tapa el camino.",
+      "en": "The bishop aims at d4 and e5, although for now your own f6 knight is in its way."
+    },
+    "d4 Nf6 c4 g6 Nf3 Bg7 g3 O-O Bg2 d6": {
+      "es": "Controlás e5 y das el primer paso para avanzar ahí tu propio peón.",
+      "en": "You control e5 and take the first step towards advancing your own pawn there."
+    },
+    "d4 Nf6 c4 g6 Nf3 Bg7 g3 O-O Bg2 d6 O-O Nbd7": {
+      "es": "El caballo apoya [e5] y más adelante puede ir a c5, donde presiona e4.",
+      "en": "The knight supports [e5] and can later go to c5, where it presses on e4."
+    },
+    "d4 Nf6 c4 g6 Nf3 Bg7 g3 O-O Bg2 d6 O-O Nbd7 Nc3 e5": {
+      "es": "Atacás d4, y si el blanco cambia en e5 podés recapturar con el peón o con el caballo de d7.",
+      "en": "You attack d4, and if White exchanges on e5 you can recapture with the pawn or with the d7 knight."
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/King%27s_Indian_Defence",
+    "https://en.wikipedia.org/wiki/King%27s_Indian_Defence,_S%C3%A4misch_Variation",
+    "https://www.chess.com/blog/colorfulcake/the-mar-del-plata-attack-part-1-main-ideas-of-the-classical",
+    "https://www.chess.com/openings/Kings-Indian-Defense"
+  ]
+}

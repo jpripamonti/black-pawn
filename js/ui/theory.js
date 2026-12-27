@@ -1,7 +1,7 @@
 // Screen "theory" («Aprender teoría», one of the two parts of «Aperturas», js/ui/openings.js): learn opening lines by heart. The person picks a side and an opening of a short
 // list (or searches the 3,865 named lines), the app shows each move with an arrow and they repeat it, and then the same line
-// comes back without help, further and further apart. It says nothing about ideas or plans: the dataset (CC0) has names and
-// moves only. Contract: docs/ARCHITECTURE.md section 19; styles in css/theory.css (prefix .theory-).
+// comes back without help, further and further apart. The openings of the short list say what each side wants, the reason of
+// their key moves (while the move is on show) and what to do where the line ends. Contract: docs/ARCHITECTURE.md section 19; styles in css/theory.css (prefix .theory-).
 //
 //   Ludus.Screens.theory.mount(el)   el = #screen-theory. Cheap: the lines are loaded in show().
 //   Ludus.Screens.theory.show()      the list. A line being trained is a sub-state of the router ({ line, color, mode }), so
@@ -36,7 +36,7 @@
   const TEXT = {
     es: {
       "theory.title": "Aprender teoría",
-      "theory.sub": "Elegí una línea, mirá cada jugada y repetila. Después te la preguntamos sin ayuda, cada vez más espaciada, hasta que la sepas de memoria.",
+      "theory.sub": "Elegí una línea, mirá cada jugada con su idea y repetila. Después te la preguntamos sin ayuda, cada vez más espaciada, hasta que la sepas de memoria.",
       "theory.loading": "Cargando las aperturas…",
       "theory.error": "No pudimos cargar las aperturas. Probá de nuevo.",
       "theory.retry": "Probar de nuevo",
@@ -53,7 +53,8 @@
       "theory.search.found": "{n} líneas",
       "theory.search.found.one": "1 línea",
       "theory.search.more": "Mostramos {shown} de {n} líneas. Escribí algo más para encontrar la tuya.",
-      "theory.pick": "Elegí una apertura",
+      "theory.pick.own": "Lo que jugás vos",
+      "theory.pick.against": "Contra lo que juega el rival",
       "theory.lines": "{n} líneas",
       "theory.lines.one": "1 línea",
       "theory.known": "{n} en tus repasos",
@@ -94,6 +95,8 @@
       "theory.reveal": "Mostrar la jugada",
       "theory.moves": "Jugadas",
       "theory.moves.count": "Jugada {n} de {total}",
+      "theory.plan": "Cómo se sigue",
+      "theory.plan.hint": "Es una guía: antes de cada jugada, mirá qué amenaza el rival.",
       "theory.done.learn": "Ya viste toda la línea",
       "theory.done.learnBody": "Ahora hacela sin flechas.",
       "theory.done.learnPoints": "Cada jugada que recuerdes suma {n} puntos.",
@@ -109,7 +112,7 @@
     },
     en: {
       "theory.title": "Learn theory",
-      "theory.sub": "Pick a line, watch each move and repeat it. Then we ask you for it without help, further and further apart, until you know it by heart.",
+      "theory.sub": "Pick a line, watch each move with the idea behind it and repeat it. Then we ask you for it without help, further and further apart, until you know it by heart.",
       "theory.loading": "Loading the openings…",
       "theory.error": "We could not load the openings. Try again.",
       "theory.retry": "Try again",
@@ -126,7 +129,8 @@
       "theory.search.found": "{n} lines",
       "theory.search.found.one": "1 line",
       "theory.search.more": "Showing {shown} of {n} lines. Type more to find yours.",
-      "theory.pick": "Pick an opening",
+      "theory.pick.own": "What you play",
+      "theory.pick.against": "Against what the other side plays",
       "theory.lines": "{n} lines",
       "theory.lines.one": "1 line",
       "theory.known": "{n} in your reviews",
@@ -167,6 +171,8 @@
       "theory.reveal": "Show the move",
       "theory.moves": "Moves",
       "theory.moves.count": "Move {n} of {total}",
+      "theory.plan": "How it goes on",
+      "theory.plan.hint": "This is a guide: before each move, check what your opponent is threatening.",
       "theory.done.learn": "You have seen the whole line",
       "theory.done.learnBody": "Now play it without arrows.",
       "theory.done.learnPoints": "Each move you remember is worth {n} points.",
@@ -313,10 +319,11 @@
       }, t(`theory.side.${color}`)))));
   }
 
-  function openingNode({ family, color, lines }, index) {
+  function openingNode({ family, color, lines, against }, index) {
+    const about = theory().about(family, color, lang());
     const open = state.open === family;
     const known = lines.filter((line) => savedLine(line, color)).length;
-    const id = `theory-opening-${color}-${index}`;
+    const id = `theory-opening-${color}-${against ? "against" : "own"}-${index}`;
     return h("li", { class: "theory-opening", "data-family": family },
       h("button", {
         type: "button", class: "theory-opening-head", "aria-expanded": String(open), "aria-controls": id, "data-fkey": `opening-${family}`,
@@ -328,15 +335,18 @@
       h("span", { class: "theory-opening-name" }, display(family)),
       h("span", { class: "theory-opening-count" }, [tCount("theory.lines", lines.length), known ? t("theory.known", { n: known }) : ""].filter(Boolean).join(" · ")),
       h("span", { class: "theory-opening-mark", "aria-hidden": "true" }, icon("chevron-down", 20))),
-      h("ul", { class: "theory-lines", id, hidden: !open }, open ? lines.map((line) => lineRow(line, color, { area: "pick" })) : null));
+      h("div", { class: "theory-opening-body", id, hidden: !open }, open ? [
+        about ? h("p", { class: "theory-opening-about" }, about) : null,
+        h("ul", { class: "theory-lines" }, lines.map((line) => lineRow(line, color, { area: "pick" }))),
+      ] : null));
   }
 
   function resultsNodes() {
     if (!state.query.trim()) {
-      return [
-        h("h2", { class: "theory-h2" }, t("theory.pick")),
-        h("ul", { class: "theory-openings" }, theory().featured(state.color).map(openingNode)),
-      ];
+      const all = theory().featured(state.color);
+      return ["own", "against"].map((group) => h("section", { class: "theory-group", "aria-labelledby": `theory-pick-${group}` },
+        h("h2", { class: "theory-h2", id: `theory-pick-${group}` }, t(`theory.pick.${group}`)),
+        h("ul", { class: "theory-openings" }, all.filter((opening) => opening.against === (group === "against")).map(openingNode))));
     }
     const found = theory().search(state.query, state.color, SEARCH_MAX);
     const text = !found.total ? t("theory.search.none")
@@ -482,9 +492,12 @@
     const { result, saved } = outcome;
     const heading = (text) => h("h2", { class: "practice-done-title", tabindex: "-1" }, text);
     const back = button("ghost", t("theory.back"), null, closeRun);
+    const plan = theory().plan(line, color, lang());
+    const planNode = plan ? h("div", { class: "practice-plan" }, h("h3", null, t("theory.plan")), h("p", null, plan), h("small", { class: "practice-plan-hint" }, t("theory.plan.hint"))) : null;
     if (mode === "learn") {
       const entry = savedLine(line, color);
       return [heading(t("theory.done.learn")), h("p", null, [t("theory.done.learnBody"), entry && entry.due <= Date.now() ? t("theory.done.learnPoints", { n: MOVE_POINTS }) : ""].filter(Boolean).join(" ")),
+        planNode,
         h("div", { class: "practice-actions" }, button("primary", t("theory.now"), "play", () => openRun(line, color, "recall")), back)];
     }
     const next = dueLines().find((item) => item.line !== line || item.entry.color !== color);
@@ -493,6 +506,7 @@
       heading(result.clean ? t("theory.done.clean") : t("theory.done.partial", { n: result.remembered, own: result.own })),
       points ? h("p", { class: "practice-points" }, points) : null,
       saved ? h("p", null, t(saved.wasDue || !result.clean ? "theory.done.next" : "theory.done.early", { when: whenText(saved.due, Date.now()) })) : null,
+      planNode,
       h("div", { class: "practice-actions" },
         next ? button("primary", t("theory.next"), "arrow-right", () => openRun(next.line, next.entry.color, "recall")) : null,
         result.clean ? null : button(next ? "secondary" : "primary", t("theory.again"), "eye", () => openRun(line, color, "learn")),
@@ -526,6 +540,12 @@
     board.paint({ fen: game.fen(), yours: game.yourTurn(), lastMove: game.lastMove(), arrows: shown ? [{ from: shown.from, to: shown.to }] : [] });
     board.say(run.message, run.tone);
     refs.message.hidden = Boolean(run.outcome);
+    // The reason stays while the other side answers, and goes with the next question.
+    if (run.outcome) refs.note.textContent = "";
+    else if (game.yourTurn()) {
+      const reason = shown ? theory().why(run.line.sans.slice(0, game.ply() + 1), run.color, lang(), run.line.family) : "";
+      if (refs.note.textContent !== reason) refs.note.textContent = reason;
+    }
     refs.count.textContent = t("theory.moves.count", { n: Math.min(Math.floor(game.ply() / 2) + 1, Math.ceil(run.line.sans.length / 2)), total: Math.ceil(run.line.sans.length / 2) });
     refs.moves.textContent = theory().movesText(run.line.sans.slice(0, game.ply()), lang());
     if (run.outcome) {

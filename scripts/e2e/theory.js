@@ -118,7 +118,8 @@ async function main() {
     await page.locator('#screen-home [data-mode="openings"]').click();
     await page.locator('#screen-openings [data-openings="theory"]').click();
     await page.locator(`${SCREEN} .theory-opening`).first().waitFor();
-    assert.strictEqual(await page.locator(`${SCREEN} .theory-opening`).count(), 10);
+    assert.strictEqual(await page.locator(`${SCREEN} .theory-opening`).count(), 17);
+    assert.deepStrictEqual(await page.locator(`${SCREEN} .theory-group h2`).allInnerTexts(), ["Lo que jugás vos", "Contra lo que juega el rival"]);
     assert.match(await page.title(), /Aprender teoría/);
     assert.strictEqual(await page.evaluate(() => location.hash), "#/theory");
     await fits(page, "list");
@@ -128,6 +129,7 @@ async function main() {
     await page.locator(`${SCREEN} [data-family="Scotch Game"] .theory-opening-head`).click();
     const row = page.locator(`${SCREEN} [data-family="Scotch Game"] .theory-line`).first();
     await row.waitFor();
+    assert.ok((await page.locator(`${SCREEN} .theory-opening-about`).innerText()).length > 40, "what the opening is for");
     await fits(page, "lines");
     await shot(page, "es-3-lineas");
     await row.locator("button").first().click();
@@ -144,6 +146,8 @@ async function main() {
     await yourTurn(page, mine[1]);
     await shot(page, "es-4-aprender");
     await move(page, mine[1]);
+    await yourTurn(page, mine[2]);
+    assert.ok((await page.locator(`${SCREEN} .practice-note`).innerText()).length > 20, "2.d4 has its reason");
     // One move by keyboard: Enter on the piece, arrows, Enter on its square.
     await yourTurn(page, mine[2]);
     assert.deepStrictEqual([mine[2].from, mine[2].to], ["d2", "d4"]);
@@ -153,12 +157,16 @@ async function main() {
     await page.locator(`${SCREEN} .practice-done-title`).waitFor();
     await page.waitForFunction((selector) => document.activeElement && document.activeElement.matches(`${selector} .practice-done-title`), SCREEN);
     await fits(page, "learned");
+    assert.ok((await page.locator(`${SCREEN} .practice-plan p`).innerText()).length > 40, "how it goes on");
+    assert.ok(await page.locator(`${SCREEN} .practice-plan-hint`).isVisible(), "the plan says it is a guide");
+    await shot(page, "es-4b-aprendida");
     assert.strictEqual(await page.evaluate(() => Ludus.Profile.active() && Ludus.Profile.stats().level.xp), 0, "no points for learning");
 
     step("without help: no arrow, a slip, another opening's move, a move shown");
     await page.locator(`${SCREEN} .practice-panel .btn-primary`).click();
     await page.locator(`${SCREEN} .practice[data-mode="recall"]`).waitFor();
     assert.strictEqual(await page.locator(`${SCREEN} .bd-arrow`).count(), 0);
+    assert.ok(!(await page.locator(`${SCREEN} .practice-note`).isVisible()), "no hint while it asks");
     await move(page, { from: "h2", to: "h4" });
     await page.waitForTimeout(50);
     await shot(page, "es-5-sin-ayuda");
@@ -174,6 +182,8 @@ async function main() {
     await yourTurn(page, mine[2]);
     await page.locator(`${SCREEN} .practice-panel button`).click();
     assert.strictEqual(await page.locator(`${SCREEN} .bd-arrow`).count(), 1);
+    assert.ok(await page.locator(`${SCREEN} .practice-note`).isVisible(), "a move shown says why");
+    await shot(page, "es-6b-mostrada");
     for (const ply of mine.slice(2)) await move(page, ply);
     await page.locator(`${SCREEN} .practice-done-title`).waitFor();
     const panel = await page.locator(`${SCREEN} .practice-panel`).innerText();

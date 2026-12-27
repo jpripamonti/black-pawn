@@ -18,7 +18,7 @@
     es: {
       "openings.title": "Aperturas",
       "openings.theory.title": "Aprender teoría",
-      "openings.theory.body": "Elegí una apertura y aprendé sus jugadas de memoria, la juegues o no.",
+      "openings.theory.body": "Elegí una apertura y aprendé sus jugadas de memoria, con las ideas que tienen detrás.",
       "openings.theory.due": "Tenés {n} líneas para repasar hoy.",
       "openings.theory.due.one": "Tenés 1 línea para repasar hoy.",
       "openings.book.title": "Donde me fui del libro",
@@ -27,7 +27,7 @@
     en: {
       "openings.title": "Openings",
       "openings.theory.title": "Learn theory",
-      "openings.theory.body": "Pick an opening and learn its moves by heart, whether you play it or not.",
+      "openings.theory.body": "Pick an opening and learn its moves by heart, with the ideas behind them.",
       "openings.theory.due": "You have {n} lines to review today.",
       "openings.theory.due.one": "You have 1 line to review today.",
       "openings.book.title": "Where I left the book",

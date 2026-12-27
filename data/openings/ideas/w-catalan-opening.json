@@ -1,0 +1,93 @@
+{
+  "family": "Catalan Opening",
+  "color": "w",
+  "about": {
+    "es": "Combinás los peones de d4 y c4 con el alfil en g2, que presiona d5 y el flanco de dama. El negro puede sostener d5 con [c6] o capturar en c4 y ganar tiempo mientras recuperás el peón. Te conviene si te gusta presionar de a poco y no te molesta esperar para recuperar un peón.",
+    "en": "You combine the pawns on d4 and c4 with a bishop on g2, which presses on d5 and the queenside. Black can hold d5 with [c6], or capture on c4 and gain time while you win the pawn back. It suits you if you like slow pressure and do not mind waiting to recover a pawn."
+  },
+  "lines": [
+    {
+      "moves": "d4 Nf6 c4 e6 Nf3 d5 g3 Be7 Bg2 O-O O-O Nbd7 Qc2 c6 Nbd2",
+      "plan": {
+        "es": "Sacá el alfil con [b3] y [Bb2] y avanzá [e4] para ganar espacio. Si el negro captura en c4 o en e4, retomá con el caballo de d2. El negro busca [b6], [Bb7] y [c5]. Cuando llegue [c5], cambiá en el centro: con tu caballo en e4, empezá por [Nxf6+].",
+        "en": "Bring the bishop out with [b3] and [Bb2] and push [e4] to gain space. If Black captures on c4 or e4, recapture with the d2 knight. Black aims for [b6], [Bb7] and [c5]. When [c5] comes, trade in the centre: with your knight on e4, start with [Nxf6+]."
+      }
+    },
+    {
+      "moves": "d4 Nf6 c4 e6 g3 d5 Bg2 dxc4 Nf3 Be7",
+      "plan": {
+        "es": "Enrocá y recuperá el peón de c4, casi siempre con [Qa4]. Si el negro juega o prepara [b5] para conservarlo, respondé [a4]. Después sacá el caballo a c3 y llevá una torre a d1: tu alfil de g2 presiona el flanco de dama.",
+        "en": "Castle and win back the c4 pawn, usually with [Qa4]. If Black plays or prepares [b5] to keep it, reply [a4]. Then bring the knight to c3 and a rook to d1: your g2 bishop presses on the queenside."
+      }
+    },
+    {
+      "moves": "d4 Nf6 c4 e6 g3 d5 Bg2 dxc4 Qa4+ Nbd7 Qxc4 a6 Qc2",
+      "plan": {
+        "es": "Ya recuperaste el peón: seguí con [Nf3], [O-O] y [Nc3], y buscá [e4] para dominar el centro. El negro quiere liberarse con [c5] y [b5]. Con tu caballo en f3, contestá [b5] con [Ne5], que abre tu alfil de g2 hacia a8.",
+        "en": "You have won the pawn back: continue with [Nf3], [O-O] and [Nc3], and aim for [e4] to control the centre. Black wants to break free with [c5] and [b5]. With your knight on f3, answer [b5] with [Ne5], which opens your g2 bishop towards a8."
+      }
+    }
+  ],
+  "why": {
+    "d4": {
+      "es": "Ocupás el centro y controlás e5 y c5.",
+      "en": "You take the centre and control e5 and c5."
+    },
+    "d4 Nf6 c4": {
+      "es": "Controlás d5 y ganás espacio: si el negro pone un peón ahí, lo podés atacar enseguida.",
+      "en": "You control d5 and gain space: if Black puts a pawn there, you can attack it at once."
+    },
+    "d4 Nf6 c4 e6 Nf3": {
+      "es": "Controlás e5 y, al no apurarte con [Nc3], evitás que [Bb4] clave al caballo de c3 contra tu rey.",
+      "en": "You control e5 and, by not rushing [Nc3], you avoid [Bb4] pinning the c3 knight to your king."
+    },
+    "d4 Nf6 c4 e6 Nf3 d5 g3": {
+      "es": "Preparás [Bg2] para que el alfil ocupe la diagonal larga, la que pasa por d5 y b7.",
+      "en": "You prepare [Bg2] so that the bishop takes the long diagonal, the one that runs through d5 and b7."
+    },
+    "d4 Nf6 c4 e6 Nf3 d5 g3 Be7 Bg2": {
+      "es": "El alfil refuerza la presión sobre d5: por ahora tu caballo de f3 le tapa la diagonal, y se la abre cuando salta, por ejemplo a e5.",
+      "en": "The bishop adds to the pressure on d5: for now your f3 knight blocks its diagonal, and opens it by jumping away, for example to e5."
+    },
+    "d4 Nf6 c4 e6 Nf3 d5 g3 Be7 Bg2 O-O O-O": {
+      "es": "Ponés el rey a salvo antes de abrir el centro con [e4].",
+      "en": "You get the king to safety before opening the centre with [e4]."
+    },
+    "d4 Nf6 c4 e6 Nf3 d5 g3 Be7 Bg2 O-O O-O Nbd7 Qc2": {
+      "es": "La dama defiende c4 y apoya el avance [e4].",
+      "en": "The queen defends c4 and supports the advance [e4]."
+    },
+    "d4 Nf6 c4 e6 Nf3 d5 g3 Be7 Bg2 O-O O-O Nbd7 Qc2 c6 Nbd2": {
+      "es": "Sumás otro apoyo para [e4] y otro defensor de c4, sin taparle la columna c a la dama.",
+      "en": "You add another support for [e4] and another defender of c4, without blocking the queen's c-file."
+    },
+    "d4 Nf6 c4 e6 g3": {
+      "es": "Preparás [Bg2]: desde ahí el alfil va a apuntar a d5, la casilla que ya controla tu peón de c4.",
+      "en": "You prepare [Bg2]: from there the bishop will aim at d5, the square your c4 pawn already controls."
+    },
+    "d4 Nf6 c4 e6 g3 d5 Bg2": {
+      "es": "Atacás d5 por segunda vez, y si el negro captura en c4, la diagonal se abre hasta b7.",
+      "en": "You attack d5 a second time, and if Black captures on c4, the diagonal opens up as far as b7."
+    },
+    "d4 Nf6 c4 e6 g3 d5 Bg2 dxc4 Nf3": {
+      "es": "Preparás [O-O] y dejás c4 para después: si el negro lo defiende con [b5], podés atacar el peón de b5 con [a4].",
+      "en": "You prepare [O-O] and leave c4 for later: if Black defends it with [b5], you can attack the b5 pawn with [a4]."
+    },
+    "d4 Nf6 c4 e6 g3 d5 Bg2 dxc4 Qa4+": {
+      "es": "Das jaque y a la vez atacás el peón de c4, así lo recuperás en la jugada siguiente.",
+      "en": "You give check and attack the c4 pawn at the same time, so you win it back on the next move."
+    },
+    "d4 Nf6 c4 e6 g3 d5 Bg2 dxc4 Qa4+ Nbd7 Qxc4": {
+      "es": "Recuperás el peón y la dama pasa a apuntar a c7.",
+      "en": "You win the pawn back and the queen now aims at c7."
+    },
+    "d4 Nf6 c4 e6 g3 d5 Bg2 dxc4 Qa4+ Nbd7 Qxc4 a6 Qc2": {
+      "es": "Retirás la dama antes de que [b5] la ataque: si el negro lo juega ahora, [Bxa8] gana una torre.",
+      "en": "You withdraw the queen before [b5] attacks it: if Black plays that now, [Bxa8] wins a rook."
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Catalan_Opening",
+    "https://www.chess.com/openings/Catalan-Opening"
+  ]
+}

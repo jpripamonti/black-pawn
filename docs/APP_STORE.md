@@ -30,7 +30,7 @@ What to paste in App Store Connect. The app is free, with no purchases and no ad
 - Encryption: only the system's HTTPS (already declared in `Info.plist`).
 
 - App Store Connect: app 6852209738, SKU `blackpawn`, languages English (U.S.) and Spanish (Mexico). Version 1.0: build 1 (tag `ios-1.0`,
-  2026-12-25) and build 2, with offline play (commit `bf4df2f`, uploaded on 2026-12-26, no tag yet). Build 5 adds the Feedback button and the openings training, and is not uploaded yet (3 and 4 were only installed on the owner's iPhone). The reviewer notes cannot be saved while the contact (telephone included) is
+  2026-12-25) and build 2, with offline play (commit `bf4df2f`, uploaded on 2026-12-26, no tag yet). Build 6 adds the Feedback button and the openings training with the ideas behind the lines, and is not uploaded yet (3 to 5 were only installed on the owner's iPhone). The reviewer notes cannot be saved while the contact (telephone included) is
   empty, and a failed save blocks the whole page: save the other changes first. The lists of its forms ignore values set by script: focus them and type the first letters.
 - Loaded there on 2026-12-25: free; 173 countries (all but mainland China, which asks for a security assessment and a declaration
   about AI content, and Vietnam, which asks for a [game licence](https://developer.apple.com/news/?id=06h4gf33)); not offered on Macs or Apple Vision Pro (never tried there); "Data Not Collected"; third-party content, with the rights; not a trader (the whole account); age 9+

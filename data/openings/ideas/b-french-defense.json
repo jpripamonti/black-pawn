@@ -1,0 +1,120 @@
+{
+  "family": "French Defense",
+  "color": "b",
+  "about": {
+    "es": "Con e6 y d5 le disputás el centro al blanco. Si avanza [e5], gana espacio, y vos atacás su cadena de peones con [c5] y a veces con [f6]. El precio es el alfil de c8, que queda encerrado detrás de e6. Te conviene si no te molesta jugar un rato con menos lugar y te gusta contraatacar.",
+    "en": "With e6 and d5 you fight White for the centre. If White pushes [e5], White gains space and you attack the pawn chain with [c5] and sometimes [f6]. The price is the bishop on c8, shut in behind e6. It suits you if you do not mind having less room for a while and like to counterattack."
+  },
+  "lines": [
+    {
+      "moves": "e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Qb6 a3 Nh6",
+      "plan": {
+        "es": "Cambiá en d4 y llevá el caballo a f5: así atacan d4 la dama y los dos caballos. El blanco quiere sostener d4 y ganar espacio con [b4]. Si después cambia tu caballo con [Bxh6], retomá con [gxh6], sacá [Bd7] y usá la columna g con [Rg8].",
+        "en": "Trade on d4 and bring the knight to f5, so that the queen and both knights attack d4. White wants to hold d4 and gain space with [b4]. If White then trades your knight with [Bxh6], take back with [gxh6], play [Bd7] and use the g-file with [Rg8]."
+      }
+    },
+    {
+      "moves": "e4 e6 d4 d5 Nc3 Bb4 e5 c5 a3 Bxc3+ bxc3 Ne7",
+      "plan": {
+        "es": "Llevá el caballo a c6, la dama a a5 y el alfil a d7. Tus blancos son d4 y los peones doblados de c. Si el blanco juega enseguida [Qg4] y ataca g7, enrocá y frená el ataque con [f5].",
+        "en": "Put your knight on c6, queen on a5 and bishop on d7. Your targets are d4 and the doubled c-pawns. If White plays [Qg4] at once and hits g7, castle and hold up the attack with [f5]."
+      }
+    },
+    {
+      "moves": "e4 e6 d4 d5 Nd2 Nf6 e5 Nfd7 Bd3 c5 c3 Nc6",
+      "plan": {
+        "es": "Cambiá en d4 y presioná ese peón con [Qb6]. Después buscá [f6] para romper el centro blanco y abrir líneas; tras el cambio en f6, llevá el alfil a d6 y enrocá. Cuidá el peón de e6, que queda débil.",
+        "en": "Trade on d4 and press on that pawn with [Qb6]. Then aim for [f6] to break White's centre and open lines; after the trade on f6, put the bishop on d6 and castle. Look after the e6 pawn, which is left weak."
+      }
+    },
+    {
+      "moves": "e4 e6 d4 d5 Nc3 Nf6 Bg5 dxe4 Nxe4 Be7 Bxf6 Bxf6 Nf3 O-O",
+      "plan": {
+        "es": "Jugá [Nd7], [b6] y [Bb7] para darle una diagonal abierta al alfil encerrado. Tu avance clave es [c5], contra d4: preparalo con [Be7]. Tenés los dos alfiles y el blanco más espacio. Si enroca largo, suele avanzar el peón de h contra tu rey.",
+        "en": "Play [Nd7], [b6] and [Bb7] to give the shut-in bishop an open diagonal. Your key pawn push is [c5], against d4: prepare it with [Be7]. You have both bishops and White has more space. If White castles queenside, the h-pawn often advances against your king."
+      }
+    }
+  ],
+  "why": {
+    "e4 e6": {
+      "es": "Preparás [d5], que este peón va a sostener. A cambio, el alfil de c8 queda tapado por un tiempo.",
+      "en": "You prepare [d5], which this pawn will support. In return, the bishop on c8 is blocked for a while."
+    },
+    "e4 e6 d4 d5": {
+      "es": "Atacás el peón de e4 y obligás al blanco a decidir si lo defiende, lo cambia o lo avanza.",
+      "en": "You attack the pawn on e4 and make White decide whether to defend it, trade it or push it."
+    },
+    "e4 e6 d4 d5 e5 c5": {
+      "es": "Atacás d4, el peón que sostiene al de e5.",
+      "en": "You attack d4, the pawn that holds up the one on e5."
+    },
+    "e4 e6 d4 d5 e5 c5 c3 Nc6": {
+      "es": "Sumás un segundo ataque sobre d4, junto con el peón de c5.",
+      "en": "You add a second attack on d4, together with the pawn on c5."
+    },
+    "e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Qb6": {
+      "es": "La dama ataca b2 y se prepara para presionar d4 cuando se abra la diagonal con el cambio de peones.",
+      "en": "The queen attacks b2 and gets ready to press on d4 once the pawn trade opens the diagonal."
+    },
+    "e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Qb6 a3 Nh6": {
+      "es": "El caballo va a f5 para atacar d4, y si el blanco lo cambia con [Bxh6], b2 queda sin defensa y podés jugar [Qxb2].",
+      "en": "The knight heads for f5 to attack d4, and if White trades it with [Bxh6], b2 is left undefended and you can play [Qxb2]."
+    },
+    "e4 e6 d4 d5 Nc3 Bb4": {
+      "es": "Clavás el caballo de c3 contra el rey, así que ya no defiende e4 y tu peón de d5 amenaza tomar ahí.",
+      "en": "You pin the knight on c3 to the king, so it no longer defends e4, and your pawn on d5 threatens to take there."
+    },
+    "e4 e6 d4 d5 Nc3 Bb4 e5 c5": {
+      "es": "Con el caballo de c3 todavía clavado, atacás el peón de d4, que es el apoyo del de e5.",
+      "en": "With the knight on c3 still pinned, you attack the d4 pawn, which supports the one on e5."
+    },
+    "e4 e6 d4 d5 Nc3 Bb4 e5 c5 a3 Bxc3+": {
+      "es": "Cambiás el alfil por el caballo para dejarle al blanco dos peones en la columna c, que después podés atacar.",
+      "en": "You trade the bishop for the knight to leave White with two pawns on the c-file, which you can attack later."
+    },
+    "e4 e6 d4 d5 Nc3 Bb4 e5 c5 a3 Bxc3+ bxc3 Ne7": {
+      "es": "El peón de e5 controla f6, así que el caballo sale por e7: desde ahí puede ir a f5, y ya podés enrocar.",
+      "en": "The pawn on e5 controls f6, so the knight comes out through e7: from there it can go to f5, and you can now castle."
+    },
+    "e4 e6 d4 d5 Nd2 Nf6": {
+      "es": "Atacás e4 por segunda vez e invitás al blanco a avanzar [e5], para después golpear ese centro con tus peones.",
+      "en": "You attack e4 a second time and invite White to push [e5], so that you can then hit that centre with your pawns."
+    },
+    "e4 e6 d4 d5 Nd2 Nf6 e5 Nfd7": {
+      "es": "Salvás el caballo del peón de e5, y desde d7 lo ataca y apoya el avance [c5].",
+      "en": "You save the knight from the pawn on e5, and from d7 it attacks that pawn and supports the push [c5]."
+    },
+    "e4 e6 d4 d5 Nd2 Nf6 e5 Nfd7 Bd3 c5": {
+      "es": "Atacás d4, que perdió la defensa de la dama porque el alfil de d3 y el caballo de d2 le tapan la columna.",
+      "en": "You attack d4, which has lost the queen's defence because the bishop on d3 and the knight on d2 block the file."
+    },
+    "e4 e6 d4 d5 Nd2 Nf6 e5 Nfd7 Bd3 c5 c3 Nc6": {
+      "es": "Atacás d4 junto con el peón de c5, y también e5 junto con el caballo de d7.",
+      "en": "You attack d4 together with the pawn on c5, and also e5 together with the knight on d7."
+    },
+    "e4 e6 d4 d5 Nc3 Nf6": {
+      "es": "Atacás e4 por segunda vez, junto con el peón de d5.",
+      "en": "You attack e4 a second time, together with the pawn on d5."
+    },
+    "e4 e6 d4 d5 Nc3 Nf6 Bg5 dxe4": {
+      "es": "Tu caballo de f6 está clavado contra la dama y [e5] lo atacaría, así que sacás del medio el peón que podía avanzar.",
+      "en": "Your knight on f6 is pinned to the queen and [e5] would attack it, so you remove the pawn that could push forward."
+    },
+    "e4 e6 d4 d5 Nc3 Nf6 Bg5 dxe4 Nxe4 Be7": {
+      "es": "Ponés el alfil entre tu dama y el alfil de g5: el caballo de f6 deja de estar clavado y gana otro defensor.",
+      "en": "You put the bishop between your queen and the bishop on g5: the knight on f6 is no longer pinned and gains another defender."
+    },
+    "e4 e6 d4 d5 Nc3 Nf6 Bg5 dxe4 Nxe4 Be7 Bxf6 Bxf6": {
+      "es": "Retomás con el alfil para no desarmar los peones de tu flanco de rey, te quedás con los dos alfiles y apuntás a d4.",
+      "en": "You take back with the bishop to keep your kingside pawns intact, you have both bishops and you aim at d4."
+    },
+    "e4 e6 d4 d5 Nc3 Nf6 Bg5 dxe4 Nxe4 Be7 Bxf6 Bxf6 Nf3 O-O": {
+      "es": "Ponés el rey a salvo antes de abrir el centro con [c5].",
+      "en": "You get the king safe before opening the centre with [c5]."
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/French_Defence",
+    "https://learn.chessbase.com/en/page/the-french-defence"
+  ]
+}

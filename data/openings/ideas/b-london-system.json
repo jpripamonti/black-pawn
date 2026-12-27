@@ -1,0 +1,66 @@
+{
+  "family": "London System",
+  "color": "b",
+  "about": {
+    "es": "El blanco arma casi siempre lo mismo: alfil en f4, peones en d4, e3 y c3, y muchas veces un caballo en e5. Vos atacás d4 enseguida con [c5] y apuntás a b2, que el alfil dejó sin defensa al salir de c1. Te conviene si querés disputar el centro desde el principio, sin esperar a que el blanco termine su esquema.",
+    "en": "White nearly always builds the same set-up: bishop on f4, pawns on d4, e3 and c3, and often a knight on e5. You hit d4 at once with [c5] and aim at b2, which the bishop left undefended when it moved from c1. It suits you if you want to contest the centre from the start, before White completes the set-up."
+  },
+  "lines": [
+    {
+      "moves": "d4 d5 Nf3 Nf6 Bf4 c5 e3 Nc6 Nbd2 e6 c3",
+      "plan": {
+        "es": "Ofrecé el cambio de alfiles con [Bd6] y enrocá corto. Después buscá avanzar tu peón a e5, con esa casilla bien defendida, para ganar centro y abrirle paso al alfil de c8. Si el blanco juega [e4], tomá con [dxe4] para que ese peón no siga avanzando.",
+        "en": "Offer a bishop trade with [Bd6] and castle kingside. Then aim to push your pawn to e5, with that square well defended, to gain space in the centre and free the c8 bishop. If White plays [e4], take with [dxe4] so that pawn cannot advance further."
+      }
+    },
+    {
+      "moves": "d4 Nf6 Nf3 d5 Bf4 c5 e3 Qb6 Nc3",
+      "plan": {
+        "es": "Todavía no comas en b2: jugá primero [a6], para evitar [Nb5] y la amenaza [Nc7+]. Después sacá las piezas con [e6], [Bd7] y [Be7], y enrocá. Si el blanco pone el alfil en d3, atacalo con [c4]: ganás espacio y tu dama sigue mirando b2.",
+        "en": "Do not take on b2 yet: play [a6] first, to prevent [Nb5] and the threat of [Nc7+]. Then bring your pieces out with [e6], [Bd7] and [Be7], and castle. If White puts the bishop on d3, hit it with [c4]: you gain space and your queen still eyes b2."
+      }
+    }
+  ],
+  "why": {
+    "d4 d5": {
+      "es": "Ocupás el centro y controlás e4, para que el blanco no pueda poner ahí un segundo peón gratis.",
+      "en": "You take a share of the centre and control e4, so White cannot put a second pawn there for free."
+    },
+    "d4 d5 Nf3 Nf6": {
+      "es": "Reforzás el control de e4 y defendés d5, sin definir todavía dónde va el alfil de c8.",
+      "en": "You strengthen your control of e4 and defend d5, without deciding yet where the bishop on c8 goes."
+    },
+    "d4 d5 Nf3 Nf6 Bf4 c5": {
+      "es": "Atacás d4 y le abrís a la dama el camino a b6, desde donde apunta a b2, que quedó sin defensa.",
+      "en": "You attack d4 and open the queen's way to b6, where it aims at b2, now left undefended."
+    },
+    "d4 d5 Nf3 Nf6 Bf4 c5 e3 Nc6": {
+      "es": "Atacás d4 por segunda vez, ahora con el caballo además del peón, y controlás e5.",
+      "en": "You attack d4 a second time, now with the knight as well as the pawn, and you control e5."
+    },
+    "d4 d5 Nf3 Nf6 Bf4 c5 e3 Nc6 Nbd2 e6": {
+      "es": "Le abrís la diagonal al alfil de f8, que ahora defiende c5 y puede ir a d6 a enfrentar al alfil de f4.",
+      "en": "You open the diagonal of the bishop on f8, which now defends c5 and can go to d6 to face the bishop on f4."
+    },
+    "d4 Nf6": {
+      "es": "Controlás e4, para que el blanco no pueda avanzar ahí su peón gratis, y todavía no mostrás qué centro vas a armar.",
+      "en": "You control e4, so White cannot push a pawn there for free, and you do not show yet which centre you will build."
+    },
+    "d4 Nf6 Nf3 d5": {
+      "es": "Ponés un peón en el centro y controlás e4 por segunda vez, así al blanco le cuesta avanzar [e4].",
+      "en": "You put a pawn in the centre and control e4 a second time, which makes it hard for White to push [e4]."
+    },
+    "d4 Nf6 Nf3 d5 Bf4 c5": {
+      "es": "Atacás d4 antes de que el blanco lo refuerce, y le abrís a la dama la diagonal hacia b6.",
+      "en": "You attack d4 before White strengthens it, and you open the queen's diagonal to b6."
+    },
+    "d4 Nf6 Nf3 d5 Bf4 c5 e3 Qb6": {
+      "es": "Atacás b2, que ya no tiene al alfil en c1 para defenderlo, y de paso defendés c5.",
+      "en": "You attack b2, which no longer has the bishop on c1 to defend it, and you also defend c5."
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/London_System",
+    "https://www.chess.com/blog/thechesscorner64/london-system-one-of-the-main-lines"
+  ]
+}

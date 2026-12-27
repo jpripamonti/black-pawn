@@ -1,0 +1,85 @@
+{
+  "family": "Slav Defense",
+  "color": "b",
+  "about": {
+    "es": "Defendés d5 con [c6] y dejás libre la diagonal del alfil de c8, que suele salir a f5 antes de que juegues [e6]. El blanco busca ocupar más centro con [e4] o presiona b7 cuando ese alfil se va. Te conviene si querés un centro firme sin encerrar tu alfil.",
+    "en": "You defend d5 with [c6] and leave the diagonal of the c8 bishop open, so it often comes out to f5 before you play [e6]. White wants to take more of the centre with [e4], or presses on b7 once that bishop has left. It suits you if you want a firm centre without shutting in your bishop."
+  },
+  "lines": [
+    {
+      "moves": "d4 d5 c4 c6 Nf3 Nf6 Nc3 dxc4 a4 Bf5 Ne5 e6",
+      "plan": {
+        "es": "Clavá el caballo de c3 con [Bb4], enrocá y buscá [c5] para atacar d4. El blanco va a recuperar el peón de c4 y quiere armar un centro fuerte con [f3] y [e4]. Cuando [e4] ataque tu alfil de f5, retiralo a g6.",
+        "en": "Pin the c3 knight with [Bb4], castle and aim for [c5] to attack d4. White will win back the c4 pawn and wants to build a strong centre with [f3] and [e4]. When [e4] attacks your f5 bishop, drop it back to g6."
+      }
+    },
+    {
+      "moves": "d4 d5 c4 c6 cxd5 cxd5 Nc3 Nf6 Nf3 Nc6 Bf4 Bf5",
+      "plan": {
+        "es": "La posición es simétrica y pareja. Tras [e3], jugá [e6], sacá el alfil de f8, enrocá y llevá una torre a c8, la columna abierta. Cuidá b7: si tras [e6] el blanco lo ataca con [Qb3], [Bb4] tapa la columna. Contra [Bb5], [Nd7] corta la clavada.",
+        "en": "The position is symmetrical and level. After [e3], play [e6], bring out the f8 bishop, castle and put a rook on c8, the open file. Watch b7: if White attacks it with [Qb3] after [e6], [Bb4] blocks the file. Against [Bb5], [Nd7] breaks the pin."
+      }
+    },
+    {
+      "moves": "d4 d5 c4 c6 Nf3 Nf6 e3 Bf5 Nc3 e6",
+      "plan": {
+        "es": "Tu alfil ya salió, así que completá el desarrollo con [Nbd7] y [Be7], y enrocá. Más adelante tomá en c4 y buscá [c5] para atacar d4. Si [Qb3] apunta a b7, defendelo con [Qb6].",
+        "en": "Your bishop is already out, so finish developing with [Nbd7] and [Be7], and castle. Later take on c4 and aim for [c5] to attack d4. If [Qb3] aims at b7, defend it with [Qb6]."
+      }
+    }
+  ],
+  "why": {
+    "d4 d5": {
+      "es": "Tomás tu parte del centro y controlás e4, para que el blanco no ponga dos peones juntos con [e4].",
+      "en": "You take your share of the centre and control e4, so that White does not get two pawns side by side with [e4]."
+    },
+    "d4 d5 c4 c6": {
+      "es": "Defendés d5 con otro peón sin tapar la diagonal del alfil de c8, como pasaría con [e6].",
+      "en": "You defend d5 with another pawn without blocking the c8 bishop's diagonal, as [e6] would."
+    },
+    "d4 d5 c4 c6 Nf3 Nf6": {
+      "es": "Defendés d5 una vez más y controlás e4.",
+      "en": "You defend d5 once more and control e4."
+    },
+    "d4 d5 c4 c6 Nf3 Nf6 Nc3 dxc4": {
+      "es": "Tomás el peón y amenazás defenderlo con [b5], apoyado por el peón de c6.",
+      "en": "You take the pawn and threaten to defend it with [b5], supported by the pawn on c6."
+    },
+    "d4 d5 c4 c6 Nf3 Nf6 Nc3 dxc4 a4 Bf5": {
+      "es": "[a4] ya frenó [b5], así que sacás el alfil y controlás e4 para que el blanco no avance ahí gratis.",
+      "en": "[a4] has stopped [b5], so you bring the bishop out and control e4 to keep White from advancing there for free."
+    },
+    "d4 d5 c4 c6 Nf3 Nf6 Nc3 dxc4 a4 Bf5 Ne5 e6": {
+      "es": "Abrís el camino para [Bb4], que clava el caballo de c3 contra el rey y le saca un defensor a e4.",
+      "en": "You open the way for [Bb4], which pins the c3 knight to the king and takes a defender away from e4."
+    },
+    "d4 d5 c4 c6 cxd5 cxd5": {
+      "es": "Retomás con el peón: conservás uno en d5 y dejás libre c6 para tu caballo.",
+      "en": "You take back with the pawn: you keep one on d5 and free c6 for your knight."
+    },
+    "d4 d5 c4 c6 cxd5 cxd5 Nc3 Nf6": {
+      "es": "Defendés d5, que el caballo de c3 acaba de atacar, y controlás e4.",
+      "en": "You defend d5, which the knight on c3 has just attacked, and you control e4."
+    },
+    "d4 d5 c4 c6 cxd5 cxd5 Nc3 Nf6 Nf3 Nc6": {
+      "es": "Atacás d4 y controlás e5, la casilla adonde quiere saltar el caballo blanco.",
+      "en": "You attack d4 and control e5, the square the white knight would like to jump to."
+    },
+    "d4 d5 c4 c6 cxd5 cxd5 Nc3 Nf6 Nf3 Nc6 Bf4 Bf5": {
+      "es": "Sacás el alfil antes de jugar [e6], que lo dejaría encerrado detrás de tus peones.",
+      "en": "You bring the bishop out before playing [e6], which would shut it in behind your pawns."
+    },
+    "d4 d5 c4 c6 Nf3 Nf6 e3 Bf5": {
+      "es": "Sacás el alfil antes de jugar [e6], para que no quede encerrado como el alfil blanco de c1 después de [e3].",
+      "en": "You bring the bishop out before playing [e6], so it is not shut in like White's bishop on c1 after [e3]."
+    },
+    "d4 d5 c4 c6 Nf3 Nf6 e3 Bf5 Nc3 e6": {
+      "es": "Con el alfil ya afuera, reforzás d5, defendés f5 y le abrís paso al alfil de f8.",
+      "en": "With the bishop already out, you strengthen d5, defend f5 and open the way for the bishop on f8."
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Slav_Defense",
+    "https://www.chess.com/openings/slav-defense"
+  ]
+}

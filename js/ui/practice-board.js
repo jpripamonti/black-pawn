@@ -9,7 +9,7 @@
 //     onMove(from, to), a legal move the person made
 //   });
 //   board.el            the root, to put in the page before mount()
-//   board.refs          { message, panel, count, moves }: the nodes the screen fills
+//   board.refs          { message, panel, note, count, moves }: the nodes the screen fills
 //   board.mount()
 //   board.paint({ fen, yours, lastMove, arrows: [{ from, to }] })      yours: the person may move
 //   board.say(text, tone)   tone "" | "wrong" | "book"
@@ -42,6 +42,7 @@
     const refs = {
       message: h("p", { class: "practice-say", role: "status" }),
       panel: h("div", { class: "practice-panel" }),
+      note: h("p", { class: "practice-note", role: "status" }),
       count: h("p", { class: "practice-count" }),
       moves: h("p", { class: "practice-played" }),
     };
@@ -51,7 +52,7 @@
         h("h1", { class: "practice-title", "data-screen-title": "", tabindex: "-1" }, options.title),
         h("p", { class: "practice-mode" }, options.mode)),
       h("div", { class: "practice-stage" }, wrap),
-      h("div", { class: "practice-aside" }, refs.message, refs.panel, refs.count, refs.moves));
+      h("div", { class: "practice-aside" }, refs.message, refs.panel, refs.note, refs.count, refs.moves));
 
     const checkSquare = () => (chess.inCheck(chess.turn) ? square(chess.board.indexOf(chess.turn === "w" ? "K" : "k")) : null);
 

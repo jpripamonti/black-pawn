@@ -1,0 +1,105 @@
+{
+  "family": "Dutch Defense",
+  "color": "b",
+  "about": {
+    "es": "Con [f5] controlás e4 desde un costado y evitás una posición simétrica. Muchas veces ponés un caballo en e4 o buscás atacar al rey blanco. A cambio, tu propio rey queda algo más expuesto y el blanco suele tener un poco más de espacio. Te conviene si preferís partidas de ataque y aceptás ese riesgo.",
+    "en": "With [f5] you control e4 from the side and avoid a symmetrical position. You often put a knight on e4 or look to attack White's king. In return, your own king is a little more exposed and White usually has a bit more space. It suits you if you prefer attacking games and accept that risk."
+  },
+  "lines": [
+    {
+      "moves": "d4 f5 c4 e6 Nf3 Nf6 g3 c6 Bg2 d5 O-O Bd6",
+      "plan": {
+        "es": "Enrocá y sacá el alfil de c8 con [b6] y [Bb7]. Hacelo antes de mover el caballo de b8, que defiende c6. Después poné un caballo en e4, tu casilla fuerte, y el otro en d7, para pelear por e5.",
+        "en": "Castle and bring out the c8 bishop with [b6] and [Bb7]. Do it before moving the b8 knight, which defends c6. Then put one knight on e4, your strong square, and the other on d7, to fight for e5."
+      }
+    },
+    {
+      "moves": "d4 f5 g3 Nf6 Bg2 g6 Nf3 Bg7 O-O O-O c4 d6 Nc3 c6",
+      "plan": {
+        "es": "Tu avance clave es [e5], para ganar espacio en el centro: preparalo con [Qc7]. Antes de jugarlo, contá bien quién ataca e5, sobre todo con un alfil blanco en f4. Si el blanco juega [d5] ya mismo, respondé [e5] enseguida.",
+        "en": "Your key push is [e5], to gain space in the centre: prepare it with [Qc7]. Before playing it, count the attackers of e5, especially with a white bishop on f4. If White plays [d5] right now, reply [e5] at once."
+      }
+    },
+    {
+      "moves": "d4 f5 c4 Nf6 g3 e6 Bg2 Be7 Nf3 O-O O-O d6 Nc3 Qe8",
+      "plan": {
+        "es": "Jugá [a5] y [Nc6] para preparar [e5], que gana espacio en el centro. Tu dama puede pasar después a h5, cerca del rey blanco. Si el blanco avanza [e4], cambiá peones en esa casilla antes de seguir con tu plan.",
+        "en": "Play [a5] and [Nc6] to prepare [e5], which gains space in the centre. Your queen can later go to h5, near White's king. If White pushes [e4], trade pawns on that square before going on with your plan."
+      }
+    }
+  ],
+  "why": {
+    "d4 f5": {
+      "es": "Controlás e4 con un peón que no es central, así el blanco no puede avanzar [e4] sin entregar o cambiar un peón.",
+      "en": "You control e4 with a pawn from the side, so White cannot push [e4] without giving up or trading a pawn."
+    },
+    "d4 f5 c4 e6": {
+      "es": "Preparás [d5] con un peón que lo sostiene y le abrís la diagonal al alfil de f8.",
+      "en": "You prepare [d5] with a pawn behind it and open the diagonal of the bishop on f8."
+    },
+    "d4 f5 c4 e6 Nf3 Nf6": {
+      "es": "Reforzás el control de e4, la casilla donde más adelante querés poner este caballo.",
+      "en": "You strengthen your control of e4, the square where you want to put this knight later."
+    },
+    "d4 f5 c4 e6 Nf3 Nf6 g3 c6": {
+      "es": "Le das otro apoyo al avance [d5], porque el peón de c4 y el alfil que va a g2 van a presionar esa casilla.",
+      "en": "You give the [d5] push extra support, because the pawn on c4 and the bishop heading for g2 will press on that square."
+    },
+    "d4 f5 c4 e6 Nf3 Nf6 g3 c6 Bg2 d5": {
+      "es": "Cerrás el paso a [e4] con dos peones, en d5 y f5, y le tapás la diagonal al alfil de g2.",
+      "en": "You bar the way to [e4] with two pawns, on d5 and f5, and block the diagonal of the bishop on g2."
+    },
+    "d4 f5 c4 e6 Nf3 Nf6 g3 c6 Bg2 d5 O-O Bd6": {
+      "es": "Controlás e5, la casilla que tus peones ya no pueden defender, y dejás listo el enroque.",
+      "en": "You control e5, the square your pawns can no longer defend, and you are ready to castle."
+    },
+    "d4 f5 g3 Nf6": {
+      "es": "Controlás e4 por segunda vez, para que al blanco le cueste avanzar ahí su peón.",
+      "en": "You control e4 a second time, so that White finds it hard to push a pawn there."
+    },
+    "d4 f5 g3 Nf6 Bg2 g6": {
+      "es": "Preparás [Bg7], para que el alfil cuide a tu rey y apunte al centro, y de paso defendés f5.",
+      "en": "You prepare [Bg7], so that the bishop guards your king and aims at the centre, and you also defend f5."
+    },
+    "d4 f5 g3 Nf6 Bg2 g6 Nf3 Bg7": {
+      "es": "Ponés el alfil en la diagonal de e5 y d4: cuando el caballo de f6 se mueva, va a atacar d4.",
+      "en": "You put the bishop on the diagonal of e5 and d4: when the knight on f6 moves, it will attack d4."
+    },
+    "d4 f5 g3 Nf6 Bg2 g6 Nf3 Bg7 O-O O-O c4 d6": {
+      "es": "Controlás e5, para que el caballo blanco no se instale ahí, y empezás a preparar tu propio avance [e5].",
+      "en": "You control e5, so that White's knight cannot settle there, and you start preparing your own [e5] push."
+    },
+    "d4 f5 g3 Nf6 Bg2 g6 Nf3 Bg7 O-O O-O c4 d6 Nc3 c6": {
+      "es": "Controlás d5, adonde podía saltar el caballo de c3, y le abrís a la dama la casilla c7, desde donde ayuda a preparar [e5].",
+      "en": "You control d5, where the knight on c3 could jump, and give the queen the c7 square, from which it helps prepare [e5]."
+    },
+    "d4 f5 c4 Nf6": {
+      "es": "Controlás e4 por segunda vez y todavía podés elegir dónde poner tus peones centrales.",
+      "en": "You control e4 a second time and can still choose where to put your centre pawns."
+    },
+    "d4 f5 c4 Nf6 g3 e6": {
+      "es": "Le abrís la salida al alfil de f8, controlás d5 y todavía podés elegir entre [d5] y [d6].",
+      "en": "You open the way out for the bishop on f8, control d5 and can still choose between [d5] and [d6]."
+    },
+    "d4 f5 c4 Nf6 g3 e6 Bg2 Be7": {
+      "es": "Dejás listo el enroque, y si el blanco juega [Bg5], el caballo de f6 no va a quedar clavado contra la dama.",
+      "en": "You are ready to castle, and if White plays [Bg5], the knight on f6 will not be pinned to the queen."
+    },
+    "d4 f5 c4 Nf6 g3 e6 Bg2 Be7 Nf3 O-O": {
+      "es": "Sacás al rey de la diagonal de e8 a h5, que quedó abierta con [f5], y ponés la torre detrás de ese peón.",
+      "en": "You take the king off the diagonal from e8 to h5, opened by [f5], and put the rook behind that pawn."
+    },
+    "d4 f5 c4 Nf6 g3 e6 Bg2 Be7 Nf3 O-O O-O d6": {
+      "es": "Le quitás la casilla e5 al caballo blanco y preparás tu propio avance [e5].",
+      "en": "You take the e5 square away from White's knight and prepare your own [e5] push."
+    },
+    "d4 f5 c4 Nf6 g3 e6 Bg2 Be7 Nf3 O-O O-O d6 Nc3 Qe8": {
+      "es": "Llevás la dama a la diagonal que [f5] abrió: desde e8 puede pasar a g6 o a h5, cerca del rey blanco.",
+      "en": "You bring the queen to the diagonal that [f5] opened: from e8 it can go to g6 or h5, near White's king."
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Dutch_Defence",
+    "https://exeterchessclub.org.uk/node/810"
+  ]
+}

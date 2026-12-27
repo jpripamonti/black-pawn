@@ -1,0 +1,124 @@
+{
+  "family": "Queen's Gambit Declined",
+  "color": "b",
+  "about": {
+    "es": "Sostenés d5 con el peón de e6 en lugar de tomar en c4. Tu centro queda firme, pero el alfil de c8 queda encerrado y te toca buscarle salida. El blanco tiene algo más de espacio. Vos buscás cambiar piezas y avanzar [c5] o [e5]. Te conviene si preferís una posición sólida y no te molesta esperar.",
+    "en": "You hold d5 with the pawn on e6 instead of taking on c4. Your centre is firm, but the bishop on c8 is shut in and you have to find it a way out. White has a little more space. You look to trade pieces and advance [c5] or [e5]. It suits you if you like a solid position and do not mind waiting."
+  },
+  "lines": [
+    {
+      "moves": "d4 Nf6 c4 e6 Nf3 d5 Nc3 Be7 Bg5 h6 Bh4 O-O e3 b6",
+      "plan": {
+        "es": "Poné el alfil en b7 y el caballo de b8 en d7, y después atacá d4 con [c5], tu avance liberador. Ojo con [Qb3] contra d5: el caballo en d7 le tapa la defensa a tu dama, y puede hacer falta [c6] antes que [c5].",
+        "en": "Put the bishop on b7 and the b8 knight on d7, then attack d4 with [c5], your freeing push. Watch out for [Qb3] against d5: the knight on d7 blocks your queen's defence, and you may need [c6] before [c5]."
+      }
+    },
+    {
+      "moves": "d4 d5 c4 e6 Nc3 Be7 Nf3 Nf6 Bg5 h6 Bh4 O-O e3 Ne4",
+      "plan": {
+        "es": "Buscá cambiar los alfiles en e7 y los caballos en c3. Después jugá [c6], tomá en c4 y poné el otro caballo en d7, para liberar el alfil de c8 con [e5]. Si la dama blanca quedó en c3, [e5] pierde un peón: mejor [b6] y el alfil a b7.",
+        "en": "Aim to trade bishops on e7 and knights on c3. Then play [c6], take on c4 and put the other knight on d7, to free the c8 bishop with [e5]. If White's queen has ended up on c3, [e5] loses a pawn: better [b6] and the bishop to b7."
+      }
+    },
+    {
+      "moves": "d4 Nf6 c4 e6 Nf3 d5 Nc3 Be7 Bg5 O-O e3 Nbd7 Rc1 c6",
+      "plan": {
+        "es": "Estás apretado, así que buscá cambios. Cuando salga el alfil de f1, tomá en c4 y jugá [Nd5] para cambiar alfiles y caballos. Después avanzá [e5], que le abre paso a tu alfil de c8. Mientras esperás, [Re8] apoya ese avance.",
+        "en": "You are short of space, so look for trades. When the f1 bishop comes out, take on c4 and play [Nd5] to trade bishops and knights. Then push [e5], which opens the way for your c8 bishop. While you wait, [Re8] supports that push."
+      }
+    },
+    {
+      "moves": "d4 d5 c4 e6 Nc3 Nf6 Nf3 Be7 Bf4 O-O e3 c6",
+      "plan": {
+        "es": "Llevá el caballo de b8 a d7. Cuando salga el alfil de f1, tomá en c4 y jugá [Nd5], que ataca el alfil de f4 y ofrece cambiar caballos. Tu avance es [c5], contra d4, pero recién después de esos cambios.",
+        "en": "Bring the b8 knight to d7. When the f1 bishop comes out, take on c4 and play [Nd5], which attacks the f4 bishop and offers a knight trade. Your push is [c5], against d4, but only after those trades."
+      }
+    }
+  ],
+  "why": {
+    "d4 Nf6": {
+      "es": "Controlás e4 con el caballo, así el blanco no puede poner ahí un segundo peón sin perderlo.",
+      "en": "You control e4 with the knight, so White cannot put a second pawn there without losing it."
+    },
+    "d4 Nf6 c4 e6": {
+      "es": "Preparás [d5] con un peón que lo apoya y le abrís el camino al alfil de f8.",
+      "en": "You prepare [d5] with a pawn to support it and open the way for the bishop on f8."
+    },
+    "d4 Nf6 c4 e6 Nf3 d5": {
+      "es": "Atacás el peón de c4 y volvés a frenar [e4], con tu peón de d5 defendido por el de e6.",
+      "en": "You attack the pawn on c4 and hold back [e4] again, with your d5 pawn defended by the one on e6."
+    },
+    "d4 Nf6 c4 e6 Nf3 d5 Nc3 Be7": {
+      "es": "Preparás el enroque y evitás que un alfil blanco en g5 clave tu caballo contra la dama.",
+      "en": "You prepare to castle and stop a white bishop on g5 from pinning your knight to the queen."
+    },
+    "d4 Nf6 c4 e6 Nf3 d5 Nc3 Be7 Bg5 h6": {
+      "es": "Obligás al alfil a decidir: se va de g5 o se cambia por tu caballo de f6, y ahí te quedás con los dos alfiles.",
+      "en": "You make the bishop decide: it leaves g5 or takes your knight on f6, and then you keep both bishops."
+    },
+    "d4 Nf6 c4 e6 Nf3 d5 Nc3 Be7 Bg5 h6 Bh4 O-O": {
+      "es": "Ponés el rey a salvo antes de abrir el centro con [c5].",
+      "en": "You make your king safe before opening the centre with [c5]."
+    },
+    "d4 Nf6 c4 e6 Nf3 d5 Nc3 Be7 Bg5 h6 Bh4 O-O e3 b6": {
+      "es": "Tu peón de e6 encierra al alfil de c8, así que le hacés lugar en b7, y además apoyás el avance [c5].",
+      "en": "Your pawn on e6 shuts in the bishop on c8, so you make room for it on b7, and you also support the advance [c5]."
+    },
+    "d4 Nf6 c4 e6 Nf3 d5 Nc3 Be7 Bg5 O-O": {
+      "es": "Sacás el rey del centro enseguida y dejás para después la decisión de echar al alfil con [h6].",
+      "en": "You take the king out of the centre at once and leave for later whether to chase the bishop with [h6]."
+    },
+    "d4 Nf6 c4 e6 Nf3 d5 Nc3 Be7 Bg5 O-O e3 Nbd7": {
+      "es": "Apoyás el caballo de f6 con el otro caballo y preparás los avances [c5] y [e5].",
+      "en": "You back up the knight on f6 with the other knight and prepare the advances [c5] and [e5]."
+    },
+    "d4 Nf6 c4 e6 Nf3 d5 Nc3 Be7 Bg5 O-O e3 Nbd7 Rc1 c6": {
+      "es": "Reforzás d5 y ponés un peón firme en la columna c, donde el blanco acaba de llevar la torre.",
+      "en": "You strengthen d5 and set a firm pawn on the c-file, where White has just brought the rook."
+    },
+    "d4 d5": {
+      "es": "Tomás tu parte del centro y controlás e4, para que el blanco no ponga dos peones juntos con [e4].",
+      "en": "You take your share of the centre and control e4, so that White does not get two pawns side by side with [e4]."
+    },
+    "d4 d5 c4 e6": {
+      "es": "Defendés d5 con otro peón: si el blanco toma ahí, retomás con el de e6 y seguís teniendo un peón en el centro.",
+      "en": "You defend d5 with another pawn: if White takes there, you take back with the e6 pawn and still have a pawn in the centre."
+    },
+    "d4 d5 c4 e6 Nc3 Be7": {
+      "es": "Con el alfil controlás g5 antes de sacar el caballo: por ahora [Bg5] le costaría el alfil al blanco.",
+      "en": "Your bishop covers g5 before the knight comes out: for now [Bg5] would cost White the bishop."
+    },
+    "d4 d5 c4 e6 Nc3 Be7 Nf3 Nf6": {
+      "es": "Defendés d5 una vez más, controlás e4 y dejás todo listo para enrocar.",
+      "en": "You defend d5 once more, control e4 and are ready to castle."
+    },
+    "d4 d5 c4 e6 Nc3 Be7 Nf3 Nf6 Bg5 h6": {
+      "es": "Atacás el alfil y sacás el peón de h7, adonde el blanco suele apuntar con [Bd3] y [Qc2].",
+      "en": "You attack the bishop and move the pawn off h7, where White often aims with [Bd3] and [Qc2]."
+    },
+    "d4 d5 c4 e6 Nc3 Be7 Nf3 Nf6 Bg5 h6 Bh4 O-O e3 Ne4": {
+      "es": "Atacás el caballo de c3 y abrís la diagonal de tu alfil hacia h4: proponés cambiar piezas para jugar con más espacio.",
+      "en": "You attack the knight on c3 and open your bishop's diagonal to h4: you offer trades to give yourself more room."
+    },
+    "d4 d5 c4 e6 Nc3 Nf6": {
+      "es": "Defendés d5 por tercera vez y controlás e4, la casilla donde el blanco quisiera poner otro peón.",
+      "en": "You defend d5 a third time and control e4, the square where White would like another pawn."
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 Nf3 Be7": {
+      "es": "Preparás el enroque y evitás que [Bg5] clave tu caballo contra la dama.",
+      "en": "You prepare to castle and stop [Bg5] from pinning your knight to the queen."
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 Nf3 Be7 Bf4 O-O": {
+      "es": "Ponés el rey a salvo antes de que se abran líneas en el centro.",
+      "en": "You make your king safe before lines open in the centre."
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 Nf3 Be7 Bf4 O-O e3 c6": {
+      "es": "Reforzás d5 y le quitás b5 al caballo blanco, que desde ahí atacaría c7 junto con el alfil de f4.",
+      "en": "You strengthen d5 and take b5 away from the white knight, which would attack c7 from there together with the bishop on f4."
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Queen%27s_Gambit_Declined",
+    "https://www.chess.com/article/view/typical-positions-part-6"
+  ]
+}

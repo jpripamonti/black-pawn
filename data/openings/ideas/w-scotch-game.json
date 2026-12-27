@@ -1,0 +1,77 @@
+{
+  "family": "Scotch Game",
+  "color": "w",
+  "about": {
+    "es": "Con [d4] abrís el centro en la tercera jugada y dejás el caballo en d4, con líneas libres para tus alfiles. El negro ataca enseguida ese caballo o el peón de e4 para ganar tiempo. Te conviene si te gustan las posiciones abiertas y preferís estudiar menos variantes que en la Española.",
+    "en": "With [d4] you open the centre on move three and place your knight on d4, with free lines for your bishops. Black quickly attacks that knight or the e4 pawn to gain time. It suits you if you like open positions and would rather study fewer lines than in the Ruy Lopez."
+  },
+  "lines": [
+    {
+      "moves": "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6 Nxc6 bxc6 e5",
+      "plan": {
+        "es": "Tu peón de e5 ataca al caballo y te da espacio. Si el negro lo clava con [Qe7], defendelo con [Qe2]. Echá al caballo de d5 con [c4] y después apuntá a [b3] y [Bb2], para sostener c4 y e5 mientras sacás el resto de las piezas.",
+        "en": "Your e5 pawn attacks the knight and gives you space. If Black pins it with [Qe7], defend it with [Qe2]. Chase the knight from d5 with [c4], then aim for [b3] and [Bb2], to hold c4 and e5 while you bring out the other pieces."
+      }
+    },
+    {
+      "moves": "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5 Be3 Qf6 c3 Nge7 Nc2",
+      "plan": {
+        "es": "Defendé e4 con [Nd2], jugá [Be2] y enrocá corto. Después apuntá a [f4], para ganar espacio en el centro. Los alfiles están enfrentados: si el de c5 queda sin defensa, por ejemplo tras [Qg6], tomalo con [Bxc5].",
+        "en": "Defend e4 with [Nd2], play [Be2] and castle kingside. Then aim for [f4], to gain space in the centre. The bishops face each other: if the one on c5 is left undefended, for example after [Qg6], take it with [Bxc5]."
+      }
+    },
+    {
+      "moves": "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5 Nb3",
+      "plan": {
+        "es": "Sacá el caballo a [Nc3] y la dama a [Qe2], que defiende e4 y f2. Después desarrollá el alfil de c1, enrocá largo y apuntá a [f3] y [g4], para atacar en el flanco de rey. Si más adelante [a5] prepara [a4] contra tu caballo, frenalo con [a4].",
+        "en": "Bring the knight to [Nc3] and the queen to [Qe2], where it defends e4 and f2. Then develop the c1 bishop, castle queenside and aim for [f3] and [g4], to attack on the kingside. If [a5] later prepares [a4] against your knight, stop it with [a4]."
+      }
+    }
+  ],
+  "why": {
+    "e4 e5 Nf3": {
+      "es": "Atacás el peón de e5 y ya apuntás a d4, la casilla donde vas a abrir el juego.",
+      "en": "You attack the e5 pawn and already cover d4, the square where you will open the game."
+    },
+    "e4 e5 Nf3 Nc6 d4": {
+      "es": "Atacás e5 por segunda vez y abrís el centro antes de que el negro saque más piezas.",
+      "en": "You attack e5 a second time and open the centre before Black brings out more pieces."
+    },
+    "e4 e5 Nf3 Nc6 d4 exd4 Nxd4": {
+      "es": "Recuperás el peón y dejás el caballo en el centro.",
+      "en": "You win the pawn back and place your knight in the centre."
+    },
+    "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6 Nxc6": {
+      "es": "Cambiás el caballo que controla e5: si avanzabas ahí tu peón enseguida, el negro lo tomaba.",
+      "en": "You trade off the knight that controls e5: if you had pushed your pawn there at once, Black would have taken it."
+    },
+    "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6 Nxc6 bxc6 e5": {
+      "es": "El peón ataca al caballo de f6, así que el negro tiene que moverlo o contraatacar.",
+      "en": "The pawn attacks the f6 knight, so Black must move it or counterattack."
+    },
+    "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5 Be3": {
+      "es": "Defendés el caballo de d4 y amenazás [Nxc6]: si el negro retoma, [Bxc5] gana el alfil.",
+      "en": "You defend the d4 knight and threaten [Nxc6]: if Black takes back, [Bxc5] wins the bishop."
+    },
+    "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5 Be3 Qf6 c3": {
+      "es": "La dama sumó un tercer ataque a tu caballo de d4, y este peón lo defiende.",
+      "en": "The queen has added a third attack on your d4 knight, and this pawn defends it."
+    },
+    "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5 Be3 Qf6 c3 Nge7 Nc2": {
+      "es": "Sacás el caballo de d4, donde lo atacaban tres piezas, y desde c2 defiende al alfil de e3.",
+      "en": "You take the knight off d4, where three pieces attacked it, and from c2 it defends the e3 bishop."
+    },
+    "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5 Nb3": {
+      "es": "El caballo deja d4, donde lo atacaban dos piezas, y pasa a atacar al alfil de c5.",
+      "en": "The knight leaves d4, where two pieces attacked it, and now attacks the c5 bishop."
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Scotch_Game",
+    "https://en.wikibooks.org/wiki/Chess_Opening_Theory/1._e4/1...e5/2._Nf3/2...Nc6/3._d4/3...exd4/4._Nxd4/4...Bc5",
+    "https://en.wikibooks.org/wiki/Chess_Opening_Theory/1._e4/1...e5/2._Nf3/2...Nc6/3._d4/3...exd4/4._Nxd4/4...Nf6",
+    "https://en.wikibooks.org/wiki/Chess_Opening_Theory/1._e4/1...e5/2._Nf3/2...Nc6/3._d4",
+    "https://365chess.com/chess-openings/Scotch-Game",
+    "https://www.chess.com/blog/YChessTV/the-scotch-opening-the-ultimate-guide"
+  ]
+}

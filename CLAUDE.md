@@ -18,6 +18,7 @@ README.md covers features and layout; this file only holds what the code does no
 
 - Opening names: `data/openings/*.tsv` (Lichess chess-openings, CC0) -> `node scripts/build-openings.js` -> `js/data/openings.data.js`;
   `scripts/tests/openings.test.js` fails when the generated file is stale.
+- Ideas behind the opening lines: `data/openings/ideas/*.json` (es/en, moves as `[Nf3]`) -> `node scripts/dev/check-ideas.js`, then the same build.
 - Opening theory short list: `data/openings/theory.json`; after changing it run that build and `node scripts/dev/check-theory-lines.js` (Stockfish, ~1 min).
 
 - Design and contracts: `docs/ARCHITECTURE.md`; scoring: `docs/SCORING.md`; classic games data:

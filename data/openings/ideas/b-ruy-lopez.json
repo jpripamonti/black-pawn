@@ -1,0 +1,119 @@
+{
+  "family": "Ruy Lopez",
+  "color": "b",
+  "about": {
+    "es": "El alfil de b5 presiona al caballo que defiende e5, y el blanco quiere armar un centro fuerte con [d4]. Vos sostenés e5, ganás espacio en el flanco de dama con [b5] y [c5], o buscás cambios rápidos con la defensa Berlinesa ([Nf6]). Te conviene si te gustan las posiciones sólidas y tenés paciencia.",
+    "en": "The b5 bishop puts pressure on the knight that defends e5, and White wants a strong centre with [d4]. You hold e5, gain space on the queenside with [b5] and [c5], or look for quick trades with the Berlin Defence ([Nf6]). It suits you if you like solid positions and have patience."
+  },
+  "lines": [
+    {
+      "moves": "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3 Na5 Bc2 c5 d4 Qc7",
+      "plan": {
+        "es": "Si el blanco cierra el centro con [d5], ganá espacio con [c4] y llevá el caballo de a5 por b7 a c5. Si no, sacá el alfil con [Bd7], abrí la columna c para tu dama con [cxd4] y atacá d4 con [Nc6]. El rival suele llevar un caballo hacia tu rey por d2 y f1.",
+        "en": "If White closes the centre with [d5], gain space with [c4] and bring the a5 knight through b7 to c5. Otherwise play [Bd7], open the c-file for your queen with [cxd4] and attack d4 with [Nc6]. White often brings a knight to your king's side through d2 and f1."
+      }
+    },
+    {
+      "moves": "e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 d4 Nd6 Bxc6 dxc6 dxe5 Nf5 Qxd8+ Kxd8",
+      "plan": {
+        "es": "Llevá el rey a e8. Después jugá [Be7], que cuida g5 y d8, [h5], que frena [g4], y [Be6]. Tenés los dos alfiles a cambio de los peones doblados. El blanco quiere avanzar sus peones del flanco de rey, donde tiene cuatro contra tres.",
+        "en": "Take the king to e8. Then play [Be7], which guards g5 and d8, [h5], which holds back [g4], and [Be6]. You have both bishops in return for the doubled pawns. White wants to advance the kingside pawns, where it is four against three."
+      }
+    },
+    {
+      "moves": "e4 e5 Nf3 Nc6 Bb5 a6 Bxc6 dxc6 d4 exd4 Qxd4 Qxd4 Nxd4 Bd7",
+      "plan": {
+        "es": "Enrocá largo con [O-O-O], poné una torre en e8 para presionar e4 y echá al caballo de d4 con [c5]. Conservá los dos alfiles, que rinden bien en una posición abierta. El blanco quiere cambiar piezas y usar sus cuatro peones contra tres en el flanco de rey.",
+        "en": "Castle queenside with [O-O-O], put a rook on e8 to press on e4 and chase the d4 knight with [c5]. Keep both bishops, which do well in an open position. White wants to trade pieces and use the four pawns against three on the kingside."
+      }
+    }
+  ],
+  "why": {
+    "e4 e5 Nf3 Nc6": {
+      "es": "Defendés el peón de e5, que el caballo de f3 está atacando.",
+      "en": "You defend the e5 pawn, which the f3 knight is attacking."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 a6": {
+      "es": "Obligás al alfil a decidir: puede cambiarse por tu caballo de c6 o ir a a4, donde más tarde lo podés echar con [b5].",
+      "en": "You make the bishop decide: it can trade itself for your c6 knight or go to a4, where you can later chase it with [b5]."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6": {
+      "es": "Atacás el peón de e4 y te acercás al enroque.",
+      "en": "You attack the e4 pawn and get closer to castling."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7": {
+      "es": "Dejás listo el enroque y tapás la columna e delante de tu rey, antes de que el blanco ponga ahí una torre.",
+      "en": "You get ready to castle and shield your king on the e-file before White puts a rook there."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5": {
+      "es": "Echás al alfil a tiempo: con e4 ya defendido, el blanco amenazaba cambiar en c6 y llevarse el peón de e5.",
+      "en": "You chase the bishop in time: with e4 now defended, White threatened to trade on c6 and take the e5 pawn."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6": {
+      "es": "Defendés e5 con un peón, así el caballo de c6 queda libre para moverse, y le abrís la salida al alfil de c8.",
+      "en": "You defend e5 with a pawn, so the c6 knight is free to move, and you open the way for the c8 bishop."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O": {
+      "es": "Ponés a salvo al rey antes de que el blanco abra el centro con [d4], que ya preparó con el peón de c3.",
+      "en": "You get the king safe before White opens the centre with [d4], already prepared by the c3 pawn."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3 Na5": {
+      "es": "Atacás al alfil de b3, que apunta a f7, y le abrís paso a tu peón de c7.",
+      "en": "You attack the b3 bishop, which aims at f7, and clear the way for your c7 pawn."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3 Na5 Bc2 c5": {
+      "es": "Ganás espacio en el flanco de dama y sumás otro peón que controla d4, donde el blanco quiere avanzar.",
+      "en": "You gain space on the queenside and add another pawn that controls d4, where White wants to advance."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3 Na5 Bc2 c5 d4 Qc7": {
+      "es": "Reforzás e5, atacado por el peón de d4 y el caballo de f3, y ponés la dama en la columna c, que puede abrirse.",
+      "en": "You support e5, attacked by the d4 pawn and the f3 knight, and put the queen on the c-file, which may open."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 Nf6": {
+      "es": "En vez de ocuparte del alfil, atacás enseguida el peón de e4.",
+      "en": "Instead of dealing with the bishop, you attack the e4 pawn at once."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4": {
+      "es": "Tomás el peón que el blanco dejó sin defensa: va a recuperar uno, pero vos eliminás el de su centro.",
+      "en": "You take the pawn White left undefended: White will win a pawn back, but you remove the one in the centre."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 d4 Nd6": {
+      "es": "Sacás el caballo de la columna e, donde [Re1] lo atacaría, y atacás al alfil de b5.",
+      "en": "You move the knight off the e-file, where [Re1] would attack it, and you attack the b5 bishop."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 d4 Nd6 Bxc6 dxc6": {
+      "es": "Tomás con el peón de d para abrirle la diagonal al alfil de c8.",
+      "en": "You take with the d-pawn to open the diagonal of the c8 bishop."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 d4 Nd6 Bxc6 dxc6 dxe5 Nf5": {
+      "es": "El peón de e5 atacaba tu caballo: en f5 está a salvo por ahora y controla d4.",
+      "en": "The e5 pawn was attacking your knight: on f5 it is safe for now and controls d4."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 d4 Nd6 Bxc6 dxc6 dxe5 Nf5 Qxd8+ Kxd8": {
+      "es": "Es la única manera de recuperar la dama: perdés el enroque, pero sin damas tu rey corre menos peligro en el centro.",
+      "en": "It is the only way to win the queen back: you lose castling, but with queens off your king is in less danger in the centre."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 a6 Bxc6 dxc6": {
+      "es": "Abrís paso a la dama y al alfil de c8, y si el blanco toma en e5, [Qd4] ataca al caballo y al peón de e4 a la vez.",
+      "en": "You open lines for the queen and c8 bishop, and if White takes on e5, [Qd4] hits the knight and the e4 pawn at once."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 a6 Bxc6 dxc6 d4 exd4": {
+      "es": "Tomás el peón que atacaba e5, y si la dama blanca retoma, vas a poder cambiarla.",
+      "en": "You take the pawn that was attacking e5, and if White's queen takes back, you will be able to trade it."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 a6 Bxc6 dxc6 d4 exd4 Qxd4 Qxd4": {
+      "es": "Cambiás la dama que atacaba g7, y así tu alfil de f8 ya no tiene que quedarse a defender ese peón.",
+      "en": "You trade off the queen that attacked g7, so your f8 bishop no longer has to stay and defend that pawn."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 a6 Bxc6 dxc6 d4 exd4 Qxd4 Qxd4 Nxd4 Bd7": {
+      "es": "Dejás listo el enroque largo, que lleva tu torre a d8 en una sola jugada.",
+      "en": "You get ready to castle queenside, which brings your rook to d8 in a single move."
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Ruy_Lopez",
+    "https://en.wikipedia.org/wiki/Berlin_Defence",
+    "https://en.wikibooks.org/wiki/Chess_Opening_Theory/1._e4/1...e5/2._Nf3/2...Nc6/3._Bb5/3...a6/4._Bxc6",
+    "https://en.wikipedia.org/wiki/Ruy_Lopez,_Exchange_Variation"
+  ]
+}

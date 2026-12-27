@@ -23,7 +23,8 @@
 .theory-side .field-label { margin: 0; }
 .theory-search { max-width: 30rem; }
 .theory-search .field-hint { margin: 0; }
-.theory-results, .theory-mine { display: grid; gap: var(--space-3); min-width: 0; }
+.theory-results, .theory-mine, .theory-group { display: grid; gap: var(--space-3); min-width: 0; }
+.theory-results { gap: var(--space-6); }
 .theory-found { margin: 0; color: var(--color-text-muted); }
 
 /* ── Openings and lines: rows, not cards ── */
@@ -50,8 +51,10 @@
 .theory-opening-count { grid-row: 2; color: var(--color-text-muted); font-size: var(--text-sm); }
 .theory-opening-mark { grid-column: 2; grid-row: 1 / span 2; display: grid; color: var(--color-text-muted); transition: transform var(--dur-2) var(--ease-out); }
 .theory-opening-head[aria-expanded="true"] .theory-opening-mark { transform: rotate(180deg); }
-.theory-opening .theory-lines { margin-left: var(--space-4); border-bottom: 0; }
-.theory-lines[hidden] { display: none; }
+.theory-opening-body { margin-left: var(--space-4); }
+.theory-opening-body[hidden] { display: none; }
+.theory-opening-about { max-width: 62ch; margin: 0; padding: var(--space-1) 0 var(--space-4); line-height: 1.55; text-wrap: pretty; }
+.theory-opening .theory-lines { border-bottom: 0; }
 
 .theory-line { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2) var(--space-4); padding: var(--space-4) 0; border-top: 1px solid var(--color-hairline); }
 .theory-line-text { display: grid; flex: 1 1 18rem; gap: 4px; min-width: 0; }

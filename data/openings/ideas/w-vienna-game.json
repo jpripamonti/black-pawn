@@ -1,0 +1,79 @@
+{
+  "family": "Vienna Game",
+  "color": "w",
+  "about": {
+    "es": "Sacás primero el caballo a c3 y dejás libre el peón de f, que muchas veces avanza a f4 para atacar e5. El negro busca responder en el centro con [d5]. Te conviene si querés elegir entre un juego de ataque con [f4] y otro más tranquilo con [Bc4] o [g3].",
+    "en": "You bring a knight out to c3 first and keep the f-pawn free, so it can often go to f4 and attack e5. Black tries to answer in the centre with [d5]. It suits you if you want to choose between attacking play with [f4] and a quieter game with [Bc4] or [g3]."
+  },
+  "lines": [
+    {
+      "moves": "e4 e5 Nc3 Nf6 f4 d5 fxe5 Nxe4 Nf3 Bg4 Qe2",
+      "plan": {
+        "es": "Si el negro cambia con [Nxc3], tomá con [dxc3]: el alfil de c1 sale a f4 y podés enrocar largo. Si juega [Ng5], respondé [d4], y si el caballo toma en f3, [gxf3] ataca al alfil de g4. El negro quiere sacar sus piezas, enrocar y presionar tu peón de e5.",
+        "en": "If Black trades with [Nxc3], take back with [dxc3]: the c1 bishop comes out to f4 and you can castle queenside. After [Ng5], answer [d4], and if the knight takes on f3, [gxf3] attacks the g4 bishop. Black wants to bring out the pieces, castle and attack e5."
+      }
+    },
+    {
+      "moves": "e4 e5 Nc3 Nf6 Bc4 Bc5 d3",
+      "plan": {
+        "es": "Seguí con [Nf3] y el enroque corto. Si el negro juega [d6], [Na4] ataca al alfil de c5 para cambiarlo. El negro suele preparar [d5] con [c6]. Si en vez de [Bc5] juega [Nxe4], [Qh5] amenaza mate en f7, y tras [Nd6] recuperás el peón con [Qxe5+].",
+        "en": "Continue with [Nf3] and castle kingside. If Black plays [d6], [Na4] attacks the c5 bishop to trade it. Black often prepares [d5] with [c6]. If Black plays [Nxe4] instead of [Bc5], [Qh5] threatens mate on f7, and after [Nd6] you regain the pawn with [Qxe5+]."
+      }
+    },
+    {
+      "moves": "e4 e5 Nc3 Nc6 g3 Nf6 Bg2 Bc5 Nge2 d5",
+      "plan": {
+        "es": "Tomá el peón con [exd5], que además ataca el caballo de c6. Después jugá [d3] y enrocá corto, con tu alfil de g2 apoyando d5. Si el caballo salta a [Nd4], jugá primero [h3], para impedir la clavada con [Bg4].",
+        "en": "Take the pawn with [exd5], which also attacks the knight on c6. Then play [d3] and castle kingside, with your g2 bishop supporting d5. If the knight jumps to [Nd4], play [h3] first, to prevent the pin with [Bg4]."
+      }
+    }
+  ],
+  "why": {
+    "e4 e5 Nc3": {
+      "es": "Defendés e4, controlás d5 y dejás libre el peón de f para jugar [f4].",
+      "en": "You defend e4, control d5 and keep the f-pawn free to play [f4]."
+    },
+    "e4 e5 Nc3 Nf6 f4": {
+      "es": "Atacás e5, y si el negro toma con [exf4], [e5] ataca al caballo, que casi siempre tiene que volver a g8.",
+      "en": "You attack e5, and if Black takes with [exf4], [e5] hits the knight, which nearly always has to go back to g8."
+    },
+    "e4 e5 Nc3 Nf6 f4 d5 fxe5": {
+      "es": "Tomás el peón de e5 y atacás al caballo de f6, que tiene que moverse.",
+      "en": "You take the e5 pawn and attack the f6 knight, which has to move."
+    },
+    "e4 e5 Nc3 Nf6 f4 d5 fxe5 Nxe4 Nf3": {
+      "es": "Defendés el peón de e5 e impedís el jaque de la dama en h4.",
+      "en": "You defend the e5 pawn and prevent the queen check on h4."
+    },
+    "e4 e5 Nc3 Nf6 f4 d5 fxe5 Nxe4 Nf3 Bg4 Qe2": {
+      "es": "Atacás por segunda vez al caballo de e4, y amenazás ganar un peón con [Nxe4], [dxe4] y [Qxe4].",
+      "en": "You attack the e4 knight a second time, and threaten to win a pawn with [Nxe4], [dxe4] and [Qxe4]."
+    },
+    "e4 e5 Nc3 Nf6 Bc4": {
+      "es": "El alfil apunta a f7 y suma control sobre d5, donde el negro quiere avanzar su peón.",
+      "en": "The bishop aims at f7 and adds control of d5, where Black wants to push a pawn."
+    },
+    "e4 e5 Nc3 Nf6 Bc4 Bc5 d3": {
+      "es": "Defendés e4 con un peón, así [Nxe4] pierde una pieza, y le abrís paso al alfil de c1.",
+      "en": "You defend e4 with a pawn, so [Nxe4] loses a piece, and open the way for the c1 bishop."
+    },
+    "e4 e5 Nc3 Nc6 g3": {
+      "es": "Preparás [Bg2], desde donde el alfil va a defender e4 y mirar hacia d5.",
+      "en": "You prepare [Bg2], where the bishop will defend e4 and look towards d5."
+    },
+    "e4 e5 Nc3 Nc6 g3 Nf6 Bg2": {
+      "es": "El alfil defiende e4, y si se abre la diagonal también presiona d5.",
+      "en": "The bishop defends e4, and if the diagonal opens it also presses on d5."
+    },
+    "e4 e5 Nc3 Nc6 g3 Nf6 Bg2 Bc5 Nge2": {
+      "es": "Preparás el enroque sin tapar al alfil de g2 ni frenar al peón de f.",
+      "en": "You prepare to castle without blocking the g2 bishop or the f-pawn."
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vienna_Game",
+    "https://www.chess.com/blog/vitualis/introduction-to-the-vienna-game-main-line",
+    "https://en.wikibooks.org/wiki/Chess_Opening_Theory/1._e4/1...e5/2._Nc3/2...Nf6",
+    "https://www.chessworld.net/vienna-game-opening.asp"
+  ]
+}

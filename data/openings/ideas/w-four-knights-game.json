@@ -1,0 +1,95 @@
+{
+  "family": "Four Knights Game",
+  "color": "w",
+  "about": {
+    "es": "Los dos sacan sus caballos y cuidan los peones de e4 y e5. Con [d4] abrís el centro, y con [Bb5] presionás al caballo que defiende e5. El negro busca enrocar rápido y responder en el centro con [d5]. Te conviene si querés sacar las piezas a buenas casillas y tener al rey seguro antes de atacar.",
+    "en": "Both sides bring out their knights and look after the pawns on e4 and e5. With [d4] you open the centre, and with [Bb5] you attack the knight that defends e5. Black wants to castle quickly and hit back in the centre with [d5]. It suits you if you like good squares for your pieces and a safe king before attacking."
+  },
+  "lines": [
+    {
+      "moves": "e4 e5 Nf3 Nc6 Nc3 Nf6 d4 exd4 Nxd4 Bb4 Nxc6 bxc6 Bd3 d5 exd5 O-O O-O",
+      "plan": {
+        "es": "El negro suele recuperar el peón con [cxd5]. Seguí con [Bg5], que clava el caballo de f6 contra la dama, y [Qf3], que lo ataca otra vez. [h3] evita que un alfil llegue a g4. El negro apoya d5 con [c6] y pone una torre en la columna e.",
+        "en": "Black usually regains the pawn with [cxd5]. Go on with [Bg5], pinning the f6 knight to the queen, and [Qf3], attacking it again. [h3] keeps a bishop out of g4. Black supports d5 with [c6] and puts a rook on the e-file."
+      }
+    },
+    {
+      "moves": "e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Bb4 O-O O-O d3 d6 Bg5 Bxc3 bxc3 Qe7",
+      "plan": {
+        "es": "Jugá [Re1] para reforzar e4 y después [d4], apoyado por el peón de c3. El negro quiere llevar un caballo a e6, con [Nd8] y [Ne6], para echar a tu alfil de g5. Cuando lo ataque, retiralo a c1 y conservá tus dos alfiles.",
+        "en": "Play [Re1] to strengthen e4 and then [d4], supported by the c3 pawn. Black wants to bring a knight to e6, with [Nd8] and [Ne6], to chase your bishop from g5. When it is attacked, move it back to c1 and keep your two bishops."
+      }
+    },
+    {
+      "moves": "e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Nd4 Be2",
+      "plan": {
+        "es": "La posición está pareja. Ahora amenazás tomar en e5. Si el negro cambia con [Nxf3+], retomá con [Bxf3], enrocá y jugá [d3]. Si después pone un alfil en c5, podés atacarlo con [Na4]. El negro quiere defender e5 con [d6] y enrocar.",
+        "en": "The position is level. You now threaten to take on e5. If Black exchanges with [Nxf3+], recapture with [Bxf3], castle and play [d3]. If a bishop then goes to c5, you can attack it with [Na4]. Black wants to defend e5 with [d6] and castle."
+      }
+    }
+  ],
+  "why": {
+    "e4 e5 Nf3": {
+      "es": "Atacás el peón de e5 y obligás al negro a ocuparse de él.",
+      "en": "You attack the e5 pawn and make Black deal with it."
+    },
+    "e4 e5 Nf3 Nc6 Nc3": {
+      "es": "Defendés e4 antes de que el negro lo ataque con [Nf6].",
+      "en": "You defend e4 before Black attacks it with [Nf6]."
+    },
+    "e4 e5 Nf3 Nc6 Nc3 Nf6 d4": {
+      "es": "Atacás e5 por segunda vez y le abrís el camino al alfil de c1.",
+      "en": "You attack e5 a second time and open the way for the c1 bishop."
+    },
+    "e4 e5 Nf3 Nc6 Nc3 Nf6 d4 exd4 Nxd4": {
+      "es": "Recuperás el peón y dejás el caballo en el centro, donde ataca al de c6.",
+      "en": "You win the pawn back and place the knight in the centre, where it attacks the one on c6."
+    },
+    "e4 e5 Nf3 Nc6 Nc3 Nf6 d4 exd4 Nxd4 Bb4 Nxc6": {
+      "es": "Cambiás caballos para poder defender e4 con [Bd3], porque si lo jugás antes, tu alfil tapa a la dama y perdés el caballo de d4.",
+      "en": "You exchange knights so you can defend e4 with [Bd3], because if you play it first, your bishop blocks the queen and you lose the d4 knight."
+    },
+    "e4 e5 Nf3 Nc6 Nc3 Nf6 d4 exd4 Nxd4 Bb4 Nxc6 bxc6 Bd3": {
+      "es": "Defendés e4, porque el caballo de c3 está clavado contra tu rey y no puede retomar ahí.",
+      "en": "You defend e4, because the c3 knight is pinned to your king and cannot recapture there."
+    },
+    "e4 e5 Nf3 Nc6 Nc3 Nf6 d4 exd4 Nxd4 Bb4 Nxc6 bxc6 Bd3 d5 exd5": {
+      "es": "Sacás de e4 tu peón, atacado por el de d5 y por el caballo de f6, y abrís la columna e.",
+      "en": "You move the pawn off e4, where the d5 pawn and the f6 knight attacked it, and open the e-file."
+    },
+    "e4 e5 Nf3 Nc6 Nc3 Nf6 d4 exd4 Nxd4 Bb4 Nxc6 bxc6 Bd3 d5 exd5 O-O O-O": {
+      "es": "Sacás al rey de la columna e abierta, donde [Re8+] te molestaría, y liberás de la clavada al caballo de c3.",
+      "en": "You take the king off the open e-file, where [Re8+] would be annoying, and free the c3 knight from the pin."
+    },
+    "e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5": {
+      "es": "Atacás al caballo de c6, que es el que defiende el peón de e5.",
+      "en": "You attack the c6 knight, the piece that defends the e5 pawn."
+    },
+    "e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Bb4 O-O": {
+      "es": "Ponés el rey a salvo, y así el caballo de c3 no queda clavado cuando muevas el peón de d2.",
+      "en": "You make the king safe, so the c3 knight will not be pinned when you move the d2 pawn."
+    },
+    "e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Bb4 O-O O-O d3": {
+      "es": "Defendés e4 con un peón, por si el negro cambia el caballo de c3, y le abrís paso al alfil de c1.",
+      "en": "You defend e4 with a pawn, in case Black exchanges the c3 knight, and open the way for the c1 bishop."
+    },
+    "e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Bb4 O-O O-O d3 d6 Bg5": {
+      "es": "Clavás el caballo de f6 contra la dama y preparás [Nd5], que lo atacaría otra vez.",
+      "en": "You pin the f6 knight to the queen and prepare [Nd5], which would attack it again."
+    },
+    "e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Bb4 O-O O-O d3 d6 Bg5 Bxc3 bxc3": {
+      "es": "Recuperás la pieza, y el peón que llega a c3 va a apoyar el avance [d4].",
+      "en": "You win the piece back, and the pawn that lands on c3 will support the advance [d4]."
+    },
+    "e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Nd4 Be2": {
+      "es": "Salvás el alfil atacado y amenazás [Nxe5], porque el caballo negro dejó de defender e5.",
+      "en": "You save the attacked bishop and threaten [Nxe5], because the black knight no longer defends e5."
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Four_Knights_Game",
+    "https://en.wikibooks.org/wiki/Chess/Four_Knights_Game",
+    "https://en.wikibooks.org/wiki/Chess_Opening_Theory/1._e4/1...e5/2._Nf3/2...Nc6/3._Nc3/3...Nf6/4._Bb5",
+    "https://www.chess.com/article/view/openings-for-tactical-players-four-knights-gamerubinstein-variation"
+  ]
+}

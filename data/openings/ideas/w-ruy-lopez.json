@@ -1,0 +1,111 @@
+{
+  "family": "Ruy Lopez",
+  "color": "w",
+  "about": {
+    "es": "Con el alfil en b5 presionás al caballo de c6, que defiende e5. Enrocás rápido y buscás un centro fuerte con [c3] y [d4]. El negro defiende e5 y avanza peones en el flanco de dama, o captura en e4 y te deja abrir el centro. Te conviene si te gustan las partidas largas, con tiempo para maniobrar.",
+    "en": "With the bishop on b5 you put pressure on the c6 knight, which defends e5. You castle quickly and aim for a strong centre with [c3] and [d4]. Black defends e5 and advances pawns on the queenside, or takes on e4 and lets you open the centre. It suits you if you like long games with time to manoeuvre."
+  },
+  "lines": [
+    {
+      "moves": "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3",
+      "plan": {
+        "es": "Avanzá [d4] para dominar el centro y llevá el alfil a c2, donde sostiene e4 y no lo molesta [Na5]. Cuando d4 y e4 estén firmes, llevá el caballo de b1 por d2 y f1 hasta g3, cerca del rey negro.",
+        "en": "Push [d4] to take over the centre and bring the bishop to c2, where it supports e4 and [Na5] does not bother it. When d4 and e4 are firm, take the b1 knight via d2 and f1 to g3, near the black king."
+      }
+    },
+    {
+      "moves": "e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 d4 Nd6 Bxc6 dxc6 dxe5 Nf5 Qxd8+ Kxd8 Nc3 Bd7",
+      "plan": {
+        "es": "Defendé e5 con [b3] y [Bb2], jugá [h3] y llevá una torre a d1. Tu ventaja son cuatro peones contra tres en el flanco de rey: a la larga, avanzalos con [g4] y [f4] para crear un peón pasado. No te apures: el negro tiene los dos alfiles.",
+        "en": "Defend e5 with [b3] and [Bb2], play [h3] and bring a rook to d1. Your asset is four pawns against three on the kingside: in the long run, advance them with [g4] and [f4] to create a passed pawn. Do not rush: Black has both bishops."
+      }
+    },
+    {
+      "moves": "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Nxe4 d4 b5 Bb3 d5 dxe5 Be6 Nbd2",
+      "plan": {
+        "es": "Si [Nc5] ataca tu alfil, jugá [c3] para que pueda ir a c2. El negro quiere avanzar [d4] para abrirles paso a sus piezas: si lo hace justo después de [c3], cambiá primero con [Bxe6] y después capturá en d4. Tu peón de e5 les quita f6 a las piezas negras.",
+        "en": "If [Nc5] hits your bishop, play [c3] so it can go to c2. Black wants to push [d4] to free the pieces: if it comes right after [c3], trade first with [Bxe6] and then take on d4. Your e5 pawn keeps Black's pieces out of f6."
+      }
+    }
+  ],
+  "why": {
+    "e4 e5 Nf3": {
+      "es": "Atacás el peón de e5 y obligás al negro a ocuparse de él.",
+      "en": "You attack the e5 pawn, so Black has to deal with it."
+    },
+    "e4 e5 Nf3 Nc6 Bb5": {
+      "es": "Presionás al caballo de c6, que es el que defiende el peón de e5.",
+      "en": "You put pressure on the c6 knight, the piece that defends the e5 pawn."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 a6 Ba4": {
+      "es": "Mantenés la presión sobre c6: si cambiás ahí y capturás en e5, el negro recupera el peón con [Qd4].",
+      "en": "You keep the pressure on c6: if you trade there and take on e5, Black wins the pawn back with [Qd4]."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O": {
+      "es": "Ponés a salvo al rey y dejás e4 sin defensa a propósito: si el negro juega [Nxe4], abrís el centro con [d4] y recuperás el peón.",
+      "en": "You make the king safe and leave e4 undefended on purpose: after [Nxe4] you open the centre with [d4] and regain the pawn."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1": {
+      "es": "Defendés e4, y ahora sí amenazás cambiar en c6 y capturar el peón de e5.",
+      "en": "You defend e4, and now you really threaten to trade on c6 and take the e5 pawn."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3": {
+      "es": "El peón de b5 atacaba tu alfil: en b3 está a salvo y apunta a f7.",
+      "en": "The b5 pawn was attacking your bishop: on b3 it is safe and aims at f7."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3": {
+      "es": "Preparás [d4] y le dejás c2 libre al alfil, por si el negro lo ataca con [Na5].",
+      "en": "You prepare [d4] and clear c2 for the bishop in case Black attacks it with [Na5]."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3": {
+      "es": "Evitás [Bg4], que clavaría el caballo de f3, una pieza que necesitás para sostener [d4].",
+      "en": "You stop [Bg4], which would pin the f3 knight, a piece you need to support [d4]."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 Nf6 O-O": {
+      "es": "Dejás que el negro capture en e4: su rey sigue en el centro y vas a recuperar el peón abriendo líneas.",
+      "en": "You let Black take on e4: Black's king is still in the centre, and you will regain the pawn by opening lines."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 d4": {
+      "es": "Abrís el centro y atacás e5: si el negro toma con [exd4], [Re1] clava el caballo de e4 contra su rey.",
+      "en": "You open the centre and attack e5: if Black takes with [exd4], [Re1] pins the e4 knight to the king."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 d4 Nd6 Bxc6": {
+      "es": "El caballo de d6 atacaba tu alfil: lo cambiás por el caballo que defendía e5.",
+      "en": "The d6 knight was attacking your bishop: you trade it for the knight that defended e5."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 d4 Nd6 Bxc6 dxc6 dxe5": {
+      "es": "Recuperás el peón y atacás el caballo de d6.",
+      "en": "You regain the pawn and attack the d6 knight."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 d4 Nd6 Bxc6 dxc6 dxe5 Nf5 Qxd8+": {
+      "es": "El rey tiene que retomar en d8, así que el negro ya no puede enrocar.",
+      "en": "The king has to recapture on d8, so Black can no longer castle."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 d4 Nd6 Bxc6 dxc6 dxe5 Nf5 Qxd8+ Kxd8 Nc3": {
+      "es": "El caballo controla d5 y e4, y más adelante puede pasar por e2 para ayudar en el flanco de rey.",
+      "en": "The knight controls d5 and e4, and later it can go through e2 to help on the kingside."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Nxe4 d4": {
+      "es": "Aprovechás que el rey negro sigue en e8 para abrir el centro: a [exd4] respondés [Re1], que clava el caballo de e4.",
+      "en": "You open the centre while Black's king is still on e8: you answer [exd4] with [Re1], pinning the e4 knight."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Nxe4 d4 b5 Bb3": {
+      "es": "Salvás el alfil del ataque del peón de b5, y desde b3 apunta a f7 y controla d5.",
+      "en": "You save the bishop from the b5 pawn, and from b3 it aims at f7 and controls d5."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Nxe4 d4 b5 Bb3 d5 dxe5": {
+      "es": "Recuperás el peón, y el tuyo de e5 les quita f6 y d6 a las piezas negras.",
+      "en": "You regain the pawn, and yours on e5 takes f6 and d6 away from Black's pieces."
+    },
+    "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Nxe4 d4 b5 Bb3 d5 dxe5 Be6 Nbd2": {
+      "es": "Tu caballo enfrenta al de e4, la única pieza negra que pasó la mitad del tablero, y le propone el cambio.",
+      "en": "Your knight challenges the one on e4, the only black piece past the middle of the board, and offers a trade."
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Ruy_Lopez",
+    "https://en.wikipedia.org/wiki/Berlin_Defence",
+    "https://www.houseofstaunton.com/chess-blog/introducing-the-ruy-lopez-opening/",
+    "https://www.365chess.com/eco/C80_Ruy_Lopez_open_Bernstein_variation"
+  ]
+}

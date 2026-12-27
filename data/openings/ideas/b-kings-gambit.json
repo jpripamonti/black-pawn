@@ -1,0 +1,67 @@
+{
+  "family": "King's Gambit",
+  "color": "b",
+  "about": {
+    "es": "El blanco entrega el peón de f para sacar tu peón del centro y atacar f7 por la columna f. Vos tomás el peón, porque su rey también queda más expuesto. Podés defenderlo con [g5] o devolverlo con [d5] para sacar rápido las piezas. La primera línea pide más memoria y la segunda es más simple.",
+    "en": "White gives up the f-pawn to draw your pawn away from the centre and attack f7 along the f-file. You take the pawn, because White's king is left more exposed too. You can defend it with [g5], or give it back with [d5] to bring your pieces out fast. The first line needs more memory and the second is simpler."
+  },
+  "lines": [
+    {
+      "moves": "e4 e5 f4 exf4 Nf3 g5 h4 g4 Ne5 Nf6 Bc4 d5 exd5 Bd6",
+      "plan": {
+        "es": "Enrocá corto y llevá el caballo a [Nh5]: ahí defiende el peón de f4, mira a g3 y le abre a tu dama el camino a h4. Tu blanco es el rey, debilitado sin el peón de f. Si el blanco enroca antes de jugar [d4], comé el caballo de e5 con [Bxe5].",
+        "en": "Castle kingside and bring the knight to [Nh5]: there it defends the f4 pawn, eyes g3 and opens your queen's path to h4. Your target is White's king, weakened without the f-pawn. If White castles before playing [d4], take the e5 knight with [Bxe5]."
+      }
+    },
+    {
+      "moves": "e4 e5 f4 exf4 Nf3 d5 exd5 Nf6",
+      "plan": {
+        "es": "Contra [Bc4], recuperá el peón con [Nxd5] y jugá [Be7]: en d6 el alfil taparía a tu dama, que defiende el caballo. Si [Nc3] lo ataca, jugá [Nxc3]; si el alfil sigue en f8, ahora sí va a d6. Tras [Bb5+], [c6] y [dxc6], retomá con [Nxc6]. Enrocá corto.",
+        "en": "Against [Bc4], regain the pawn with [Nxd5] and play [Be7]: on d6 the bishop would block your queen, the knight's defender. If [Nc3] attacks it, play [Nxc3]; a bishop still on f8 goes to d6. After [Bb5+], [c6] and [dxc6], retake with [Nxc6]. Castle kingside."
+      }
+    }
+  ],
+  "why": {
+    "e4 e5": {
+      "es": "Ponés un peón en el centro, controlás d4 y les abrís el paso a la dama y al alfil de f8.",
+      "en": "You put a pawn in the centre, control d4 and open the way for the queen and the f8 bishop."
+    },
+    "e4 e5 f4 exf4": {
+      "es": "Ganás un peón y, si el blanco no lo impide, tenés el jaque [Qh4+] contra su rey destapado.",
+      "en": "You win a pawn and, if White does not prevent it, you have the check [Qh4+] against White's exposed king."
+    },
+    "e4 e5 f4 exf4 Nf3 g5": {
+      "es": "Defendés el peón de f4 y preparás [g4] para echar al caballo de f3.",
+      "en": "You defend the f4 pawn and prepare [g4] to chase the f3 knight away."
+    },
+    "e4 e5 f4 exf4 Nf3 g5 h4 g4": {
+      "es": "Salvás el peón que atacaba h4 y obligás al caballo de f3 a moverse.",
+      "en": "You save the pawn that h4 was attacking and force the f3 knight to move."
+    },
+    "e4 e5 f4 exf4 Nf3 g5 h4 g4 Ne5 Nf6": {
+      "es": "Atacás el peón de e4 y defendés el de g4, que el caballo de e5 quiere comer.",
+      "en": "You attack the e4 pawn and defend the one on g4, which the e5 knight wants to take."
+    },
+    "e4 e5 f4 exf4 Nf3 g5 h4 g4 Ne5 Nf6 Bc4 d5": {
+      "es": "Le cortás al alfil de c4 el camino a f7, que también ataca el caballo, y le abrís la salida a tu alfil de c8.",
+      "en": "You cut the c4 bishop off from f7, which the knight attacks too, and open the way out for your c8 bishop."
+    },
+    "e4 e5 f4 exf4 Nf3 g5 h4 g4 Ne5 Nf6 Bc4 d5 exd5 Bd6": {
+      "es": "Atacás el caballo de e5, que en este momento no tiene ninguna defensa.",
+      "en": "You attack the e5 knight, which has no defender at this moment."
+    },
+    "e4 e5 f4 exf4 Nf3 d5": {
+      "es": "Devolvés el peón para sacar las piezas rápido: atacás e4 y le abrís la diagonal al alfil de c8.",
+      "en": "You give the pawn back to bring your pieces out fast: you hit e4 and open the diagonal of the c8 bishop."
+    },
+    "e4 e5 f4 exf4 Nf3 d5 exd5 Nf6": {
+      "es": "Atacás d5 con el caballo, porque si tomás con la dama, [Nc3] la ataca y perdés una jugada en moverla.",
+      "en": "You attack d5 with the knight, because if you take with the queen, [Nc3] hits it and you lose a move."
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/King%27s_Gambit",
+    "https://en.wikipedia.org/wiki/Kieseritzky_Gambit",
+    "https://www.exeterchessclub.org.uk/node/833"
+  ]
+}

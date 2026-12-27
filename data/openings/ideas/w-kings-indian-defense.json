@@ -1,0 +1,75 @@
+{
+  "family": "King's Indian Defense",
+  "color": "w",
+  "about": {
+    "es": "El negro enroca rápido y te deja armar un centro grande para atacarlo después, casi siempre con [e5] o [c5]. Vos querés sostener ese centro y usar el espacio que te da. Con el centro cerrado, avanzás en un flanco: [c5] en el de dama, o [g4] y [h4] contra el rey. Te conviene si te gusta tener más lugar.",
+    "en": "Black castles quickly and lets you build a big centre, planning to hit it later, usually with [e5] or [c5]. You want to hold that centre and use the space it gives you. Once the centre is closed you advance on one wing: [c5] on the queenside, or [g4] and [h4] against the king. It suits you if you like having more room."
+  },
+  "lines": [
+    {
+      "moves": "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5 O-O Nc6 d5 Ne7 b4",
+      "plan": {
+        "es": "Tu juego está en el flanco de dama. Llevá el caballo de f3 a d2, para ir a b3 o c4, y buscá [c5] para presionar d6. Si el negro te frena con [a5], cambiá con [bxa5] antes de seguir. Él va a atacar a tu rey con [f5].",
+        "en": "Your play is on the queenside. Bring the f3 knight to d2, heading for b3 or c4, and aim for [c5] to press on d6. If Black holds you up with [a5], trade with [bxa5] before going on. Black will attack your king with [f5]."
+      }
+    },
+    {
+      "moves": "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O Be3 e5 d5 c6",
+      "plan": {
+        "es": "Jugá [Qd2] y sacá el caballo de g1 por e2. Si el negro cambia en d5, retomá con el peón de c para mantener cerrado el centro. Después prepará [g4] con [h3]: ganás espacio frente al rey negro y le dificultás [f5].",
+        "en": "Play [Qd2] and bring the g1 knight out to e2. If Black trades on d5, take back with the c-pawn to keep the centre closed. Then prepare [g4] with [h3]: you gain space in front of the black king and make [f5] harder for Black."
+      }
+    }
+  ],
+  "why": {
+    "d4 Nf6 c4": {
+      "es": "Ganás espacio en el flanco de dama y controlás d5, para que al negro le cueste poner un peón ahí.",
+      "en": "You gain space on the queenside and control d5, so it is harder for Black to put a pawn there."
+    },
+    "d4 Nf6 c4 g6 Nc3": {
+      "es": "Preparás [e4]: tu caballo defiende esa casilla, que el caballo negro de f6 controla.",
+      "en": "You prepare [e4]: your knight defends that square, which the black knight on f6 controls."
+    },
+    "d4 Nf6 c4 g6 Nc3 Bg7 e4": {
+      "es": "El negro no jugó [d5], así que sumás un tercer peón al centro y podés pensar en seguir con [e5].",
+      "en": "Black has not played [d5], so you add a third pawn to the centre and can think about pushing on with [e5]."
+    },
+    "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3": {
+      "es": "Defendés d4 y controlás e5, la casilla donde el negro suele avanzar para atacar tu centro.",
+      "en": "You defend d4 and control e5, the square where Black often advances to attack your centre."
+    },
+    "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2": {
+      "es": "Preparás el enroque y evitás que [Bg4] clave el caballo contra la dama, porque el alfil queda en el medio.",
+      "en": "You get ready to castle and stop [Bg4] from pinning the knight to the queen, because the bishop stands in between."
+    },
+    "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5 O-O": {
+      "es": "El caballo y la dama ya defienden d4, así que tenés tiempo de enrocar: si el negro toma ahí, retomás con el caballo.",
+      "en": "The knight and queen already defend d4, so you have time to castle: if Black takes there, you take back with the knight."
+    },
+    "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5 O-O Nc6 d5": {
+      "es": "Atacás al caballo de c6 y cerrás el centro, con más espacio para vos en el flanco de dama.",
+      "en": "You attack the knight on c6 and close the centre, with more room for you on the queenside."
+    },
+    "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5 O-O Nc6 d5 Ne7 b4": {
+      "es": "Apoyás el avance [c5], que va a atacar d6, el peón que sostiene al de e5.",
+      "en": "You support the [c5] advance, which will attack d6, the pawn that holds up the one on e5."
+    },
+    "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3": {
+      "es": "Reforzás e4 y controlás g4, para que ningún caballo negro moleste desde ahí al alfil que vas a poner en e3.",
+      "en": "You back up e4 and control g4, so no black knight can bother from there the bishop you are about to put on e3."
+    },
+    "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O Be3": {
+      "es": "Defendés d4 otra vez y preparás [Qd2], que apunta a h6 junto con el alfil para cambiar el alfil de g7.",
+      "en": "You defend d4 again and prepare [Qd2], which aims at h6 together with the bishop to trade off the g7 bishop."
+    },
+    "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O Be3 e5 d5": {
+      "es": "Cerrás el centro para poder avanzar tus peones contra el rey, y el alfil de g7 queda tapado detrás de su peón de e5.",
+      "en": "You close the centre so you can push your pawns at the king, and the g7 bishop stays shut in behind its own e5 pawn."
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/King%27s_Indian_Defence",
+    "https://www.chess.com/openings/Kings-Indian-Defense-Bayonet-Attack",
+    "https://en.wikipedia.org/wiki/King%27s_Indian_Defence,_S%C3%A4misch_Variation"
+  ]
+}

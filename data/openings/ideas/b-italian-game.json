@@ -1,0 +1,106 @@
+{
+  "family": "Italian Game",
+  "color": "b",
+  "about": {
+    "es": "El blanco apunta a f7 con el alfil de c4 y quiere armar un centro con [c3] y [d4]. Vos sacás rápido las piezas, defendés e5 y buscás el momento de jugar [d5]. Te conviene si querés una respuesta sólida a [e4], aunque hay que conocer dos momentos delicados: el ataque con [Ng5] y la apertura del centro con [d4].",
+    "en": "White aims at f7 with the c4 bishop and wants to build a centre with [c3] and [d4]. You bring your pieces out fast, defend e5 and look for the moment to play [d5]. It suits you if you want a sound answer to [e4], but you must know two tricky moments: the [Ng5] attack and the central push [d4]."
+  },
+  "lines": [
+    {
+      "moves": "e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3 d6 O-O O-O Re1 a6 Bb3 Ba7 h3",
+      "plan": {
+        "es": "Ofrecé cambiar alfiles con [Be6], poné la torre en e8 y evitá la clavada [Bg5] con [h6]. Tu avance es [d5], para abrir el centro. Si el blanco juega [d4] antes, cambiá en b3: amenaza [d5], contra tu alfil y tu caballo a la vez.",
+        "en": "Offer a bishop trade with [Be6], put the rook on e8 and stop the [Bg5] pin with [h6]. Your pawn push is [d5], to open the centre. If White plays [d4] first, trade on b3: the threat is [d5], hitting your bishop and knight at once."
+      }
+    },
+    {
+      "moves": "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Na5 Bb5+ c6 dxc6 bxc6 Be2 h6",
+      "plan": {
+        "es": "Tenés un peón menos, pero sacás las piezas más rápido. Si el blanco juega [Nf3], echalo otra vez con [e4] y, tras [Ne5], atacalo con [Bd6]. Después enrocá y poné las torres en las columnas b y d. El blanco quiere sacar sus piezas y conservar el peón.",
+        "en": "You are a pawn down, but your pieces come out faster. If White plays [Nf3], chase the knight again with [e4] and, after [Ne5], attack it with [Bd6]. Then castle and bring the rooks to the b- and d-files. White wants to bring out the pieces and keep the pawn."
+      }
+    },
+    {
+      "moves": "e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d4 exd4 e5 d5 Bb5 Ne4 cxd4 Bb4+",
+      "plan": {
+        "es": "Si el blanco tapa el jaque con [Bd2], tomá ese alfil con el caballo. Enrocá pronto, porque tu caballo de c6 está clavado. Después presioná d4 con [Bg4], contra el caballo que lo defiende, y atacá e5 con [f6].",
+        "en": "If White blocks the check with [Bd2], take that bishop with your knight. Castle soon, because your c6 knight is pinned. Then press on d4 with [Bg4], against the knight that defends it, and attack e5 with [f6]."
+      }
+    }
+  ],
+  "why": {
+    "e4 e5": {
+      "es": "Ocupás el centro, controlás d4 y les abrís paso a la dama y al alfil de f8.",
+      "en": "You take space in the centre, control d4 and open the way for the queen and the f8 bishop."
+    },
+    "e4 e5 Nf3 Nc6": {
+      "es": "Defendés el peón de e5, atacado por el caballo de f3, y sumás control sobre d4.",
+      "en": "You defend the e5 pawn, attacked by the f3 knight, and add control over d4."
+    },
+    "e4 e5 Nf3 Nc6 Bc4 Bc5": {
+      "es": "El alfil apunta a f2, un peón que solo defiende el rey, y controla d4.",
+      "en": "The bishop aims at f2, a pawn defended only by the king, and controls d4."
+    },
+    "e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6": {
+      "es": "Atacás el peón de e4 mientras el blanco prepara [d4], y quedás listo para enrocar.",
+      "en": "You attack the e4 pawn while White prepares [d4], and you are ready to castle."
+    },
+    "e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3 d6": {
+      "es": "Defendés e5 con un peón y le abrís la diagonal al alfil de c8.",
+      "en": "You defend e5 with a pawn and open the diagonal of the c8 bishop."
+    },
+    "e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3 d6 O-O O-O Re1 a6": {
+      "es": "Le hacés lugar en a7 al alfil de c5, para que pueda retirarse si lo atacan con [b4] o [d4].",
+      "en": "You make room on a7 for the c5 bishop, so it can retreat there if [b4] or [d4] attacks it."
+    },
+    "e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3 d6 O-O O-O Re1 a6 Bb3 Ba7": {
+      "es": "Sacás el alfil antes de que un peón lo ataque con [d4] o [b4], y desde a7 sigue apuntando a f2.",
+      "en": "You move the bishop before a pawn can hit it with [d4] or [b4], and from a7 it still aims at f2."
+    },
+    "e4 e5 Nf3 Nc6 Bc4 Nf6": {
+      "es": "Atacás el peón de e4 enseguida, y si el blanco va por f7 con [Ng5], respondés [d5].",
+      "en": "You attack the e4 pawn at once, and if White goes for f7 with [Ng5], you answer [d5]."
+    },
+    "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5": {
+      "es": "El alfil y el caballo atacan f7: con este peón le cortás la diagonal al alfil de c4 y lo atacás.",
+      "en": "Bishop and knight both hit f7: this pawn blocks the c4 bishop's diagonal and attacks it."
+    },
+    "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Na5": {
+      "es": "Atacás el alfil de c4 y evitás [Nxd5], que permite el sacrificio [Nxf7] con ataque a tu rey.",
+      "en": "You attack the c4 bishop and avoid [Nxd5], which allows the [Nxf7] sacrifice with an attack on your king."
+    },
+    "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Na5 Bb5+ c6": {
+      "es": "Tapás el jaque y atacás el alfil de b5: entregás un peón para sacar tus piezas más rápido.",
+      "en": "You block the check and attack the b5 bishop, giving up a pawn to bring your pieces out faster."
+    },
+    "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Na5 Bb5+ c6 dxc6 bxc6": {
+      "es": "Capturás con el peón porque así atacás de nuevo el alfil de b5, y el blanco tiene que ocuparse de él.",
+      "en": "You recapture with the pawn because it attacks the b5 bishop again, so White must deal with it."
+    },
+    "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Na5 Bb5+ c6 dxc6 bxc6 Be2 h6": {
+      "es": "Echás el caballo de g5, y si vuelve con [Nf3], lo atacás otra vez con [e4].",
+      "en": "You chase the g5 knight away, and if it goes back with [Nf3], you hit it again with [e4]."
+    },
+    "e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d4 exd4": {
+      "es": "El peón de d4 ataca tu alfil y e5: al capturarlo, si sigue [cxd4], ganás tiempo con [Bb4+].",
+      "en": "The d4 pawn hits your bishop and e5: you take it, and after [cxd4] you gain time with [Bb4+]."
+    },
+    "e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d4 exd4 e5 d5": {
+      "es": "Tu caballo está atacado, pero contraatacás el alfil de c4: si [exf6], respondés [dxc4].",
+      "en": "Your knight is attacked, but you hit back at the c4 bishop: if [exf6], you answer [dxc4]."
+    },
+    "e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d4 exd4 e5 d5 Bb5 Ne4": {
+      "es": "El caballo sale del ataque del peón de e5 y queda en el centro, defendido por el peón de d5.",
+      "en": "The knight escapes the e5 pawn and lands in the centre, defended by the d5 pawn."
+    },
+    "e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d4 exd4 e5 d5 Bb5 Ne4 cxd4 Bb4+": {
+      "es": "El peón de d4 atacaba tu alfil: lo sacás con jaque y el blanco tiene que ocuparse de su rey.",
+      "en": "The d4 pawn was attacking your bishop, so you move it with check and White must see to the king."
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Two_Knights_Defense",
+    "https://en.wikipedia.org/wiki/Giuoco_Piano",
+    "https://exeterchessclub.org.uk/content/modern-italian-game"
+  ]
+}

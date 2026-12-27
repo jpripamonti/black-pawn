@@ -1,0 +1,104 @@
+{
+  "family": "Caro-Kann Defense",
+  "color": "b",
+  "about": {
+    "es": "Preparás [d5] con el peón c, así el alfil de c8 no queda encerrado y muchas veces sale a f5 antes de jugar [e6]. Tu posición es firme y sin debilidades grandes. A cambio, el blanco suele tener más espacio. Te conviene si preferís una defensa sólida y atacar el centro más adelante.",
+    "en": "You prepare [d5] with the c-pawn, so the bishop on c8 is not shut in and often comes out to f5 before you play [e6]. Your position is firm, with no big weaknesses. In return, White usually has more space. It suits you if you prefer a solid defence and attacking the centre later on."
+  },
+  "lines": [
+    {
+      "moves": "e4 c6 d4 d5 Nd2 dxe4 Nxe4 Bf5 Ng3 Bg6 h4 h6 Nf3 Nd7",
+      "plan": {
+        "es": "Si [h5] ataca tu alfil, guardalo en h7. El blanco suele ofrecer el cambio con [Bd3]: aceptalo antes de seguir. Desarrollate con [e6], [Ngf6] y [Be7], y enrocá. Después buscá [c5] para atacar d4, cuidando que el blanco no tenga un buen [d5].",
+        "en": "If [h5] attacks your bishop, tuck it away on h7. White often offers a trade with [Bd3]: accept it before going on. Develop with [e6], [Ngf6] and [Be7], and castle. Then aim for [c5] to attack d4, making sure White has no good [d5]."
+      }
+    },
+    {
+      "moves": "e4 c6 d4 d5 exd5 cxd5 c4 Nf6 Nc3 e6 Nf3 Bb4",
+      "plan": {
+        "es": "Enrocá y, cuando el blanco saque el alfil de f1, tomá con [dxc4]: el peón de d4 suele quedar aislado y es tu objetivo. Después poné tu otro alfil en b7 con [b6]. Si [a3] o [Qb3] ataca el alfil de b4, cambialo por el caballo de c3.",
+        "en": "Castle and, once White brings out the f1 bishop, take with [dxc4]: the d4 pawn is often left isolated and is your target. Then put your other bishop on b7 with [b6]. If [a3] or [Qb3] attacks the b4 bishop, trade it for the c3 knight."
+      }
+    },
+    {
+      "moves": "e4 c6 d4 d5 exd5 cxd5 Bd3 Nc6 c3 Nf6 Bf4",
+      "plan": {
+        "es": "Jugá [Bg4], que ataca la dama. Si va a b3 y apunta a b7, defendé con [Qd7]. Seguí con [e6], ofrecé el cambio de alfiles con [Bd6] y enrocá corto. El blanco quiere un caballo en e5. Más adelante podés avanzar el peón b contra c3.",
+        "en": "Play [Bg4], which attacks the queen. If it goes to b3 and hits b7, defend with [Qd7]. Go on with [e6], offer a bishop trade with [Bd6] and castle kingside. White wants a knight on e5. Later you can push the b-pawn against c3."
+      }
+    },
+    {
+      "moves": "e4 c6 d4 d5 e5 Bf5 c3 e6 Be2",
+      "plan": {
+        "es": "Atacá d4 con [c5] y sumá presión con [Nc6]. Después cambiá en d4 para abrir la columna c, sacá el otro caballo por e7 y enrocá. Si el blanco echa enseguida tu alfil con [g4], llevalo a e4.",
+        "en": "Attack d4 with [c5] and add pressure with [Nc6]. Then trade on d4 to open the c-file, bring the other knight out through e7 and castle. If White chases your bishop at once with [g4], take it to e4."
+      }
+    }
+  ],
+  "why": {
+    "e4 c6": {
+      "es": "Preparás [d5] con un peón que lo sostiene, y el alfil de c8 conserva su diagonal libre.",
+      "en": "You prepare [d5] with a pawn behind it, and the bishop on c8 will keep its diagonal free."
+    },
+    "e4 c6 d4 d5": {
+      "es": "Atacás el peón de e4 y obligás al blanco a decidir si lo defiende, lo cambia o lo avanza.",
+      "en": "You attack the pawn on e4 and make White decide whether to defend it, trade it or push it."
+    },
+    "e4 c6 d4 d5 Nd2 dxe4": {
+      "es": "Sacás del centro el peón de e4, y cuando el caballo retome vas a poder atacarlo con [Bf5].",
+      "en": "You remove the pawn on e4 from the centre, and when the knight takes back you will be able to attack it with [Bf5]."
+    },
+    "e4 c6 d4 d5 Nd2 dxe4 Nxe4 Bf5": {
+      "es": "Atacás el caballo de e4 y sacás el alfil antes de que [e6] le cierre el paso.",
+      "en": "You attack the knight on e4 and bring the bishop out before [e6] blocks its way."
+    },
+    "e4 c6 d4 d5 Nd2 dxe4 Nxe4 Bf5 Ng3 Bg6": {
+      "es": "El caballo de g3 atacaba tu alfil, que se retira y sigue en la diagonal que apunta a c2.",
+      "en": "The knight on g3 was attacking your bishop, which steps back and stays on the diagonal that points at c2."
+    },
+    "e4 c6 d4 d5 Nd2 dxe4 Nxe4 Bf5 Ng3 Bg6 h4 h6": {
+      "es": "El blanco amenaza [h5], que dejaría tu alfil sin una buena casilla, y con este peón le abrís la salida a h7.",
+      "en": "White threatens [h5], which would leave your bishop without a good square, and this pawn move lets it go to h7."
+    },
+    "e4 c6 d4 d5 Nd2 dxe4 Nxe4 Bf5 Ng3 Bg6 h4 h6 Nf3 Nd7": {
+      "es": "Controlás e5, la casilla desde la que el caballo de f3 atacaría tu alfil de g6.",
+      "en": "You control e5, the square from which the knight on f3 would attack your bishop on g6."
+    },
+    "e4 c6 d4 d5 exd5 cxd5": {
+      "es": "Retomás con el peón c para conservar un peón en el centro, y la casilla c6 queda libre para el caballo.",
+      "en": "You take back with the c-pawn to keep a pawn in the centre, and the c6 square is free for the knight."
+    },
+    "e4 c6 d4 d5 exd5 cxd5 c4 Nf6": {
+      "es": "Defendés d5, que el blanco acaba de atacar con el peón c, para poder retomar con el caballo.",
+      "en": "You defend d5, which White has just attacked with the c-pawn, so that you can take back with the knight."
+    },
+    "e4 c6 d4 d5 exd5 cxd5 c4 Nf6 Nc3 e6": {
+      "es": "Reforzás d5, atacado por el peón de c4 y el caballo de c3, y le abrís el camino al alfil de f8.",
+      "en": "You strengthen d5, attacked by the pawn on c4 and the knight on c3, and you open the way for the bishop on f8."
+    },
+    "e4 c6 d4 d5 exd5 cxd5 c4 Nf6 Nc3 e6 Nf3 Bb4": {
+      "es": "Clavás el caballo de c3 contra el rey, así ya no puede tomar en d5, y quedás listo para enrocar.",
+      "en": "You pin the knight on c3 to the king, so it can no longer take on d5, and you are ready to castle."
+    },
+    "e4 c6 d4 d5 exd5 cxd5 Bd3 Nc6": {
+      "es": "Atacás d4, que quedó sin defensa porque el alfil de d3 le tapa la columna a la dama.",
+      "en": "You attack d4, which is undefended because the bishop on d3 blocks the queen's file."
+    },
+    "e4 c6 d4 d5 exd5 cxd5 Bd3 Nc6 c3 Nf6": {
+      "es": "Defendés d5, controlás e4 y preparás [Bg4] para sacar el alfil antes de jugar [e6].",
+      "en": "You defend d5, control e4 and prepare [Bg4] to bring the bishop out before playing [e6]."
+    },
+    "e4 c6 d4 d5 e5 Bf5": {
+      "es": "Sacás el alfil antes de jugar [e6], para que no quede encerrado detrás de tus peones.",
+      "en": "You bring the bishop out before playing [e6], so that it is not shut in behind your pawns."
+    },
+    "e4 c6 d4 d5 e5 Bf5 c3 e6": {
+      "es": "Con el alfil ya afuera, afirmás d5 y f5 y le abrís el camino al alfil de f8, para poder atacar el centro con [c5].",
+      "en": "With the bishop already out, you support d5 and f5 and open the way for the bishop on f8, so you can hit the centre with [c5]."
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Caro%E2%80%93Kann_Defence",
+    "https://learn.chessbase.com/en/page/the-caro-kann-defence"
+  ]
+}

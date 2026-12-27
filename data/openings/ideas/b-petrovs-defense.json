@@ -1,0 +1,66 @@
+{
+  "family": "Petrov's Defense",
+  "color": "b",
+  "about": {
+    "es": "En vez de defender tu peón de e5, atacás el de e4. Suelen cambiarse los dos peones y la columna e queda abierta. Vos querés sacar las piezas, enrocar pronto y sostener un caballo en e4. El blanco quiere echarlo de ahí con [c4], [Nc3] y [Re1]. Te conviene si preferís posiciones sólidas y parejas.",
+    "en": "Instead of defending your e5 pawn, you attack the one on e4. Both pawns usually come off and the e-file is left open. You want to bring out your pieces, castle soon and keep a knight on e4. White wants to drive it away with [c4], [Nc3] and [Re1]. It suits you if you prefer solid, level positions."
+  },
+  "lines": [
+    {
+      "moves": "e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4 d4 d5 Bd3 Be7 O-O Nc6 Re1",
+      "plan": {
+        "es": "Clavá con [Bg4] el caballo que defiende d4: ese peón es tu blanco. Antes de enrocar, asegurá tu caballo de e4, que el blanco ya ataca dos veces: sostenelo con [f5] o, contra [c4], llevalo de vuelta a f6.",
+        "en": "Use [Bg4] to pin the knight that defends d4: that pawn is your target. Before castling, make your e4 knight safe, as White already attacks it twice: support it with [f5] or, against [c4], take it back to f6."
+      }
+    },
+    {
+      "moves": "e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4 d4 d5 Bd3 Bd6 O-O O-O c4 c6",
+      "plan": {
+        "es": "Tu meta es que d5 y el caballo de e4 aguanten la presión. Clavá con [Bg4] el caballo que defiende d4 y después sacá el de b8, por d7 o por a6. Cuando el blanco juegue [Nc3], cambiá los caballos: así no te ganan el de e4.",
+        "en": "Your goal is for d5 and the e4 knight to stand up to the pressure. Use [Bg4] to pin the knight that defends d4, then bring out the b8 knight, through d7 or a6. When White plays [Nc3], trade knights, so that White cannot win yours on e4."
+      }
+    }
+  ],
+  "why": {
+    "e4 e5 Nf3 Nf6": {
+      "es": "Contestás el ataque a e5 con otro ataque: tu caballo amenaza el peón de e4.",
+      "en": "You answer the attack on e5 with one of your own: your knight threatens the e4 pawn."
+    },
+    "e4 e5 Nf3 Nf6 Nxe5 d6": {
+      "es": "Echás primero al caballo: si tomás ya en e4, [Qe2] ataca el tuyo y, si lo retirás, [Nc6] da jaque descubierto y gana la dama.",
+      "en": "You chase the knight first: if you take on e4 now, [Qe2] attacks yours and, if it retreats, [Nc6] is a discovered check that wins the queen."
+    },
+    "e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4": {
+      "es": "Ahora sí recuperás el peón: el caballo blanco ya se fue de e5.",
+      "en": "Now you can win the pawn back: the white knight has left e5."
+    },
+    "e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4 d4 d5": {
+      "es": "Defendés el caballo de e4, frenás el peón de d4 y le abrís la casilla d6 al alfil.",
+      "en": "You defend the e4 knight, block the d4 pawn and free the d6 square for your bishop."
+    },
+    "e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4 d4 d5 Bd3 Be7": {
+      "es": "Tapás la columna e delante de tu rey y dejás todo listo para enrocar.",
+      "en": "You block the e-file in front of your king and get ready to castle."
+    },
+    "e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4 d4 d5 Bd3 Be7 O-O Nc6": {
+      "es": "Atacás el peón de d4 y, si el blanco juega [c4], podés atacar el alfil de d3 con [Nb4].",
+      "en": "You attack the d4 pawn and, if White plays [c4], you can attack the d3 bishop with [Nb4]."
+    },
+    "e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4 d4 d5 Bd3 Bd6": {
+      "es": "Ponés el alfil en una diagonal que apunta a h2, junto a donde va a enrocar el blanco, y dejás libre el camino para enrocar.",
+      "en": "You put the bishop on a diagonal aimed at h2, near where White will castle, and clear the way to castle."
+    },
+    "e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4 d4 d5 Bd3 Bd6 O-O O-O": {
+      "es": "Sacás el rey de la columna e, que está abierta, y la torre queda lista para ir a e8 a apoyar el caballo de e4.",
+      "en": "You take the king off the open e-file, and the rook is ready to go to e8 to support the e4 knight."
+    },
+    "e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4 d4 d5 Bd3 Bd6 O-O O-O c4 c6": {
+      "es": "Reforzás d5, el peón que sostiene tu caballo de e4: si el blanco lo cambia, retomás con otro peón.",
+      "en": "You reinforce d5, the pawn that holds up your e4 knight: if White trades it, you take back with another pawn."
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Petrov%27s_Defence",
+    "https://exeterchessclub.org.uk/node/814"
+  ]
+}

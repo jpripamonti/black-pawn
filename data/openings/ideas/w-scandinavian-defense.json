@@ -1,0 +1,54 @@
+{
+  "family": "Scandinavian Defense",
+  "color": "w",
+  "about": {
+    "es": "El negro ataca tu peón de e4 en la primera jugada. Vos cambiás en d5 y aprovechás el tiempo que gasta en recuperar el peón: atacás su dama con [Nc3] o su caballo con [c4] y ocupás el centro con [d4]. El negro busca una posición firme y fácil de jugar. Te conviene si te gusta sacar las piezas rápido.",
+    "en": "Black attacks your e4 pawn on the very first move. You trade on d5 and use the time Black spends winning the pawn back: you attack the queen with [Nc3] or the knight with [c4], and take the centre with [d4]. Black wants a solid position that is easy to play. It suits you if you like getting your pieces out fast."
+  },
+  "lines": [
+    {
+      "moves": "e4 d5 exd5 Qxd5 Nc3 Qa5 d4 Nf6 Nf3 Bf5",
+      "plan": {
+        "es": "Sacá los alfiles a [Bc4] y [Bd2] y enrocá corto. Con el alfil en d2, tu caballo de c3 puede saltar y dejar atacada la dama de a5. Después poné la torre en [Re1] y apuntá a romper con [d5], para abrir el centro contra e6.",
+        "en": "Bring the bishops to [Bc4] and [Bd2] and castle kingside. With the bishop on d2, your c3 knight can jump away and leave the queen on a5 under attack. Then put the rook on [Re1] and aim to break with [d5], to open the centre against e6."
+      }
+    },
+    {
+      "moves": "e4 d5 exd5 Nf6 d4 Nxd5 Nf3 g6",
+      "plan": {
+        "es": "Echá al caballo de d5 con [c4] y armá un centro fuerte: [Nc3], [Be3], [Be2] y el enroque corto. Jugá [h3] para evitar [Bg4], que debilitaría tu defensa de d4. Si el negro ataca el centro con [e5], avanzá [d5] y ganás espacio.",
+        "en": "Chase the knight from d5 with [c4] and build a strong centre: [Nc3], [Be3], [Be2] and kingside castling. Play [h3] to prevent [Bg4], which would weaken your defence of d4. If Black hits the centre with [e5], push [d5] and gain space."
+      }
+    }
+  ],
+  "why": {
+    "e4 d5 exd5": {
+      "es": "Tomás el peón que atacaba e4, y el negro tiene que gastar tiempo para recuperarlo.",
+      "en": "You take the pawn that was attacking e4, and Black has to spend time winning it back."
+    },
+    "e4 d5 exd5 Qxd5 Nc3": {
+      "es": "Atacás la dama de d5: el negro tiene que moverla otra vez mientras vos sacás una pieza.",
+      "en": "You attack the queen on d5: Black has to move it again while you bring out a piece."
+    },
+    "e4 d5 exd5 Qxd5 Nc3 Qa5 d4": {
+      "es": "Ocupás el centro y le abrís el paso al alfil de c1, que puede ir a d2 y quedar frente a la dama de a5.",
+      "en": "You take the centre and open the way for the c1 bishop, which can go to d2 and line up with the queen on a5."
+    },
+    "e4 d5 exd5 Qxd5 Nc3 Qa5 d4 Nf6 Nf3": {
+      "es": "Defendés d4 y preparás el salto [Ne5], al centro del tablero.",
+      "en": "You defend d4 and prepare the jump [Ne5], into the middle of the board."
+    },
+    "e4 d5 exd5 Nf6 d4": {
+      "es": "En vez de aferrarte al peón de d5 con [c4], dejás que el negro lo recupere y mientras tanto ocupás el centro.",
+      "en": "Instead of clinging to the d5 pawn with [c4], you let Black win it back and take the centre in the meantime."
+    },
+    "e4 d5 exd5 Nf6 d4 Nxd5 Nf3": {
+      "es": "Defendés d4 y controlás e5, y te guardás [c4] para echar al caballo de d5 más adelante.",
+      "en": "You defend d4 and control e5, and you keep [c4] in hand to chase the d5 knight later."
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Scandinavian_Defense",
+    "https://www.chess.com/openings/Scandinavian-Defense"
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "family": "King's Gambit",
+  "color": "w",
+  "about": {
+    "es": "Ofrecés el peón de f para sacar al negro del centro, abrir la columna f y atacar f7. A cambio, tu rey queda más expuesto. Con juego preciso el negro está bien, y hasta un poco mejor si acepta el peón. Te conviene si te gustan las partidas abiertas y no te molesta jugar con un peón menos.",
+    "en": "You offer the f-pawn to draw Black away from the centre, open the f-file and attack f7. In return, your king is more exposed. With accurate play Black is fine, and even slightly better after taking the pawn. It suits you if you like open games and do not mind playing a pawn down."
+  },
+  "lines": [
+    {
+      "moves": "e4 e5 f4 exf4 Nf3 g5 h4 g4 Ne5 Nf6 d4",
+      "plan": {
+        "es": "Tu objetivo es recuperar el peón de f4 con el alfil de c1. Si [d6] echa a tu caballo, llevalo a d3, desde donde también ataca f4. Después jugá [Nc3] para cambiar el caballo negro que tome en e4. Cuidado con [Qe7]: primero cubrí a tu rey con [Be2].",
+        "en": "Your goal is to win back the f4 pawn with the c1 bishop. If [d6] chases your knight, go to d3, where it also attacks f4. Then play [Nc3] to trade off the black knight that takes on e4. Watch out for [Qe7]: first shield your king with [Be2]."
+      }
+    },
+    {
+      "moves": "e4 e5 f4 exf4 Nf3 d5 exd5 Nf6 Bb5+ c6 dxc6 bxc6 Bc4 Nd5",
+      "plan": {
+        "es": "Enrocá y sacá el caballo por c3 para presionar al de d5, que defiende f4. Después [d4] abre tu alfil de c1, que también ataca ese peón: querés recuperarlo. Si el negro juega [Be6], retirá primero tu alfil a b3.",
+        "en": "Castle and bring the knight to c3 to press the one on d5, which defends f4. Then [d4] opens your c1 bishop, which also attacks that pawn: you want to win it back. If Black plays [Be6], first retreat your bishop to b3."
+      }
+    },
+    {
+      "moves": "e4 e5 f4 Bc5 Nf3 d6 c3 Bg4 fxe5 dxe5 Qa4+",
+      "plan": {
+        "es": "Tu caballo ya puede tomar en e5: hacelo si el negro tapa el jaque con un caballo, y a [Qg5] contestá [Nxg4]. Si vuelve con [Bd7], cuidá e4 con [Qc2]. Después echá al alfil de c5 con [b4] y llevá el caballo de b1 por a3 a c4.",
+        "en": "Your knight can now take on e5: do it if Black blocks the check with a knight, and answer [Qg5] with [Nxg4]. If Black returns with [Bd7], guard e4 with [Qc2]. Then chase the c5 bishop with [b4] and bring the b1 knight via a3 to c4."
+      }
+    }
+  ],
+  "why": {
+    "e4 e5 f4": {
+      "es": "Atacás el peón de e5: si el negro toma en f4, deja de controlar la casilla d4.",
+      "en": "You attack the e5 pawn: if Black takes on f4, that pawn no longer controls the d4 square."
+    },
+    "e4 e5 f4 exf4 Nf3": {
+      "es": "Impedís el jaque [Qh4+], muy molesto ahora que está abierta la diagonal hacia tu rey.",
+      "en": "You prevent the check [Qh4+], which would be very annoying now that the diagonal to your king is open."
+    },
+    "e4 e5 f4 exf4 Nf3 g5 h4": {
+      "es": "Atacás el peón de g5, que protege al de f4, antes de que el negro pueda asegurarlo.",
+      "en": "You attack the g5 pawn, which protects the one on f4, before Black can make it secure."
+    },
+    "e4 e5 f4 exf4 Nf3 g5 h4 g4 Ne5": {
+      "es": "Salvás el caballo del peón de g4 y desde e5 atacás ese peón y la casilla f7.",
+      "en": "You save the knight from the g4 pawn, and from e5 it attacks that pawn and the f7 square."
+    },
+    "e4 e5 f4 exf4 Nf3 g5 h4 g4 Ne5 Nf6 d4": {
+      "es": "Defendés el caballo de e5 y abrís el camino del alfil de c1 hacia f4, aunque el negro pueda tomar en e4.",
+      "en": "You defend the e5 knight and open the c1 bishop's path to f4, even though Black can take on e4."
+    },
+    "e4 e5 f4 exf4 Nf3 d5 exd5": {
+      "es": "Tomás el peón que te ataca e4 y abrís la columna e para cuando enroques y lleves la torre a e1.",
+      "en": "You take the pawn that attacks e4 and open the e-file, ready for a rook on e1 once you have castled."
+    },
+    "e4 e5 f4 exf4 Nf3 d5 exd5 Nf6 Bb5+": {
+      "es": "Con el jaque salvás el peón de d5 por ahora: si el negro tapa con [c6], lo cambiás en vez de perderlo.",
+      "en": "The check saves the d5 pawn for now: if Black blocks with [c6], you trade it instead of losing it."
+    },
+    "e4 e5 f4 exf4 Nf3 d5 exd5 Nf6 Bb5+ c6 dxc6": {
+      "es": "Cambiás tu peón atacado y, cuando el negro retoma con el de b7, sus peones de a7 y c6 quedan aislados.",
+      "en": "You trade your attacked pawn, and when Black recaptures with the b-pawn, the a7 and c6 pawns are isolated."
+    },
+    "e4 e5 f4 exf4 Nf3 d5 exd5 Nf6 Bb5+ c6 dxc6 bxc6 Bc4": {
+      "es": "Sacás el alfil del ataque del peón de c6 y lo apuntás a f7, que solo defiende el rey.",
+      "en": "You move the bishop away from the c6 pawn's attack and aim it at f7, which only the king defends."
+    },
+    "e4 e5 f4 Bc5 Nf3": {
+      "es": "Cubrís h4 y ahora sí amenazás tomar en e5: antes, [fxe5] perdía por el jaque [Qh4+].",
+      "en": "You cover h4 and now really threaten to take on e5: before this, [fxe5] lost to the check [Qh4+]."
+    },
+    "e4 e5 f4 Bc5 Nf3 d6 c3": {
+      "es": "Preparás [d4] para ganar espacio en el centro y atacar al alfil de c5, que no te deja enrocar corto.",
+      "en": "You prepare [d4] to gain space in the centre and hit the c5 bishop, which stops you castling kingside."
+    },
+    "e4 e5 f4 Bc5 Nf3 d6 c3 Bg4 fxe5": {
+      "es": "Cambiás en el centro para que el peón negro quede en e5, donde el jaque de dama en a4 lo pone en peligro.",
+      "en": "You trade in the centre so that Black's pawn lands on e5, where the queen check on a4 puts it in danger."
+    },
+    "e4 e5 f4 Bc5 Nf3 d6 c3 Bg4 fxe5 dxe5 Qa4+": {
+      "es": "Das jaque y sacás la dama de atrás del caballo de f3, que deja de estar clavado y puede tomar en e5.",
+      "en": "You give check and move the queen from behind the f3 knight, which is no longer pinned and can take on e5."
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/King%27s_Gambit",
+    "https://en.wikipedia.org/wiki/Kieseritzky_Gambit",
+    "https://www.chess.com/openings/kings-gambit",
+    "https://www.chess.com/openings/Kings-Gambit-Declined-Classical-Variation"
+  ]
+}

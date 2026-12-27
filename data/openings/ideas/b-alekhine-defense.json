@@ -1,0 +1,106 @@
+{
+  "family": "Alekhine Defense",
+  "color": "b",
+  "about": {
+    "es": "Atacás el peón de e4 con el caballo e invitás al blanco a perseguirlo con sus peones. El blanco gana espacio en el centro, y vos buscás atacar esos peones adelantados antes de que queden bien defendidos. Te conviene si no te molesta mover varias veces el mismo caballo ni jugar un rato con menos lugar.",
+    "en": "You attack the e4 pawn with the knight and invite White to chase it with pawns. White gains space in the centre, and you try to attack those advanced pawns before they are well defended. It suits you if you do not mind moving the same knight several times or playing with less room for a while."
+  },
+  "lines": [
+    {
+      "moves": "e4 Nf6 e5 Nd5 d4 d6 Nf3 Bg4 Be2 c6",
+      "plan": {
+        "es": "Tu objetivo es el peón de e5. Cambiá primero en f3 y después en e5, jugá [e6] y atacalo con [Nd7] y [Qc7]. Después sacá el alfil de f8 y enrocá. Si [c4] ataca tu caballo, llevalo a b6.",
+        "en": "Your target is the e5 pawn. Trade first on f3 and then on e5, play [e6] and attack it with [Nd7] and [Qc7]. Then bring out the f8 bishop and castle. If [c4] attacks your knight, take it to b6."
+      }
+    },
+    {
+      "moves": "e4 Nf6 e5 Nd5 d4 d6 c4 Nb6 exd6 cxd6 Nc3 g6 h3 Bg7 Nf3 O-O Be2 Nc6 O-O Bf5 Bf4",
+      "plan": {
+        "es": "Avanzá [e5]: atacás el peón de d4 y el alfil de f4. Si responde [Bg5] y ataca tu dama, llevala a d7. Si antes preparás el avance con [Re8] y el blanco juega [d5], llevá a a5 el caballo de c6: ataca el peón de c4 junto con el de b6.",
+        "en": "Push [e5]: you attack the d4 pawn and the f4 bishop. If White replies [Bg5] and hits your queen, take it to d7. If you prepare the push with [Re8] first and White plays [d5], take the c6 knight to a5: it attacks the c4 pawn together with the b6 knight."
+      }
+    },
+    {
+      "moves": "e4 Nf6 e5 Nd5 d4 d6 c4 Nb6 f4 dxe5 fxe5 Bf5 Nc3 e6 Nf3 Be7 Be2 O-O O-O f6",
+      "plan": {
+        "es": "Sacá el caballo a c6. Si el blanco cambia con [exf6], retomá con [Bxf6] y presioná d4 con el alfil y ese caballo. Después poné la dama en e7 y la torre de a8 en d8. Si el blanco avanza [c5], llevá el caballo de b6 a d5.",
+        "en": "Bring the knight out to c6. If White trades with [exf6], recapture with [Bxf6] and press on d4 with the bishop and that knight. Then put the queen on e7 and the a8 rook on d8. If White pushes [c5], take the b6 knight to d5."
+      }
+    }
+  ],
+  "why": {
+    "e4 Nf6": {
+      "es": "Atacás el peón de e4 y tentás al blanco para que lo avance a e5, donde vas a poder atacarlo con [d6].",
+      "en": "You attack the e4 pawn and tempt White to push it to e5, where you will be able to attack it with [d6]."
+    },
+    "e4 Nf6 e5 Nd5": {
+      "es": "Sacás el caballo del ataque del peón y lo dejás en el centro: si el blanco lo echa con [c4], adelanta otro peón.",
+      "en": "You move the knight away from the pawn's attack and keep it in the centre: if White chases it with [c4], another pawn moves forward."
+    },
+    "e4 Nf6 e5 Nd5 d4 d6": {
+      "es": "Atacás el peón de e5 y le abrís el paso al alfil de c8.",
+      "en": "You attack the e5 pawn and open the way for the c8 bishop."
+    },
+    "e4 Nf6 e5 Nd5 d4 d6 Nf3 Bg4": {
+      "es": "Clavás el caballo que defiende e5 y d4: si se mueve, tu alfil puede comer la dama.",
+      "en": "You pin the knight that defends e5 and d4: if it moves, your bishop can take the queen."
+    },
+    "e4 Nf6 e5 Nd5 d4 d6 Nf3 Bg4 Be2 c6": {
+      "es": "Defendés el caballo de d5 y, si después cambiás en f3, este peón le tapa al alfil blanco el camino a b7.",
+      "en": "You defend the d5 knight and, if you later trade on f3, this pawn blocks the white bishop's path to b7."
+    },
+    "e4 Nf6 e5 Nd5 d4 d6 c4 Nb6": {
+      "es": "Salís del ataque del peón y desde b6 tu caballo ataca c4.",
+      "en": "You step out of the pawn's attack, and from b6 your knight attacks c4."
+    },
+    "e4 Nf6 e5 Nd5 d4 d6 c4 Nb6 exd6 cxd6": {
+      "es": "Recuperás el peón y te quedan los peones de d y e contra el de d4, así que más adelante vas a poder avanzar [e5].",
+      "en": "You win the pawn back and have the d and e pawns against the one on d4, so you will be able to push [e5] later."
+    },
+    "e4 Nf6 e5 Nd5 d4 d6 c4 Nb6 exd6 cxd6 Nc3 g6": {
+      "es": "Preparás [Bg7]: desde ahí el alfil va a apuntar al peón de d4.",
+      "en": "You prepare [Bg7]: from there the bishop will aim at the d4 pawn."
+    },
+    "e4 Nf6 e5 Nd5 d4 d6 c4 Nb6 exd6 cxd6 Nc3 g6 h3 Bg7": {
+      "es": "Atacás el peón de d4 por la diagonal y dejás listo el enroque.",
+      "en": "You attack the d4 pawn along the diagonal and get ready to castle."
+    },
+    "e4 Nf6 e5 Nd5 d4 d6 c4 Nb6 exd6 cxd6 Nc3 g6 h3 Bg7 Nf3 O-O Be2 Nc6": {
+      "es": "Sumás otro ataque sobre d4, junto con el alfil de g7, y apoyás el avance [e5].",
+      "en": "You add another attack on d4, together with the g7 bishop, and support the [e5] push."
+    },
+    "e4 Nf6 e5 Nd5 d4 d6 c4 Nb6 exd6 cxd6 Nc3 g6 h3 Bg7 Nf3 O-O Be2 Nc6 O-O Bf5": {
+      "es": "El peón de h3 no te deja usar g4, así que sacás el alfil a f5, donde controla e4.",
+      "en": "The h3 pawn keeps you out of g4, so you bring the bishop to f5, where it controls e4."
+    },
+    "e4 Nf6 e5 Nd5 d4 d6 c4 Nb6 f4 dxe5": {
+      "es": "Abrís la columna d: cuando el blanco retome con [fxe5], tu dama va a atacar el peón de d4.",
+      "en": "You open the d-file: when White recaptures with [fxe5], your queen will attack the d4 pawn."
+    },
+    "e4 Nf6 e5 Nd5 d4 d6 c4 Nb6 f4 dxe5 fxe5 Bf5": {
+      "es": "Sacás el alfil antes de jugar [e6], porque ese peón le cerraría el camino, y desde f5 apunta a c2.",
+      "en": "You bring the bishop out before playing [e6], because that pawn would shut it in, and from f5 it aims at c2."
+    },
+    "e4 Nf6 e5 Nd5 d4 d6 c4 Nb6 f4 dxe5 fxe5 Bf5 Nc3 e6": {
+      "es": "Le cerrás el paso al peón de e5, controlás d5 y le abrís el camino al alfil de f8.",
+      "en": "You block the e5 pawn, control d5 and open the way for the f8 bishop."
+    },
+    "e4 Nf6 e5 Nd5 d4 d6 c4 Nb6 f4 dxe5 fxe5 Bf5 Nc3 e6 Nf3 Be7": {
+      "es": "Preparás el enroque y el avance [f6]: el alfil queda listo para retomar ahí y presionar d4.",
+      "en": "You prepare castling and the [f6] push: the bishop is ready to recapture there and press on d4."
+    },
+    "e4 Nf6 e5 Nd5 d4 d6 c4 Nb6 f4 dxe5 fxe5 Bf5 Nc3 e6 Nf3 Be7 Be2 O-O": {
+      "es": "Ponés al rey a salvo antes de abrir el centro, y la torre queda en f8, detrás del peón que vas a avanzar a f6.",
+      "en": "You get the king safe before opening the centre, and the rook lands on f8, behind the pawn you will push to f6."
+    },
+    "e4 Nf6 e5 Nd5 d4 d6 c4 Nb6 f4 dxe5 fxe5 Bf5 Nc3 e6 Nf3 Be7 Be2 O-O O-O f6": {
+      "es": "Atacás el peón de e5 para romper el centro blanco: si cambia en f6, tu alfil retoma y ataca d4.",
+      "en": "You attack the e5 pawn to break up White's centre: if White trades on f6, your bishop recaptures and attacks d4."
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Alekhine%27s_Defence",
+    "https://www.chess.com/openings/alekhines-defense",
+    "https://en.wikibooks.org/wiki/Chess/Alekhine%27s_Defence"
+  ]
+}

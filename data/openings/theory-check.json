@@ -38,17 +38,17 @@
    "end": 32,
    "loss": 5
   },
+  "w e4 e5 Nc3 Nf6 f4 d5 fxe5 Nxe4 Nf3 Bg4 Qe2": {
+   "end": 21,
+   "loss": 29
+  },
+  "w e4 e5 Nc3 Nf6 Bc4 Bc5 d3": {
+   "end": 5,
+   "loss": 28
+  },
   "w e4 e5 Nc3 Nc6 g3 Nf6 Bg2 Bc5 Nge2 d5": {
    "end": 60,
    "loss": 19
-  },
-  "w e4 e5 Nc3 Nf6 Bc4": {
-   "end": -8,
-   "loss": 28
-  },
-  "w e4 e5 Nc3 Nf6 f4": {
-   "end": -9,
-   "loss": 29
   },
   "w e4 e5 Nf3 Nc6 Nc3 Nf6 d4 exd4 Nxd4 Bb4 Nxc6 bxc6 Bd3 d5 exd5 O-O O-O": {
    "end": 20,
@@ -61,6 +61,18 @@
   "w e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Nd4 Be2": {
    "end": -4,
    "loss": 18
+  },
+  "w e4 e5 f4 exf4 Nf3 g5 h4 g4 Ne5 Nf6 d4": {
+   "end": -58,
+   "loss": 73
+  },
+  "w e4 e5 f4 exf4 Nf3 d5 exd5 Nf6 Bb5+ c6 dxc6 bxc6 Bc4 Nd5": {
+   "end": 52,
+   "loss": 73
+  },
+  "w e4 e5 f4 Bc5 Nf3 d6 c3 Bg4 fxe5 dxe5 Qa4+": {
+   "end": 20,
+   "loss": 73
   },
   "w d4 Nf6 c4 e6 Nc3 d5 cxd5 exd5 Bg5 c6 Qc2 Be7 e3 O-O Bd3": {
    "end": 18,
@@ -126,6 +138,70 @@
    "end": 8,
    "loss": 19
   },
+  "w e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Be3 e5 Nb3 Be6 f3": {
+   "end": 52,
+   "loss": 13
+  },
+  "w e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 Nf6 Nc3 e5 Ndb5 d6 Bg5 a6 Na3 b5 Nd5": {
+   "end": 25,
+   "loss": 12
+  },
+  "w e4 c5 c3 d5 exd5 Qxd5 d4 cxd4 cxd4 Nc6 Nf3 Bg4 Nc3 Bxf3 gxf3 Qxd4 Qxd4 Nxd4": {
+   "end": 48,
+   "loss": 20
+  },
+  "w e4 c5 Nf3 d6 Bb5+ Bd7 Bxd7+ Qxd7 c4": {
+   "end": 34,
+   "loss": 20
+  },
+  "w e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Qb6 a3": {
+   "end": 39,
+   "loss": 7
+  },
+  "w e4 e6 d4 d5 Nc3 Bb4 e5 c5 a3 Bxc3+ bxc3 Ne7 a4 Nbc6 Nf3 Qa5 Bd2": {
+   "end": 38,
+   "loss": 19
+  },
+  "w e4 e6 d4 d5 Nc3 Nf6 e5 Nfd7 f4 c5 Nf3 Nc6 Be3": {
+   "end": 39,
+   "loss": 15
+  },
+  "w e4 c6 d4 d5 e5 Bf5 c3 e6 Be2": {
+   "end": 30,
+   "loss": 12
+  },
+  "w e4 c6 d4 d5 Nd2 dxe4 Nxe4 Bf5 Ng3 Bg6 h4 h6 Nf3 Nd7 h5": {
+   "end": 43,
+   "loss": 5
+  },
+  "w e4 c6 d4 d5 exd5 cxd5 Bd3 Nc6 c3 Nf6 Bf4": {
+   "end": 27,
+   "loss": 8
+  },
+  "w e4 d5 exd5 Qxd5 Nc3 Qa5 d4 Nf6 Nf3 Bf5": {
+   "end": 73,
+   "loss": 12
+  },
+  "w e4 d5 exd5 Nf6 d4 Nxd5 Nf3 g6": {
+   "end": 85,
+   "loss": 12
+  },
+  "w e4 d6 d4 Nf6 Nc3 g6 f4 Bg7 Nf3 O-O Bd3": {
+   "end": 58,
+   "loss": 2
+  },
+  "w e4 d6 d4 Nf6 Nc3 g6 Nf3 Bg7 Be2 O-O O-O c6": {
+   "end": 55,
+   "loss": 8
+  },
+  "w d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5 O-O Nc6 d5 Ne7 b4": {
+   "end": 56,
+   "loss": 13
+  },
+  "w d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O Be3 e5 d5 c6": {
+   "end": 75,
+   "loss": 19
+  },
   "b e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Be2 e5 Nb3 Be7 O-O O-O": {
    "end": -39,
    "loss": 6
@@ -185,6 +261,30 @@
   "b e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4 d4 d5 Bd3 Bd6 O-O O-O c4 c6": {
    "end": -50,
    "loss": 15
+  },
+  "b e4 d6 d4 Nf6 Nc3 g6 Nf3 Bg7 Be2 O-O O-O c6": {
+   "end": -55,
+   "loss": 14
+  },
+  "b e4 d6 d4 Nf6 Nc3 g6 f4 Bg7 Nf3 O-O Bd3": {
+   "end": -58,
+   "loss": 8
+  },
+  "b e4 d6 d4 Nf6 Nc3 g6 Be3 c6 Qd2": {
+   "end": -69,
+   "loss": 8
+  },
+  "b e4 Nf6 e5 Nd5 d4 d6 Nf3 Bg4 Be2 c6": {
+   "end": -80,
+   "loss": 43
+  },
+  "b e4 Nf6 e5 Nd5 d4 d6 c4 Nb6 exd6 cxd6 Nc3 g6 h3 Bg7 Nf3 O-O Be2 Nc6 O-O Bf5 Bf4": {
+   "end": -52,
+   "loss": 43
+  },
+  "b e4 Nf6 e5 Nd5 d4 d6 c4 Nb6 f4 dxe5 fxe5 Bf5 Nc3 e6 Nf3 Be7 Be2 O-O O-O f6": {
+   "end": -71,
+   "loss": 43
   },
   "b d4 Nf6 c4 e6 Nf3 d5 Nc3 Be7 Bg5 h6 Bh4 O-O e3 b6": {
    "end": -11,
@@ -249,6 +349,86 @@
   "b d4 Nf6 c4 g6 Nc3 d5 Nf3 Bg7 Qb3 dxc4 Qxc4 O-O e4 Bg4": {
    "end": -51,
    "loss": 19
+  },
+  "b d4 f5 c4 e6 Nf3 Nf6 g3 c6 Bg2 d5 O-O Bd6": {
+   "end": -42,
+   "loss": 43
+  },
+  "b d4 f5 g3 Nf6 Bg2 g6 Nf3 Bg7 O-O O-O c4 d6 Nc3 c6": {
+   "end": -63,
+   "loss": 43
+  },
+  "b d4 f5 c4 Nf6 g3 e6 Bg2 Be7 Nf3 O-O O-O d6 Nc3 Qe8": {
+   "end": -74,
+   "loss": 43
+  },
+  "b d4 Nf6 c4 c5 d5 e6 Nc3 exd5 cxd5 d6 e4 g6 Nf3 Bg7 Be2 O-O O-O Re8 Nd2 Nbd7": {
+   "end": -67,
+   "loss": 32
+  },
+  "b d4 Nf6 c4 c5 d5 e6 Nc3 exd5 cxd5 d6 e4 g6 f4 Bg7 Nf3 O-O Be2 Re8": {
+   "end": -29,
+   "loss": 32
+  },
+  "b d4 Nf6 c4 e6 g3 c5 d5 exd5 cxd5 d6 Nc3 g6 Bg2 Bg7 Nf3 O-O O-O Nbd7": {
+   "end": -52,
+   "loss": 25
+  },
+  "b e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3 d6 O-O O-O Re1 a6 Bb3 Ba7 h3": {
+   "end": -37,
+   "loss": 21
+  },
+  "b e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Na5 Bb5+ c6 dxc6 bxc6 Be2 h6": {
+   "end": 15,
+   "loss": 16
+  },
+  "b e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d4 exd4 e5 d5 Bb5 Ne4 cxd4 Bb4+": {
+   "end": -23,
+   "loss": 28
+  },
+  "b e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3 Na5 Bc2 c5 d4 Qc7": {
+   "end": -56,
+   "loss": 17
+  },
+  "b e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 d4 Nd6 Bxc6 dxc6 dxe5 Nf5 Qxd8+ Kxd8": {
+   "end": -20,
+   "loss": 13
+  },
+  "b e4 e5 Nf3 Nc6 Bb5 a6 Bxc6 dxc6 d4 exd4 Qxd4 Qxd4 Nxd4 Bd7": {
+   "end": 31,
+   "loss": 17
+  },
+  "b e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6 Nxc6 bxc6 e5": {
+   "end": -22,
+   "loss": 2
+  },
+  "b e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5 Be3 Qf6 c3 Nge7 Nc2": {
+   "end": 15,
+   "loss": 2
+  },
+  "b e4 e5 f4 exf4 Nf3 g5 h4 g4 Ne5 Nf6 Bc4 d5 exd5 Bd6": {
+   "end": 88,
+   "loss": 10
+  },
+  "b e4 e5 f4 exf4 Nf3 d5 exd5 Nf6": {
+   "end": 23,
+   "loss": 34
+  },
+  "b d4 d5 Nf3 Nf6 Bf4 c5 e3 Nc6 Nbd2 e6 c3": {
+   "end": -12,
+   "loss": 4
+  },
+  "b d4 Nf6 Nf3 d5 Bf4 c5 e3 Qb6 Nc3": {
+   "end": -25,
+   "loss": 14
+  },
+  "b c4 e5 Nc3 Nf6 Nf3 Nc6 g3 Bb4 Bg2 Bxc3 dxc3 d6 O-O O-O": {
+   "end": 0,
+   "loss": 12
+  },
+  "b c4 c5 Nf3 Nf6 Nc3 d5 cxd5 Nxd5 g3 Nc6 Bg2 Nc7": {
+   "end": -9,
+   "loss": 15
   }
  }
 }

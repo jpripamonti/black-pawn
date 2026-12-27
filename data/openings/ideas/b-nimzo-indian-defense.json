@@ -1,0 +1,94 @@
+{
+  "family": "Nimzo-Indian Defense",
+  "color": "b",
+  "about": {
+    "es": "Clavás el caballo de c3 para frenar [e4] y muchas veces lo cambiás por tu alfil. El blanco se queda con los dos alfiles y busca abrir el juego. Si le doblaste los peones (dos en la columna c), vos los atacás. Te conviene si no te molesta dar un alfil por un caballo para sacar las piezas rápido.",
+    "en": "You pin the c3 knight to hold back [e4] and often exchange it for your bishop. White keeps both bishops and tries to open the game. If you have doubled White's pawns (two on the c-file), you attack them. It suits you if you do not mind giving a bishop for a knight to bring your pieces out fast."
+  },
+  "lines": [
+    {
+      "moves": "d4 Nf6 c4 e6 Nc3 Bb4 e3 O-O Bd3 d5 Nf3 c5",
+      "plan": {
+        "es": "Después de [O-O] podés cambiar con [dxc4] y [cxd4]. Si el blanco recaptura en d4 con el peón, queda aislado, sin otro peón que lo defienda: seguí con [b6] y [Bb7], y controlá d5. Si recaptura con el caballo, atacalo con [e5], que abre paso a tu alfil de c8.",
+        "en": "After [O-O] you can exchange with [dxc4] and [cxd4]. If White recaptures on d4 with the pawn, it is isolated, with no other pawn to defend it: go on with [b6] and [Bb7], and control d5. If the knight recaptures, hit it with [e5], freeing your c8 bishop."
+      }
+    },
+    {
+      "moves": "d4 Nf6 c4 e6 Nc3 Bb4 Qc2 O-O a3 Bxc3+ Qxc3 b6",
+      "plan": {
+        "es": "Poné el alfil en b7 para controlar e4, el peón en d6 y el otro caballo en d7. Desde ahí buscá [c5] para atacar el peón de d4. Si el blanco juega enseguida [f3] para preparar [e4], frenalo con [d5].",
+        "en": "Put the bishop on b7 to control e4, the pawn on d6 and the other knight on d7. From there, aim for [c5] to attack the d4 pawn. If White plays an early [f3] to prepare [e4], stop it with [d5]."
+      }
+    },
+    {
+      "moves": "d4 Nf6 c4 e6 Nc3 Bb4 e3 c5 Bd3 Nc6 Nf3 Bxc3+ bxc3 d6 O-O O-O",
+      "plan": {
+        "es": "Avanzá [e5] para presionar d4. Tu idea es seguir con [e4], que ataca a la vez el alfil de d3 y el caballo de f3; contá antes quién defiende esa casilla. Si el blanco cierra el centro con [d5], llevá el caballo de c6 a e7 y después a g6, cerca de su rey.",
+        "en": "Push [e5] to put pressure on d4. Your idea is to follow with [e4], hitting the d3 bishop and the f3 knight at once; first count who defends that square. If White closes the centre with [d5], take the c6 knight to e7 and then to g6, near White's king."
+      }
+    }
+  ],
+  "why": {
+    "d4 Nf6": {
+      "es": "Controlás e4 y d5 con una pieza, y todavía no mostrás dónde vas a poner tus peones.",
+      "en": "You control e4 and d5 with a piece, and do not yet show where your pawns will go."
+    },
+    "d4 Nf6 c4 e6": {
+      "es": "Le abrís la diagonal al alfil de f8, que así puede ir a b4, y preparás [d5].",
+      "en": "You open the diagonal of the f8 bishop, which can now go to b4, and you prepare [d5]."
+    },
+    "d4 Nf6 c4 e6 Nc3 Bb4": {
+      "es": "Clavás el caballo contra el rey: ya no defiende e4, y si el blanco juega [e4] podés capturar con [Nxe4].",
+      "en": "You pin the knight to the king: it no longer defends e4, and if White plays [e4] you can capture with [Nxe4]."
+    },
+    "d4 Nf6 c4 e6 Nc3 Bb4 e3 O-O": {
+      "es": "Ponés el rey a salvo y todavía podés elegir entre [d5], [c5] y [b6].",
+      "en": "You make your king safe and can still choose between [d5], [c5] and [b6]."
+    },
+    "d4 Nf6 c4 e6 Nc3 Bb4 e3 O-O Bd3 d5": {
+      "es": "Frenás [e4] y atacás c4: si capturás ahí, el alfil de d3 tiene que mover otra vez para recapturar.",
+      "en": "You hold back [e4] and attack c4: if you capture there, the d3 bishop has to move again to recapture."
+    },
+    "d4 Nf6 c4 e6 Nc3 Bb4 e3 O-O Bd3 d5 Nf3 c5": {
+      "es": "Atacás d4 también desde el costado, y si el blanco juega [dxc5] recapturás con el alfil.",
+      "en": "You attack d4 from the side as well, and if White plays [dxc5] you recapture with the bishop."
+    },
+    "d4 Nf6 c4 e6 Nc3 Bb4 Qc2 O-O": {
+      "es": "Con el rey a salvo, si el blanco juega [e4] podés responder enseguida [d5].",
+      "en": "With the king safe, if White plays [e4] you can answer at once with [d5]."
+    },
+    "d4 Nf6 c4 e6 Nc3 Bb4 Qc2 O-O a3 Bxc3+": {
+      "es": "Cambiás el alfil atacado, porque con [Ba5] el blanco lo encierra con [b4] y [c5].",
+      "en": "You exchange the attacked bishop, because after [Ba5] White traps it with [b4] and [c5]."
+    },
+    "d4 Nf6 c4 e6 Nc3 Bb4 Qc2 O-O a3 Bxc3+ Qxc3 b6": {
+      "es": "Preparás [Bb7] para controlar e4, o [Ba6] para atacar el peón de c4.",
+      "en": "You prepare [Bb7] to control e4, or [Ba6] to attack the c4 pawn."
+    },
+    "d4 Nf6 c4 e6 Nc3 Bb4 e3 c5": {
+      "es": "Atacás d4 con un peón que además frena el de c4: si después le doblás los peones ahí, quedan trabados.",
+      "en": "You attack d4 with a pawn that also blocks c4: if you later double White's pawns there, they are stuck."
+    },
+    "d4 Nf6 c4 e6 Nc3 Bb4 e3 c5 Bd3 Nc6": {
+      "es": "Atacás d4 por segunda vez y sumás una pieza para apoyar el avance [e5].",
+      "en": "You attack d4 a second time and add a piece to support the advance [e5]."
+    },
+    "d4 Nf6 c4 e6 Nc3 Bb4 e3 c5 Bd3 Nc6 Nf3 Bxc3+": {
+      "es": "Cambiás ahora que el caballo está en f3 y no puede recapturar desde e2: el blanco queda con peones doblados.",
+      "en": "You exchange now that the knight is on f3 and cannot recapture from e2: White is left with doubled pawns."
+    },
+    "d4 Nf6 c4 e6 Nc3 Bb4 e3 c5 Bd3 Nc6 Nf3 Bxc3+ bxc3 d6": {
+      "es": "Defendés c5 y preparás [e5], con tus peones en casillas negras porque ya no tenés el alfil que las cuidaba.",
+      "en": "You defend c5 and prepare [e5], with your pawns on dark squares because the bishop that guarded them is gone."
+    },
+    "d4 Nf6 c4 e6 Nc3 Bb4 e3 c5 Bd3 Nc6 Nf3 Bxc3+ bxc3 d6 O-O O-O": {
+      "es": "Ponés el rey a salvo antes de [e5], y la torre puede ir a e8 para apoyar ese peón.",
+      "en": "You make your king safe before [e5], and the rook can go to e8 to support that pawn."
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Nimzo-Indian_Defence",
+    "https://www.chess.com/openings/nimzo-indian-defense",
+    "https://www.chess.com/openings/Nimzo-Indian-Defense-Hubner-Variation"
+  ]
+}

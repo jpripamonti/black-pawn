@@ -1,0 +1,61 @@
+{
+  "family": "Scandinavian Defense",
+  "color": "b",
+  "about": {
+    "es": "Atacás el peón de e4 en la primera jugada y lo cambiás por el tuyo de d5. El blanco gana algo de espacio en el centro y trata de aprovechar el tiempo que gastás en recuperar el peón. Vos buscás una posición firme, sin puntos débiles. Te conviene si querés llegar a posiciones conocidas sin estudiar tantas líneas.",
+    "en": "You attack the e4 pawn on the first move and trade it for your d5 pawn. White gets some extra space in the centre and tries to profit from the time you spend winning the pawn back. You want a firm position with no weak points. It suits you if you want to reach familiar positions without studying so many lines."
+  },
+  "lines": [
+    {
+      "moves": "e4 d5 exd5 Qxd5 Nc3 Qa5 d4 Nf6 Nf3 Bf5",
+      "plan": {
+        "es": "Empezá por [c6], que le da a tu dama la retirada a c7 o d8. Después sacá las piezas con [e6], [Bb4] y [Nbd7], y buscá [c5] para atacar d4. Cuidado con [Bd2]: cuando se mueva el caballo de c3, ese alfil va a atacar tu dama.",
+        "en": "Start with [c6], which gives your queen a way back to c7 or d8. Then bring the pieces out with [e6], [Bb4] and [Nbd7], and aim for [c5] to attack d4. Beware of [Bd2]: when the c3 knight moves, that bishop will attack your queen."
+      }
+    },
+    {
+      "moves": "e4 d5 exd5 Nf6 d4 Nxd5 Nf3 g6",
+      "plan": {
+        "es": "Llevá el alfil a g7 y enrocá. Tu blanco es el peón de d4: presionalo con [Bg4], que molesta al caballo que lo defiende, y con [Nc6], y buscá [e5]. Si [c4] ataca tu caballo, llevalo a b6.",
+        "en": "Put the bishop on g7 and castle. Your target is the d4 pawn: press on it with [Bg4], which bothers the knight defending it, and with [Nc6], and aim for [e5]. If [c4] attacks your knight, take it to b6."
+      }
+    }
+  ],
+  "why": {
+    "e4 d5": {
+      "es": "Atacás el peón de e4 enseguida y le abrís el paso al alfil de c8.",
+      "en": "You attack the e4 pawn at once and open the way for the c8 bishop."
+    },
+    "e4 d5 exd5 Qxd5": {
+      "es": "Recuperás el peón enseguida, aunque la dama va a tener que moverse otra vez cuando la ataquen con [Nc3].",
+      "en": "You win the pawn back at once, though the queen will have to move again when [Nc3] attacks it."
+    },
+    "e4 d5 exd5 Qxd5 Nc3 Qa5": {
+      "es": "Sacás la dama del ataque y, si el blanco avanza [d4], su caballo de c3 queda clavado: no puede moverse porque detrás está el rey.",
+      "en": "You move the queen out of attack and, if White plays [d4], the c3 knight is pinned: it cannot move because the king is behind it."
+    },
+    "e4 d5 exd5 Qxd5 Nc3 Qa5 d4 Nf6": {
+      "es": "Controlás e4 y d5, y así le hacés más difícil al blanco avanzar el peón de d4.",
+      "en": "You control e4 and d5, which makes it harder for White to push the d4 pawn."
+    },
+    "e4 d5 exd5 Qxd5 Nc3 Qa5 d4 Nf6 Nf3 Bf5": {
+      "es": "Sacás el alfil antes de jugar [e6], porque ese peón le cerraría el camino, y desde f5 apunta a c2.",
+      "en": "You bring the bishop out before playing [e6], because that pawn would shut it in, and from f5 it aims at c2."
+    },
+    "e4 d5 exd5 Nf6": {
+      "es": "Atacás el peón de d5 con el caballo para recuperarlo sin exponer la dama.",
+      "en": "You attack the d5 pawn with the knight, to win it back without exposing the queen."
+    },
+    "e4 d5 exd5 Nf6 d4 Nxd5": {
+      "es": "Recuperás el peón y dejás el caballo en el centro, con la dama todavía a salvo en su casilla inicial.",
+      "en": "You win the pawn back and place the knight in the centre, with the queen still safe on its starting square."
+    },
+    "e4 d5 exd5 Nf6 d4 Nxd5 Nf3 g6": {
+      "es": "Preparás [Bg7]: desde ahí el alfil va a presionar el peón de d4 y vas a poder enrocar.",
+      "en": "You prepare [Bg7]: from there the bishop will press on the d4 pawn and you will be able to castle."
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Scandinavian_Defense"
+  ]
+}

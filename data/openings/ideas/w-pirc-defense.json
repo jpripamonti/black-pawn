@@ -1,0 +1,62 @@
+{
+  "family": "Pirc Defense",
+  "color": "w",
+  "about": {
+    "es": "El negro te deja ocupar el centro con peones y después lo ataca con el alfil de g7 y avances como [c5] o [e5]. Vos usás ese espacio: con [f4] preparás [e5] y vas al ataque, y con [Nf3] y [Be2] cuidás el centro y enrocás rápido. Te conviene si te gusta tener más lugar que el rival.",
+    "en": "Black lets you fill the centre with pawns, then hits it with the g7 bishop and pawn pushes such as [c5] or [e5]. You use that space: with [f4] you prepare [e5] and go for the attack, and with [Nf3] and [Be2] you look after the centre and castle quickly. It suits you if you like having more room than Black."
+  },
+  "lines": [
+    {
+      "moves": "e4 d6 d4 Nf6 Nc3 g6 f4 Bg7 Nf3 O-O Bd3",
+      "plan": {
+        "es": "Enrocá y buscá [e5], que echa al caballo de f6 y te da espacio. Después apuntá tus piezas hacia el rey negro. Si el negro ataca antes tu centro con [c5], cerralo con [d5].",
+        "en": "Castle and aim for [e5], which chases the f6 knight and gives you space. Then point your pieces towards the black king. If Black hits your centre first with [c5], close it with [d5]."
+      }
+    },
+    {
+      "moves": "e4 d6 d4 Nf6 Nc3 g6 Nf3 Bg7 Be2 O-O O-O c6",
+      "plan": {
+        "es": "Tu ventaja es el centro: sostené e4 con [Re1], evitá [Bg4] con [h3] y frená [b5] con [a4]. El avance que buscás es [e5], para echar al caballo de f6. Es la mejor respuesta si el negro juega [d5] o [b5].",
+        "en": "Your advantage is the centre: support e4 with [Re1], prevent [Bg4] with [h3] and hold back [b5] with [a4]. The advance you want is [e5], to chase the f6 knight. It is the best answer if Black plays [d5] or [b5]."
+      }
+    }
+  ],
+  "why": {
+    "e4 d6 d4": {
+      "es": "El negro no ocupó el centro, así que ponés dos peones juntos, que controlan c5, d5, e5 y f5.",
+      "en": "Black has not occupied the centre, so you put two pawns side by side, and they control c5, d5, e5 and f5."
+    },
+    "e4 d6 d4 Nf6 Nc3": {
+      "es": "Defendés el peón de e4, que el caballo de f6 está atacando.",
+      "en": "You defend the e4 pawn, which the knight on f6 is attacking."
+    },
+    "e4 d6 d4 Nf6 Nc3 g6 f4": {
+      "es": "Sumás un tercer peón al centro y preparás [e5], que atacaría al caballo de f6.",
+      "en": "You add a third pawn to the centre and prepare [e5], which would attack the knight on f6."
+    },
+    "e4 d6 d4 Nf6 Nc3 g6 f4 Bg7 Nf3": {
+      "es": "El caballo defiende d4 y apoya el avance [e5], además de acercarte al enroque.",
+      "en": "The knight defends d4 and supports the [e5] advance, and it brings you closer to castling."
+    },
+    "e4 d6 d4 Nf6 Nc3 g6 f4 Bg7 Nf3 O-O Bd3": {
+      "es": "Defendés e4 por segunda vez y dejás libre el camino para enrocar.",
+      "en": "You defend e4 a second time and clear the way to castle."
+    },
+    "e4 d6 d4 Nf6 Nc3 g6 Nf3": {
+      "es": "Defendés d4 y vigilás e5, y dejás el peón de f2 en su lugar para que tu rey quede más protegido.",
+      "en": "You defend d4 and watch e5, and you leave the f2 pawn at home so that your king stays better covered."
+    },
+    "e4 d6 d4 Nf6 Nc3 g6 Nf3 Bg7 Be2": {
+      "es": "Si el negro juega [Bg4], tu caballo no queda clavado contra la dama, porque el alfil de e2 está en el medio.",
+      "en": "If Black plays [Bg4], your knight is not pinned to the queen, because the bishop on e2 stands in between."
+    },
+    "e4 d6 d4 Nf6 Nc3 g6 Nf3 Bg7 Be2 O-O O-O": {
+      "es": "Sacás al rey del centro antes de que el negro lo abra con [e5] o [c5].",
+      "en": "You take the king out of the centre before Black opens it with [e5] or [c5]."
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Pirc_Defence",
+    "https://www.chess.com/openings/Pirc-Defense"
+  ]
+}

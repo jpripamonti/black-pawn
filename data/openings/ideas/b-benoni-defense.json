@@ -1,0 +1,105 @@
+{
+  "family": "Benoni Defense",
+  "color": "b",
+  "about": {
+    "es": "Atacás d4 con [c5] y, cuando el blanco avanza [d5], cambiás ese peón con [e6] y [exd5]. El blanco queda con más espacio y busca romper el centro con [e5]. Vos tenés más peones en el flanco de dama, la columna e para tu torre y un alfil fuerte en g7. Te conviene si buscás partidas desequilibradas y aceptás algo de riesgo.",
+    "en": "You attack d4 with [c5] and, when White pushes [d5], you challenge that pawn with [e6] and [exd5]. White gets more space and aims to break open the centre with [e5]. You have more pawns on the queenside, the e-file for your rook and a strong bishop on g7. It suits you if you want unbalanced games and accept some risk."
+  },
+  "lines": [
+    {
+      "moves": "d4 Nf6 c4 c5 d5 e6 Nc3 exd5 cxd5 d6 e4 g6 Nf3 Bg7 Be2 O-O O-O Re8 Nd2 Nbd7",
+      "plan": {
+        "es": "Llevá el caballo de d7 a e5, su mejor casilla. Después prepará [b5] con [a6] y [Rb8], para ganar espacio en el flanco de dama. Si el blanco juega [h3] para echar tu caballo con [f4], respondé [g5] y peleale esa casilla.",
+        "en": "Bring the d7 knight to e5, its best square. Then prepare [b5] with [a6] and [Rb8], to gain space on the queenside. If White plays [h3] to chase your knight with [f4], reply [g5] and fight for that square."
+      }
+    },
+    {
+      "moves": "d4 Nf6 c4 c5 d5 e6 Nc3 exd5 cxd5 d6 e4 g6 f4 Bg7 Nf3 O-O Be2 Re8",
+      "plan": {
+        "es": "Amenazás [Nxe4]: si el blanco enroca, tomá ese peón. A [e5] respondé [dxe5] y, tras [fxe5], atacá e5 con [Ng4]. A [Nd2] respondé [Nbd7] y [c4], y después apoyá ese peón con [b5]. Si lo impide con [a4], llevá el caballo a c5.",
+        "en": "You threaten [Nxe4]: if White castles, take that pawn. Answer [e5] with [dxe5] and, after [fxe5], attack e5 with [Ng4]. Answer [Nd2] with [Nbd7] and [c4], then support that pawn with [b5]. If [a4] prevents it, take the knight to c5."
+      }
+    },
+    {
+      "moves": "d4 Nf6 c4 e6 g3 c5 d5 exd5 cxd5 d6 Nc3 g6 Bg2 Bg7 Nf3 O-O O-O Nbd7",
+      "plan": {
+        "es": "Empezá con [a6] y [Rb8] para preparar [b5], que gana espacio en el flanco de dama. Tu alfil de g7 ayuda desde lejos. Cuidá el peón de d6: el blanco suele atacarlo con [Bf4] o con un caballo en c4, y [Qe7] lo defiende.",
+        "en": "Start with [a6] and [Rb8] to prepare [b5], which gains space on the queenside. Your g7 bishop helps from afar. Look after the d6 pawn: White often attacks it with [Bf4] or a knight on c4, and [Qe7] defends it."
+      }
+    }
+  ],
+  "why": {
+    "d4 Nf6 c4 c5": {
+      "es": "Atacás d4 y, si el blanco avanza [d5], después vas a golpear ese peón con [e6].",
+      "en": "You attack d4 and, if White pushes [d5], you will then strike at that pawn with [e6]."
+    },
+    "d4 Nf6 c4 c5 d5 e6": {
+      "es": "Atacás el peón de d5 y preparás el cambio [exd5], que le abre la columna e a tu torre.",
+      "en": "You attack the d5 pawn and prepare the [exd5] trade, which opens the e-file for your rook."
+    },
+    "d4 Nf6 c4 c5 d5 e6 Nc3 exd5": {
+      "es": "Si el blanco retoma con [cxd5], te quedan tres peones contra dos en las columnas a, b y c.",
+      "en": "If White takes back with [cxd5], you have three pawns against two on the a-, b- and c-files."
+    },
+    "d4 Nf6 c4 c5 d5 e6 Nc3 exd5 cxd5 d6": {
+      "es": "Impedís que el peón blanco avance a d6, defendés c5 y controlás la casilla e5.",
+      "en": "You stop the white pawn from advancing to d6, defend c5 and control the e5 square."
+    },
+    "d4 Nf6 c4 c5 d5 e6 Nc3 exd5 cxd5 d6 e4 g6": {
+      "es": "Preparás [Bg7]: como ya no hay un peón blanco en d4, el alfil va a tener una diagonal larga.",
+      "en": "You prepare [Bg7]: with no white pawn left on d4, the bishop will have a long diagonal."
+    },
+    "d4 Nf6 c4 c5 d5 e6 Nc3 exd5 cxd5 d6 e4 g6 Nf3 Bg7 Be2 O-O": {
+      "es": "Sacás al rey de la columna e y acercás la torre a e8, desde donde va a atacar e4.",
+      "en": "You take the king off the e-file and bring the rook next to e8, where it will attack e4."
+    },
+    "d4 Nf6 c4 c5 d5 e6 Nc3 exd5 cxd5 d6 e4 g6 Nf3 Bg7 Be2 O-O O-O Re8": {
+      "es": "Atacás e4 con la torre y el caballo: solo lo defiende el caballo de c3, así que amenazás tomarlo.",
+      "en": "You attack e4 with rook and knight: only the knight on c3 defends it, so you threaten to take it."
+    },
+    "d4 Nf6 c4 c5 d5 e6 Nc3 exd5 cxd5 d6 e4 g6 Nf3 Bg7 Be2 O-O O-O Re8 Nd2 Nbd7": {
+      "es": "El caballo blanco dejó f3 y ya no vigila e5, así que el tuyo va hacia esa casilla.",
+      "en": "The white knight has left f3 and no longer watches e5, so yours heads for that square."
+    },
+    "d4 Nf6 c4 c5 d5 e6 Nc3 exd5 cxd5 d6 e4 g6 f4 Bg7": {
+      "es": "Preparás el enroque, y si el blanco da jaque con [Bb5+], respondé [Nfd7] para que [e5] no ataque a ese caballo.",
+      "en": "You prepare to castle, and if White checks with [Bb5+], answer [Nfd7] so that [e5] does not hit that knight."
+    },
+    "d4 Nf6 c4 c5 d5 e6 Nc3 exd5 cxd5 d6 e4 g6 f4 Bg7 Nf3 O-O": {
+      "es": "Sacás al rey de la columna e antes de que el blanco pueda abrirla con [e5].",
+      "en": "You take the king off the e-file before White can open it with [e5]."
+    },
+    "d4 Nf6 c4 c5 d5 e6 Nc3 exd5 cxd5 d6 e4 g6 f4 Bg7 Nf3 O-O Be2 Re8": {
+      "es": "Amenazás tomar e4, que solo defiende el caballo de c3, y te preparás contra el avance [e5].",
+      "en": "You threaten to take e4, which only the knight on c3 defends, and get ready for the [e5] push."
+    },
+    "d4 Nf6 c4 e6": {
+      "es": "Le abrís la salida al alfil de f8 y preparás [c5]: si el blanco avanza [d5], tu peón de e6 ya lo ataca.",
+      "en": "You open the way for the f8 bishop and prepare [c5]: if White pushes [d5], your e6 pawn already attacks it."
+    },
+    "d4 Nf6 c4 e6 g3 c5": {
+      "es": "Atacás d4, y si el blanco avanza [d5], podés cambiar enseguida con [exd5].",
+      "en": "You attack d4, and if White pushes [d5], you can trade at once with [exd5]."
+    },
+    "d4 Nf6 c4 e6 g3 c5 d5 exd5": {
+      "es": "Abrís la columna e para tu torre y, tras [cxd5], tenés un peón más que el blanco en el flanco de dama.",
+      "en": "You open the e-file for your rook and, after [cxd5], have one more pawn than White on the queenside."
+    },
+    "d4 Nf6 c4 e6 g3 c5 d5 exd5 cxd5 d6": {
+      "es": "Frenás el peón de d5, que quería seguir a d6, y defendés c5.",
+      "en": "You stop the d5 pawn, which wanted to go on to d6, and you defend c5."
+    },
+    "d4 Nf6 c4 e6 g3 c5 d5 exd5 cxd5 d6 Nc3 g6": {
+      "es": "Preparás [Bg7], porque la diagonal larga ya no tiene un peón blanco en d4 que la tape.",
+      "en": "You prepare [Bg7], because the long diagonal no longer has a white pawn on d4 blocking it."
+    },
+    "d4 Nf6 c4 e6 g3 c5 d5 exd5 cxd5 d6 Nc3 g6 Bg2 Bg7 Nf3 O-O O-O Nbd7": {
+      "es": "Disputás la casilla e5, y desde ahí o desde b6 vas a poder molestar a un caballo blanco en c4.",
+      "en": "You fight for the e5 square, and from there or from b6 you will be able to challenge a white knight on c4."
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Modern_Benoni",
+    "https://www.chess.com/article/view/the-mighty-benoni"
+  ]
+}

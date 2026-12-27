@@ -1,0 +1,89 @@
+{
+  "family": "Grünfeld Defense",
+  "color": "b",
+  "about": {
+    "es": "Dejás que el blanco arme un centro grande de peones y después lo atacás con el alfil de g7, el peón de c5 y los caballos. El blanco quiere mantener ese centro y avanzarlo para quitarte espacio. Te conviene si te gusta jugar con piezas activas y no te molesta estudiar: hay que atacar el centro a tiempo.",
+    "en": "You let White build a big pawn centre and then attack it with the g7 bishop, the c5 pawn and the knights. White wants to keep that centre and push it to take space from you. It suits you if you like active pieces and do not mind some study, because you have to hit the centre in time."
+  },
+  "lines": [
+    {
+      "moves": "d4 Nf6 c4 g6 Nc3 d5 cxd5 Nxd5 e4 Nxc3 bxc3 Bg7 Nf3 c5",
+      "plan": {
+        "es": "Tu blanco es el peón de d4. Enrocá, cambiá en d4 y atacalo con [Nc6] y [Bg4], contra el caballo que lo defiende. Si el blanco avanza [d5] y ataca tu caballo, llevalo a e5.",
+        "en": "Your target is the d4 pawn. Castle, trade on d4 and attack it with [Nc6] and [Bg4], against the knight that defends it. If White pushes [d5] and hits your knight, take it to e5."
+      }
+    },
+    {
+      "moves": "d4 Nf6 c4 g6 Nc3 d5 cxd5 Nxd5 e4 Nxc3 bxc3 Bg7 Bc4 c5 Ne2 O-O",
+      "plan": {
+        "es": "Atacá d4 con [Nc6] y cambiá ahí con [cxd4]. Si ningún alfil blanco defiende d4, tomalo con [Nxd4]. Si lo defiende uno, jugá [Bg4] y, tras [f3], volvé con [Bd7]. Después [Na5] molesta al alfil de c4. El blanco quiere atacar a tu rey con los peones f o h.",
+        "en": "Attack d4 with [Nc6] and trade there with [cxd4]. If no white bishop defends d4, take it with [Nxd4]. If one does, play [Bg4] and, after [f3], go back with [Bd7]. Then [Na5] bothers the c4 bishop. White wants to attack your king with the f or h pawn."
+      }
+    },
+    {
+      "moves": "d4 Nf6 c4 g6 Nc3 d5 Nf3 Bg7 Qb3 dxc4 Qxc4 O-O e4 Bg4",
+      "plan": {
+        "es": "Tu blanco es d4. Jugá [Nfd7], que abre la diagonal del alfil de g7, seguí con [Nb6] contra la dama y sumá presión con [Nc6]. Cambiá tu alfil en f3 cuando el blanco lo ataque con [h3].",
+        "en": "Your target is d4. Play [Nfd7], which opens the g7 bishop's diagonal, go on with [Nb6] against the queen and add pressure with [Nc6]. Trade your bishop on f3 when White attacks it with [h3]."
+      }
+    }
+  ],
+  "why": {
+    "d4 Nf6": {
+      "es": "Controlás e4 y evitás que el blanco ponga ahí un segundo peón enseguida.",
+      "en": "You control e4 and stop White from putting a second pawn there at once."
+    },
+    "d4 Nf6 c4 g6": {
+      "es": "Preparás [Bg7]: desde ahí el alfil va a apuntar al centro blanco por la diagonal larga.",
+      "en": "You prepare [Bg7], where the bishop will aim at White's centre along the long diagonal."
+    },
+    "d4 Nf6 c4 g6 Nc3 d5": {
+      "es": "Atacás c4 y frenás [e4], que le daría al blanco todo el centro sin pelear.",
+      "en": "You attack c4 and hold back [e4], which would give White the whole centre without a fight."
+    },
+    "d4 Nf6 c4 g6 Nc3 d5 cxd5 Nxd5": {
+      "es": "Recuperás el peón con el caballo, que ahora ataca al de c3: si te echan con [e4], podés cambiarlo.",
+      "en": "You win the pawn back with the knight, which now attacks the one on c3: if [e4] chases it, you can trade."
+    },
+    "d4 Nf6 c4 g6 Nc3 d5 cxd5 Nxd5 e4 Nxc3": {
+      "es": "El peón de e4 ataca tu caballo: en vez de retroceder, lo cambiás y no perdés tiempo.",
+      "en": "The e4 pawn attacks your knight, so you trade it instead of retreating and lose no time."
+    },
+    "d4 Nf6 c4 g6 Nc3 d5 cxd5 Nxd5 e4 Nxc3 bxc3 Bg7": {
+      "es": "El alfil ataca d4 por la diagonal larga, y detrás de ese peón están c3 y la torre de a1.",
+      "en": "The bishop attacks d4 along the long diagonal, and behind that pawn stand c3 and the a1 rook."
+    },
+    "d4 Nf6 c4 g6 Nc3 d5 cxd5 Nxd5 e4 Nxc3 bxc3 Bg7 Nf3 c5": {
+      "es": "Atacás d4 por segunda vez, y si el blanco captura con [dxc5], tu alfil de g7 pasa a atacar c3.",
+      "en": "You attack d4 a second time, and if White captures with [dxc5], your g7 bishop now hits c3."
+    },
+    "d4 Nf6 c4 g6 Nc3 d5 cxd5 Nxd5 e4 Nxc3 bxc3 Bg7 Bc4 c5": {
+      "es": "El peón se suma al alfil contra d4, y si el blanco juega [dxc5], c3 queda atacado y sin defensa.",
+      "en": "The pawn joins the bishop against d4, and if White plays [dxc5], c3 is attacked and undefended."
+    },
+    "d4 Nf6 c4 g6 Nc3 d5 cxd5 Nxd5 e4 Nxc3 bxc3 Bg7 Bc4 c5 Ne2 O-O": {
+      "es": "Ponés el rey a salvo antes de abrir el centro, y la torre defiende f7, donde apunta el alfil de c4.",
+      "en": "You make your king safe before opening the centre, and the rook defends f7, where the c4 bishop aims."
+    },
+    "d4 Nf6 c4 g6 Nc3 d5 Nf3 Bg7": {
+      "es": "Dejás listo el enroque y ponés el alfil en la diagonal de d4, que se abre cuando se mueva tu caballo.",
+      "en": "You get ready to castle and put the bishop on d4's diagonal, which opens when your knight moves."
+    },
+    "d4 Nf6 c4 g6 Nc3 d5 Nf3 Bg7 Qb3 dxc4": {
+      "es": "La dama sumó presión sobre d5: al capturar la hacés salir a c4, donde tus piezas la pueden atacar.",
+      "en": "The queen added pressure on d5: by capturing you draw it out to c4, where your pieces can attack it."
+    },
+    "d4 Nf6 c4 g6 Nc3 d5 Nf3 Bg7 Qb3 dxc4 Qxc4 O-O": {
+      "es": "Ponés el rey a salvo antes de atacar el centro que el blanco va a armar con [e4].",
+      "en": "You make your king safe before attacking the centre White is about to build with [e4]."
+    },
+    "d4 Nf6 c4 g6 Nc3 d5 Nf3 Bg7 Qb3 dxc4 Qxc4 O-O e4 Bg4": {
+      "es": "Atacás el caballo de f3, que defiende d4: si lo cambiás, ese peón pierde un defensor.",
+      "en": "You attack the f3 knight, which defends d4: if you trade it off, that pawn loses a defender."
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Gr%C3%BCnfeld_Defence",
+    "https://www.chess.com/openings/grunfeld-defense"
+  ]
+}

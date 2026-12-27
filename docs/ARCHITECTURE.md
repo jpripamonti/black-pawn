@@ -1018,10 +1018,16 @@ what a move means.
 
 ### Learn theory (`js/theory.js` = `Ludus.Theory`, `js/ui/theory.js` = `Ludus.Screens.theory`, `css/theory.css` `.theory-`)
 
-* **Data.** `data/openings/theory.json` is the short list (20 openings, moves that must exist in the dataset); `scripts/build-openings.js`
+* **Data.** `data/openings/theory.json` is the short list (37 openings, moves that must exist in the dataset; `against`: the other side
+  chooses it, so the list shows it under its own heading; `limits`: how much a gambit or a sharp defence may give away); `scripts/build-openings.js`
   writes it with the moves of every named line to `js/data/theory.data.js` (lazy). After changing the list run
   `node scripts/dev/check-theory-lines.js` (Stockfish, depth 18, about a minute): a test holds the list to `theory-check.json`.
-  The dataset has names and moves only: the screen says nothing about ideas or plans.
+* **Ideas.** The dataset has names and moves only; the words are the app's own: `data/openings/ideas/<side>-<opening>.json`, with `about` (what
+  each side wants), a `plan` per line (what to do where it ends) and `why` (one sentence for a move of the learner, keyed by the moves up to
+  it), all in es and en, plus the pages consulted (`sources`, not shipped). A move inside a text is written `[Nf3]`, always with English
+  letters; `Theory` writes it as the person reads it. `node scripts/dev/check-ideas.js` checks the format, `scripts/build-openings.js` writes
+  `js/data/ideas.data.js` (lazy) and fails when a line has no plan. No tool checks that a sentence is true: look at the position before
+  changing one. A reason is on show only with its move (learning, or after two mistakes), never while the line is asked.
 * **A run** (`Theory.createRun`): "learn" shows each move, "recall" asks for it. Another move of the dataset is no mistake; the second
   mistake shows the move. `Theory.bookMove` names a book move and counts the lines through it. Line ids are a hash of the moves, so they survive a new version of the dataset.
 * **Reviews** (`Profile.theory`: `list, counts, add, record, remove`, stored as `theory`): one entry per line and side, the notebook's

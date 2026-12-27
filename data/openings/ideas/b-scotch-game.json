@@ -1,0 +1,59 @@
+{
+  "family": "Scotch Game",
+  "color": "b",
+  "about": {
+    "es": "El blanco abre el centro en la tercera jugada y deja un caballo en d4. Vos cambiás en d4 y enseguida atacás: con [Nf6] apuntás al peón de e4, y con [Bc5], al caballo. Así sacás piezas mientras el blanco se defiende. Te conviene si te gustan las posiciones abiertas, con amenazas directas.",
+    "en": "White opens the centre on move three and puts a knight on d4. You trade on d4 and attack at once: with [Nf6] you aim at the e4 pawn, and with [Bc5] at the knight. That way you bring out pieces while White defends. It suits you if you like open positions with direct threats."
+  },
+  "lines": [
+    {
+      "moves": "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6 Nxc6 bxc6 e5",
+      "plan": {
+        "es": "Jugá [Qe7], que clava el peón de e5, y tras [Qe2] llevá el caballo a d5. Tu blanco es ese peón: atacalo con [g6] y [Bg7]. Si [c4] ataca tu caballo, [Ba6] clava el peón de c4 mientras la dama blanca siga en e2.",
+        "en": "Play [Qe7], which pins the e5 pawn, and after [Qe2] take the knight to d5. That pawn is your target: attack it with [g6] and [Bg7]. If [c4] attacks your knight, [Ba6] pins the c4 pawn for as long as the white queen stays on e2."
+      }
+    },
+    {
+      "moves": "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5 Be3 Qf6 c3 Nge7 Nc2",
+      "plan": {
+        "es": "Tu alfil de c5 está atacado: cambialo con [Bxe3]. Tras [Nxe3], jugá [b6], [Bb7] y [O-O-O], que además defiende d7. Después avanzá [h5] para ganar espacio en el flanco de rey. Si [Nd5] ataca tu dama y el peón de c7, tomalo con el caballo de e7.",
+        "en": "Your c5 bishop is attacked: trade it with [Bxe3]. After [Nxe3], play [b6], [Bb7] and [O-O-O], which also defends d7. Then push [h5] to gain space on the kingside. If [Nd5] attacks your queen and the c7 pawn, take it with the e7 knight."
+      }
+    }
+  ],
+  "why": {
+    "e4 e5 Nf3 Nc6": {
+      "es": "Defendés el peón de e5, que el caballo de f3 está atacando.",
+      "en": "You defend the e5 pawn, which the f3 knight is attacking."
+    },
+    "e4 e5 Nf3 Nc6 d4 exd4": {
+      "es": "Tomás el peón que atacaba e5, y si el blanco retoma con el caballo, vas a poder atacarlo en d4.",
+      "en": "You take the pawn that attacked e5, and if White takes back with the knight, you can attack it on d4."
+    },
+    "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6": {
+      "es": "Atacás el peón de e4, que en este momento no tiene ninguna defensa.",
+      "en": "You attack the e4 pawn, which has no defender at this moment."
+    },
+    "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6 Nxc6 bxc6": {
+      "es": "Tomás con el peón de b: con [dxc6], el blanco podría cambiar damas en d8 y tu rey perdería el enroque.",
+      "en": "You take with the b-pawn: after [dxc6], White could trade queens on d8 and your king would lose castling."
+    },
+    "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5": {
+      "es": "Atacás por segunda vez al caballo de d4, que solo está defendido por la dama.",
+      "en": "You attack the d4 knight a second time, and only the queen defends it."
+    },
+    "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5 Be3 Qf6": {
+      "es": "Sumás un tercer ataque sobre el caballo de d4, que ahora tiene solo dos defensas: la dama y el alfil.",
+      "en": "You add a third attack on the d4 knight, which now has only two defenders: the queen and the bishop."
+    },
+    "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5 Be3 Qf6 c3 Nge7": {
+      "es": "Tu dama ocupa f6, así que el caballo sale por e7, desde donde defiende al de c6 y te deja enrocar corto.",
+      "en": "Your queen is on f6, so the knight comes out to e7, where it defends the c6 knight and lets you castle kingside."
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Scotch_Game",
+    "https://en.wikibooks.org/wiki/Chess_Opening_Theory/1._e4/1...e5/2._Nf3/2...Nc6/3._d4/3...exd4/4._Nxd4/4...Bc5",
+    "https://365chess.com/chess-openings/Scotch-Game"
+  ]
+}
