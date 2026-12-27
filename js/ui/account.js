@@ -952,7 +952,7 @@
     }
   }
 
-  const inApp = () => Boolean(L().config && L().config.platform === "ios");
+  const inApp = () => Boolean(L().config && L().config.platform); // "ios" or "android"
 
   function clouds() {
     if (!authConfigured()) return [];

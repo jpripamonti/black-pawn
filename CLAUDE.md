@@ -13,6 +13,7 @@ README.md covers features and layout; this file only holds what the code does no
 - After editing any deployed file (`js/`, `css/`, `assets/`, `vendor/`, `app.js`, `styles.css`, `config.js`,
   `manifest.json`, `sw.js`, `index.html`) run `node scripts/generate-version.js`, or CI fails on the stale hash.
 - iPhone app: `node scripts/build-ios.js` after any web change, then build `ios/App/App.xcodeproj` (scheme `App`).
+- Android app: `node scripts/build-android.js` after any web change, then `./gradlew assembleDebug` in `android/` with Java 21 or newer (`docs/ANDROID_APP.md`).
 
 ## Where things live
 
@@ -22,8 +23,8 @@ README.md covers features and layout; this file only holds what the code does no
 - Opening theory short list: `data/openings/theory.json` (lines the dataset lacks go in `data/openings/own.tsv`); after changing it run that build and `node scripts/dev/check-theory-lines.js` (Stockfish; only the new lines, `--all` for every one).
 
 - Design and contracts: `docs/ARCHITECTURE.md`; scoring: `docs/SCORING.md`; classic games data:
-  `docs/CLASSICS_DATA.md`; Google sign-in setup: `docs/GOOGLE_SIGNIN.md`; iPhone app: `docs/IOS_APP.md`; App Store text: `docs/APP_STORE.md`; privacy policy: `privacy.html`; help and contact: `support.html` (its address is `supportEmail` in `config.js`).
-- App Store skills: `.claude/skills/capacitor-*` (Cap-go/capgo-skills, MIT, commit `1adb2f1`, read in full before installing; text only). They assume an
+  `docs/CLASSICS_DATA.md`; Google sign-in setup: `docs/GOOGLE_SIGNIN.md`; iPhone app: `docs/IOS_APP.md`; Android app: `docs/ANDROID_APP.md`; App Store text: `docs/APP_STORE.md`; privacy policy: `privacy.html`; help and contact: `support.html` (its address is `supportEmail` in `config.js`).
+- App skills: `.claude/skills/capacitor-*` and `safe-area-handling` (Cap-go/capgo-skills, MIT, commit `1adb2f1`, read in full before installing; text only). They assume an
   npm Capacitor project: skip their `npx cap`/`npm` commands (this one uses Swift Package Manager). Pinch zoom stays on here, against their advice.
 - Open work: `PENDING.md`. Known unfixed findings: `docs/KNOWN_ISSUES.md`. Old audit reports: `docs/reports/`.
 
@@ -32,8 +33,9 @@ README.md covers features and layout; this file only holds what the code does no
 - The app is called Black Pawn (first name: Ludus Scaccorum). Internal ids keep `ludus` (the `Ludus` namespace, storage keys,
   caches, the `app` field of progress files, the repository): renaming them would lose people's progress.
 - Solo project: commit straight to `main`. Pushing `main` deploys to GitHub Pages, so push only verified work.
+- `ios/native.js` is the page's side of both apps: what differs on Android goes in `android/host.js`, never in an `if`.
 - UI copy is bilingual (es/en): change both languages together.
-- A text that mentions the browser, a tab, the page or Google needs its iPhone wording in `ios/texts.js` (a test checks it).
+- A text that mentions the browser, a tab, the page or Google needs its iPhone wording in `ios/texts.js`; the Android one is made from it, with exceptions in `android/texts.js` (tests check both).
 - In browser checks, wait for the focus or the scroll to arrive (`waitForFunction`); never read it right after the key press.
 - Lichess answers 404 to game downloads that come from robots (`curl`, headless Chrome). That says nothing about the account or
   the app: check real downloads in the iPhone app or a normal browser.

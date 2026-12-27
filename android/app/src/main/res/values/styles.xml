@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Capacitor switches to this one as it starts. Light on purpose: the page is always light, and a dark theme would tell
+         the web view to darken it. -->
+    <style name="AppTheme.NoActionBar" parent="Theme.AppCompat.Light.NoActionBar">
+        <item name="colorPrimary">@color/header</item>
+        <item name="colorAccent">@color/header</item>
+        <item name="android:windowBackground">@color/header</item>
+    </style>
+    <style name="AppTheme.Launch" parent="AppTheme.NoActionBar" />
+</resources>

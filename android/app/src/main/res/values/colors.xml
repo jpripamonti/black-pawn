@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="header">#1D3FD0</color> <!-- the page header: color-accent in its CSS -->
+    <color name="page">#F4F5F3</color>
+    <color name="icon_background">#FFFFFF</color>
+</resources>

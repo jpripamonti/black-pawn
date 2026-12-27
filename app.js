@@ -9138,10 +9138,10 @@ function onBeforeUnload(event) {
   return "";
 }
 
-// iOS ends the app in the background whenever it needs memory, and sessionStorage goes with it. The app has a single page, so
+// A phone ends the app in the background whenever it needs memory, and sessionStorage goes with it. The app has a single page, so
 // there it can live in localStorage; on the website another tab would take it.
 function sessionRecordOutlivesPage() {
-  return Boolean(Ludus.config && Ludus.config.platform === "ios");
+  return Boolean(Ludus.config && Ludus.config.platform);
 }
 
 function sessionStore() {
@@ -11572,6 +11572,7 @@ function watchServiceWorker(registration) {
 
 function registerServiceWorker() {
   if (!("serviceWorker" in navigator)) return;
+  if (Ludus.config && Ludus.config.platform) return; // the apps carry their files
   if (window.location.protocol === "file:") return;
   registerPwaText();
   const unavailable = (error) => console.warn("[Ludus] the service worker could not be registered (the app works online, not offline):", error);

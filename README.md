@@ -76,6 +76,7 @@ After editing any deployed file (`js/`, `css/`, `assets/`, `vendor/`, `app.js`, 
 - `js/`: modules on the `Ludus` namespace: `chess`, `pgn`, `engine` (UCI, MultiPV), `scoring`, `insights`, `concepts`, `settings`, `profile`, `facts`, `reader`, `audio`, `auth`, `classics`, and `ui/` (kit, shell, screens).
 - `data/classics/` + `scripts/build-classics.js`: the classic games and the Stockfish analysis build; see [`docs/CLASSICS_DATA.md`](docs/CLASSICS_DATA.md).
 - `ios/` + `scripts/build-ios.js`: the iPhone app, the same files in a native shell; see [`docs/IOS_APP.md`](docs/IOS_APP.md).
+- `android/` + `scripts/build-android.js`: the Android app, built the same way; see [`docs/ANDROID_APP.md`](docs/ANDROID_APP.md).
 - Design and contracts: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md), [`docs/SCORING.md`](docs/SCORING.md), [`docs/FACTS_SOURCES.md`](docs/FACTS_SOURCES.md). Open issues and what could not be verified: [`docs/KNOWN_ISSUES.md`](docs/KNOWN_ISSUES.md).
 
 ### Deployment

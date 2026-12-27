@@ -1,5 +1,6 @@
-// The page's side of the iPhone app. Only the app loads it (scripts/build-ios.js adds it right after config.js); the
-// website never does. The native side is ios/App/App/TrainerViewController.swift.
+// The page's side of the iPhone and Android apps. Only the apps load it (scripts/build-ios.js and scripts/build-android.js add
+// it right after config.js); the website never does. On the iPhone the native side is
+// ios/App/App/TrainerViewController.swift; on Android, android/host.js runs first and says what is different (LUDUS_HOST).
 (function (root) {
   "use strict";
 
@@ -7,9 +8,25 @@
   const CHECKED_KEY = "ludus.native.checked";
   const SAVE_DELAY_MS = 800;
 
+  const host = root.LUDUS_HOST || {
+    platform: "ios",
+    texts: root.LUDUS_IOS_TEXTS,
+    googleClientId: root.LUDUS_CONFIG && root.LUDUS_CONFIG.googleIosClientId,
+    google: true,
+    post: (message) => root.webkit.messageHandlers.ludus.postMessage(message),
+    ask: (type, method, extra) => root.webkit.messageHandlers.ludusCloud.postMessage(Object.assign({ type, method }, extra)),
+    shareFile(fileName, text) {
+      const file = new root.File([text], fileName, { type: "application/json" });
+      return root.navigator.share({ files: [file] }).then(() => true, (error) => {
+        if (error && error.name === "AbortError") return false;
+        throw error;
+      });
+    },
+  };
+
   function post(message) {
     try {
-      root.webkit.messageHandlers.ludus.postMessage(message);
+      host.post(message);
       return true;
     } catch (error) {
       return false;
@@ -19,10 +36,10 @@
   // Google refuses its sign-in inside an app's web view: the app signs in natively, with its own client id (none, no
   // Google). Shared links must point to the website.
   root.LUDUS_CONFIG = Object.assign({}, root.LUDUS_CONFIG, {
-    googleClientId: (root.LUDUS_CONFIG && root.LUDUS_CONFIG.googleIosClientId) || "",
-    platform: "ios",
+    googleClientId: host.googleClientId || "",
+    platform: host.platform,
     publicUrl: "https://jpripamonti.github.io/ludus_scaccorum/",
-    texts: root.LUDUS_IOS_TEXTS || {},
+    texts: host.texts || {},
   });
 
   // ---------- Progress backup ----------
@@ -74,7 +91,7 @@
 
   // ---------- Vibration: WebKit has no navigator.vibrate ----------
 
-  root.navigator.vibrate = (pattern) => post({ type: "haptic", pattern: [].concat(pattern) });
+  if (!host.vibrates) root.navigator.vibrate = (pattern) => post({ type: "haptic", pattern: [].concat(pattern) });
 
   // ---------- Files: a web view cannot download, so the system share sheet saves them ----------
 
@@ -85,26 +102,20 @@
       post({ type: "awake", on: Boolean(on) });
     },
     // Resolves true when the file was handed over, false when the person closed the sheet; rejects on failure.
-    shareFile(fileName, text) {
-      const file = new root.File([text], fileName, { type: "application/json" });
-      return root.navigator.share({ files: [file] }).then(() => true, (error) => {
-        if (error && error.name === "AbortError") return false;
-        throw error;
-      });
-    },
+    shareFile: host.shareFile,
   };
 
   // ---------- Clouds: js/auth.js decides, the native side answers (a promise per request) ----------
 
-  const ask = (type, method, extra) => root.webkit.messageHandlers.ludusCloud.postMessage(Object.assign({ type, method }, extra));
+  const ask = host.ask;
 
-  root.LudusNative.google = {
+  if (host.google) root.LudusNative.google = {
     signIn: (clientId, hint) => ask("google", "signIn", { clientId, hint: hint || "" }),
     refresh: (clientId) => ask("google", "refresh", { clientId }),
     signOut: (revoke) => ask("google", "signOut", { revoke: Boolean(revoke) }),
   };
 
-  // Voice feedback (js/ui/feedback.js; ios/App/App/Feedback.swift).
+  // Voice feedback (js/ui/feedback.js; ios/App/App/Feedback.swift, Feedback.java on Android).
   let heard = null;
   root.LudusNative.feedback = {
     status: () => ask("feedback", "status"), // { mail, version, model }

@@ -1,0 +1,13 @@
+# Written by scripts/build-android.js from the files the website publishes
+app/src/main/assets/public/
+.gradle/
+.kotlin/
+build/
+.idea/
+*.iml
+# Where the Android tools are on this computer
+local.properties
+# The key that signs the published app
+keystore.properties
+*.jks
+*.keystore

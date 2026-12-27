@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The silhouette, for launchers that tint icons -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="768"
+    android:viewportHeight="768">
+    <group android:translateX="128" android:translateY="141">
+        <path
+            android:fillColor="#0D0E12"
+            android:pathData="M132,246a124,124 0,1 0,248 0a124,124 0,1 0,-248 0ZM190,340C190,400 156,446 84,500L84,660H428V500C356,446 322,400 322,340ZM164,160L108,92L178,119L190,62L234,110L256,48L278,110L322,62L334,119L404,92L348,160Q256,116 164,160ZM94,88a14,14 0,1 0,28 0a14,14 0,1 0,-28 0ZM175,59a14,14 0,1 0,28 0a14,14 0,1 0,-28 0ZM241,46a15,15 0,1 0,30 0a15,15 0,1 0,-30 0ZM309,59a14,14 0,1 0,28 0a14,14 0,1 0,-28 0ZM390,88a14,14 0,1 0,28 0a14,14 0,1 0,-28 0Z" />
+    </group>
+</vector>

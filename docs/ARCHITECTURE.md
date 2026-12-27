@@ -369,7 +369,7 @@ a11y.textScale     1|1.15|1.3|1.5|2     a11y.contrast "normal"|"high"     a11y.m
 strength preset: fast 700ms · balanced 1500ms · deep 4000ms).
 `Settings.applyToDocument()` sets `data-board-theme`, `data-contrast`,
 `data-motion`, `--text-scale` on `<html>`, and `data-text="large"` from 145% up (`css/large-text.css`: what does not fit on a phone
-at 200%). In the iPhone app the scale is never under the system's text size (`LUDUS_TEXT_SCALE`, set by the native side).
+at 200%). In the apps the scale is never under the system's text size (`LUDUS_TEXT_SCALE`, set by the native side).
 
 ## 11. Profile (`js/profile.js`)
 
@@ -978,13 +978,13 @@ the learner's move is searched on the best line's terms) and `gate.js`.
 * `status()` counts as ready the confirmed mistakes (current settings) whose position the active profile has not played: what a session
   serves first, without searching. A change of sensitivity or analysis time therefore starts the count again, over the same games.
 * Prepared less than `OFFLINE_REUSE_MS` ago, or with no connection, it searches the saved games instead of downloading. The screen is kept
-  on (`LudusNative.keepAwake` on iPhone, Wake Lock on the web). Tests: `scripts/tests/offline-games.test.js`; browser: `scripts/e2e/offline.js`.
+  on (`LudusNative.keepAwake` in the apps, Wake Lock on the web). Tests: `scripts/tests/offline-games.test.js`; browser: `scripts/e2e/offline.js`.
 
 ### Feedback (`js/ui/feedback.js` = `Ludus.Feedback`, `css/feedback.css` `.fb-`)
 
 - Every `[data-feedback-open]` button opens the sheet: one in the header, one in the play screen. It is hidden without `config.supportEmail`.
-- There is no server: the message is an email the person sees and sends. One page to speak, write or both. In the iPhone app "Done" ends the
-  recording (5 minutes at most) and opens the email with everything attached (`LudusNative.feedback`, `Feedback.swift`); a recording that
+- There is no server: the message is an email the person sees and sends. One page to speak, write or both. In the apps "Done" ends the
+  recording (5 minutes at most) and opens the email with everything attached (`LudusNative.feedback`, `Feedback.swift` / `Feedback.java`); a recording that
   ends by itself opens nothing. The website only offers writing, because `mailto:` cannot carry a file.
 - **The picture** is taken only when the person asks: a still covers the screen (`freeze`), `html.fb-aside` hides the sheet (and shows the
   board again), the web view is drawn, and the sheet comes back.

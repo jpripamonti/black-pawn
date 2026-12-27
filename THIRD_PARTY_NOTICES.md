@@ -77,13 +77,15 @@ Operational requirement: if the fonts are ever replaced or loaded from a remote 
 - License: public domain (CC0). The dataset's README says: "As a collection of facts, this data set is in the public domain". No attribution is required; it is credited here anyway.
 - What the app does with it: names the opening of each downloaded game by the deepest dataset position it reached (positions are matched by board, side to move, castling and en passant, so move orders that transpose find the same name), finds where the game left the book, lists the book moves from a position, and teaches the lines themselves (opening theory). In English the names are shown as published; in Spanish the app shows its own translation of the known ones (`data/openings/es.json`) and the published English name for the rest.
 
-## Capacitor (iPhone app only)
+## Capacitor (iPhone and Android apps only)
 
 - Not part of the website: Xcode downloads it (Swift package `capacitor-swift-pm`, version pinned in `ios/App/CapApp-SPM/Package.swift`) and links it into the iPhone app.
+  For Android, Gradle downloads the same version (`com.capacitorjs:core`, pinned in `android/app/build.gradle`), with Apache Cordova
+  (`org.apache.cordova:framework`) and Google's AndroidX libraries, both under the Apache License 2.0 (text below).
 - Upstream repository: `https://github.com/ionic-team/capacitor`
 - License: MIT, copyright Drifty Co. (text below). Capacitor also links Apache Cordova code (`Cordova.framework`), under the
   Apache License 2.0 (notice and text below).
-- The iPhone app carries this file, so both licences travel with it. Texts copied on 2026-12-25: the MIT one from `LICENSE.md`
+- Both apps carry this file, so both licences travel with it. Texts copied on 2026-12-25: the MIT one from `LICENSE.md`
   of the Swift package, version 8.7.2; the Cordova notice from `NOTICE` in `https://github.com/apache/cordova-ios`; the Apache
   one from `https://www.apache.org/licenses/LICENSE-2.0.txt`.
 
