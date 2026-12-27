@@ -54,7 +54,7 @@ const ROOT = path.resolve(__dirname, "..", "..");
     setTimeout: (fn) => timers.push(fn),
     clearTimeout() {},
     addEventListener: (type, fn) => { listeners[type] = fn; },
-    document: { visibilityState: "visible", addEventListener: (type, fn) => { listeners[type] = fn; } },
+    document: { visibilityState: "visible", documentElement: { lang: "es" }, addEventListener: (type, fn) => { listeners[type] = fn; } },
   };
   win.window = win;
   ["texts.js", "native.js"].forEach((name) => vm.runInNewContext(fs.readFileSync(path.join(ROOT, "ios", name), "utf8"), win));
@@ -62,6 +62,13 @@ const ROOT = path.resolve(__dirname, "..", "..");
   assert.strictEqual(JSON.stringify(posted.splice(0)), JSON.stringify([{ type: "awake", on: false }]), "a page that starts lets the phone lock again");
   win.LudusNative.keepAwake(true);
   assert.strictEqual(JSON.stringify(posted.splice(0)), JSON.stringify([{ type: "awake", on: true }]));
+  const frames = [];
+  win.requestAnimationFrame = (fn) => frames.push(fn);
+  listeners.load();
+  frames.shift()();
+  assert.strictEqual(posted.length, 0, "\"Opening Black Pawn…\" stays until the first screen is drawn");
+  frames.shift()();
+  assert.strictEqual(JSON.stringify(posted.splice(0)), JSON.stringify([{ type: "ready", language: "es" }]), "then the page says it can be seen, and in which language");
 
   assert.strictEqual(win.LUDUS_CONFIG.googleClientId, "", "the website's Google client id is not used in the app");
   assert.strictEqual(win.LudusNative.icloud, undefined, "a build without the iCloud permission does not offer it");

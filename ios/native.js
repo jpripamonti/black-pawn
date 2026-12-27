@@ -89,6 +89,15 @@
   });
   root.addEventListener("pagehide", saveNow);
 
+  // ---------- The first picture of the page: until then the iPhone shows "Opening Black Pawn…" over it ----------
+
+  function ready() {
+    post({ type: "ready", language: root.document.documentElement.lang });
+  }
+
+  // Two frames: the first draws the screen the scripts have just built.
+  root.addEventListener("load", () => root.requestAnimationFrame(() => root.requestAnimationFrame(ready)));
+
   // ---------- Vibration: WebKit has no navigator.vibrate ----------
 
   if (!host.vibrates) root.navigator.vibrate = (pattern) => post({ type: "haptic", pattern: [].concat(pattern) });

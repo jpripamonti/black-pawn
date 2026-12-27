@@ -39,6 +39,7 @@ There is no npm dependency: Xcode fetches Capacitor through Swift Package Manage
 | Text size, zoom | The page starts at the iPhone's text size (up to 200%) and follows it if it changes; a pinch zooms (`zoomEnabled`). |
 | Shared links and the notices link | Point to the website (`Ludus.config.publicUrl`). |
 | First screen | Only the welcome: language, one sentence and the start button. The website's steps, privacy notes and footer are left out. |
+| While the page loads | The logo and "Opening Black Pawn…" (`OpeningCover` in `TrainerViewController.swift`), from the launch screen until `ios/native.js` says `ready`; also when iOS ended the page to save memory and it loads again. It leaves by itself after 12 seconds. |
 | Service worker, install card | None: the files are already on the device. |
 | Status bar, notch, keyboard | Handled natively in `TrainerViewController.swift`; the page's CSS does not know about them. |
 
