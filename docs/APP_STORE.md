@@ -22,8 +22,8 @@ What to paste in App Store Connect. The app is free, with no purchases and no ad
   the person, who sees what is sent and their own name or account. Here it is an email the person sees and sends from their account.
 - Decided by the owner on 2026-12-25: publish with Stockfish, with Lichess and with Chess.com (relying on its page for
   developers, without writing to them first).
-- Cloud wording: the descriptions below are for the version with iCloud (`docs/IOS_APP.md`), which still has to be tried on a real
-  iPhone. For a version without it, use the sentence under each description.
+- Cloud wording: the descriptions below are for the version with iCloud (`docs/IOS_APP.md`), tried on a real iPhone on
+  2026-12-27 (it came back after deleting the app). For a version without it, use the sentence under each description.
 - Age rating: answers in "Age rating questionnaire" below.
 - Licence agreement: leave Apple's standard one; see "Licence agreement" below.
 - EU trader status: App Store Connect asks for it; see "Trader status in the European Union" below.
