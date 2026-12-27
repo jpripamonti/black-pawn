@@ -16,8 +16,8 @@
     {
       "moves": "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5 Be3 Qf6 c3 Nge7 Nc2",
       "plan": {
-        "es": "Tu alfil de c5 está atacado: cambialo con [Bxe3]. Tras [Nxe3], jugá [b6], [Bb7] y [O-O-O], que además defiende d7. Después avanzá [h5] para ganar espacio en el flanco de rey. Si [Nd5] ataca tu dama y el peón de c7, tomalo con el caballo de e7.",
-        "en": "Your c5 bishop is attacked: trade it with [Bxe3]. After [Nxe3], play [b6], [Bb7] and [O-O-O], which also defends d7. Then push [h5] to gain space on the kingside. If [Nd5] attacks your queen and the c7 pawn, take it with the e7 knight."
+        "es": "Tu alfil de c5 está atacado: cambialo con [Bxe3]. Tras [Nxe3], jugá [b6], [Bb7] y [O-O-O]. Después abrí el centro con [d5], pero solo cuando el blanco no pueda ganar ese peón. Si [Nd5] ataca tu dama y c7, tomalo con el caballo de e7.",
+        "en": "Your c5 bishop is attacked: trade it with [Bxe3]. After [Nxe3], play [b6], [Bb7] and [O-O-O]. Then open the centre with [d5], but only when White can't win that pawn. If [Nd5] attacks your queen and c7, take it with the e7 knight."
       }
     }
   ],
@@ -54,6 +54,9 @@
   "sources": [
     "https://en.wikipedia.org/wiki/Scotch_Game",
     "https://en.wikibooks.org/wiki/Chess_Opening_Theory/1._e4/1...e5/2._Nf3/2...Nc6/3._d4/3...exd4/4._Nxd4/4...Bc5",
-    "https://365chess.com/chess-openings/Scotch-Game"
+    "https://365chess.com/chess-openings/Scotch-Game",
+    "https://www.chess.com/openings/Scotch-Game-Schmidt-Mieses-Variation",
+    "https://www.365chess.com/eco/C45_Scotch_Meitner_variation",
+    "https://www.chessworld.net/scotch-game-classical-variation.asp"
   ]
 }

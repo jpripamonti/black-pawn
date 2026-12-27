@@ -9,8 +9,8 @@
     {
       "moves": "e4 e5 f4 exf4 Nf3 g5 h4 g4 Ne5 Nf6 d4",
       "plan": {
-        "es": "Tu objetivo es recuperar el peón de f4 con el alfil de c1. Si [d6] echa a tu caballo, llevalo a d3, desde donde también ataca f4. Después jugá [Nc3] para cambiar el caballo negro que tome en e4. Cuidado con [Qe7]: primero cubrí a tu rey con [Be2].",
-        "en": "Your goal is to win back the f4 pawn with the c1 bishop. If [d6] chases your knight, go to d3, where it also attacks f4. Then play [Nc3] to trade off the black knight that takes on e4. Watch out for [Qe7]: first shield your king with [Be2]."
+        "es": "Tu objetivo es recuperar el peón de f4 con el alfil de c1. Si [d6] echa a tu caballo, llevalo a d3, desde donde también ataca f4. Solo después de tomar en f4, jugá [Nc3] para cambiar el caballo negro de e4. Cuidado con [Qe7]: primero cubrí a tu rey con [Be2].",
+        "en": "Your goal is to win back the f4 pawn with the c1 bishop. If [d6] chases your knight, go to d3, where it also attacks f4. Only after taking on f4, play [Nc3] to trade off the black knight on e4. Watch out for [Qe7]: first shield your king with [Be2]."
       }
     },
     {
@@ -86,6 +86,8 @@
     "https://en.wikipedia.org/wiki/King%27s_Gambit",
     "https://en.wikipedia.org/wiki/Kieseritzky_Gambit",
     "https://www.chess.com/openings/kings-gambit",
-    "https://www.chess.com/openings/Kings-Gambit-Declined-Classical-Variation"
+    "https://www.chess.com/openings/Kings-Gambit-Declined-Classical-Variation",
+    "https://www.chess.com/openings/Kings-Gambit-Accepted-Modern-Defense",
+    "https://exeterchessclub.org.uk/node/839"
   ]
 }

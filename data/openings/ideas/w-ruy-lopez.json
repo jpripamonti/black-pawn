@@ -9,8 +9,8 @@
     {
       "moves": "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3",
       "plan": {
-        "es": "Avanzá [d4] para dominar el centro y llevá el alfil a c2, donde sostiene e4 y no lo molesta [Na5]. Cuando d4 y e4 estén firmes, llevá el caballo de b1 por d2 y f1 hasta g3, cerca del rey negro.",
-        "en": "Push [d4] to take over the centre and bring the bishop to c2, where it supports e4 and [Na5] does not bother it. When d4 and e4 are firm, take the b1 knight via d2 and f1 to g3, near the black king."
+        "es": "Avanzá [d4] para dominar el centro y llevá el alfil a c2, donde sostiene e4. Si [Na5] lo ataca antes, jugá primero [Bc2] para conservarlo. Cuando d4 y e4 estén firmes, llevá el caballo de b1 por d2 y f1 hasta g3, cerca del rey negro.",
+        "en": "Push [d4] to take over the centre and bring the bishop to c2, where it supports e4. If [Na5] attacks it before that, play [Bc2] first to keep it. When d4 and e4 are firm, take the b1 knight via d2 and f1 to g3, near the black king."
       }
     },
     {
@@ -106,6 +106,8 @@
     "https://en.wikipedia.org/wiki/Ruy_Lopez",
     "https://en.wikipedia.org/wiki/Berlin_Defence",
     "https://www.houseofstaunton.com/chess-blog/introducing-the-ruy-lopez-opening/",
-    "https://www.365chess.com/eco/C80_Ruy_Lopez_open_Bernstein_variation"
+    "https://www.365chess.com/eco/C80_Ruy_Lopez_open_Bernstein_variation",
+    "https://www.chess.com/article/view/the-closed-morphy-defence-chigorin-variation",
+    "https://www.kurims.kyoto-u.ac.jp/~gokun/RuyLopez.html"
   ]
 }

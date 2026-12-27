@@ -23,8 +23,8 @@
     {
       "moves": "e4 e6 d4 d5 Nc3 Nf6 e5 Nfd7 f4 c5 Nf3 Nc6 Be3",
       "plan": {
-        "es": "Jugá [Qd2], cambiá con [dxc5] y recién después enrocá largo. Buscá un caballo en d4 y avanzá en el flanco de rey con [h4] o [f5]. Si el negro saca temprano [Qb6], que mira a b2, atacá a la dama con [Na4].",
-        "en": "Play [Qd2], trade with [dxc5] and only then castle queenside. Aim for a knight on d4 and advance on the kingside with [h4] or [f5]. If Black plays an early [Qb6], eyeing b2, attack the queen with [Na4]."
+        "es": "Jugá [Qd2], cambiá con [dxc5] y enrocá largo. Buscá un caballo en d4 y atacá con [h4] o [f5]. Si el negro ya avanzó [b5], no cambies: jugá [Be2] y enrocá corto. Si saca temprano [Qb6], que mira a b2, atacá a la dama con [Na4].",
+        "en": "Play [Qd2], trade with [dxc5] and castle queenside. Aim for a knight on d4 and attack with [h4] or [f5]. If Black has already pushed [b5], do not trade: play [Be2] and castle kingside. If Black plays an early [Qb6], eyeing b2, hit the queen with [Na4]."
       }
     }
   ],
@@ -96,6 +96,9 @@
   },
   "sources": [
     "https://en.wikipedia.org/wiki/French_Defence",
-    "https://exeterchessclub.org.uk/node/825"
+    "https://exeterchessclub.org.uk/node/825",
+    "https://www.chess.com/article/view/the-advance-variation-of-the-french-defencepart-two-white-plays-6a3",
+    "https://charlottechesscenter.blogspot.com/2017/10/opening-preparation-french-defense_25.html",
+    "https://shop.chessbase.com/en/products/paehtz_steinitz_variation_in_the_french_in_60min"
   ]
 }

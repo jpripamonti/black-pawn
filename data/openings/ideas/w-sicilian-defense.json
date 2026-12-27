@@ -30,8 +30,8 @@
     {
       "moves": "e4 c5 Nf3 d6 Bb5+ Bd7 Bxd7+ Qxd7 c4",
       "plan": {
-        "es": "Jugá [Nc3] y abrí el centro con [d4] antes de que lo frene [e5]. Retomá con el caballo, defendé e4 con [f3] y el caballo con [Be3], y enrocá. Tus peones de c4 y e4 frenan la ruptura [d5]. Si la dama ataca enseguida con [Qg4], enrocá primero.",
-        "en": "Play [Nc3] and open the centre with [d4] before [e5] stops it. Recapture with the knight, defend e4 with [f3] and the knight with [Be3], then castle. Your c4 and e4 pawns hold back the [d5] break. If the queen attacks at once with [Qg4], castle first."
+        "es": "Jugá [Nc3] y [d4], retomá con el caballo y seguí con [Be3] y [f3]: tus peones de c4 y e4 frenan [d5]. Si el negro llega antes a [e5], jugá [d3], enrocá y prepará [b4] con [a3] y [Rb1]. Si la dama ataca temprano con [Qg4], enrocá.",
+        "en": "Play [Nc3] and [d4], recapture with the knight and follow with [Be3] and [f3]: your c4 and e4 pawns hold back [d5]. If Black gets [e5] in first, play [d3], castle and prepare [b4] with [a3] and [Rb1]. If the queen attacks early with [Qg4], castle."
       }
     }
   ],
@@ -132,6 +132,10 @@
   "sources": [
     "https://en.wikipedia.org/wiki/Sicilian_Defence",
     "https://en.wikipedia.org/wiki/Sicilian_Defence,_Alapin_Variation",
-    "https://www.chess.com/openings/Sicilian-Defense"
+    "https://www.chess.com/openings/Sicilian-Defense",
+    "https://en.wikipedia.org/wiki/Sicilian_Defence,_Najdorf_Variation",
+    "https://en.wikipedia.org/wiki/Sicilian_Defence,_Sveshnikov_Variation",
+    "https://en.wikipedia.org/wiki/Mar%C3%B3czy_Bind",
+    "https://www.chess.com/article/view/the-maroczy-bind-by-gm-magesh-and-gm-arun"
   ]
 }

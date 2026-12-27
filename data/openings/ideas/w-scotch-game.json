@@ -16,8 +16,8 @@
     {
       "moves": "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5 Be3 Qf6 c3 Nge7 Nc2",
       "plan": {
-        "es": "Defendé e4 con [Nd2], jugá [Be2] y enrocá corto. Después apuntá a [f4], para ganar espacio en el centro. Los alfiles están enfrentados: si el de c5 queda sin defensa, por ejemplo tras [Qg6], tomalo con [Bxc5].",
-        "en": "Defend e4 with [Nd2], play [Be2] and castle kingside. Then aim for [f4], to gain space in the centre. The bishops face each other: if the one on c5 is left undefended, for example after [Qg6], take it with [Bxc5]."
+        "es": "Ahora amenazás [Bxc5], porque el alfil de c5 está sin defensa. Si el negro cambia con [Bxe3], retomá con [Nxe3]. Defendé e4 con [Nd2], jugá [Be2], enrocá corto y después apuntá a [f4], para ganar espacio en el centro.",
+        "en": "You now threaten [Bxc5], because the c5 bishop is undefended. If Black exchanges with [Bxe3], recapture with [Nxe3]. Defend e4 with [Nd2], play [Be2], castle kingside and then aim for [f4], to gain space in the centre."
       }
     },
     {
@@ -72,6 +72,10 @@
     "https://en.wikibooks.org/wiki/Chess_Opening_Theory/1._e4/1...e5/2._Nf3/2...Nc6/3._d4/3...exd4/4._Nxd4/4...Nf6",
     "https://en.wikibooks.org/wiki/Chess_Opening_Theory/1._e4/1...e5/2._Nf3/2...Nc6/3._d4",
     "https://365chess.com/chess-openings/Scotch-Game",
-    "https://www.chess.com/blog/YChessTV/the-scotch-opening-the-ultimate-guide"
+    "https://www.chess.com/openings/Scotch-Game-Schmidt-Mieses-Variation",
+    "https://www.365chess.com/eco/C45_Scotch_Meitner_variation",
+    "https://en.chessbase.com/post/opening-surveys-in-cbm-133",
+    "https://www.chessworld.net/scotch-game-potter-variation.asp",
+    "https://www.newinchess.com/media/wysiwyg/product_pdf/6061.pdf"
   ]
 }

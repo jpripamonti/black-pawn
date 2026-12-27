@@ -23,8 +23,8 @@
     {
       "moves": "d4 Nf6 c4 e6 Nc3 Bb4 e3 c5 Bd3 Nc6 Nf3 Bxc3+ bxc3 d6 O-O O-O",
       "plan": {
-        "es": "Avanzá [e5] para presionar d4. Tu idea es seguir con [e4], que ataca a la vez el alfil de d3 y el caballo de f3; contá antes quién defiende esa casilla. Si el blanco cierra el centro con [d5], llevá el caballo de c6 a e7 y después a g6, cerca de su rey.",
-        "en": "Push [e5] to put pressure on d4. Your idea is to follow with [e4], hitting the d3 bishop and the f3 knight at once; first count who defends that square. If White closes the centre with [d5], take the c6 knight to e7 and then to g6, near White's king."
+        "es": "Avanzá [e5] para presionar d4 y amenazar [e4], contra el alfil de d3 y el caballo de f3; contá antes quién defiende e4. Si el blanco cierra el centro con [d5], tus caballos rinden más que sus alfiles: llevá el de c6 a e7 y después a g6, cerca de su rey.",
+        "en": "Push [e5] to press on d4 and threaten [e4], against the d3 bishop and the f3 knight; first count who defends e4. If White closes the centre with [d5], your knights are better than the bishops: take the c6 knight to e7 and then to g6, near White's king."
       }
     }
   ],
@@ -89,6 +89,8 @@
   "sources": [
     "https://en.wikipedia.org/wiki/Nimzo-Indian_Defence",
     "https://www.chess.com/openings/nimzo-indian-defense",
-    "https://www.chess.com/openings/Nimzo-Indian-Defense-Hubner-Variation"
+    "https://en.chessbase.com/newsroom/post/30-minute-training-learn-to-play-the-rubinstein?page=0",
+    "https://en.chessbase.com/newsroom/post/bobby-fischer-in-iceland-45-years-ago-5",
+    "https://www.thearticle.com/blockading-the-world-by-the-world-blockaded"
   ]
 }

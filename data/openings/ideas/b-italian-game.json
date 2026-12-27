@@ -23,8 +23,8 @@
     {
       "moves": "e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d4 exd4 e5 d5 Bb5 Ne4 cxd4 Bb4+",
       "plan": {
-        "es": "Si el blanco tapa el jaque con [Bd2], tomá ese alfil con el caballo. Enrocá pronto, porque tu caballo de c6 está clavado. Después presioná d4 con [Bg4], contra el caballo que lo defiende, y atacá e5 con [f6].",
-        "en": "If White blocks the check with [Bd2], take that bishop with your knight. Castle soon, because your c6 knight is pinned. Then press on d4 with [Bg4], against the knight that defends it, and attack e5 with [f6]."
+        "es": "Si el blanco tapa el jaque con [Bd2], tomá ese alfil con el caballo. Enrocá, y recién después atacá e5 con [f6], que además abre la columna f para tu torre. Cuidado con [Qa4]: el blanco amenaza cambiar en c6 y después comerte el alfil de b4.",
+        "en": "If White blocks the check with [Bd2], take that bishop with your knight. Castle, and only then attack e5 with [f6], which also opens the f-file for your rook. Watch out for [Qa4]: White threatens to trade on c6 and then take your b4 bishop."
       }
     }
   ],
@@ -101,6 +101,8 @@
   "sources": [
     "https://en.wikipedia.org/wiki/Two_Knights_Defense",
     "https://en.wikipedia.org/wiki/Giuoco_Piano",
-    "https://exeterchessclub.org.uk/content/modern-italian-game"
+    "https://exeterchessclub.org.uk/content/modern-italian-game",
+    "https://en.chessbase.com/post/the-italian-for-insiders",
+    "https://www.chess.com/forum/view/chess-openings/bb4-vs-bb6-in-the-5-e5-d5-6-bb5-ne4-7-cxd4-line-of-the-italian"
   ]
 }

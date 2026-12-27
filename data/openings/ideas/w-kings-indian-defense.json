@@ -9,8 +9,8 @@
     {
       "moves": "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5 O-O Nc6 d5 Ne7 b4",
       "plan": {
-        "es": "Tu juego está en el flanco de dama. Llevá el caballo de f3 a d2, para ir a b3 o c4, y buscá [c5] para presionar d6. Si el negro te frena con [a5], cambiá con [bxa5] antes de seguir. Él va a atacar a tu rey con [f5].",
-        "en": "Your play is on the queenside. Bring the f3 knight to d2, heading for b3 or c4, and aim for [c5] to press on d6. If Black holds you up with [a5], trade with [bxa5] before going on. Black will attack your king with [f5]."
+        "es": "Tu juego está en el flanco de dama: llevá el caballo de f3 a d2 y buscá [c5] para presionar d6. Si el negro juega [Nh5], poné antes la torre en [Re1], así tu alfil puede ir a f1. Si te frena con [a5], cambiá con [bxa5] y seguí con [Nd2] y [Nb3].",
+        "en": "Your play is on the queenside: bring the f3 knight to d2 and aim for [c5] to press on d6. If Black plays [Nh5], put the rook on [Re1] first, so that your bishop can go to f1. If Black holds you up with [a5], trade with [bxa5] and follow with [Nd2] and [Nb3]."
       }
     },
     {
@@ -70,6 +70,9 @@
   "sources": [
     "https://en.wikipedia.org/wiki/King%27s_Indian_Defence",
     "https://www.chess.com/openings/Kings-Indian-Defense-Bayonet-Attack",
-    "https://en.wikipedia.org/wiki/King%27s_Indian_Defence,_S%C3%A4misch_Variation"
+    "https://en.wikipedia.org/wiki/King%27s_Indian_Defence,_S%C3%A4misch_Variation",
+    "https://gameknot.com/annotation.pl/break-on-through-to-the-other-side?gm=34787",
+    "https://matthias-wahls.com/83-the-bayonet-attack-part-3/",
+    "https://en.chessbase.com/newsroom/post/a-trendy-system-against-the-king-s-indian?page=0"
   ]
 }

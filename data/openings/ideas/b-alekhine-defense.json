@@ -9,8 +9,8 @@
     {
       "moves": "e4 Nf6 e5 Nd5 d4 d6 Nf3 Bg4 Be2 c6",
       "plan": {
-        "es": "Tu objetivo es el peón de e5. Cambiá primero en f3 y después en e5, jugá [e6] y atacalo con [Nd7] y [Qc7]. Después sacá el alfil de f8 y enrocá. Si [c4] ataca tu caballo, llevalo a b6.",
-        "en": "Your target is the e5 pawn. Trade first on f3 and then on e5, play [e6] and attack it with [Nd7] and [Qc7]. Then bring out the f8 bishop and castle. If [c4] attacks your knight, take it to b6."
+        "es": "Tu objetivo es el peón de e5. Cambiá primero en f3 y después en e5, jugá [e6] y atacalo con [Nd7] y [Qc7]. Si [c4] ataca tu caballo, llevalo a b6; con [e6] ya jugado, mejor a e7 y después a g6, donde también ataca e5. Sacá el alfil de f8 y enrocá.",
+        "en": "Your target is the e5 pawn. Trade first on f3 and then on e5, play [e6] and attack it with [Nd7] and [Qc7]. If [c4] attacks your knight, take it to b6; once [e6] is played, prefer e7 and then g6, where it also hits e5. Bring out the f8 bishop and castle."
       }
     },
     {
@@ -101,6 +101,8 @@
   "sources": [
     "https://en.wikipedia.org/wiki/Alekhine%27s_Defence",
     "https://www.chess.com/openings/alekhines-defense",
-    "https://en.wikibooks.org/wiki/Chess/Alekhine%27s_Defence"
+    "https://en.wikibooks.org/wiki/Chess/Alekhine%27s_Defence",
+    "https://archive.spectator.co.uk/article/27th-april-1996/50/simpsons",
+    "https://gameknot.com/annotation.pl/role-reversal?gm=36177"
   ]
 }

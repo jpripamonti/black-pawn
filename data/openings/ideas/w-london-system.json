@@ -9,8 +9,8 @@
     {
       "moves": "d4 Nf6 Nf3 g6 Bf4 Bg7 e3 d6 Bd3",
       "plan": {
-        "es": "Jugá [h3] para que el alfil de f4 pueda ir a h2, enrocá y armá un centro firme con [c3] y [Nbd2]. Si el negro prepara [e5], por ejemplo con [Nbd7], llevá el alfil de d3 a e2: el peón seguiría a e4 y atacaría d3 y f3 a la vez.",
-        "en": "Play [h3] so that the f4 bishop can go to h2, castle and build a firm centre with [c3] and [Nbd2]. If Black prepares [e5], for example with [Nbd7], move the d3 bishop to e2: the pawn would go on to e4 and attack d3 and f3 at once."
+        "es": "Jugá [c3]: sostiene d4 y le permite a la dama ir a [Qb3] para cuidar b2. Seguí con [h3], el enroque y [Nbd2]. Si el negro prepara [e5], por ejemplo con [Nbd7], llevá el alfil de d3 a e2: el peón seguiría a e4 y atacaría d3 y f3 a la vez.",
+        "en": "Play [c3]: it supports d4 and lets the queen go to [Qb3] to guard b2. Continue with [h3], castling and [Nbd2]. If Black prepares [e5], for example with [Nbd7], move the d3 bishop to e2: the pawn would go on to e4 and attack d3 and f3 at once."
       }
     },
     {
@@ -73,6 +73,8 @@
   "sources": [
     "https://en.wikipedia.org/wiki/London_System",
     "https://www.chess.com/openings/London-System",
-    "https://en.chessbase.com/post/the-london-system-an-opening-for-you"
+    "https://en.chessbase.com/post/the-london-system-an-opening-for-you",
+    "https://www.newinchess.com/media/wysiwyg/product_pdf/9035.pdf",
+    "https://chess-teacher.com/the-london-system-essential-theory/"
   ]
 }

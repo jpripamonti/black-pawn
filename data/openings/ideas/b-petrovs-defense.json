@@ -16,8 +16,8 @@
     {
       "moves": "e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4 d4 d5 Bd3 Bd6 O-O O-O c4 c6",
       "plan": {
-        "es": "Tu meta es que d5 y el caballo de e4 aguanten la presión. Clavá con [Bg4] el caballo que defiende d4 y después sacá el de b8, por d7 o por a6. Cuando el blanco juegue [Nc3], cambiá los caballos: así no te ganan el de e4.",
-        "en": "Your goal is for d5 and the e4 knight to stand up to the pressure. Use [Bg4] to pin the knight that defends d4, then bring out the b8 knight, through d7 or a6. When White plays [Nc3], trade knights, so that White cannot win yours on e4."
+        "es": "Tu meta es que d5 y el caballo de e4 aguanten la presión: apoyá ese caballo con [Re8]. Cuando el blanco juegue [Nc3], cambiá los caballos y cuidá h7 con [h6]. Después clavá con [Bg4] el caballo que defiende d4 y sacá el de b8.",
+        "en": "Your goal is for d5 and the e4 knight to stand up to the pressure: support that knight with [Re8]. When White plays [Nc3], trade knights and guard h7 with [h6]. Then use [Bg4] to pin the knight that defends d4, and bring out the b8 knight."
       }
     }
   ],

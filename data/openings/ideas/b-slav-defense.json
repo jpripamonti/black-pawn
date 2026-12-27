@@ -23,8 +23,8 @@
     {
       "moves": "d4 d5 c4 c6 Nf3 Nf6 e3 Bf5 Nc3 e6",
       "plan": {
-        "es": "Tu alfil ya salió, así que completá el desarrollo con [Nbd7] y [Be7], y enrocá. Más adelante tomá en c4 y buscá [c5] para atacar d4. Si [Qb3] apunta a b7, defendelo con [Qb6].",
-        "en": "Your bishop is already out, so finish developing with [Nbd7] and [Be7], and castle. Later take on c4 and aim for [c5] to attack d4. If [Qb3] aims at b7, defend it with [Qb6]."
+        "es": "Completá el desarrollo con [Nbd7] y [Be7], y enrocá. Más adelante tomá en c4 y buscá [c5] para atacar d4. Si [Bd3] o [Nh4] atacan tu alfil, llevalo a g6; si [Qb3] apunta a b7, defendelo con [Qb6].",
+        "en": "Finish developing with [Nbd7] and [Be7], and castle. Later take on c4 and aim for [c5] to attack d4. If [Bd3] or [Nh4] attacks your bishop, drop it back to g6; if [Qb3] aims at b7, defend it with [Qb6]."
       }
     }
   ],
@@ -80,6 +80,9 @@
   },
   "sources": [
     "https://en.wikipedia.org/wiki/Slav_Defense",
-    "https://www.chess.com/openings/slav-defense"
+    "https://www.chess.com/openings/slav-defense",
+    "https://www.chess.com/blog/gmalexcolovic/the-conceptual-slav-practical-repertoire-you-can-play-today",
+    "https://exeterchessclub.org.uk/node/763",
+    "https://www.365chess.com/eco/D14_Queen's_Gambit_Declined_Slav_exchange_Trifunovic_variation"
   ]
 }
