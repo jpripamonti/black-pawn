@@ -1,0 +1,42 @@
+/* ==========================================================================
+   The board of the two parts of "Openings" with the words around it (js/ui/practice-board.js). Every class starts with
+   .practice-. Built on css/system.css (.btn) and css/board.css.
+
+   phone: name, board, message, button, moves (the board never moves between two moves); from 900px the board on the left
+   and the rest beside it
+   ========================================================================== */
+
+.practice {
+  --practice-board: min(100%, 30rem, max(15rem, calc(100vh - 22rem)));
+  display: grid;
+  gap: var(--space-4);
+  min-width: 0;
+}
+@supports (height: 1dvh) { .practice { --practice-board: min(100%, 30rem, max(15rem, calc(100dvh - 22rem))); } }
+.practice-head { display: grid; justify-items: start; gap: 4px; }
+.practice-back { margin-left: calc(var(--space-3) * -1); }
+.practice-title { margin: 0; font-family: var(--font-display); font-size: var(--text-xl); font-weight: var(--display-weight); line-height: 1.2; letter-spacing: var(--display-tracking); overflow-wrap: anywhere; }
+.practice-title:focus, .practice-done-title:focus { outline: none; }
+.practice-mode, .practice-count { margin: 0; color: var(--color-text-muted); font-size: var(--text-sm); }
+.practice-stage { display: grid; justify-items: center; gap: var(--space-3); min-width: 0; }
+.practice-board { position: relative; width: var(--practice-board); aspect-ratio: 1 / 1; min-width: 0; isolation: isolate; }
+/* Two lines are always kept for the message, so the button does not jump between moves. */
+.practice-say { min-height: 2.8em; margin: 0; font-weight: 650; line-height: 1.4; text-wrap: pretty; }
+.practice-say[hidden] { display: none; }
+.practice-say.is-wrong { padding-left: var(--space-3); border-left: 3px solid var(--color-danger); }
+.practice-say.is-book { padding-left: var(--space-3); border-left: 3px solid var(--color-info); }
+.practice-aside { display: grid; align-content: start; gap: var(--space-3); min-width: 0; }
+.practice-panel { display: grid; justify-items: start; gap: var(--space-3); }
+.practice-panel:empty { display: none; }
+.practice-panel p { margin: 0; line-height: 1.45; }
+.practice-panel .btn[aria-disabled="true"] { opacity: 0.55; cursor: default; }
+.practice-done-title { margin: 0; font-family: var(--font-display); font-size: var(--text-2xl); font-weight: var(--display-weight); line-height: 1.15; letter-spacing: var(--display-tracking); }
+.practice-points { color: var(--color-accent); font-size: var(--text-lg); font-weight: 700; }
+.practice-played { min-height: 1.5em; margin: 0; font-size: var(--text-base); line-height: 1.6; }
+
+@media (min-width: 900px) {
+  .practice { --practice-board: min(100%, max(20rem, calc(100vh - 19rem))); grid-template-columns: minmax(0, 34rem) minmax(16rem, 1fr); column-gap: var(--space-8); }
+  .practice-head { grid-column: 1 / -1; }
+  .practice-stage { justify-items: start; }
+}
+.practice-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }

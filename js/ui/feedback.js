@@ -69,6 +69,8 @@
       "feedback.screen.game": "Partida",
       "feedback.screen.setup": "Armar una sesión",
       "feedback.screen.landing": "Bienvenida",
+      "feedback.screen.theory": "Aprender teoría",
+      "feedback.screen.book": "Donde me fui del libro",
     },
     en: {
       "feedback.button": "Feedback",
@@ -112,6 +114,8 @@
       "feedback.screen.game": "Game",
       "feedback.screen.setup": "Set up a session",
       "feedback.screen.landing": "Welcome",
+      "feedback.screen.theory": "Learn theory",
+      "feedback.screen.book": "Where I left the book",
     },
   };
   if (L().i18n) L().i18n.register(TEXT);

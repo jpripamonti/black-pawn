@@ -79,6 +79,8 @@
       "shell.nav.account": "Perfiles y datos",
       "shell.title.account": "Perfiles",
       "shell.title.openings": "Aperturas",
+      "shell.title.book": "El libro",
+      "shell.title.theory": "Teoría",
       "shell.more.title": "Más",
       "shell.notebook.due": "{n} para repasar",
       "shell.streak.label": "Racha de {n} días",
@@ -129,6 +131,8 @@
       "shell.nav.account": "Profiles and data",
       "shell.title.account": "Profiles",
       "shell.title.openings": "Openings",
+      "shell.title.book": "The book",
+      "shell.title.theory": "Theory",
       "shell.more.title": "More",
       "shell.notebook.due": "{n} to review",
       "shell.streak.label": "{n}-day streak",
@@ -188,10 +192,10 @@
     { id: "settings", icon: "settings", key: "shell.nav.settings" },
     { id: "account", icon: "user", key: "shell.nav.account" },
   ];
-  const HASH_ROUTES = ["home", "classics", "notebook", "progress", "museum", "settings", "account", "daily", "openings"];
-  const MORE_IDS = MORE_ITEMS.map((item) => item.id).concat("openings");
+  const HASH_ROUTES = ["home", "classics", "notebook", "progress", "museum", "settings", "account", "daily", "openings", "theory", "book"];
+  const MORE_IDS = MORE_ITEMS.map((item) => item.id).concat("openings", "theory", "book");
   // The phone's header has room for one word: these screens have a shorter name there, or no tab to take it from.
-  const TITLE_KEYS = { account: "shell.title.account", openings: "shell.title.openings" };
+  const TITLE_KEYS = { account: "shell.title.account", openings: "shell.title.openings", theory: "shell.title.theory", book: "shell.title.book" };
   const HIDDEN_ON = ["game"];
   const MINIMAL_ON = ["landing"];
 

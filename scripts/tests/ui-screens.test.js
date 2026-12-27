@@ -631,7 +631,7 @@ test("shell: nav, aria-current, notebook badge, streak, language labels, hidden 
   // The phone's header: a short name for the account, a name for the openings, and "More" as their tab.
   const title = () => text(findAll(els.header, (el) => el.getAttribute("id") === "shell-title")[0]);
   const more = findAll(doc.body, byClass("sh-more"))[0];
-  [["openings", "Aperturas"], ["account", "Perfiles"]].forEach(([id, name]) => {
+  [["openings", "Aperturas"], ["theory", "Teoría"], ["book", "El libro"], ["account", "Perfiles"]].forEach(([id, name]) => {
     if (!Ludus.router.show(id)) {
       Ludus.router.register(id, { el: doc.createElement("section") });
       Ludus.router.show(id);

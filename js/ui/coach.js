@@ -136,12 +136,6 @@
       "coach.section.fact": "¿Sabías que…?",
       "coach.section.note": "Nota del maestro",
       "coach.section.duel": "Participantes",
-      "coach.section.opening": "La apertura",
-      "coach.opening.book": "Por libro, acá se juega:",
-      "coach.opening.bookEnd": "Acá terminan las líneas con nombre del libro.",
-      "coach.opening.left": "La partida salió del libro en la jugada {n}.",
-      "coach.opening.leftYou": "La partida salió del libro en la jugada {n}, con una jugada tuya.",
-      "coach.opening.leftThem": "La partida salió del libro en la jugada {n}, con una jugada de tu rival.",
       "coach.winChance": "Chances de ganar",
       "coach.winChance.aria": "Chances de ganar: {pct}%",
       "coach.eval": "Evaluación {eval}",
@@ -350,12 +344,6 @@
       "coach.section.fact": "Did you know?",
       "coach.section.note": "Note from the master",
       "coach.section.duel": "Both players",
-      "coach.section.opening": "The opening",
-      "coach.opening.book": "The book plays here:",
-      "coach.opening.bookEnd": "The named lines of the book end here.",
-      "coach.opening.left": "The game left the book on move {n}.",
-      "coach.opening.leftYou": "The game left the book on move {n}, with a move of yours.",
-      "coach.opening.leftThem": "The game left the book on move {n}, with a move of your opponent.",
       "coach.winChance": "Win chance",
       "coach.winChance.aria": "Win chance: {pct}%",
       "coach.eval": "Evaluation {eval}",
@@ -1537,32 +1525,6 @@
     ], "co-compare");
   }
 
-  // An openings session (context.opening, app.js openingContextFor): the opening of the game and, while the position is
-  // still in the book, the moves the book plays here with the names they lead to; otherwise where the game left it.
-  function openingCard(context, lang) {
-    const opening = context && context.opening;
-    if (!opening || !opening.name) return null;
-    const names = L().Openings;
-    const shownName = (name) => (names && typeof names.displayName === "function" ? names.displayName(name, langOf(lang)) : name);
-    const parts = [
-      eyebrow(t("coach.section.opening", {}, lang), "book"),
-      h("p", { class: "co-opening-name" }, opening.eco ? plainChip(opening.eco, "gold") : null, h("span", null, shownName(opening.name))),
-    ];
-    const moves = Array.isArray(opening.continuations) ? opening.continuations : [];
-    if (opening.inBook && moves.length) {
-      parts.push(h("p", { class: "co-caption" }, t("coach.opening.book", {}, lang)));
-      parts.push(h("ul", { class: "co-book" }, moves.map((move) => h("li", { class: "co-book-move" },
-        h("span", { class: "co-book-san", "aria-label": speakSan(move.san || "", lang) }, showSan(move.san || "", lang)),
-        move.name && move.name !== opening.name ? h("span", { class: "co-book-name" }, shownName(move.name)) : null))));
-    } else if (opening.inBook) {
-      parts.push(h("p", { class: "co-caption" }, t("coach.opening.bookEnd", {}, lang)));
-    } else if (opening.leftMove > 0) {
-      const key = opening.leftByMe === true ? "coach.opening.leftYou" : opening.leftByMe === false ? "coach.opening.leftThem" : "coach.opening.left";
-      parts.push(h("p", { class: "co-caption" }, t(key, { n: opening.leftMove }, lang)));
-    }
-    return card(parts, "co-opening");
-  }
-
   // The first moves of the line of the move played (or of the best one), when it goes on beyond the move itself.
   function bestLineText(context, lang) {
     const lines = Array.isArray(context.lines) ? context.lines.filter(Boolean) : [];
@@ -1946,7 +1908,6 @@
       insightsCard(context, answer, lang),
       conceptsRow(answer, lang),
       compareCard(context, [answer], { lang }),
-      openingCard(context, lang),
       linesCard(context, lang, opts),
       rewardsCard(context.rewards && context.rewards[0], lang),
       factCard(context.fact, lang),

@@ -130,6 +130,7 @@
     "Accelerated Panov Attack": "Ataque Panov Acelerado",
     "Advance": "Avance",
     "Advance Variation": "Variante del Avance",
+    "Anglo-Grünfeld Defense": "Defensa Anglo-Grünfeld",
     "Anglo-Grünfeld Variation": "Variante Anglo-Grünfeld",
     "Anglo-Indian Defense": "Defensa Angloindia",
     "Anglo-Scandinavian Defense": "Defensa Angloescandinava",
@@ -139,6 +140,7 @@
     "Anti-Grünfeld": "Anti-Grünfeld",
     "Anti-Sveshnikov Variation": "Variante Anti-Sveshnikov",
     "Argentine Variation": "Variante Argentina",
+    "Aronin-Taimanov Defense": "Defensa Aronin-Taimanov",
     "Austrian Attack": "Ataque Austríaco",
     "Austrian Defense": "Defensa Austríaca",
     "Baltic Defense": "Defensa Báltica",
@@ -162,6 +164,7 @@
     "Classical": "Clásica",
     "Classical Attack": "Ataque Clásico",
     "Classical Defense": "Defensa Clásica",
+    "Classical Fianchetto": "Fianchetto Clásico",
     "Classical Line": "Línea Clásica",
     "Classical Main Line": "Línea principal clásica",
     "Classical System": "Sistema Clásico",
@@ -216,6 +219,7 @@
     "Indian Defense": "Defensa India",
     "Indian Variation": "Variante India",
     "Italian Variation": "Variante Italiana",
+    "King's English Variation": "Variante Inglesa de Rey",
     "King's Indian Attack": "Ataque Indio de Rey",
     "King's Indian Variation": "Variante India de Rey",
     "King's Knight's Gambit": "Gambito del Caballo de Rey",
@@ -227,6 +231,7 @@
     "London System": "Sistema Londres",
     "Main Line": "Línea principal",
     "Maróczy Bind": "Atadura Maróczy",
+    "Metger Unpin": "Desclavada Metger",
     "Modern Attack": "Ataque Moderno",
     "Modern Defense": "Defensa Moderna",
     "Modern Exchange Variation": "Variante del Cambio Moderna",
@@ -287,6 +292,7 @@
     "Scandinavian Variation": "Variante Escandinava",
     "Scotch Gambit": "Gambito Escocés",
     "Scotch Variation": "Variante Escocesa",
+    "Scotch Variation Accepted": "Variante Escocesa Aceptada",
     "Semi-Classical Variation": "Variante Semiclásica",
     "Semi-Slav": "Semieslava",
     "Semi-Slav Defense": "Defensa Semieslava",
@@ -356,6 +362,7 @@
     "Velimirovic", "Veresov", "Vinogradov", "Vitolins", "Wade", "Winawer", "Wormald", "Worrall", "Yates", "Zaitsev", "Zhenevsky", "Zilbermints", "Zukertort",
     "Abrahams", "Fajarowicz", "Fritz", "From", "Hamppe", "Kennedy", "Kupreichik", "Lemberger", "Mackenzie", "Panteldakis", "Rabinovich",
     "Schmidt", "Stanley", "Agincourt", "Barmen", "Bücker", "Dubois", "Gibbins", "Haberditz", "Hergert", "Howell", "l'Hermet", "Labahn", "Lewis",
-    "MacLeod", "Manhattan", "Myers", "Riumin", "Stafford", "Tayler", "Van der Wiel", "Weidenhagen"
+    "MacLeod", "Manhattan", "Myers", "Riumin", "Stafford", "Tayler", "Van der Wiel", "Weidenhagen",
+    "Lputian", "Meitner", "Potter", "Wiesbaden"
   ]
 }
