@@ -19,6 +19,20 @@
         "es": "Llevá el alfil a g7 y enrocá. Tu blanco es el peón de d4: presionalo con [Bg4], que molesta al caballo que lo defiende, y con [Nc6], y buscá [e5]. Si [c4] ataca tu caballo, llevalo a b6.",
         "en": "Put the bishop on g7 and castle. Your target is the d4 pawn: press on it with [Bg4], which bothers the knight defending it, and with [Nc6], and aim for [e5]. If [c4] attacks your knight, take it to b6."
       }
+    },
+    {
+      "moves": "e4 d5 exd5 Nf6 Nc3 Nxd5 Nxd5 Qxd5 Nf3 Bg4 Be2 Nc6 O-O O-O-O",
+      "plan": {
+        "es": "Tu torre y tu dama presionan la columna d. Si el blanco avanza [d4] sin haber jugado [c3], tomá con [Nxd4]: ganás un peón. Si ataca tu alfil con [h3], retiralo a f5. Después ganá espacio con [e5].",
+        "en": "Your rook and queen press on the d file. If White advances [d4] without having played [c3], take with [Nxd4]: you win a pawn. If White attacks your bishop with [h3], drop it back to f5. Then gain space with [e5]."
+      }
+    },
+    {
+      "moves": "e4 d5 e5 c5 Nf3 Nc6 d4 Bg4 c3 e6 Be2 Nge7",
+      "plan": {
+        "es": "Todo tu juego va contra d4. Llevá el caballo a f5 con [Nf5]. Si el blanco ataca tu alfil con [h3], cambialo con [Bxf3]. Después cambiá en d4 con [cxd4], sumá la dama con [Qb6], sacá el alfil con [Be7] y enrocá corto.",
+        "en": "Your whole game is aimed at d4. Bring the knight to f5 with [Nf5]. If White attacks your bishop with [h3], exchange it with [Bxf3]. Then exchange on d4 with [cxd4], add the queen with [Qb6], bring out the bishop with [Be7] and castle kingside."
+      }
     }
   ],
   "why": {
@@ -53,6 +67,38 @@
     "e4 d5 exd5 Nf6 d4 Nxd5 Nf3 g6": {
       "es": "Preparás [Bg7]: desde ahí el alfil va a presionar el peón de d4 y vas a poder enrocar.",
       "en": "You prepare [Bg7]: from there the bishop will press on the d4 pawn and you will be able to castle."
+    },
+    "e4 d5 exd5 Nf6 Nc3 Nxd5": {
+      "es": "Recuperás el peón. Tu caballo queda en el centro y, si lo cambian, retomás con la dama.",
+      "en": "You win the pawn back. Your knight stands in the centre and, if it is exchanged, your queen recaptures."
+    },
+    "e4 d5 exd5 Nf6 Nc3 Nxd5 Nxd5 Qxd5": {
+      "es": "La dama queda cómoda en el centro: el caballo que podía echarla ya se cambió.",
+      "en": "Your queen is comfortable in the centre: the knight that could have chased it has been exchanged."
+    },
+    "e4 d5 exd5 Nf6 Nc3 Nxd5 Nxd5 Qxd5 Nf3 Bg4": {
+      "es": "Clavás el caballo que controla d4, la casilla que vas a presionar.",
+      "en": "You pin the knight that controls d4, the square you are going to press on."
+    },
+    "e4 d5 exd5 Nf6 Nc3 Nxd5 Nxd5 Qxd5 Nf3 Bg4 Be2 Nc6 O-O O-O-O": {
+      "es": "Ponés la torre en la columna d y el rey a salvo con una sola jugada.",
+      "en": "You bring the rook to the d file and the king to safety in a single move."
+    },
+    "e4 d5 e5 c5": {
+      "es": "Atacás d4 antes de que el blanco arme su cadena de peones.",
+      "en": "You hit d4 before White can build a pawn chain."
+    },
+    "e4 d5 e5 c5 Nf3 Nc6 d4 Bg4": {
+      "es": "Clavás el caballo que defiende d4 y e5, y sacás el alfil antes de jugar [e6].",
+      "en": "You pin the knight that defends d4 and e5, and bring out the bishop before playing [e6]."
+    },
+    "e4 d5 e5 c5 Nf3 Nc6 d4 Bg4 c3 e6": {
+      "es": "Defendés c5 y d5. Es como una Francesa, pero con tu alfil de c8 ya afuera.",
+      "en": "You defend c5 and d5. It is like a French Defense, but with your c8 bishop already out."
+    },
+    "e4 d5 e5 c5 Nf3 Nc6 d4 Bg4 c3 e6 Be2 Nge7": {
+      "es": "El caballo va camino a f5, desde donde suma otro ataque a d4.",
+      "en": "The knight is on its way to f5, where it adds another attack on d4."
     }
   },
   "sources": [
@@ -60,6 +106,8 @@
     "https://kingdomofchess.com/blog/scandinavian-defense",
     "https://chessdelta.com/chess-openings/scandinavian-defense/",
     "https://www.chessable.com/blog/scandinavian-defense/",
-    "https://en.wikipedia.org/wiki/Alekhine%27s_Defence"
+    "https://en.wikipedia.org/wiki/Alekhine%27s_Defence",
+    "https://www.houseofstaunton.com/chess-blog/the-scandinavian-defense",
+    "https://en.wikibooks.org/wiki/Chess_Opening_Theory/1._e4/1...d5"
   ]
 }

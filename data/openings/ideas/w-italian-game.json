@@ -26,6 +26,13 @@
         "es": "Apuntá a [Nd5], que suma presión sobre el caballo clavado de f6. Si el negro juega antes [h6], cambiá con [Bxf6] y, tras [Qxf6], [Nd5] ataca la dama. Después enrocá y prepará [d4] con [c3] para ganar centro.",
         "en": "Aim for [Nd5], which adds pressure on the pinned f6 knight. If Black plays [h6] first, trade with [Bxf6] and, after [Qxf6], [Nd5] hits the queen. Then castle and prepare [d4] with [c3] to gain space in the centre."
       }
+    },
+    {
+      "moves": "e4 e5 Nf3 Nc6 Bc4 h6 d4 exd4 Nxd4 Nf6 Nc3 Bb4 Nxc6 bxc6 O-O",
+      "plan": {
+        "es": "Avanzá [e5] para echar al caballo de f6 antes de que el negro termine de sacar sus piezas. Si cambia en c3 y después come en e4, jugá [Ba3]: el alfil no lo deja enrocar.",
+        "en": "Advance [e5] to chase the f6 knight before Black finishes bringing out the pieces. If Black exchanges on c3 and then takes on e4, play [Ba3]: the bishop stops castling."
+      }
     }
   ],
   "why": {
@@ -88,6 +95,22 @@
     "e4 e5 Nf3 Nc6 Bc4 Bc5 d3 Nf6 Nc3 d6 Bg5": {
       "es": "Clavás el caballo de f6: si se mueve, tu alfil puede capturar la dama de d8.",
       "en": "You pin the f6 knight: if it moves, your bishop can take the queen on d8."
+    },
+    "e4 e5 Nf3 Nc6 Bc4 h6 d4": {
+      "es": "El negro gastó una jugada en [h6]: abrí el centro antes de que se ponga al día.",
+      "en": "Black has spent a move on [h6]: open the centre before Black catches up."
+    },
+    "e4 e5 Nf3 Nc6 Bc4 h6 d4 exd4 Nxd4 Nf6 Nc3": {
+      "es": "Defendés e4 y sacás otra pieza, sin perder tiempo.",
+      "en": "You defend e4 and bring out another piece without losing time."
+    },
+    "e4 e5 Nf3 Nc6 Bc4 h6 d4 exd4 Nxd4 Nf6 Nc3 Bb4 Nxc6": {
+      "es": "Cambiás el caballo atacado y le dejás al negro los peones doblados en la columna c.",
+      "en": "You exchange the attacked knight and leave Black with doubled pawns on the c file."
+    },
+    "e4 e5 Nf3 Nc6 Bc4 h6 d4 exd4 Nxd4 Nf6 Nc3 Bb4 Nxc6 bxc6 O-O": {
+      "es": "Ponés el rey a salvo y liberás al caballo de c3 de la clavada.",
+      "en": "You bring the king to safety and free the c3 knight from the pin."
     }
   },
   "sources": [

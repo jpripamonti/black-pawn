@@ -33,6 +33,13 @@
         "es": "Jugá [Nd7], [b6] y [Bb7] para darle una diagonal abierta al alfil encerrado. Tu avance clave es [c5], contra d4: preparalo con [Be7]. Tenés los dos alfiles y el blanco más espacio. Si enroca largo, suele avanzar el peón de h contra tu rey.",
         "en": "Play [Nd7], [b6] and [Bb7] to give the shut-in bishop an open diagonal. Your key pawn push is [c5], against d4: prepare it with [Be7]. You have both bishops and White has more space. If White castles queenside, the h-pawn often advances against your king."
       }
+    },
+    {
+      "moves": "e4 e6 Nf3 d5 exd5 exd5 d4 Nf6 Bd3 Bd6 O-O O-O",
+      "plan": {
+        "es": "La posición es simétrica: gana quien ubica mejor las piezas. Jugá [c6] para dejar d5 bien defendido y [h6] para sacarle la casilla g5 al alfil blanco. Después sacá el otro caballo con [Nbd7].",
+        "en": "The position is symmetrical: better placed pieces decide. Play [c6] to keep d5 well defended and [h6] to take the g5 square away from White's bishop. Then bring out the other knight with [Nbd7]."
+      }
     }
   ],
   "why": {
@@ -111,6 +118,18 @@
     "e4 e6 d4 d5 Nc3 Nf6 Bg5 dxe4 Nxe4 Be7 Bxf6 Bxf6 Nf3 O-O": {
       "es": "Ponés el rey a salvo antes de abrir el centro con [c5].",
       "en": "You get the king safe before opening the centre with [c5]."
+    },
+    "e4 e6 Nf3 d5": {
+      "es": "Atacás e4 como siempre en la Francesa, aunque el blanco todavía no haya jugado [d4].",
+      "en": "You attack e4 as always in the French, even though White has not played [d4] yet."
+    },
+    "e4 e6 Nf3 d5 exd5 exd5": {
+      "es": "Al retomar con el peón, se abre el camino del alfil de c8, el que suele quedar encerrado.",
+      "en": "Recapturing with the pawn opens the way for the c8 bishop, the one that usually stays shut in."
+    },
+    "e4 e6 Nf3 d5 exd5 exd5 d4 Nf6 Bd3 Bd6": {
+      "es": "Sacás el alfil a una casilla activa, controlás e5 y preparás el enroque.",
+      "en": "You put the bishop on an active square, control e5 and prepare to castle."
     }
   },
   "sources": [

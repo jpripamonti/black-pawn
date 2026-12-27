@@ -33,6 +33,13 @@
         "es": "Atacá d4 con [c5] y sumá presión con [Nc6]. Después cambiá en d4 para abrir la columna c, sacá el otro caballo por e7 y enrocá. Si el blanco echa enseguida tu alfil con [g4], llevalo a e4.",
         "en": "Attack d4 with [c5] and add pressure with [Nc6]. Then trade on d4 to open the c-file, bring the other knight out through e7 and castle. If White chases your bishop at once with [g4], take it to e4."
       }
+    },
+    {
+      "moves": "e4 c6 Nf3 d5 exd5 cxd5 d4 Nc6 Bb5 e6 O-O Bd6",
+      "plan": {
+        "es": "Sacá el otro caballo con [Nge7], para que c6 quede bien defendido, y enrocá corto. Si el blanco jugó [c3], poné después la dama en c7: junto con el alfil controla e5, la casilla que busca el caballo blanco.",
+        "en": "Bring out the other knight with [Nge7], so that c6 is well defended, and castle kingside. If White has played [c3], then put your queen on c7: together with the bishop it controls e5, the square the white knight wants."
+      }
     }
   ],
   "why": {
@@ -95,6 +102,22 @@
     "e4 c6 d4 d5 e5 Bf5 c3 e6": {
       "es": "Con el alfil ya afuera, afirmás d5 y f5 y le abrís el camino al alfil de f8, para poder atacar el centro con [c5].",
       "en": "With the bishop already out, you support d5 and f5 and open the way for the bishop on f8, so you can hit the centre with [c5]."
+    },
+    "e4 c6 Nf3 d5": {
+      "es": "Jugás tu idea de siempre: atacar e4. No hace falta esperar a que el blanco juegue [d4].",
+      "en": "You play your usual idea: attack e4. There is no need to wait for White to play [d4]."
+    },
+    "e4 c6 Nf3 d5 exd5 cxd5 d4 Nc6": {
+      "es": "Sacás el caballo a su mejor casilla, desde donde ataca d4 y controla e5.",
+      "en": "You bring the knight to its best square, where it attacks d4 and controls e5."
+    },
+    "e4 c6 Nf3 d5 exd5 cxd5 d4 Nc6 Bb5 e6": {
+      "es": "Defendés d5 y abrís paso al alfil de f8.",
+      "en": "You defend d5 and open the way for the f8 bishop."
+    },
+    "e4 c6 Nf3 d5 exd5 cxd5 d4 Nc6 Bb5 e6 O-O Bd6": {
+      "es": "El alfil controla e5 y mira al enroque blanco.",
+      "en": "The bishop controls e5 and eyes the white king."
     }
   },
   "sources": [

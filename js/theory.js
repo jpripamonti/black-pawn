@@ -1,4 +1,5 @@
-// Ludus.Theory: opening theory to learn by heart. The lines are the ones of the Lichess "chess-openings" dataset (CC0):
+// Ludus.Theory: opening theory to learn by heart. The lines are the ones of the Lichess "chess-openings" dataset (CC0)
+// and a few of our own (data/openings/own.tsv):
 // their names come from js/data/openings.data.js and their moves from js/data/theory.data.js, both written by
 // scripts/build-openings.js. The ideas behind the short list are the app's own words (js/data/ideas.data.js).
 //

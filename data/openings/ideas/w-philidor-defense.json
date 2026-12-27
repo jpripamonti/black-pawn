@@ -1,0 +1,38 @@
+{
+  "family": "Philidor Defense",
+  "color": "w",
+  "about": {
+    "es": "Con [d6] el negro defiende e5 con un peón. La posición es sólida, pero su alfil de f8 queda encerrado y le falta espacio. Vos abrís el centro con [d4], sacás las piezas antes que él y podés enrocar largo para atacar a su rey con los peones del otro lado.",
+    "en": "With [d6] Black defends e5 with a pawn. The position is solid, but the f8 bishop is shut in and Black is short of space. You open the centre with [d4], bring your pieces out first and can castle queenside to attack the king with your pawns on the other wing."
+  },
+  "lines": [
+    {
+      "moves": "e4 e5 Nf3 d6 d4 exd4 Nxd4 Nf6 Nc3 Be7 Bf4 O-O Qd2",
+      "plan": {
+        "es": "Enrocá largo con [O-O-O]. Si después el negro avanza [d5], cambiá con [exd5]. Si no, defendé e4 con [f3] y avanzá los peones con [g4] y [h4] contra el enroque negro. Si cambia caballos en d4, retomá con la dama: [Qxd4].",
+        "en": "Castle queenside with [O-O-O]. If Black then advances [d5], exchange with [exd5]. Otherwise defend e4 with [f3] and advance your pawns with [g4] and [h4] against the black king. If Black exchanges knights on d4, recapture with the queen: [Qxd4]."
+      }
+    }
+  ],
+  "why": {
+    "e4 e5 Nf3 d6 d4": {
+      "es": "Atacás e5 enseguida y abrís paso a tus piezas. Si el negro cambia en d4, te deja más espacio en el centro.",
+      "en": "You attack e5 at once and open lines for your pieces. If Black exchanges on d4, you get more space in the centre."
+    },
+    "e4 e5 Nf3 d6 d4 exd4 Nxd4 Nf6 Nc3": {
+      "es": "Defendés e4, que el caballo de f6 estaba atacando, y sacás otra pieza.",
+      "en": "You defend e4, which the f6 knight was attacking, and bring out another piece."
+    },
+    "e4 e5 Nf3 d6 d4 exd4 Nxd4 Nf6 Nc3 Be7 Bf4": {
+      "es": "Sacás el alfil a una casilla activa. Para enrocar largo ya solo falta mover la dama.",
+      "en": "You put the bishop on an active square. To castle queenside, only the queen still has to move."
+    },
+    "e4 e5 Nf3 d6 d4 exd4 Nxd4 Nf6 Nc3 Be7 Bf4 O-O Qd2": {
+      "es": "Unís la dama con el alfil y dejás todo listo para [O-O-O].",
+      "en": "You line up the queen with the bishop and get ready for [O-O-O]."
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Philidor_Defence"
+  ]
+}

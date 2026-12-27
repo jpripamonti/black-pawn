@@ -26,6 +26,13 @@
         "es": "Tu caballo ya puede tomar en e5: hacelo si el negro tapa el jaque con un caballo, y a [Qg5] contestá [Nxg4]. Si vuelve con [Bd7], cuidá e4 con [Qc2]. Después echá al alfil de c5 con [b4] y llevá el caballo de b1 por a3 a c4.",
         "en": "Your knight can now take on e5: do it if Black blocks the check with a knight, and answer [Qg5] with [Nxg4]. If Black returns with [Bd7], guard e4 with [Qc2]. Then chase the c5 bishop with [b4] and bring the b1 knight via a3 to c4."
       }
+    },
+    {
+      "moves": "e4 e5 f4 Nc6 Nf3 exf4 d4 d6 Bxf4 Nf6 Nc3",
+      "plan": {
+        "es": "Recuperaste el peón y tenés el centro. Seguí con [Qd2] y [O-O-O]. Si el negro avanza [d5] antes de que enroques, tomá con [exd5] y, si retoma con el caballo, cambialo con [Nxd5].",
+        "en": "You have won the pawn back and own the centre. Continue with [Qd2] and [O-O-O]. If Black advances [d5] before you castle, take with [exd5] and, if the knight recaptures, exchange it with [Nxd5]."
+      }
     }
   ],
   "why": {
@@ -80,6 +87,22 @@
     "e4 e5 f4 Bc5 Nf3 d6 c3 Bg4 fxe5 dxe5 Qa4+": {
       "es": "Das jaque y sacás la dama de atrás del caballo de f3, que deja de estar clavado y puede tomar en e5.",
       "en": "You give check and move the queen from behind the f3 knight, which is no longer pinned and can take on e5."
+    },
+    "e4 e5 f4 Nc6 Nf3": {
+      "es": "Atacás e5 otra vez y evitás el jaque de la dama en h4.",
+      "en": "You attack e5 again and prevent the queen check on h4."
+    },
+    "e4 e5 f4 Nc6 Nf3 exf4 d4": {
+      "es": "Ocupás todo el centro y abrís el alfil de c1, que ya mira al peón de f4.",
+      "en": "You take the whole centre and open the c1 bishop, which now eyes the f4 pawn."
+    },
+    "e4 e5 f4 Nc6 Nf3 exf4 d4 d6 Bxf4": {
+      "es": "Recuperás el peón y sacás una pieza al mismo tiempo.",
+      "en": "You win the pawn back and bring out a piece at the same time."
+    },
+    "e4 e5 f4 Nc6 Nf3 exf4 d4 d6 Bxf4 Nf6 Nc3": {
+      "es": "Defendés e4, atacado por el caballo negro, y dejás a mano el enroque largo.",
+      "en": "You defend e4, attacked by the black knight, and get closer to castling queenside."
     }
   },
   "sources": [

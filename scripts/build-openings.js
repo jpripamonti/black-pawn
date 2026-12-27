@@ -3,7 +3,8 @@
 
 // Builds js/data/openings.data.js (Ludus.OpeningsData) from data/openings/{a,b,c,d,e}.tsv, the Lichess
 // "chess-openings" dataset (https://github.com/lichess-org/chess-openings, CC0 / public domain; see
-// THIRD_PARTY_NOTICES.md). Every line (eco, name, pgn) is replayed with js/chess.js; an illegal move fails the build.
+// THIRD_PARTY_NOTICES.md), and from data/openings/own.tsv, lines of our own for replies that club players meet often and
+// the dataset does not have (same format). Every line (eco, name, pgn) is replayed with js/chess.js; an illegal move fails the build.
 //
 // What is shipped (read by js/openings.js):
 //   families   the distinct names before ":" ("Sicilian Defense")
@@ -38,7 +39,7 @@ const SPANISH_FILE = path.join(DATA_DIR, "es.json");
 const THEORY_FILE = path.join(DATA_DIR, "theory.json");
 const THEORY_OUT_FILE = path.join(ROOT, "js", "data", "theory.data.js");
 const IDEAS_OUT_FILE = path.join(ROOT, "js", "data", "ideas.data.js");
-const FILES = ["a.tsv", "b.tsv", "c.tsv", "d.tsv", "e.tsv"];
+const FILES = ["a.tsv", "b.tsv", "c.tsv", "d.tsv", "e.tsv", "own.tsv"];
 
 require(path.join(ROOT, "js", "ludus.js"));
 const { Chess, sanToMove } = require(path.join(ROOT, "js", "chess.js"));

@@ -14,6 +14,10 @@
    "end": -7,
    "loss": 28
   },
+  "w e4 e5 Nf3 Nc6 Bc4 h6 d4 exd4 Nxd4 Nf6 Nc3 Bb4 Nxc6 bxc6 O-O": {
+   "end": 55,
+   "loss": 43
+  },
   "w e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3": {
    "end": 50,
    "loss": 9
@@ -26,6 +30,10 @@
    "end": 36,
    "loss": 9
   },
+  "w e4 e5 Nf3 Nc6 Bb5 d6 d4 Bd7 Nc3 Nf6 O-O Be7 Re1 O-O": {
+   "end": 58,
+   "loss": 20
+  },
   "w e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6 Nxc6 bxc6 e5": {
    "end": 22,
    "loss": 5
@@ -37,6 +45,10 @@
   "w e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5 Nb3": {
    "end": 32,
    "loss": 5
+  },
+  "w e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nxd4 Qxd4 d6 Nc3 Nf6 Bf4 Be7 O-O-O O-O": {
+   "end": 102,
+   "loss": 22
   },
   "w e4 e5 Nc3 Nf6 f4 d5 fxe5 Nxe4 Nf3 Bg4 Qe2": {
    "end": 21,
@@ -74,6 +86,10 @@
    "end": 20,
    "loss": 73
   },
+  "w e4 e5 f4 Nc6 Nf3 exf4 d4 d6 Bxf4 Nf6 Nc3": {
+   "end": 94,
+   "loss": 73
+  },
   "w d4 Nf6 c4 e6 Nc3 d5 cxd5 exd5 Bg5 c6 Qc2 Be7 e3 O-O Bd3": {
    "end": 18,
    "loss": 13
@@ -88,6 +104,10 @@
   },
   "w d4 d5 c4 c6 Nf3 Nf6 Nc3 dxc4 a4 Bf5 e3 e6 Bxc4 Bb4 O-O": {
    "end": 38,
+   "loss": 13
+  },
+  "w d4 d5 c4 Nf6 cxd5 Nxd5 Nf3 e6 e4 Nf6 Nc3 Be7 Bd3": {
+   "end": 82,
    "loss": 13
   },
   "w d4 Nf6 Nf3 g6 Bf4 Bg7 e3 d6 Bd3": {
@@ -138,6 +158,10 @@
    "end": 8,
    "loss": 19
   },
+  "w e4 e5 Nf3 d6 d4 exd4 Nxd4 Nf6 Nc3 Be7 Bf4 O-O Qd2": {
+   "end": 64,
+   "loss": 3
+  },
   "w e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Be3 e5 Nb3 Be6 f3": {
    "end": 52,
    "loss": 13
@@ -186,6 +210,10 @@
    "end": 85,
    "loss": 12
   },
+  "w e4 d5 exd5 Qxd5 Nc3 Qd8 d4 Nf6 Nf3 Bg4 h3 Bxf3 Qxf3 c6 Be3 e6 Bd3": {
+   "end": 69,
+   "loss": 12
+  },
   "w e4 d6 d4 Nf6 Nc3 g6 f4 Bg7 Nf3 O-O Bd3": {
    "end": 58,
    "loss": 2
@@ -214,6 +242,14 @@
    "end": -26,
    "loss": 21
   },
+  "b e4 c5 Bc4 e6 Nf3 d5 exd5 exd5 Bb5+ Nc6 O-O Bd6": {
+   "end": 0,
+   "loss": 6
+  },
+  "b e4 c5 Nf3 Nc6 Bc4 e6 O-O Nf6 d3 d5 exd5 exd5 Bb3 Be7 Re1 O-O": {
+   "end": 36,
+   "loss": 32
+  },
   "b e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Qb6 a3 Nh6": {
    "end": -53,
    "loss": 14
@@ -229,6 +265,10 @@
   "b e4 e6 d4 d5 Nc3 Nf6 Bg5 dxe4 Nxe4 Be7 Bxf6 Bxf6 Nf3 O-O": {
    "end": -34,
    "loss": 10
+  },
+  "b e4 e6 Nf3 d5 exd5 exd5 d4 Nf6 Bd3 Bd6 O-O O-O": {
+   "end": -20,
+   "loss": 8
   },
   "b e4 c6 d4 d5 Nd2 dxe4 Nxe4 Bf5 Ng3 Bg6 h4 h6 Nf3 Nd7": {
    "end": -33,
@@ -246,6 +286,10 @@
    "end": -30,
    "loss": 5
   },
+  "b e4 c6 Nf3 d5 exd5 cxd5 d4 Nc6 Bb5 e6 O-O Bd6": {
+   "end": -18,
+   "loss": 8
+  },
   "b e4 d5 exd5 Qxd5 Nc3 Qa5 d4 Nf6 Nf3 Bf5": {
    "end": -73,
    "loss": 36
@@ -254,6 +298,14 @@
    "end": -85,
    "loss": 36
   },
+  "b e4 d5 exd5 Nf6 Nc3 Nxd5 Nxd5 Qxd5 Nf3 Bg4 Be2 Nc6 O-O O-O-O": {
+   "end": 9,
+   "loss": 36
+  },
+  "b e4 d5 e5 c5 Nf3 Nc6 d4 Bg4 c3 e6 Be2 Nge7": {
+   "end": 29,
+   "loss": 45
+  },
   "b e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4 d4 d5 Bd3 Be7 O-O Nc6 Re1": {
    "end": -40,
    "loss": 11
@@ -261,6 +313,10 @@
   "b e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4 d4 d5 Bd3 Bd6 O-O O-O c4 c6": {
    "end": -50,
    "loss": 15
+  },
+  "b e4 e5 Nf3 Nf6 Nc3 Nc6 Bc4 Nxe4 Nxe4 d5 Bd3 dxe4 Bxe4 Bd6 O-O O-O": {
+   "end": 12,
+   "loss": 16
   },
   "b e4 d6 d4 Nf6 Nc3 g6 Nf3 Bg7 Be2 O-O O-O c6": {
    "end": -55,
@@ -274,6 +330,10 @@
    "end": -69,
    "loss": 8
   },
+  "b e4 d6 Nf3 Nf6 Nc3 g6 Bc4 Bg7 d3 O-O O-O c5": {
+   "end": -11,
+   "loss": 8
+  },
   "b e4 Nf6 e5 Nd5 d4 d6 Nf3 Bg4 Be2 c6": {
    "end": -80,
    "loss": 43
@@ -284,6 +344,10 @@
   },
   "b e4 Nf6 e5 Nd5 d4 d6 c4 Nb6 f4 dxe5 fxe5 Bf5 Nc3 e6 Nf3 Be7 Be2 O-O O-O f6": {
    "end": -71,
+   "loss": 43
+  },
+  "b e4 Nf6 Nc3 d5 exd5 Nxd5 Bc4 Nb6 Bb3 Nc6 Nf3 Bf5 O-O e6": {
+   "end": -27,
    "loss": 43
   },
   "b d4 Nf6 c4 e6 Nf3 d5 Nc3 Be7 Bg5 h6 Bh4 O-O e3 b6": {
@@ -421,6 +485,10 @@
   "b d4 Nf6 Nf3 d5 Bf4 c5 e3 Qb6 Nc3": {
    "end": -25,
    "loss": 14
+  },
+  "b d4 d5 Bf4 c5 e3 Nc6 c3 Nf6 Nf3 e6 Nbd2 Bd6 Bg3 O-O Bd3 b6": {
+   "end": -25,
+   "loss": 4
   },
   "b c4 e5 Nc3 Nf6 Nf3 Nc6 g3 Bb4 Bg2 Bxc3 dxc3 d6 O-O O-O": {
    "end": 0,

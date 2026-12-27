@@ -78,18 +78,18 @@ test("the lines: every named line of the dataset, legal, each with its own id", 
   assert.strictEqual(ids.size, Theory.count());
 });
 
-test("the short list: 37 openings, and Stockfish finds nothing bad in the moves it teaches", () => {
+test("the short list: 38 openings, and Stockfish finds nothing bad in the moves it teaches", () => {
   const check = readJson("data/openings/theory-check.json");
   assert.ok(check.depth >= 18);
   const list = [...Theory.featured("w"), ...Theory.featured("b")];
-  assert.deepStrictEqual([Theory.featured("w").length, Theory.featured("b").length], [17, 20]);
+  assert.deepStrictEqual([Theory.featured("w").length, Theory.featured("b").length], [18, 20]);
   assert.strictEqual(new Set(list.map(({ family, color }) => `${color}:${family}`)).size, list.length);
   // A gambit and some sharp defences give something away: theory.json says how much ("limits").
   const limits = new Map(readJson("data/openings/theory.json").openings.map((opening) => [`${opening.color}:${opening.family}`, opening.limits]));
   list.forEach(({ family, color, lines }) => {
     const limit = Object.assign({ loss: 60, end: color === "w" ? -30 : -90 }, limits.get(`${color}:${family}`));
     assert.ok(limit.loss <= 110 && limit.end >= -120, family);
-    assert.ok(lines.length >= 1 && lines.length <= 4, family);
+    assert.ok(lines.length >= 1 && lines.length <= 6, family);
     lines.forEach((line) => {
       const seen = check.lines[`${color} ${line.sans.join(" ")}`];
       assert.ok(seen, `run node scripts/dev/check-theory-lines.js: ${line.name}`);

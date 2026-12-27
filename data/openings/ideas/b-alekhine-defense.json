@@ -26,6 +26,13 @@
         "es": "Sacá el caballo a c6. Si el blanco cambia con [exf6], retomá con [Bxf6] y presioná d4 con el alfil y ese caballo. Después poné la dama en e7 y la torre de a8 en d8. Si el blanco avanza [c5], llevá el caballo de b6 a d5.",
         "en": "Bring the knight out to c6. If White trades with [exf6], recapture with [Bxf6] and press on d4 with the bishop and that knight. Then put the queen on e7 and the a8 rook on d8. If White pushes [c5], take the b6 knight to d5."
       }
+    },
+    {
+      "moves": "e4 Nf6 Nc3 d5 exd5 Nxd5 Bc4 Nb6 Bb3 Nc6 Nf3 Bf5 O-O e6",
+      "plan": {
+        "es": "Jugá [Na5] y cambiá tu caballo por el alfil de b3: es la mejor pieza del blanco. Después sacá el alfil con [Be7] y enrocá corto. Tu alfil de f5 ya está afuera de la cadena de peones.",
+        "en": "Play [Na5] and exchange your knight for the b3 bishop: it is White's best piece. Then bring out the bishop with [Be7] and castle kingside. Your f5 bishop is already outside the pawn chain."
+      }
     }
   ],
   "why": {
@@ -96,6 +103,22 @@
     "e4 Nf6 e5 Nd5 d4 d6 c4 Nb6 f4 dxe5 fxe5 Bf5 Nc3 e6 Nf3 Be7 Be2 O-O O-O f6": {
       "es": "Atacás el peón de e5 para romper el centro blanco: si cambia en f6, tu alfil retoma y ataca d4.",
       "en": "You attack the e5 pawn to break up White's centre: if White trades on f6, your bishop recaptures and attacks d4."
+    },
+    "e4 Nf6 Nc3 d5": {
+      "es": "El blanco defendió e4 en vez de avanzar: atacás ese peón otra vez y tomás tu parte del centro.",
+      "en": "White defended e4 instead of advancing: you attack that pawn again and take your share of the centre."
+    },
+    "e4 Nf6 Nc3 d5 exd5 Nxd5 Bc4 Nb6": {
+      "es": "Ponés el caballo a salvo y ganás un tiempo, porque ataca al alfil de c4.",
+      "en": "You bring the knight to safety and gain time, because it attacks the c4 bishop."
+    },
+    "e4 Nf6 Nc3 d5 exd5 Nxd5 Bc4 Nb6 Bb3 Nc6": {
+      "es": "Sacás el otro caballo, que puede ir a a5 a buscar el alfil de b3.",
+      "en": "You bring out the other knight, which can go to a5 to go after the b3 bishop."
+    },
+    "e4 Nf6 Nc3 d5 exd5 Nxd5 Bc4 Nb6 Bb3 Nc6 Nf3 Bf5": {
+      "es": "Sacás el alfil antes de jugar [e6], para que no quede encerrado.",
+      "en": "You bring out the bishop before playing [e6], so that it does not get shut in."
     }
   },
   "sources": [
@@ -103,6 +126,8 @@
     "https://www.chess.com/openings/alekhines-defense",
     "https://en.wikibooks.org/wiki/Chess/Alekhine%27s_Defence",
     "https://archive.spectator.co.uk/article/27th-april-1996/50/simpsons",
-    "https://gameknot.com/annotation.pl/role-reversal?gm=36177"
+    "https://gameknot.com/annotation.pl/role-reversal?gm=36177",
+    "https://www.chessable.com/blog/alekhines-defense/",
+    "https://www.chessworld.net/alekhine-defense-scandinavian-variation.asp"
   ]
 }

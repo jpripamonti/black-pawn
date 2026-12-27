@@ -26,6 +26,13 @@
         "es": "Sacá el caballo a [Nc3] y la dama a [Qe2], que defiende e4 y f2. Después desarrollá el alfil de c1, enrocá largo y apuntá a [f3] y [g4], para atacar en el flanco de rey. Si más adelante [a5] prepara [a4] contra tu caballo, frenalo con [a4].",
         "en": "Bring the knight to [Nc3] and the queen to [Qe2], where it defends e4 and f2. Then develop the c1 bishop, castle queenside and aim for [f3] and [g4], to attack on the kingside. If [a5] later prepares [a4] against your knight, stop it with [a4]."
       }
+    },
+    {
+      "moves": "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nxd4 Qxd4 d6 Nc3 Nf6 Bf4 Be7 O-O-O O-O",
+      "plan": {
+        "es": "Asegurá e4 con [f3] y mové el rey a un lugar más tranquilo con [Kb1]. Después lanzá los peones con [g4] y [h4] contra el enroque negro. Tenés más espacio y tu torre ya presiona d6.",
+        "en": "Secure e4 with [f3] and move your king to a quieter square with [Kb1]. Then push your pawns with [g4] and [h4] against the black king. You have more space and your rook already presses on d6."
+      }
     }
   ],
   "why": {
@@ -64,6 +71,22 @@
     "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5 Nb3": {
       "es": "El caballo deja d4, donde lo atacaban dos piezas, y pasa a atacar al alfil de c5.",
       "en": "The knight leaves d4, where two pieces attacked it, and now attacks the c5 bishop."
+    },
+    "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nxd4 Qxd4": {
+      "es": "Tu dama queda fuerte en el centro: el caballo que podía echarla ya se cambió.",
+      "en": "Your queen stands strong in the centre: the knight that could have chased it has been exchanged."
+    },
+    "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nxd4 Qxd4 d6 Nc3": {
+      "es": "Defendés e4 y sacás una pieza antes de decidir dónde enrocar.",
+      "en": "You defend e4 and bring out a piece before deciding where to castle."
+    },
+    "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nxd4 Qxd4 d6 Nc3 Nf6 Bf4": {
+      "es": "Apuntás a d6 y dejás libre el camino para enrocar largo.",
+      "en": "You aim at d6 and clear the way to castle queenside."
+    },
+    "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nxd4 Qxd4 d6 Nc3 Nf6 Bf4 Be7 O-O-O": {
+      "es": "Ponés el rey a salvo y la torre en la columna d con una sola jugada.",
+      "en": "You bring the king to safety and the rook to the d file in a single move."
     }
   },
   "sources": [

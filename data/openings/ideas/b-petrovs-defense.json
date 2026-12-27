@@ -19,6 +19,13 @@
         "es": "Tu meta es que d5 y el caballo de e4 aguanten la presión: apoyá ese caballo con [Re8]. Cuando el blanco juegue [Nc3], cambiá los caballos y cuidá h7 con [h6]. Después clavá con [Bg4] el caballo que defiende d4 y sacá el de b8.",
         "en": "Your goal is for d5 and the e4 knight to stand up to the pressure: support that knight with [Re8]. When White plays [Nc3], trade knights and guard h7 with [h6]. Then use [Bg4] to pin the knight that defends d4, and bring out the b8 knight."
       }
+    },
+    {
+      "moves": "e4 e5 Nf3 Nf6 Nc3 Nc6 Bc4 Nxe4 Nxe4 d5 Bd3 dxe4 Bxe4 Bd6 O-O O-O",
+      "plan": {
+        "es": "Tenés un peón en el centro y el blanco ninguno. Si juega [d3], atacá el alfil con [f5]. Si pone la torre con [Re1], jugá antes [Nb4]: con [f5] enseguida perderías el peón de e5.",
+        "en": "You have a pawn in the centre and White has none. If White plays [d3], attack the bishop with [f5]. If White brings the rook with [Re1], play [Nb4] first: an immediate [f5] would lose the e5 pawn."
+      }
     }
   ],
   "why": {
@@ -57,10 +64,27 @@
     "e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4 d4 d5 Bd3 Bd6 O-O O-O c4 c6": {
       "es": "Reforzás d5, el peón que sostiene tu caballo de e4: si el blanco lo cambia, retomás con otro peón.",
       "en": "You reinforce d5, the pawn that holds up your e4 knight: if White trades it, you take back with another pawn."
+    },
+    "e4 e5 Nf3 Nf6 Nc3 Nc6": {
+      "es": "Defendés e5 y sacás otra pieza. Quedan los cuatro caballos en juego.",
+      "en": "You defend e5 and bring out another piece. All four knights are now in play."
+    },
+    "e4 e5 Nf3 Nf6 Nc3 Nc6 Bc4 Nxe4": {
+      "es": "Entregás el caballo por un momento: si el blanco lo come, [d5] ataca dos piezas a la vez.",
+      "en": "You give up the knight for a moment: if White takes it, [d5] attacks two pieces at once."
+    },
+    "e4 e5 Nf3 Nf6 Nc3 Nc6 Bc4 Nxe4 Nxe4 d5": {
+      "es": "El peón ataca al alfil y al caballo: recuperás la pieza y te quedás con el centro.",
+      "en": "The pawn attacks the bishop and the knight: you win the piece back and keep the centre."
+    },
+    "e4 e5 Nf3 Nf6 Nc3 Nc6 Bc4 Nxe4 Nxe4 d5 Bd3 dxe4 Bxe4 Bd6": {
+      "es": "Defendés e5, tu peón fuerte, y preparás el enroque.",
+      "en": "You defend e5, your strong pawn, and prepare to castle."
     }
   },
   "sources": [
     "https://en.wikipedia.org/wiki/Petrov%27s_Defence",
-    "https://exeterchessclub.org.uk/node/814"
+    "https://exeterchessclub.org.uk/node/814",
+    "https://en.wikipedia.org/wiki/Four_Knights_Game"
   ]
 }

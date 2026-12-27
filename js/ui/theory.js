@@ -1,5 +1,5 @@
 // Screen "theory" («Aprender teoría», one of the two parts of «Aperturas», js/ui/openings.js): learn opening lines by heart. The person picks a side and an opening of a short
-// list (or searches the 3,865 named lines), the app shows each move with an arrow and they repeat it, and then the same line
+// list (or searches the 3,881 named lines), the app shows each move with an arrow and they repeat it, and then the same line
 // comes back without help, further and further apart. The openings of the short list say what each side wants, the reason of
 // their key moves (while the move is on show) and what to do where the line ends. Contract: docs/ARCHITECTURE.md section 19; styles in css/theory.css (prefix .theory-).
 //

@@ -26,6 +26,13 @@
         "es": "Avanzá [b5]. Si el blanco descuida e4, echá al caballo con [b4] y tomá ese peón. Si lo defiende o juega [a3], seguí con [Nbd7] y [e5]. El blanco quiere cambiar tu alfil con [Bh6]: podés dejarlo en f8 unas jugadas y no apurarte a enrocar.",
         "en": "Push [b5]. If White leaves e4 undefended, chase the knight with [b4] and take that pawn. If White defends it or plays [a3], go on with [Nbd7] and [e5]. White wants to trade your bishop with [Bh6]: leave it on f8 for a few moves and do not hurry to castle."
       }
+    },
+    {
+      "moves": "e4 d6 Nf3 Nf6 Nc3 g6 Bc4 Bg7 d3 O-O O-O c5",
+      "plan": {
+        "es": "Sacá el caballo con [Nc6], para controlar d4, y buscá espacio con [a6] y [b5], que además molesta al alfil de c4. Si el blanco lo frena con [a4], dejá [b5] para más adelante y sacá el alfil con [b6] y [Bb7].",
+        "en": "Bring out the knight with [Nc6], to control d4, and look for space with [a6] and [b5], which also bothers the c4 bishop. If White stops it with [a4], leave [b5] for later and bring out the bishop with [b6] and [Bb7]."
+      }
     }
   ],
   "why": {
@@ -64,6 +71,18 @@
     "e4 d6 d4 Nf6 Nc3 g6 Be3 c6": {
       "es": "Preparás [b5], que gana espacio y después permite echar al caballo de c3 con [b4].",
       "en": "You prepare [b5], which gains space and later lets you chase the knight from c3 with [b4]."
+    },
+    "e4 d6 Nf3 Nf6": {
+      "es": "Sacás el caballo y atacás e4, igual que si el blanco hubiera jugado [d4].",
+      "en": "You bring out the knight and attack e4, just as if White had played [d4]."
+    },
+    "e4 d6 Nf3 Nf6 Nc3 g6": {
+      "es": "Preparás el alfil en g7, tu mejor pieza en esta defensa.",
+      "en": "You prepare the bishop on g7, your best piece in this defence."
+    },
+    "e4 d6 Nf3 Nf6 Nc3 g6 Bc4 Bg7 d3 O-O O-O c5": {
+      "es": "Como el blanco no jugó [d4], ocupás espacio y tomás el control de esa casilla.",
+      "en": "Since White has not played [d4], you gain space and take control of that square."
     }
   },
   "sources": [

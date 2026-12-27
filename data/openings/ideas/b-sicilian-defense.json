@@ -26,6 +26,20 @@
         "es": "Si el blanco juega [Bxf6], retomá con [gxf6], porque [Qxf6] permite [Nd5], que ataca la dama y c7. Después [Bg7], [Ne7] para cambiar el caballo que llegue a d5, y [f5] para atacar e4. Si empieza por [Nd5], contestá [Be7] y enrocá.",
         "en": "If White plays [Bxf6], take back with [gxf6], because [Qxf6] allows [Nd5], hitting the queen and c7. Then [Bg7], [Ne7] to trade off the knight that lands on d5, and [f5] to attack e4. If White starts with [Nd5], reply [Be7] and castle."
       }
+    },
+    {
+      "moves": "e4 c5 Bc4 e6 Nf3 d5 exd5 exd5 Bb5+ Nc6 O-O Bd6",
+      "plan": {
+        "es": "Sacá el otro caballo con [Nge7], que defiende c6, y enrocá corto. Después clavá el caballo blanco con [Bg4]. Si el blanco cambia peones en c5, retomá con el alfil: queda activo.",
+        "en": "Bring out the other knight with [Nge7], which defends c6, and castle kingside. Then pin the white knight with [Bg4]. If White exchanges pawns on c5, recapture with the bishop: it stays active."
+      }
+    },
+    {
+      "moves": "e4 c5 Nf3 Nc6 Bc4 e6 O-O Nf6 d3 d5 exd5 exd5 Bb3 Be7 Re1 O-O",
+      "plan": {
+        "es": "Tenés más espacio en el centro. Jugá [h6] para que el alfil blanco no pueda ir a g5, sacá el tuyo con [Be6], que sostiene d5, y poné una torre en c8.",
+        "en": "You have more space in the centre. Play [h6] to keep the white bishop out of g5, bring out your own with [Be6], which supports d5, and put a rook on c8."
+      }
     }
   ],
   "why": {
@@ -100,6 +114,30 @@
     "e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 Nf6 Nc3 e5 Ndb5 d6 Bg5 a6 Na3 b5": {
       "es": "Le quitás c4 al caballo de a3 y amenazás [b4], que atacaría a los dos caballos a la vez.",
       "en": "You take c4 away from the a3 knight and threaten [b4], which would attack both knights at once."
+    },
+    "e4 c5 Bc4 e6": {
+      "es": "Le cerrás la diagonal al alfil de c4 y preparás [d5], que lo ataca.",
+      "en": "You close the diagonal of the c4 bishop and prepare [d5], which attacks it."
+    },
+    "e4 c5 Bc4 e6 Nf3 d5": {
+      "es": "Ganás un tiempo atacando al alfil y tomás tu parte del centro.",
+      "en": "You gain time by attacking the bishop and take your share of the centre."
+    },
+    "e4 c5 Bc4 e6 Nf3 d5 exd5 exd5 Bb5+ Nc6 O-O Bd6": {
+      "es": "Sacás el alfil a una casilla activa y quedás a un paso de enrocar.",
+      "en": "You put the bishop on an active square and get close to castling."
+    },
+    "e4 c5 Nf3 Nc6 Bc4 e6": {
+      "es": "Le cerrás la diagonal al alfil de c4 y preparás [d5], que lo ataca.",
+      "en": "You close the diagonal of the c4 bishop and prepare [d5], which attacks it."
+    },
+    "e4 c5 Nf3 Nc6 Bc4 e6 O-O Nf6 d3 d5": {
+      "es": "Ganás un tiempo atacando al alfil y tomás tu parte del centro.",
+      "en": "You gain time by attacking the bishop and take your share of the centre."
+    },
+    "e4 c5 Nf3 Nc6 Bc4 e6 O-O Nf6 d3 d5 exd5 exd5 Bb3 Be7": {
+      "es": "Tapás la columna e, que está abierta, y preparás el enroque.",
+      "en": "You block the open e file and prepare to castle."
     }
   },
   "sources": [
@@ -108,6 +146,8 @@
     "https://en.wikipedia.org/wiki/Sicilian_Defence,_Dragon_Variation",
     "https://en.wikipedia.org/wiki/Sicilian_Defence,_Sveshnikov_Variation",
     "https://www.chess.com/blog/Matrix3x3a/blacks-strategies-in-the-najdorf",
-    "https://en.wikipedia.org/wiki/Sicilian_Defence,_Najdorf_Variation"
+    "https://en.wikipedia.org/wiki/Sicilian_Defence,_Najdorf_Variation",
+    "https://en.wikibooks.org/wiki/Chess_Opening_Theory/1._e4/1...c5",
+    "https://en.chessbase.com/newsroom/post/sicilian-experiment-1-e4-c5-2-nf3-nc6-3-bc4?page=0"
   ]
 }

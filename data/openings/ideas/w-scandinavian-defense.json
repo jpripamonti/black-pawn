@@ -19,6 +19,13 @@
         "es": "Echá al caballo de d5 con [c4] y armá un centro fuerte: [Nc3], [Be3], [Be2] y el enroque corto. Jugá [h3] para evitar [Bg4], que debilitaría tu defensa de d4. Si el negro ataca el centro con [e5], avanzá [d5] y ganás espacio.",
         "en": "Chase the knight from d5 with [c4] and build a strong centre: [Nc3], [Be3], [Be2] and kingside castling. Play [h3] to prevent [Bg4], which would weaken your defence of d4. If Black hits the centre with [e5], push [d5] and gain space."
       }
+    },
+    {
+      "moves": "e4 d5 exd5 Qxd5 Nc3 Qd8 d4 Nf6 Nf3 Bg4 h3 Bxf3 Qxf3 c6 Be3 e6 Bd3",
+      "plan": {
+        "es": "Tenés los dos alfiles y más piezas afuera. Enrocá corto con [O-O] y llevá las torres al centro con [Rad1] y [Rfe1]. No cambies los alfiles sin motivo: en posiciones abiertas son tu ventaja.",
+        "en": "You have both bishops and more pieces out. Castle kingside with [O-O] and bring your rooks to the centre with [Rad1] and [Rfe1]. Do not exchange your bishops without a reason: in open positions they are your advantage."
+      }
     }
   ],
   "why": {
@@ -45,6 +52,22 @@
     "e4 d5 exd5 Nf6 d4 Nxd5 Nf3": {
       "es": "Defendés d4 y controlás e5, y te guardás [c4] para echar al caballo de d5 más adelante.",
       "en": "You defend d4 and control e5, and you keep [c4] in hand to chase the d5 knight later."
+    },
+    "e4 d5 exd5 Qxd5 Nc3 Qd8 d4 Nf6 Nf3 Bg4 h3": {
+      "es": "Le preguntás al alfil qué quiere hacer: si toma en f3, te quedás con los dos alfiles.",
+      "en": "You ask the bishop what it wants: if it takes on f3, you keep both bishops."
+    },
+    "e4 d5 exd5 Qxd5 Nc3 Qd8 d4 Nf6 Nf3 Bg4 h3 Bxf3 Qxf3": {
+      "es": "Retomás con una pieza activa que mira a b7. Si el negro come con [Qxd4], respondé [Qxb7] y ganás la torre.",
+      "en": "You recapture with an active piece that eyes b7. If Black grabs with [Qxd4], answer [Qxb7] and you win the rook."
+    },
+    "e4 d5 exd5 Qxd5 Nc3 Qd8 d4 Nf6 Nf3 Bg4 h3 Bxf3 Qxf3 c6 Be3": {
+      "es": "Defendés d4, atacado por la dama negra, y sacás otra pieza.",
+      "en": "You defend d4, attacked by the black queen, and bring out another piece."
+    },
+    "e4 d5 exd5 Qxd5 Nc3 Qd8 d4 Nf6 Nf3 Bg4 h3 Bxf3 Qxf3 c6 Be3 e6 Bd3": {
+      "es": "Ponés el alfil mirando al flanco de rey, donde el negro suele enrocar.",
+      "en": "You point the bishop at the kingside, where Black usually castles."
     }
   },
   "sources": [

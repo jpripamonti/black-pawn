@@ -118,7 +118,7 @@ async function main() {
     await page.locator('#screen-home [data-mode="openings"]').click();
     await page.locator('#screen-openings [data-openings="theory"]').click();
     await page.locator(`${SCREEN} .theory-opening`).first().waitFor();
-    assert.strictEqual(await page.locator(`${SCREEN} .theory-opening`).count(), 17);
+    assert.strictEqual(await page.locator(`${SCREEN} .theory-opening`).count(), 18);
     assert.deepStrictEqual(await page.locator(`${SCREEN} .theory-group h2`).allInnerTexts(), ["Lo que jugás vos", "Contra lo que juega el rival"]);
     assert.match(await page.title(), /Aprender teoría/);
     assert.strictEqual(await page.evaluate(() => location.hash), "#/theory");

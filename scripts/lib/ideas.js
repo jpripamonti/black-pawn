@@ -58,7 +58,7 @@ function read(file) {
   if (!Array.isArray(data.sources) || !data.sources.length || !data.sources.every((url) => /^https?:\/\//.test(url))) problems.push(`${name}: sources must list the pages used`);
   checkText(data.about, LIMITS.about, `${name}: about`, problems);
   const lines = data.lines || [];
-  if (!lines.length || lines.length > 4) problems.push(`${name}: 1 to 4 lines`);
+  if (!lines.length || lines.length > 6) problems.push(`${name}: 1 to 6 lines`);
   const prefixes = new Set();
   lines.forEach(({ moves, plan }) => {
     checkText(plan, LIMITS.plan, `${name}: plan of "${moves}"`, problems);

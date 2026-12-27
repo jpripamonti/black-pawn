@@ -33,6 +33,13 @@
         "es": "Jugá [Qe2] y después [e4], que ocupa el centro y ataca al alfil de f5. El alfil negro está firme en b4, porque tu peón ya avanzó a a4 y no puede echarlo desde a3. El negro va a enrocar y a atacar tu centro con [c5] o [e5].",
         "en": "Play [Qe2] and then [e4], which takes the centre and attacks the f5 bishop. Black's bishop is firmly placed on b4, because your pawn has already gone to a4 and cannot chase it from a3. Black will castle and hit your centre with [c5] or [e5]."
       }
+    },
+    {
+      "moves": "d4 d5 c4 Nf6 cxd5 Nxd5 Nf3 e6 e4 Nf6 Nc3 Be7 Bd3",
+      "plan": {
+        "es": "Tenés dos peones en el centro y el negro ninguno. Enrocá corto y, cuando el negro también haya enrocado, avanzá [e5] para echar al caballo de f6. Si antes ataca con [c5] y cambia en d4, retomá con [Nxd4].",
+        "en": "You have two pawns in the centre and Black has none. Castle kingside and, once Black has castled too, advance [e5] to chase the f6 knight. If Black first strikes with [c5] and exchanges on d4, recapture with [Nxd4]."
+      }
     }
   ],
   "why": {
@@ -127,6 +134,22 @@
     "d4 d5 c4 c6 Nf3 Nf6 Nc3 dxc4 a4 Bf5 e3 e6 Bxc4 Bb4 O-O": {
       "es": "Liberás al caballo de c3 de la clavada contra el rey, así puede apoyar el avance [e4].",
       "en": "You free the c3 knight from the pin against the king, so it can support the advance [e4]."
+    },
+    "d4 d5 c4 Nf6 cxd5": {
+      "es": "Cambiás tu peón lateral por el central del negro. Si retoma con el caballo, después lo echás con [e4].",
+      "en": "You exchange your side pawn for a central one. If the knight recaptures, you can chase it later with [e4]."
+    },
+    "d4 d5 c4 Nf6 cxd5 Nxd5 Nf3": {
+      "es": "Controlás e5 antes de avanzar, para que el negro no pueda atacar tu centro con [e5].",
+      "en": "You control e5 before advancing, so Black cannot hit your centre with [e5]."
+    },
+    "d4 d5 c4 Nf6 cxd5 Nxd5 Nf3 e6 e4": {
+      "es": "Ocupás el centro con dos peones y ganás un tiempo atacando al caballo.",
+      "en": "You take the centre with two pawns and gain time by attacking the knight."
+    },
+    "d4 d5 c4 Nf6 cxd5 Nxd5 Nf3 e6 e4 Nf6 Nc3 Be7 Bd3": {
+      "es": "Reforzás e4 y dejás listo el enroque corto.",
+      "en": "You support e4 and get ready to castle kingside."
     }
   },
   "sources": [
@@ -135,6 +158,7 @@
     "https://en.wikipedia.org/wiki/Queen%27s_Gambit_Accepted",
     "https://en.wikipedia.org/wiki/Slav_Defense",
     "https://www.exeterchessclub.org.uk/content/whos-afraid-big-bad-minority-attack",
-    "https://chessiro.com/openings/D19-slav-defense-czech-variation-classical-system-main-line"
+    "https://chessiro.com/openings/D19-slav-defense-czech-variation-classical-system-main-line",
+    "https://en.wikipedia.org/wiki/Marshall_Defense"
   ]
 }
