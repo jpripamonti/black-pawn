@@ -158,15 +158,15 @@ Age Ratings. Answers prepared on 2026-12-25 from the content of the app and [App
 | Messaging and chat; shared location; advertising | No | |
 | Profanity; horror; alcohol, tobacco or drugs; dating | None | |
 | Medical or treatment information; health or wellness topics | None / No | |
-| Mature or suggestive themes | Infrequent | The definition includes war: the chess history mentions the Second World War and the death of some players, in single sentences |
+| Mature or suggestive themes | None | Decided by the owner on 2026-12-27, so children can use it. The chess history only mentions the wars and the death of some players as dates and context; the one sentence that told how a player was killed was changed. Keep it that way in new texts |
 | Sexual content or nudity, graphic or not | None | |
 | Violence of any kind; guns or other weapons | None | Capturing a piece on the board has no violent picture |
 | Gambling; simulated gambling; loot boxes | None / No | |
 | Contests | Infrequent | The duel between two people on the same iPhone. With no rankings or prizes, it does not raise the rating |
 | Made for Kids; override to a higher rating | Not applicable | |
 
-Expected result: 9+, only because of "Mature or suggestive themes". Answering "None" there would give 4+; the owner can decide that
-such passing mentions do not count.
+Expected result: 4+. Apple's definition of "Mature or suggestive themes" names war, so it may disagree and correct the rating: "Infrequent"
+gives 9+ (what was loaded on 2026-12-25).
 
 ## Terms of the services used (checked 2026-12-24)
 

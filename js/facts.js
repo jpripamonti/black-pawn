@@ -311,8 +311,8 @@
     },
     {
       id: "champions-menchik-title", cat: "champions", year: 1927,
-      es: "Vera Menchik ganó el primer Campeonato Mundial Femenino en 1927 y conservó el título hasta 1944, cuando murió al caer una bomba voladora V-1 sobre su casa de Londres.",
-      en: "Vera Menchik won the first Women's World Championship in 1927 and kept the title until 1944, when she died after a V-1 flying bomb hit her home in London.",
+      es: "Vera Menchik ganó el primer Campeonato Mundial Femenino en 1927 y conservó el título hasta su muerte, en 1944.",
+      en: "Vera Menchik won the first Women's World Championship in 1927 and kept the title until her death in 1944.",
       source: "World Chess Hall of Fame, 'Vera Menchik'; British Chess News",
     },
     {

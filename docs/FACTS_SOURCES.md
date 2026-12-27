@@ -30,7 +30,7 @@ Changes that add a specific claim and rest on the checkers' summaries or backgro
 
 * `tl-lucena` and `origins-lucena`: Francesc Vicent's 1495 Llibre dels jochs partits is lost (the text says an earlier book "se perdió").
 * `champions-keres`: 1953 and 1962 shared second places (search results) and sole second places in 1956 and 1959 (background knowledge).
-* `champions-menchik-title`: the V-1 flying bomb on her London home.
+* `champions-menchik-title`: the V-1 flying bomb on her London home. The text no longer says how she died, for the 4+ age rating (2026-12-27).
 * `machines-stockfish-2008`: Marco Costalba as the developer of the Glaurung fork.
 * `culture-armenia-schools`: grades 2 to 4.
 * `culture-chessboxing`: the first world championship in Amsterdam in 2003.
