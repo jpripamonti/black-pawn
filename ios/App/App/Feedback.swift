@@ -1,21 +1,24 @@
 import AVFoundation
+import Capacitor
 import MessageUI
 import UIKit
 
-/// Voice feedback for js/ui/feedback.js: records one message in the app's temporary folder, plays it, and hands it to the
-/// person's own email (or to the share sheet when Mail has no account). Nothing is sent without the person pressing Send
-/// there, and the recording is deleted afterwards.
+/// Feedback for js/ui/feedback.js: records one message in the app's temporary folder, plays it, takes a picture of the page
+/// when the person asks for one, and hands it all to their own email (or to the share sheet when Mail has no account).
+/// Nothing is sent without the person pressing Send there, and both files are deleted afterwards.
 @MainActor
 final class Feedback: NSObject, AVAudioRecorderDelegate, AVAudioPlayerDelegate, MFMailComposeViewControllerDelegate {
-    private weak var host: UIViewController?
+    private weak var host: CAPBridgeViewController?
     private let tellPage: ([String: Any]) -> Void
     private let file = FileManager.default.temporaryDirectory.appendingPathComponent("black-pawn.m4a")
+    private let picture = FileManager.default.temporaryDirectory.appendingPathComponent("black-pawn.jpg")
+    private var cover: UIView?
     private var recorder: AVAudioRecorder?
     private var player: AVAudioPlayer?
     private var composing: CheckedContinuation<String, Never>?
     private var screenWasKeptOn = false
 
-    init(host: UIViewController, tellPage: @escaping ([String: Any]) -> Void) {
+    init(host: CAPBridgeViewController, tellPage: @escaping ([String: Any]) -> Void) {
         self.host = host
         self.tellPage = tellPage
         super.init()
@@ -30,7 +33,7 @@ final class Feedback: NSObject, AVAudioRecorderDelegate, AVAudioPlayerDelegate, 
             let info = Bundle.main.infoDictionary
             let version = info?["CFBundleShortVersionString"] as? String ?? ""
             let build = info?["CFBundleVersion"] as? String ?? ""
-            return ["mail": MFMailComposeViewController.canSendMail(), "version": "\(version) (\(build)), iOS \(UIDevice.current.systemVersion)"]
+            return ["mail": MFMailComposeViewController.canSendMail(), "version": "\(version) (\(build)), iOS \(UIDevice.current.systemVersion)", "model": Self.model]
         case "record":
             return await record(limit: body["seconds"] as? Double ?? 300)
         case "stop":
@@ -45,6 +48,17 @@ final class Feedback: NSObject, AVAudioRecorderDelegate, AVAudioPlayerDelegate, 
             stopPlaying()
             try? FileManager.default.removeItem(at: file)
             return [:]
+        case "freeze":
+            freeze()
+            return [:]
+        case "takePicture":
+            return takePicture()
+        case "unfreeze":
+            unfreeze()
+            return [:]
+        case "removePicture":
+            try? FileManager.default.removeItem(at: picture)
+            return [:]
         case "send":
             return ["result": await compose(body)]
         case "share":
@@ -54,6 +68,49 @@ final class Feedback: NSObject, AVAudioRecorderDelegate, AVAudioPlayerDelegate, 
             return [:]
         default:
             return ["error": "unknown"]
+        }
+    }
+
+    /// Apple's name for the kind of phone, such as "iPhone16,1": the same for every phone of that kind.
+    private static let model: String = {
+        var system = utsname()
+        uname(&system)
+        return withUnsafeBytes(of: &system.machine) { String(decoding: $0.prefix { $0 != 0 }, as: UTF8.self) }
+    }()
+
+    // MARK: The picture
+
+    /// A still of the screen over the page, while the page puts its sheet aside. It never stays: the page may fail to ask.
+    private func freeze() {
+        unfreeze()
+        guard let window = host?.view.window, let still = window.snapshotView(afterScreenUpdates: false) else { return }
+        still.frame = window.bounds
+        window.addSubview(still)
+        cover = still
+        DispatchQueue.main.asyncAfter(deadline: .now() + 3) { [weak still] in still?.removeFromSuperview() }
+    }
+
+    private func unfreeze() {
+        cover?.removeFromSuperview()
+        cover = nil
+    }
+
+    /// Only the page, as it is on the screen: neither the still over it nor anything of the system.
+    private func takePicture() -> [String: Any] {
+        do {
+            guard let page = host?.webView else { throw CocoaError(.featureUnsupported) }
+            let format = UIGraphicsImageRendererFormat()
+            format.scale = 2
+            var drawn = false
+            let small = UIGraphicsImageRenderer(bounds: page.bounds, format: format).jpegData(withCompressionQuality: 0.8) { _ in
+                drawn = page.drawHierarchy(in: page.bounds, afterScreenUpdates: true)
+            }
+            guard drawn else { throw CocoaError(.featureUnsupported) }
+            try small.write(to: picture, options: [.atomic, .completeFileProtection])
+            return ["picture": "data:image/jpeg;base64," + small.base64EncodedString()]
+        } catch {
+            NSLog("Black Pawn: the picture of the screen could not be taken: %@", error.localizedDescription)
+            return ["error": "failed"]
         }
     }
 
@@ -160,6 +217,10 @@ final class Feedback: NSObject, AVAudioRecorderDelegate, AVAudioPlayerDelegate, 
             guard let data = try? Data(contentsOf: file) else { return "failed" }
             mail.addAttachmentData(data, mimeType: "audio/mp4", fileName: file.lastPathComponent)
         }
+        if body["picture"] as? Bool == true {
+            guard let data = try? Data(contentsOf: picture) else { return "failed" }
+            mail.addAttachmentData(data, mimeType: "image/jpeg", fileName: picture.lastPathComponent)
+        }
         return await withCheckedContinuation { answer in
             composing = answer
             host.present(mail, animated: true)
@@ -188,6 +249,12 @@ final class Feedback: NSObject, AVAudioRecorderDelegate, AVAudioPlayerDelegate, 
             guard FileManager.default.fileExists(atPath: file.path) else { return "failed" }
             items.append(file)
         }
+        if body["picture"] as? Bool == true {
+            guard FileManager.default.fileExists(atPath: picture.path) else { return "failed" }
+            items.append(picture)
+        }
+        // The share sheet cannot fill in the recipient: the address is there to paste.
+        UIPasteboard.general.string = body["to"] as? String
         let sheet = UIActivityViewController(activityItems: items, applicationActivities: nil)
         return await withCheckedContinuation { answer in
             // Called once per app the person tries: with nothing chosen the sheet is closed; otherwise it may stay open.

@@ -289,6 +289,11 @@
       return lookup(lang ? normalizeLanguage(lang) : current, String(key)) !== undefined;
     }
 
+    // Whether a text is, word for word, one the app wrote, with nothing filled in (js/ui/feedback.js).
+    function isFixed(text) {
+      return !/[{}]/.test(text) && SUPPORTED_LANGUAGES.some((lang) => [dictionaries[lang], overrides[lang] || {}].some((texts) => Object.values(texts).includes(text)));
+    }
+
     // Unknown keys come back as the key itself (never interpolated) so a
     // missing string is visible instead of blank. The result is plain text:
     // callers that put it into HTML must escape it.
@@ -341,7 +346,7 @@
       return bus.on("language:changed", (payload) => fn(payload && payload.lang));
     }
 
-    return { register, t, has, plural, lang, setLanguage, onChange, supported: SUPPORTED_LANGUAGES.slice() };
+    return { register, t, has, isFixed, plural, lang, setLanguage, onChange, supported: SUPPORTED_LANGUAGES.slice() };
   }
 
   const i18n = createI18n();

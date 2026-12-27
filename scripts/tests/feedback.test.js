@@ -29,6 +29,8 @@ function createEnv({ app = null, language = "es" } = {}) {
   Ludus.i18n.setLanguage(language, { persist: false });
   Ludus.ui._setTimers({ setTimeout, clearTimeout, raf(fn) { fn(); }, now: () => Date.now() });
   Ludus.router.current = () => "game";
+  Ludus.game = { isActive: () => true, offline: { job: () => null } };
+  Ludus.Settings = { textScale: () => 1.3, get: () => "walnut" };
   const events = [];
   Ludus.bus.on("feedback:changed", (event) => events.push(event.open));
   Ludus.Feedback.mount();
@@ -39,13 +41,17 @@ function createEnv({ app = null, language = "es" } = {}) {
     target.click();
     await flush();
   };
-  return { Ludus, doc, location, events, body, press, open: async () => { Ludus.Feedback.open(); await flush(); } };
+  const field = () => findAll(body(), (node) => node.tagName === "TEXTAREA")[0];
+  const write = (value) => { const node = field(); node.value = value; node.dispatch("input", { target: node }); };
+  const foot = () => Ludus.Feedback._state.foot;
+  const settle = async () => { await new Promise((resolve) => setTimeout(resolve, 320)); await flush(); };
+  return { Ludus, doc, location, events, body, press, field, write, foot, settle, open: async () => { Ludus.Feedback.open(); await flush(); } };
 }
 
 function fakeApp(over) {
   const calls = [];
   const app = { calls, emit: null, onEvent(fn) { app.emit = fn; } };
-  const answers = Object.assign({ status: { mail: true, version: "1.0 (3), iOS 26.0" }, record: {}, stop: { seconds: 42 }, play: {}, stopPlaying: {}, discard: {}, send: { result: "sent" }, share: { result: "shared" }, settings: {} }, over);
+  const answers = Object.assign({ status: { mail: true, version: "1.0 (3), iOS 26.0", model: "iPhone16,1" }, freeze: {}, takePicture: { picture: "data:image/jpeg;base64,AAAA" }, unfreeze: {}, removePicture: {}, record: {}, stop: { seconds: 42 }, play: {}, stopPlaying: {}, discard: {}, send: { result: "sent" }, share: { result: "shared" }, settings: {} }, over);
   Object.keys(answers).forEach((name) => {
     app[name] = (arg) => {
       calls.push([name, arg]);
@@ -58,7 +64,7 @@ function fakeApp(over) {
 }
 
 const tests = {
-  "record, stop and send: the mail carries the recording, the version and the screen, and nothing is left": async () => {
+  "one tap to speak and one to finish: the email opens with the recording, and nothing is left": async () => {
     const app = fakeApp();
     const env = createEnv({ app });
     await env.open();
@@ -67,28 +73,105 @@ const tests = {
     assert.strictEqual(app.sent("record")[0][1], 300, "5 minutes at most");
     assert.ok(text(env.body()).includes("0:00 de 5:00"));
     await env.press("Listo");
-    assert.ok(text(env.body()).includes("Tu audio dura 0:42"));
-    await env.press("Enviar");
     const mail = app.sent("send")[0][1];
     assert.strictEqual(mail.to, "help@example.com");
-    assert.strictEqual(mail.audio, true);
-    assert.ok(mail.body.includes("1.0 (3), iOS 26.0") && mail.body.includes("Pantalla: Partida"));
+    assert.deepStrictEqual([mail.audio, mail.picture], [true, false]);
+    assert.ok(mail.body.startsWith("Mi opinión está en el audio adjunto."));
     assert.strictEqual(app.sent("discard").length, 2, "at the start and once sent");
     assert.strictEqual(env.Ludus.Feedback.isOpen(), false);
     assert.deepStrictEqual(env.events, [true, false]);
   },
-  "a cancelled or failed mail keeps the recording": async () => {
+  "a cancelled or failed mail keeps the recording, the words and the picture": async () => {
     for (const result of ["cancelled", "failed"]) {
       const app = fakeApp({ send: { result } });
       const env = createEnv({ app });
       await env.open();
+      env.write("Hola");
+      await env.press("Agregar una captura");
+      await env.settle();
       await env.press("Grabar un audio");
       await env.press("Listo");
-      await env.press("Enviar");
-      assert.ok(env.Ludus.Feedback.isOpen() && text(env.body()).includes("0:42"));
+      const mail = app.sent("send")[0][1];
+      assert.ok(mail.audio && mail.picture && mail.body.startsWith("Hola\n"), "all in one message");
+      assert.ok(env.Ludus.Feedback.isOpen() && text(env.body()).includes("Tu audio dura 0:42"));
       assert.strictEqual(text(env.body()).includes("No se pudo enviar"), result === "failed");
       assert.strictEqual(app.sent("discard").length, 1);
+      assert.strictEqual(app.sent("removePicture").length, 1);
+      await env.press("Enviar");
+      assert.strictEqual(app.sent("send").length, 2);
     }
+  },
+  "a picture is taken only when asked for, seen first, and can be removed": async () => {
+    const app = fakeApp();
+    const env = createEnv({ app });
+    await env.open();
+    assert.strictEqual(env.foot().hidden, true, "nothing to send yet");
+    assert.strictEqual(app.sent("takePicture").length, 0);
+    await env.press("Agregar una captura");
+    await env.settle();
+    const order = app.calls.map(([name]) => name).filter((name) => /freeze|takePicture/.test(name));
+    assert.deepStrictEqual(order, ["freeze", "takePicture", "unfreeze"]);
+    assert.strictEqual(env.doc.documentElement.classList.contains("fb-aside"), false, "the sheet is back");
+    assert.strictEqual(findAll(env.body(), (node) => node.tagName === "IMG").length, 1);
+    assert.strictEqual(env.foot().hidden, false);
+    await env.press("Quitar la captura");
+    assert.strictEqual(findAll(env.body(), (node) => node.tagName === "IMG").length, 0);
+    assert.strictEqual(env.foot().hidden, true);
+    assert.strictEqual(app.sent("removePicture").length, 2, "at the start and now");
+  },
+  "a picture that fails brings the sheet back and says so": async () => {
+    const app = fakeApp({ takePicture: new Error("gone") });
+    const env = createEnv({ app });
+    await env.open();
+    await env.press("Agregar una captura");
+    await env.settle();
+    assert.ok(text(env.body()).includes("No se pudo hacer la captura"));
+    assert.strictEqual(env.doc.documentElement.classList.contains("fb-aside"), false);
+    assert.strictEqual(app.sent("unfreeze").length, 1);
+  },
+  "the email says where the message was begun, not where it was sent": async () => {
+    const app = fakeApp({ send: { result: "cancelled" } });
+    const env = createEnv({ app });
+    ["home", "a", "b", "c", "openings"].forEach((id) => env.Ludus.bus.emit("screen:changed", { id }));
+    await env.open(); // on the game screen
+    env.write("Hola");
+    env.Ludus.Feedback._state.handle.close();
+    env.Ludus.router.current = () => "home";
+    env.Ludus.bus.emit("screen:changed", { id: "home" });
+    await env.open();
+    await env.press("Enviar");
+    const { body } = app.sent("send")[0][1];
+    assert.ok(body.includes("Agregado por la app. Borrá lo que no quieras enviar:"));
+    assert.ok(body.includes("Versión: 1.0 (3), iOS 26.0\niPhone: iPhone16,1\nPantalla: Partida\nÚltimas pantallas: a > b > c > "), body);
+    assert.ok(body.includes("En curso: una sesión de entrenamiento\n"));
+    assert.ok(body.includes("Tamaño del texto: 130% · Tablero: walnut"));
+    env.write("");
+    env.write("Otra cosa");
+    await env.press("Enviar");
+    assert.ok(app.sent("send")[1][1].body.includes("Pantalla: home"), "emptied: the next message begins here");
+  },
+  "recent problems go along, without anything of the person's": async () => {
+    const app = fakeApp({ send: { result: "cancelled" } });
+    const env = createEnv({ app });
+    env.Ludus.ui.toast("No existe la cuenta de Pepe", { kind: "error" });
+    env.Ludus.ui.toast(env.Ludus.i18n.t("feedback.error.record"), { kind: "error" });
+    env.Ludus.ui.toast(env.Ludus.i18n.t("feedback.copied"), { kind: "success" });
+    env.Ludus.Feedback._noteError(new TypeError("Pepe is not a function"), "https://x.test/js/a.js?v=1", 12);
+    await env.open();
+    env.write("Hola");
+    await env.press("Enviar");
+    const { body } = app.sent("send")[0][1];
+    assert.strictEqual((body.match(/Problema anotado/g) || []).length, 2, body);
+    assert.ok(body.includes("No se pudo grabar") && body.includes("TypeError a.js:12"));
+    assert.ok(!body.includes("Pepe") && !body.includes("x.test"));
+  },
+  "typing keeps the field: only the button to send appears": async () => {
+    const env = createEnv({ app: fakeApp() });
+    await env.open();
+    const field = env.field();
+    env.write("H");
+    assert.strictEqual(env.field(), field);
+    assert.strictEqual(env.foot().hidden, false);
   },
   "closing while it records stops the microphone and keeps what was said": async () => {
     const app = fakeApp();
@@ -113,7 +196,7 @@ const tests = {
     await flush();
     assert.strictEqual(app.sent("discard").length, 2);
     await env.open();
-    await env.press("Prefiero escribir");
+    assert.ok(text(env.body()).includes("Grabar un audio"));
   },
   "the iPhone ends it at 5 minutes": async () => {
     const app = fakeApp();
@@ -122,6 +205,7 @@ const tests = {
     await env.press("Grabar un audio");
     app.emit({ type: "recorded", seconds: 299.9 });
     assert.ok(text(env.body()).includes("Llegaste a los 5 minutos"));
+    assert.strictEqual(app.sent("send").length, 0, "it opens nothing by itself");
   },
   "without permission: the way to the iPhone's settings, and writing": async () => {
     const app = fakeApp({ record: { error: "denied" } });
@@ -129,7 +213,6 @@ const tests = {
     await env.open();
     await env.press("Grabar un audio");
     assert.ok(text(env.body()).includes("Abrir Ajustes del iPhone"));
-    await env.press("Prefiero escribir");
     assert.strictEqual(findAll(env.body(), (node) => node.tagName === "TEXTAREA").length, 1);
   },
   "a bridge that fails is a message, not a dead sheet": async () => {
@@ -146,12 +229,12 @@ const tests = {
     await env.press("Grabar un audio");
     await env.press("Listo");
     assert.ok(text(env.body()).includes("help@example.com"));
-    await env.press("Elegir con qué app enviarlo");
+    await env.press("Copiar la dirección y elegir app");
     assert.strictEqual(app.sent("share")[0][1].audio, true);
     assert.strictEqual(app.sent("send").length, 0);
   },
   "listening ends by itself": async () => {
-    const app = fakeApp();
+    const app = fakeApp({ send: { result: "cancelled" } });
     const env = createEnv({ app });
     await env.open();
     await env.press("Grabar un audio");
@@ -165,10 +248,9 @@ const tests = {
     const env = createEnv();
     await env.open();
     assert.ok(!/audio/i.test(text(env.body())), "no recording is offered");
-    await env.press("Enviar");
-    assert.ok(text(env.body()).includes("Escribí tu mensaje"));
-    assert.strictEqual(env.location.href, "");
-    env.Ludus.Feedback._state.text = "Hola & chau\n¿qué tal?";
+    assert.ok(!text(env.body()).includes("captura"), "nor a picture: mailto: cannot carry one");
+    assert.strictEqual(env.foot().hidden, true);
+    env.write("Hola & chau\n¿qué tal?");
     await env.press("Enviar");
     const url = new URL(env.location.href);
     assert.strictEqual(url.pathname, "help@example.com");

@@ -23,7 +23,7 @@ const BASE_URL = process.env.LUDUS_URL || "http://127.0.0.1:5010/";
     await page.addInitScript(() => {
       localStorage.setItem("ludus.firstRun.v1", "1"); // the very first session has no clock
       const answer = (value) => () => Promise.resolve(value);
-      window.LudusNative = { keepAwake() {}, feedback: { status: answer({ mail: true, version: "1" }), record: answer({}), stop: answer({ seconds: 12 }), play: answer({}), stopPlaying: answer({}), discard: answer({}), send: (mail) => { window.sentMail = mail; return Promise.resolve({ result: "sent" }); }, onEvent() {} } };
+      window.LudusNative = { keepAwake() {}, feedback: { status: answer({ mail: true, version: "1" }), record: answer({}), stop: answer({ seconds: 12 }), play: answer({}), stopPlaying: answer({}), discard: answer({}), removePicture: answer({}), freeze: answer({}), unfreeze: answer({}), takePicture: () => { window.seen = { sheet: getComputedStyle(document.querySelector(".fb-sheet")).visibility, board: getComputedStyle(document.getElementById("board")).visibility }; return Promise.resolve({ picture: "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAP//////////////////////////////////////////////////////////////////////////////////////wAALCAABAAEBAREA/8QAFAABAAAAAAAAAAAAAAAAAAAACf/EABQQAQAAAAAAAAAAAAAAAAAAAAD/2gAIAQEAAD8AVN//2Q==" }); }, send: (mail) => { window.sentMail = mail; return Promise.resolve({ result: "sent" }); }, onEvent() {} } };
     });
     await page.goto(`${BASE_URL}#/home`);
     await page.waitForFunction(() => window.Ludus && Ludus.router.current() === "home");
@@ -43,11 +43,14 @@ const BASE_URL = process.env.LUDUS_URL || "http://127.0.0.1:5010/";
 
     await page.click(".fb-record");
     await page.waitForFunction(() => /0:01/.test(document.querySelector(".fb-time").textContent));
-    await page.click(".fb-send");
-    await page.waitForFunction(() => /0:12/.test(document.querySelector(".fb-lead").textContent));
-    await page.click(".fb-send");
+    await page.fill("#fb-text", "Hola");
+    await page.click(".fb-add");
+    await page.waitForSelector(".fb-see img");
+    assert.deepStrictEqual(await page.evaluate(() => window.seen), { sheet: "hidden", board: "visible" }, "the picture shows the screen, without the sheet");
+    assert.strictEqual(await board(), "hidden", "and the board hides again");
+    await page.click(".fb-stop");
     await page.waitForFunction(() => !document.querySelector(".fb-sheet"));
-    assert.strictEqual(await page.evaluate(() => window.sentMail.audio), true);
+    assert.strictEqual(await page.evaluate(() => window.sentMail.audio && window.sentMail.picture && window.sentMail.body.startsWith("Hola")), true);
     assert.strictEqual(await board(), "visible");
     await page.waitForFunction((was) => document.getElementById("solo-clock-value").textContent !== was, stopped);
     assert.deepStrictEqual(errors, []);

@@ -983,9 +983,15 @@ the learner's move is searched on the best line's terms) and `gate.js`.
 ### Feedback (`js/ui/feedback.js` = `Ludus.Feedback`, `css/feedback.css` `.fb-`)
 
 - Every `[data-feedback-open]` button opens the sheet: one in the header, one in the play screen. It is hidden without `config.supportEmail`.
-- There is no server: the message is an email the person sees and sends. In the iPhone app a recording (5 minutes at most) comes first and
-  travels as an attachment (`LudusNative.feedback`, `Feedback.swift`); the website only offers writing, because `mailto:` cannot carry a file.
-- Closing the sheet keeps the recording and the text until they are sent; a page that loads again deletes the recording.
+- There is no server: the message is an email the person sees and sends. One page to speak, write or both. In the iPhone app "Done" ends the
+  recording (5 minutes at most) and opens the email with everything attached (`LudusNative.feedback`, `Feedback.swift`); a recording that
+  ends by itself opens nothing. The website only offers writing, because `mailto:` cannot carry a file.
+- **The picture** is taken only when the person asks: a still covers the screen (`freeze`), `html.fb-aside` hides the sheet (and shows the
+  board again), the web view is drawn, and the sheet comes back.
+- **Lines under the message** (`contextNow`, frozen when the message is begun): version, iPhone model, last five screens (`screen:changed`),
+  what is under way, language, text size, board, time, and up to three recent problems: error toasts that are word for word an app text
+  (`i18n.isFixed`, bus `toast:shown`) and script errors as kind, file and line. Never the words of an error, which may carry a name.
+- Closing the sheet keeps the recording, the text and the picture until they are sent; a page that loads again deletes the files.
 - While it is open the round clock sleeps and the pieces are hidden (`feedback:changed` on the bus, `roundClockMustSleep` in `app.js`).
 
 ### Openings (`js/ui/openings.js` = `Ludus.Screens.openings`, `css/openings.css`)

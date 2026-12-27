@@ -40,16 +40,20 @@
   }
 }
 
-/* The board is not on show while the clock waits (as with the question before leaving). */
-body:has(.modal-backdrop:not(.is-closing) .fb-sheet) .co-play[data-phase="thinking"] .board { visibility: hidden; }
+/* The iPhone draws the page without the sheet for the picture the person asked for (takePicture). */
+.fb-aside .modal-backdrop:has(.fb-sheet) { visibility: hidden; }
+/* The board is not on show while the clock waits (as with the question before leaving), except in that picture. */
+html:not(.fb-aside) body:has(.modal-backdrop:not(.is-closing) .fb-sheet) .co-play[data-phase="thinking"] .board { visibility: hidden; }
 
 .fb-body { display: grid; gap: var(--space-4); padding-bottom: var(--space-2); }
 .fb-body:focus { outline: none; }
 .fb-body p { margin: 0; }
 .fb-lead { font-size: var(--text-md); line-height: var(--lh-normal); text-align: center; text-wrap: pretty; }
 .fb-hint { color: var(--color-text-muted); font-size: var(--text-sm); line-height: var(--lh-normal); text-align: center; text-wrap: pretty; }
-.fb-other { justify-self: center; }
-.fb-send { width: 100%; }
+.fb-send, .fb-stop { width: 100%; }
+.fb-foot { display: grid; gap: var(--space-3); }
+.fb-foot[hidden] { display: none; }
+.fb-add { justify-self: center; }
 .fb-row { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-2); }
 .fb-row .btn { flex: 1 1 9rem; }
 
@@ -86,6 +90,13 @@ body:has(.modal-backdrop:not(.is-closing) .fb-sheet) .co-play[data-phase="thinki
 @media (prefers-reduced-motion: reduce) { .fb-dot { animation: none; } }
 .fb-time { font-size: var(--text-2xl); font-weight: 700; font-variant-numeric: tabular-nums; }
 
-.fb-text { width: 100%; min-height: 8rem; padding: var(--space-3); line-height: var(--lh-normal); resize: vertical; }
+.fb-text { width: 100%; min-height: 5.5rem; padding: var(--space-3); line-height: var(--lh-normal); resize: vertical; }
 .fb-address { display: grid; gap: var(--space-2); padding: var(--space-3); border-radius: var(--radius-lg); background: var(--color-surface-3); font-size: var(--text-sm); }
 .fb-mail { font-weight: 700; overflow-wrap: anywhere; user-select: all; -webkit-user-select: all; }
+
+.fb-picture { display: flex; align-items: center; gap: var(--space-3); }
+.fb-see { flex: none; padding: 0; border: 1px solid var(--color-hairline-strong); border-radius: var(--radius-md); background: transparent; overflow: hidden; cursor: pointer; }
+.fb-see img { display: block; width: auto; height: 7rem; }
+.fb-picture.is-large { flex-direction: column; }
+.fb-picture.is-large .fb-see img { width: 100%; height: auto; }
+.fb-picture .btn { padding-inline: 0; }

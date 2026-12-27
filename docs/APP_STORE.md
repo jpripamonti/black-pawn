@@ -30,7 +30,7 @@ What to paste in App Store Connect. The app is free, with no purchases and no ad
 - Encryption: only the system's HTTPS (already declared in `Info.plist`).
 
 - App Store Connect: app 6852209738, SKU `blackpawn`, languages English (U.S.) and Spanish (Mexico). Version 1.0: build 1 (tag `ios-1.0`,
-  2026-12-25) and build 2, with offline play (commit `bf4df2f`, uploaded on 2026-12-26, no tag yet). Build 3 adds the Feedback button and is not uploaded yet. The reviewer notes cannot be saved while the contact (telephone included) is
+  2026-12-25) and build 2, with offline play (commit `bf4df2f`, uploaded on 2026-12-26, no tag yet). Build 5 adds the Feedback button and the openings training, and is not uploaded yet (3 and 4 were only installed on the owner's iPhone). The reviewer notes cannot be saved while the contact (telephone included) is
   empty, and a failed save blocks the whole page: save the other changes first. The lists of its forms ignore values set by script: focus them and type the first letters.
 - Loaded there on 2026-12-25: free; 173 countries (all but mainland China, which asks for a security assessment and a declaration
   about AI content, and Vietnam, which asks for a [game licence](https://developer.apple.com/news/?id=06h4gf33)); not offered on Macs or Apple Vision Pro (never tried there); "Data Not Collected"; third-party content, with the rights; not a trader (the whole account); age 9+
@@ -106,7 +106,7 @@ To try it without a connection: on the home screen, under "Play without a connec
 Only downloading games needs the internet. Everything else works offline: the chess engine, "Classic games",
 "Notebook", "Progress", "Duel" and "History and curiosities".
 
-External services: the public game downloads of Lichess and Chess.com, used only when the person asks for their own games, and the person's own iCloud, if they choose it. The "Feedback" button at the top of every screen records a voice message, or takes a written one, and opens an email to us that the person sends from their own Mail app; the microphone is used for nothing else. There is no server of ours, no analytics, no ads and no AI service. There are no purchases. The app works the same in every region, in Spanish and English.
+External services: the public game downloads of Lichess and Chess.com, used only when the person asks for their own games, and the person's own iCloud, if they choose it. The "Feedback" button at the top of every screen records a voice message or takes a written one, can add a picture of the screen if the person asks for it, and opens an email to us that the person sends from their own Mail app; the microphone is used for nothing else. There is no server of ours, no analytics, no ads and no AI service. There are no purchases. The app works the same in every region, in Spanish and English.
 
 The engine is Stockfish 18 (GPL-3.0). The full source code of the app is at https://github.com/jpripamonti/ludus_scaccorum
 

@@ -1039,6 +1039,7 @@
       el: null,
     };
     if (!getDoc()) return { id: record.id, dismiss() {}, el: null };
+    if (L().bus) L().bus.emit("toast:shown", { kind, message: record.message });
     const urgent = kind === "error" || kind === "warn";
     if (urgent) toastState.queue.unshift(record);
     else toastState.queue.push(record);

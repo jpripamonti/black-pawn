@@ -107,7 +107,7 @@
   // Voice feedback (js/ui/feedback.js; ios/App/App/Feedback.swift).
   let heard = null;
   root.LudusNative.feedback = {
-    status: () => ask("feedback", "status"), // { mail, version }
+    status: () => ask("feedback", "status"), // { mail, version, model }
     record: (seconds) => ask("feedback", "record", { seconds }), // { error: "denied" | "failed" } or {}
     stop: () => ask("feedback", "stop"), // { seconds }
     play: () => ask("feedback", "play"),
@@ -116,6 +116,10 @@
     send: (mail) => ask("feedback", "send", mail), // { result: "sent" | "saved" | "cancelled" | "failed" }
     share: (mail) => ask("feedback", "share", mail), // { result: "shared" | "cancelled" | "failed" }
     settings: () => ask("feedback", "settings"),
+    freeze: () => ask("feedback", "freeze"), // a still of the screen covers the page
+    takePicture: () => ask("feedback", "takePicture"), // { picture: a data: URL }, or { error }; the file is kept for send and share
+    unfreeze: () => ask("feedback", "unfreeze"),
+    removePicture: () => ask("feedback", "removePicture"),
     onEvent(fn) { heard = fn; },
     emit(event) { if (heard) heard(event); },
   };
