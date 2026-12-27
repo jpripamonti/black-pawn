@@ -41,43 +41,65 @@ What to paste in App Store Connect. The app is free, with no purchases and no ad
 
 ## Description (Spanish)
 
-Entrená con tus propias partidas de Lichess y Chess.com. Después poné el teléfono en modo avión y seguí mejorando.
+Approved by the owner on 2026-12-27.
 
-Black Pawn baja hasta 300 partidas públicas tuyas, busca dónde te equivocaste y te deja esas posiciones listas para jugar sin conexión. Te dice cuántas te quedan y cuándo conviene conectarte de nuevo. Mientras tanto, nada te interrumpe.
+```text
+Aprendé ajedrez de tus propios errores. Gratis, sin anuncios y de código abierto.
 
-En cada posición te pide una jugada. Cuanto más cerca estés de la mejor, más puntos ganás. Después te explica por qué.
+Black Pawn baja tus partidas públicas de Lichess o Chess.com, encuentra dónde te equivocaste y te pone otra vez frente a esas posiciones. Cuanto más cerca estés de la mejor jugada, más puntos ganás. Después te explica por qué.
 
-- Tus partidas, tu cuaderno y 29 partidas clásicas, siempre a mano y sin internet.
-- Las posiciones que fallaste vuelven más tarde, hasta que las sepas.
-- Seguí tus puntos, niveles y puntos débiles.
-- Jugá un duelo con otra persona en el mismo iPhone.
-- Recorré la historia del ajedrez en el museo.
+ENTRENÁ SIN CONEXIÓN
+Prepará hasta 300 partidas tuyas, poné el modo avión y seguí mejorando.
 
-El motor Stockfish analiza en tu iPhone. No hay cuentas, publicidad ni seguimiento. Tu progreso queda en tu teléfono y, si querés, también en tu iCloud, para recuperarlo cuando cambies de iPhone.
+APRENDÉ APERTURAS ENTENDIÉNDOLAS
+38 aperturas, con la idea detrás de las jugadas clave. Y mirá en qué jugada te saliste del libro en tus propias partidas.
 
-(Sin iCloud: "No hay cuentas, publicidad ni seguimiento, y tu progreso queda en tu teléfono.")
+NO REPITAS EL MISMO ERROR
+Las posiciones que fallaste vuelven cada vez más espaciadas, hasta que las sepas.
 
-Black Pawn es software libre (GPL-3.0); su código está en https://github.com/jpripamonti/ludus_scaccorum. Es un proyecto independiente, sin afiliación con Chess.com ni Lichess.
+Y ADEMÁS
+- 29 partidas clásicas para jugar en el lugar del maestro.
+- Un desafío por día.
+- Duelos con otra persona en el mismo iPhone.
+- Un museo con la historia del ajedrez.
+
+TUYO DE VERDAD
+Sin cuentas, sin compras y sin seguimiento. El motor Stockfish analiza en tu iPhone, y tu progreso queda ahí y, si querés, en tu iCloud.
+
+El código está a la vista de todos (GPL-3.0): https://github.com/jpripamonti/ludus_scaccorum. Es un proyecto independiente, sin afiliación con Chess.com ni Lichess.
+```
+
+(Sin iCloud: "y tu progreso queda ahí.")
 
 ## Description (English)
 
-Train with your own games from Lichess and Chess.com. Then switch your phone to airplane mode and keep improving.
+```text
+Learn chess from your own mistakes. Free, no ads and open source.
 
-Black Pawn downloads up to 300 of your public games, finds where you went wrong and gets those positions ready to play without a connection. It tells you how many you have left and when it is time to connect again. Until then, nothing interrupts you.
+Black Pawn downloads your public games from Lichess or Chess.com, finds where you went wrong and puts you back in front of those positions. The closer you get to the best move, the more points you earn. Then it explains why.
 
-In every position it asks for a move. The closer you get to the best one, the more points you earn. Then it explains why.
+TRAIN WITHOUT A CONNECTION
+Prepare up to 300 of your games, switch to airplane mode and keep improving.
 
-- Your games, your notebook and 29 classic games, always at hand and without internet.
-- The positions you missed come back later, until you know them.
-- Follow your points, levels and weak spots.
-- Play a duel with another person on the same iPhone.
-- Walk through the history of chess in the museum.
+LEARN OPENINGS BY UNDERSTANDING THEM
+38 openings, with the idea behind the key moves. And see on which move you left the book in your own games.
 
-The Stockfish engine runs on your iPhone. There are no accounts, no ads and no tracking. Your progress stays on your phone and, if you like, in your iCloud too, so you get it back when you change iPhone.
+STOP REPEATING THE SAME MISTAKE
+The positions you missed come back further and further apart, until you know them.
 
-(Without iCloud: "There are no accounts, no ads and no tracking, and your progress stays on your phone.")
+AND ALSO
+- 29 classic games to play in the master's place.
+- A challenge every day.
+- Duels with another person on the same iPhone.
+- A museum with the history of chess.
 
-Black Pawn is free software (GPL-3.0); its source code is at https://github.com/jpripamonti/ludus_scaccorum. It is an independent project, not affiliated with Chess.com or Lichess.
+TRULY YOURS
+No accounts, no purchases and no tracking. The Stockfish engine runs on your iPhone, and your progress stays there and, if you like, in your iCloud.
+
+The code is open for everyone to see (GPL-3.0): https://github.com/jpripamonti/ludus_scaccorum. It is an independent project, not affiliated with Chess.com or Lichess.
+```
+
+(Without iCloud: "and your progress stays there.")
 
 ## Notes for the reviewer (English)
 
