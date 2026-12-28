@@ -23,7 +23,7 @@ README.md covers features and layout; this file only holds what the code does no
 - Opening theory short list: `data/openings/theory.json` (lines the dataset lacks go in `data/openings/own.tsv`); after changing it run that build and `node scripts/dev/check-theory-lines.js` (Stockfish; only the new lines, `--all` for every one).
 
 - Design and contracts: `docs/ARCHITECTURE.md`; scoring: `docs/SCORING.md`; classic games data:
-  `docs/CLASSICS_DATA.md`; Google sign-in setup: `docs/GOOGLE_SIGNIN.md`; iPhone app: `docs/IOS_APP.md`; Android app: `docs/ANDROID_APP.md`; App Store text: `docs/APP_STORE.md`; privacy policy: `privacy.html`; help and contact: `support.html` (its address is `supportEmail` in `config.js`).
+  `docs/CLASSICS_DATA.md`; Google sign-in setup: `docs/GOOGLE_SIGNIN.md`; iPhone app: `docs/IOS_APP.md`; Android app: `docs/ANDROID_APP.md`; App Store text: `docs/APP_STORE.md`; Google Play text, forms and pictures: `docs/GOOGLE_PLAY.md`; privacy policy: `privacy.html`; help and contact: `support.html` (its address is `supportEmail` in `config.js`).
 - App skills: `.claude/skills/capacitor-*` and `safe-area-handling` (Cap-go/capgo-skills, MIT, commit `1adb2f1`, read in full before installing; text only). They assume an
   npm Capacitor project: skip their `npx cap`/`npm` commands (this one uses Swift Package Manager). Pinch zoom stays on here, against their advice.
 - Open work: `PENDING.md`. Known unfixed findings: `docs/KNOWN_ISSUES.md`. Old audit reports: `docs/reports/`.
