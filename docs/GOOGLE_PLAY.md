@@ -107,9 +107,9 @@ Left out, as we read the rules (the page does not name either case):
 - Rating questionnaire (IARC): category "Game". Answer "No" to violence, fear, sex, bad language, drugs, gambling (real or simulated),
   purchases, location sharing, and people interacting or exchanging content (the duel is between two people on one phone). Expected: suitable for everyone.
   [Google's page](https://support.google.com/googleplay/android-developer/answer/9859655?hl=en) does not list the questions: read each one on screen.
-- Target audience, recommended: 13-15, 16-17 and 18 or over. With any group under 13 the
-  [Families policy](https://support.google.com/googleplay/android-developer/answer/9867159?hl=en) applies, with its own requirements. This does not stop
-  younger people from installing it. **The owner decides.**
+- Target audience: 13-15, 16-17 and 18 or over. Decided by the owner on 2026-12-28. With any group under 13 the
+  [Families policy](https://support.google.com/googleplay/android-developer/answer/9893335?hl=en) applies; the doubts there are the username sent to
+  Lichess or Chess.com and the voice message of Feedback, which would need an age question first. Declaring 13 or over does not by itself stop younger people from installing it.
 - If asked whether the store page could appeal to children: No.
 
 ## Other declarations (App content)
