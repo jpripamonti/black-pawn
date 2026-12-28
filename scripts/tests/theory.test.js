@@ -291,6 +291,24 @@ test("the screen: the same texts in both languages, and calendar days until a li
   assert.strictEqual(helpers.daysUntil(evening - 1, evening), 0);
 });
 
+test("a translated language: the ideas with its letters, and the search by its names", () => {
+  const { i18n } = Ludus;
+  const [key, ideas] = Object.entries(Ludus.IdeasData.openings)[0];
+  const [color, family] = [key.slice(0, 1), key.slice(2)];
+  globalThis.LUDUS_LANG = { ru: { ui: {}, data: { [ideas.about[1]]: "Белые играют [Nf3] и [Kf1]." }, openings: { families: { "Sicilian Defense": "Сицилианская защита" }, parts: {} } } };
+  try {
+    assert.strictEqual(Theory.about(family, color, "ru"), "Белые играют Кf3 и Крf1.");
+    assert.ok(!/[[\]]/.test(Theory.about(family, color, "fr")), "English without a translation");
+    i18n.setLanguage("ru", { persist: false });
+    assert.ok(Theory.search("сицилианская", "b", 5).total > 0);
+    assert.ok(Theory.search("sicilian", "b", 5).total > 0);
+  } finally {
+    i18n.setLanguage("es", { persist: false });
+    delete globalThis.LUDUS_LANG;
+  }
+  assert.strictEqual(Theory.search("сицилианская", "b", 5).total, 0);
+});
+
 (async () => {
   await Theory.load();
   for (const { name, fn } of tests) {

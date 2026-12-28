@@ -974,6 +974,23 @@ test("texts: the Polgar-Kasparov game (PX-2) is the library's game by a woman an
   assert.strictEqual(Classics.displayEvent("Russia vs Rest of the World", "es"), "Rusia contra el Resto del Mundo");
 });
 
+test("a translated language: texts by their English, and every quoted move, numbered or not, in the reader's letters", () => {
+  const game = data.games[0];
+  const name = Object.keys(data.names)[0];
+  globalThis.LUDUS_LANG = { ru: { ui: { "cdata.kind.quiet": "Тихий ход" }, data: { [game.blurb.en]: "После 24.Rxd4!! Kf8 решает Nf6+ и e8=Q.", [data.names[name].en]: "Имя" } } };
+  try {
+    const blurb = globalThis.Ludus.i18n.pick(game.blurb, "ru");
+    assert.strictEqual(Classics.localizeQuotedMoves(blurb, "ru", { lang: "ru" }), "После 24.Лxd4!! Крf8 решает Кf6+ и e8=Ф.");
+    assert.strictEqual(Classics.localizeQuotedMoves("Nach 15.Bxh7+ und Ng5", "de", { lang: "de" }), "Nach 15.Lxh7+ und Sg5");
+    assert.strictEqual(Classics.displayName(name, "ru"), "Имя");
+    assert.strictEqual(Classics.kindLabel("quiet", "ru"), "Тихий ход");
+    assert.strictEqual(Classics.kindLabel("tactic", "ru"), "Tactic");
+    assert.strictEqual(Classics.playingLabel("w", "fr"), "You play White", "no file at all: English");
+  } finally {
+    delete globalThis.LUDUS_LANG;
+  }
+});
+
 // ---------------------------------------------------------------- runner
 
 (async () => {

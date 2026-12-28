@@ -146,11 +146,14 @@ function makeCore(options = {}) {
   assert.strictEqual(L.i18n.lang(), "es", "a Spanish browser starts in Spanish");
   assert.strictEqual(makeCore({ languages: ["en-GB", "es"] }).L.i18n.lang(), "en", "the first supported entry of the preference list wins (same rule as app.js)");
   assert.strictEqual(makeCore({ languages: ["es-MX", "en-US"] }).L.i18n.lang(), "es", "...in either order");
-  // UX-005: only a browser that asks for Spanish gets Spanish; everybody else (French, German, Portuguese...) gets English.
-  ["fr-FR", "pt-BR", "de-DE", "it-IT", "ca-ES", "zh-CN", "et", "eo"].forEach((code) => {
+  // Every language of the app is recognised, with or without a region; UX-005: any other gets English, not Spanish.
+  [["fr-FR", "fr"], ["pt-BR", "pt"], ["pt_PT", "pt"], ["de", "de"], ["it-IT", "it"], ["ru-RU", "ru"]].forEach(([code, expected]) => {
+    assert.strictEqual(makeCore({ languages: [code] }).L.i18n.lang(), expected, code);
+  });
+  ["ja", "zh-CN", "ca-ES", "et", "eo", "fro"].forEach((code) => {
     assert.strictEqual(makeCore({ languages: [code] }).L.i18n.lang(), "en", `${code} gets English, not Spanish`);
   });
-  assert.strictEqual(makeCore({ languages: ["fr-FR", "es-AR"] }).L.i18n.lang(), "es", "an unsupported first choice does not hide a supported second one");
+  assert.strictEqual(makeCore({ languages: ["ja-JP", "es-AR"] }).L.i18n.lang(), "es", "an unsupported first choice does not hide a supported second one");
   assert.strictEqual(makeCore({ languages: ["es"] }).L.i18n.lang(), "es");
   assert.strictEqual(makeCore({ languages: ["ES-ar"] }).L.i18n.lang(), "es", "codes are case-insensitive");
   assert.strictEqual(makeCore({ languages: [] }).L.i18n.lang(), "en", "no language at all: English");
@@ -174,7 +177,7 @@ function makeCore(options = {}) {
   assert.strictEqual(L.i18n.t("t.hello"), "Hola ", "no params at all still strips the placeholder");
   assert.strictEqual(L.i18n.t("t.hello", { name: "<b>" }), "Hola <b>", "t() returns plain text; escaping is the caller's job");
   assert.strictEqual(L.i18n.t("constructor"), "constructor", "prototype keys are not translations");
-  assert.strictEqual(L.i18n.t("t.hello", { name: "x" }, "fr"), "Hola x", "an unsupported language behaves like es");
+  assert.strictEqual(L.i18n.t("t.hello", { name: "x" }, "ja"), "Hola x", "an unsupported language behaves like es");
 
   L.i18n.register({ es: { "t.hello": "Buenas {name}" }, en: null });
   assert.strictEqual(L.i18n.t("t.hello", { name: "Ana" }), "Buenas Ana", "later registrations win");
@@ -205,7 +208,7 @@ function makeCore(options = {}) {
   assert.deepStrictEqual(events, [{ lang: "en" }], "language:changed carries {lang}");
   assert.deepStrictEqual(changes, ["en"], "onChange receives the language code");
   assert.strictEqual(L.i18n.setLanguage("EN"), "en", "case-insensitive");
-  assert.strictEqual(L.i18n.setLanguage("de"), "es", "an unsupported language normalises to es");
+  assert.strictEqual(L.i18n.setLanguage("ja"), "es", "an unsupported language normalises to es");
   offChange();
   L.i18n.setLanguage("en");
   assert.deepStrictEqual(changes, ["en", "en", "es"], "the function returned by onChange unsubscribes");
@@ -223,6 +226,49 @@ function makeCore(options = {}) {
   const blocked = makeCore({ languages: ["es"], localStorage: createThrowingLocalStorage() });
   assert.doesNotThrow(() => blocked.L.i18n.setLanguage("en"));
   assert.strictEqual(blocked.L.i18n.lang(), "en", "the language still changes for this visit");
+}
+
+// ---------- translated languages: js/lang/<code>.js leaves its texts in LUDUS_LANG ----------
+
+{
+  const env = { LUDUS_LANG: { fr: {
+    ui: { "p.hello": "Bonjour {name}", "p.games": "{n} {n|partie|parties}" },
+    ios: { "p.hello": "Salut {name}" },
+    data: { "A pin": "Un clouage" },
+    openings: { families: { "French Defense": "Défense française" }, parts: {} },
+  }, ru: { ui: { "p.games": "{n} {n|партия|партии|партий}" }, data: {} } } };
+  const { L } = makeCore({ languages: ["fr"], env });
+  const { i18n } = L;
+  i18n.register({
+    es: { "p.hello": "Hola {name}", "p.new": "Nuevo", "p.games": "{n} {n|partida|partidas}", "p.es": "Solo español" },
+    en: { "p.hello": "Hello {name}", "p.new": "New", "p.games": "{n} {n|game|games}" },
+  });
+  assert.deepStrictEqual(i18n.languages.map((entry) => entry.code), ["es", "en", "pt", "fr", "de", "it", "ru"]);
+  assert.strictEqual(i18n.lang(), "fr");
+  assert.strictEqual(i18n.t("p.hello", { name: "Ana" }), "Bonjour Ana");
+  assert.strictEqual(i18n.t("p.new"), "New", "a text without translation is read in English, not in Spanish");
+  assert.strictEqual(i18n.t("p.es"), "Solo español", "and in Spanish when there is nothing else");
+  assert.strictEqual(i18n.has("p.new"), false);
+  assert.strictEqual(i18n.t("p.hello", { name: "Ana" }, "de"), "Hello Ana", "a language whose file is not here is English");
+  assert.strictEqual(makeCore({ languages: ["fr"], env, config: { platform: "ios" } }).L.i18n.t("p.hello", { name: "Ana" }), "Salut Ana", "the iPhone app's own wording wins");
+
+  // pick: the text of a pair, found by its English.
+  const pin = { es: "Una clavada", en: "A pin" };
+  assert.strictEqual(i18n.pick(pin), "Un clouage");
+  assert.strictEqual(i18n.pick(pin, "es"), "Una clavada");
+  assert.strictEqual(i18n.pick(["Una clavada", "A pin"], "en"), "A pin", "a pair may be a list");
+  assert.strictEqual(i18n.pick({ es: "Horquilla", en: "A fork" }), "A fork", "without translation, English");
+  assert.strictEqual(i18n.pick(null), "");
+
+  // Plurals: zero is singular in French, three forms in Russian; a number written for people counts by its digits.
+  const games = (n, lang) => i18n.t("p.games", { n }, lang);
+  assert.deepStrictEqual([0, 1, 2].map((n) => games(n, "fr")), ["0 partie", "1 partie", "2 parties"]);
+  assert.deepStrictEqual([0, 1, 2].map((n) => games(n, "es")), ["0 partidas", "1 partida", "2 partidas"]);
+  assert.deepStrictEqual([1, 2, 5, 11, 21, 22, 112].map((n) => games(n, "ru")),
+    ["1 партия", "2 партии", "5 партий", "11 партий", "21 партия", "22 партии", "112 партий"]);
+  assert.strictEqual(games("1.234", "ru"), "1.234 партии");
+  assert.strictEqual(i18n.locale(), "fr-FR");
+  assert.strictEqual(i18n.locale("pt"), "pt-BR");
 }
 
 // ---------- storage ----------
@@ -561,7 +607,7 @@ function screenEl(hidden = true) {
 // ---------- loadScript ----------
 
 async function loadScriptTests() {
-  function scriptEnv(shouldLoad) {
+  function scriptEnv(shouldLoad, env) {
     const dom = createFakeDom();
     const appended = [];
     dom.document.head.appendChild = (script) => {
@@ -569,8 +615,8 @@ async function loadScriptTests() {
       Promise.resolve().then(() => (shouldLoad(script) ? script.onload() : script.onerror()));
       return script;
     };
-    const core = makeCore({ env: { document: dom.document } });
-    return { L: core.L, appended };
+    const core = makeCore({ env: { document: dom.document, ...env } });
+    return { L: core.L, appended, core };
   }
 
   {
@@ -588,6 +634,39 @@ async function loadScriptTests() {
 
     await L.util.loadScript("js/other.js?x=1");
     assert.strictEqual(appended[1].src, "js/other.js?x=1&v=dev", "an existing query string gets &v=");
+  }
+
+  // setLanguage with a file that is not here yet.
+  {
+    let online = false;
+    const env = { LUDUS_LANG: {} };
+    const { L, appended, core } = scriptEnv((script) => {
+      if (online) core.env.LUDUS_LANG[/lang\/(\w+)/.exec(script.src)[1]] = { ui: { "x.hi": "Hallo" }, data: {} };
+      return online;
+    }, env);
+    const events = [];
+    ["language:changed", "language:failed"].forEach((name) => L.bus.on(name, ({ lang }) => events.push(`${name} ${lang}`)));
+    const settle = () => new Promise((resolve) => setTimeout(resolve, 5));
+    L.i18n.setLanguage("en");
+    events.length = 0;
+    assert.strictEqual(L.i18n.setLanguage("de"), "en", "the language in use, until the file arrives");
+    await settle();
+    assert.deepStrictEqual(events, ["language:failed de"]);
+    assert.strictEqual(L.i18n.lang(), "en");
+    assert.strictEqual(core.dom.storageMap.get("ludus.language"), "en", "a language that did not come is not stored");
+    online = true;
+    L.i18n.setLanguage("de");
+    await settle();
+    assert.deepStrictEqual(events, ["language:failed de", "language:changed de"], "asked for again");
+    assert.strictEqual(L.i18n.t("x.hi"), "Hallo");
+    assert.strictEqual(core.dom.storageMap.get("ludus.language"), "de");
+    assert.strictEqual(appended[1].src, "js/lang/de.js?v=dev");
+    L.i18n.setLanguage("it");
+    L.i18n.setLanguage("es");
+    await settle();
+    assert.strictEqual(L.i18n.lang(), "es", "the last choice wins over one that arrives later");
+    await L.i18n.ensure("it");
+    assert.strictEqual(appended.length, 3, "already here");
   }
 
   {

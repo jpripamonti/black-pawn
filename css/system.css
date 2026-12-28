@@ -1574,8 +1574,6 @@ html[data-motion="reduce"] button.card:hover { transform: none !important; }
   .segmented > .is-selected,
   .chip[aria-pressed="true"],
   .chip.is-selected,
-  .language-switch-btn[aria-checked="true"]::before,
-  .ld-lang-btn[aria-checked="true"],
   .settings-nav-btn[aria-current="true"],
   .progress-switch[aria-pressed="true"],
   .museum-era-link[aria-current="location"],
@@ -1599,7 +1597,6 @@ html[data-motion="reduce"] button.card:hover { transform: none !important; }
   .segmented > .is-selected *,
   .chip[aria-pressed="true"] *,
   .chip.is-selected *,
-  .ld-lang-btn[aria-checked="true"] *,
   .settings-nav-btn[aria-current="true"] *,
   .progress-switch[aria-pressed="true"] *,
   .museum-era-link[aria-current="location"] *,
@@ -1610,7 +1607,6 @@ html[data-motion="reduce"] button.card:hover { transform: none !important; }
   .co-line.is-selected *,
   .co-line[aria-pressed="true"] *,
   .co-tok[aria-current="step"] * { color: inherit !important; }
-  .language-switch-btn[aria-checked="true"] { forced-color-adjust: none; color: HighlightText !important; }
 
   /* Current page / tab: the underline (a painted ::after) and the bar on top of a bottom tab come back in Highlight, and
      the word is bold, so the mark is not a colour alone. */

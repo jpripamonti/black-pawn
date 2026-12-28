@@ -1226,4 +1226,19 @@ assert.throws(() => Reader.createCarousel({}, {}), TypeError, "the container mus
   assert.strictEqual(container.children.length, 0);
 }
 
+// A translated language: its text, with the moves re-spelled even when the screen gives no formatText.
+{
+  require(path.join(jsDir, "chess.js"));
+  require(path.join(jsDir, "classics.js"));
+  const doc = new FakeDocument();
+  const container = new FakeElement("div");
+  container.ownerDocument = doc;
+  const fact = Facts.all()[0];
+  globalThis.LUDUS_LANG = { fr: { ui: { "reader.next": "Suivant" }, data: { [fact.text.en]: "Après Bxh7+, tout change." } } };
+  const carousel = Reader.createCarousel(container, { document: doc, reducedMotion: true, lang: "fr", facts: Object.assign({}, Facts, { shuffled: () => [fact] }) });
+  assert.ok(container.textContent.includes("Après Fxh7+, tout change."), container.textContent);
+  carousel.destroy();
+  delete globalThis.LUDUS_LANG;
+}
+
 console.log(`reader.test.js: all checks passed (${TABLE.length} reading-time rows, scheduler, carousel suite x2 for Ludus.util.h and the fallback builder)`);

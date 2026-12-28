@@ -1189,4 +1189,14 @@ test("docs/SCORING.md tables are generated from the code (run with --write-docs 
   assert.strictEqual(current, generated, "docs/SCORING.md is out of date: run `node scripts/tests/scoring.test.js --write-docs`");
 });
 
+test("a translated language: its labels, English for the missing ones, the decimal comma", () => {
+  const { context } = load({ app: false });
+  context.LUDUS_LANG = { fr: { ui: { "quality.good": "Bon" }, data: {} } };
+  const own = context.Ludus.Scoring;
+  assert.strictEqual(own.qualityLabel("good", "fr"), "Bon");
+  assert.strictEqual(own.qualityLabel("bad", "fr"), "Mistake");
+  assert.strictEqual(own.formatEval(35, "fr"), "+0,35");
+  assert.strictEqual(own.formatEval(-120, "ru"), "-1,20");
+});
+
 console.log(`scoring.test.js passed (${testCount} tests)`);

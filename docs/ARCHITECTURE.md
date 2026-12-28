@@ -49,8 +49,9 @@ runs in the browser (WASM in a Worker).
 * Pure logic modules have **no DOM access at load time** and take their
   environment (storage, clock, transport, random) by injection with sane
   defaults, so they run under Node.
-* Every user-visible string goes through `Ludus.i18n` (Spanish **and**
-  English, rioplatense Spanish "vos" register for `es`). No string is ever
+* Every user-visible string goes through `Ludus.i18n`. Spanish and English are
+  written in the code (rioplatense "vos" register for `es`); the other five
+  languages are translations kept in `data/i18n/` (`docs/TRANSLATIONS.md`). No string is ever
   concatenated into HTML without `Ludus.util.escapeHtml`.
 * Persisted data is versioned (`v` field), validated on load, size-capped, and
   every storage access is wrapped in try/catch (private mode, quota).
@@ -110,10 +111,14 @@ Ludus.bus.off(evt, fn)
 Ludus.bus.emit(evt, payload)
 
 Ludus.i18n.register({ es: {...}, en: {...} })   // merge; later registrations win
-Ludus.i18n.t(key, params?, lang?)               // "{name}" interpolation; falls back es->key
+Ludus.i18n.t(key, params?, lang?)               // "{name}" and "{n|one|other}" forms; a translated language falls back to en, then es->key
+Ludus.i18n.pick({ es, en }, lang?)              // the text of a pair in any language: a translation is found by its English
+Ludus.i18n.locale(lang?)                        // "es-AR", "pt-BR"... for Intl
+Ludus.i18n.languages / sources                  // the seven, [{ code, name, locale }] / ["es", "en"], the ones written in the code
+Ludus.i18n.openingNames(lang)                   // { families, parts } by English name, or null
 Ludus.i18n.plural(lang, n, {one, other})        // tiny helper
-Ludus.i18n.lang()                               // "es" | "en"
-Ludus.i18n.setLanguage(lang)                    // emits "language:changed"
+Ludus.i18n.lang()                               // "es" | "en" | "pt" | "fr" | "de" | "it" | "ru"
+Ludus.i18n.setLanguage(lang)                    // emits "language:changed"; loads js/lang/<lang>.js first if needed ("language:failed" when it cannot)
 Ludus.i18n.onChange(fn) -> off()
 
 Ludus.storage.get(key, fallback)   // JSON, never throws
@@ -1187,7 +1192,7 @@ go through `Classics.localizeQuotedMoves` like the museum's.
   `alertdialog` is described by its body unless `describedBy: false`.
 * **Focus rings**: the global ring (`styles.css`) has specificity (0,3,0) (`:is()` takes its most specific argument), so a component's own
   `.x:focus-visible { outline-offset: ... }` never applied. To move a ring (inside a clipping pill, say) redefine the variable instead:
-  `.x { --focus-ring-offset: -3px; }` (`.segmented > *`, `.ld-lang-btn`); a scroll container (`overflow` other than visible) clips the ring on BOTH
+  `.x { --focus-ring-offset: -3px; }` (`.segmented > *`); a scroll container (`overflow` other than visible) clips the ring on BOTH
   axes: give it padding and an equal negative margin (`.sh-nav`) or draw the ring inside. `scripts/e2e/shell.js` probes every Tab stop.
 * **Forced colours**: one block at the end of `css/system.css` gives selected / pressed / current states and the bars back in system colours
   (`Highlight`, `HighlightText`, `CanvasText`), including the selectors of the screens' own classes; when you add a new selected state, add it there.

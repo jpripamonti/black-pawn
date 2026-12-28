@@ -86,7 +86,10 @@
 
   const noop = () => {};
 
+  // Spanish and English are here; the translated languages need Ludus.i18n.
   function langKey(lang) {
+    const i18n = root.Ludus && root.Ludus.i18n;
+    if (i18n && Array.isArray(i18n.supported) && i18n.supported.includes(lang)) return lang;
     return lang === "en" ? "en" : "es";
   }
 
@@ -105,7 +108,7 @@
       const value = i18n.t(key, params, lang);
       if (value !== key) return value;
     }
-    const table = STRINGS[langKey(lang)] || STRINGS.es;
+    const table = STRINGS[langKey(lang)] || STRINGS.en;
     return table[key] || key;
   }
 
@@ -121,7 +124,7 @@
 
   // Milliseconds a reader needs for `text`: 3 words per second plus 1.5 s to
   // notice the change, never less than 6 s and never more than 24 s. `lang` is
-  // accepted for future per-language tuning; Spanish and English share the rate.
+  // accepted for future per-language tuning; every language shares the rate.
   function readingTimeMs(text, lang) {
     void lang;
     const raw = (countWords(text) / WORDS_PER_SECOND) * 1000 + BASE_MS;
@@ -379,7 +382,7 @@
     }
     const timers = normalizeTimers(opts.timers);
     const h = pickBuilder(doc);
-    const fixedLang = opts.lang === "en" || opts.lang === "es" ? opts.lang : null;
+    const fixedLang = opts.lang && langKey(opts.lang) === opts.lang ? opts.lang : null;
     const lang = () => fixedLang || currentLang();
 
     // The playlist: every fact of the category, shuffled once, walked in a
@@ -437,12 +440,19 @@
     }
 
     function factText(fact) {
-      const text = fact && fact.text ? fact.text[lang()] || fact.text.es || "" : "";
+      const l = lang();
+      const i18n = root.Ludus && root.Ludus.i18n;
+      const pair = (fact && fact.text) || {};
+      const text = (i18n && typeof i18n.pick === "function" ? i18n.pick(pair, l) : pair[l] || pair.es) || "";
       // polish-discover (PD-5), the one edit this module needed: opts.formatText(text, lang) lets a screen re-spell what is drawn and
       // announced (the museum writes the moves quoted in a fact in the person's notation). Optional; a failing hook leaves the text as it is.
-      if (typeof opts.formatText !== "function" || !text) return text;
+      // Without the hook a translation still needs it: its moves are written with English letters.
+      const Classics = root.Ludus && root.Ludus.Classics;
+      const format = typeof opts.formatText === "function" ? opts.formatText
+        : !STRINGS[l] && Classics && typeof Classics.localizeQuotedMoves === "function" ? (words) => Classics.localizeQuotedMoves(words, l, { lang: l }) : null;
+      if (!format || !text) return text;
       try {
-        const formatted = opts.formatText(text, lang());
+        const formatted = format(text, l);
         return typeof formatted === "string" ? formatted : text;
       } catch (error) {
         return text;

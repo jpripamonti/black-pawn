@@ -166,10 +166,8 @@ const sessionSummaryResultEl = document.getElementById("session-summary-result")
 const summaryScoreDisplayEl = document.querySelector(".summary-score-display");
 const summaryDetailsTextEl = document.querySelector(".summary-details-text");
 const summaryMenuBtn = document.getElementById("summary-menu-btn");
-const languageSwitchEl = document.getElementById("language-switch");
-const languageBtnEs = document.getElementById("language-btn-es");
-const languageBtnEn = document.getElementById("language-btn-en");
-const languageGroupEls = [languageBtnEs, languageBtnEn].filter(Boolean);
+const languageSelectEl = document.getElementById("language-select");
+const languageCodeEl = document.getElementById("language-code");
 
 const INTERNAL_ANALYSIS_DEPTH = 3;
 const DEFAULT_SCORING_SYSTEM = "simple_labels_v1";
@@ -255,7 +253,6 @@ const LAST_USER_STORAGE_KEY = "ludus.lastUser.v1";
 // A session in progress, kept for this tab only (in the iPhone app, for a day): opening the app again offers to go on.
 const SESSION_PROGRESS_STORAGE_KEY = "ludus.sessionProgress.v1";
 const SESSION_PROGRESS_APP_MAX_AGE_MS = 24 * 60 * 60 * 1000;
-const LANGUAGE_STORAGE_KEY = "ludus.language";
 // First-visit flag: the landing page is only for someone who has never been here.
 const SEEN_STORAGE_KEY = "ludus.seen.v1";
 // Opt-out for keeping downloaded games in IndexedDB across visits (see
@@ -285,7 +282,6 @@ const REMOTE_RESPONSE_MAX_BYTES = 20 * 1024 * 1024;
 // clock budget across every month/pass, and how long the whole browser
 // session gets before an in-flight download is aborted.
 const CHESSCOM_DOWNLOAD_BUDGET_MS = 75000;
-const SUPPORTED_LANGUAGES = ["es", "en"];
 const TRANSLATIONS = {
   es: {
     "meta.title": "Black Pawn - Entrenamiento de errores",
@@ -971,6 +967,9 @@ Ludus.i18n.register({
     "core.toast.achievementsMany": "{n} logros desbloqueados",
     "core.session.own": "Tus partidas: {user}",
     "core.wizard.heading.2": "Armemos tu sesión en 2 pasos",
+    "core.username.example": "Ej: {name}",
+    "core.language": "Idioma",
+    "core.language.failed": "No pudimos descargar los textos de este idioma: {language}. Revisá la conexión y probá de nuevo.",
     "core.session.default.own": "Tus partidas",
     "core.session.default.classic": "Partidas clásicas",
     "core.session.default.review": "Repaso de errores",
@@ -1051,51 +1050,15 @@ Ludus.i18n.register({
     "core.toast.achievementsMany": "{n} achievements unlocked",
     "core.session.own": "Your games: {user}",
     "core.wizard.heading.2": "Build your session in 2 steps",
+    "core.username.example": "e.g. {name}",
+    "core.language": "Language",
+    "core.language.failed": "The texts of this language could not be downloaded: {language}. Check your connection and try again.",
     "core.session.default.own": "Your games",
     "core.session.default.classic": "Classic games",
     "core.session.default.review": "Mistake review",
     "core.session.default.daily": "Daily challenge",
   },
 });
-
-function normalizeLanguage(value) {
-  return SUPPORTED_LANGUAGES.includes(String(value || "").toLowerCase()) ? String(value || "").toLowerCase() : "es";
-}
-
-function loadLanguagePreference() {
-  try {
-    const stored = window.localStorage.getItem(LANGUAGE_STORAGE_KEY);
-    if (!stored) return "";
-    return normalizeLanguage(stored);
-  } catch (error) {
-    return "";
-  }
-}
-
-function detectInitialLanguage() {
-  const saved = loadLanguagePreference();
-  if (SUPPORTED_LANGUAGES.includes(saved)) return saved;
-  const browserLanguages = Array.isArray(navigator.languages) && navigator.languages.length
-    ? navigator.languages
-    : [navigator.language];
-  // Same rule as Ludus.i18n (js/ludus.js): the first Spanish or English entry of the
-  // browser's list wins, and a browser that asks for neither (French, German,
-  // Portuguese...) gets English: only a Spanish-speaking browser gets Spanish.
-  for (const entry of browserLanguages) {
-    const code = String(entry || "").toLowerCase();
-    if (code === "es" || code.startsWith("es-") || code.startsWith("es_")) return "es";
-    if (code === "en" || code.startsWith("en-") || code.startsWith("en_")) return "en";
-  }
-  return "en";
-}
-
-function saveLanguagePreference(language) {
-  try {
-    window.localStorage.setItem(LANGUAGE_STORAGE_KEY, normalizeLanguage(language));
-  } catch (error) {
-    // Ignore storage failures.
-  }
-}
 
 // ---------- Shared modules (Ludus.*) ----------
 // Every optional module is looked up when it is needed and every call into one is
@@ -1208,60 +1171,18 @@ function saveNoPersistDownloadsPreference(enabled) {
   }
 }
 
-// "{name}" is replaced by the parameter; "{name?one|other}" picks a plural form by the
-// numeric value of that parameter (exactly 1 is "one"), so a count never reads "1 partidas" or
-// "game(s)" and the parameters stay plain numbers (a message kept for a language switch
-// is drawn again in the other language from the same numbers).
-function interpolate(text, params = {}) {
-  return String(text || "")
-    // A form may carry plain {name} tokens ("{n?1 minuto|unos {n} minutos}"): the second pass below fills them in.
-    .replace(/\{(\w+)\?((?:[^|{}]|\{\w+\})*)\|((?:[^{}]|\{\w+\})*)\}/g, (_, key, one, other) => (Number(params[key]) === 1 ? one : other))
-    .replace(/\{(\w+)\}/g, (_, key) => {
-      const value = params[key];
-      return value == null ? "" : String(value);
-    });
-}
-
-// app.js keeps its own dictionary for the legacy strings; every key it does not
-// know is looked up in the shared one (Ludus.i18n), where the newer modules and
-// this file's own additions live.
-function ownTranslation(key, language) {
-  const normalized = normalizeLanguage(language);
-  // config.texts: the iPhone app's own wording (ios/texts.js).
-  return Ludus.config?.texts?.[normalized]?.[key] ?? TRANSLATIONS[normalized]?.[key] ?? TRANSLATIONS.es?.[key];
-}
-
-function sharedTranslation(key, params, language) {
-  const shared = ludusModule("i18n");
-  try {
-    if (shared && typeof shared.has === "function" && shared.has(key, normalizeLanguage(language))) {
-      return shared.t(key, params, normalizeLanguage(language));
-    }
-    if (shared && typeof shared.has === "function" && shared.has(key, "es")) {
-      return shared.t(key, params, "es");
-    }
-  } catch (error) {
-    // fall through: the key itself is the last resort
-  }
-  return undefined;
-}
-
-function rawTranslation(key, language = STATE?.language || "es") {
-  const own = ownTranslation(key, language);
-  if (own !== undefined) return own;
-  const shared = sharedTranslation(key, undefined, language);
-  return shared !== undefined ? shared : key;
-}
-
+// The text of a key: app.js's own dictionary (the legacy strings) or the shared one (Ludus.i18n), where the newer modules and
+// this file's own additions live, and where a translated language keeps them all. A text with no translation is read in
+// English. The parameters stay plain numbers, so a message kept for a language switch is drawn again from the same ones.
 function t(key, params = {}, language = STATE?.language || "es") {
-  const own = ownTranslation(key, language);
-  if (own !== undefined) return interpolate(own, params);
-  const shared = sharedTranslation(key, params, language);
-  return shared !== undefined ? shared : key;
-}
-
-function preferredLocale() {
-  return normalizeLanguage(STATE?.language || detectInitialLanguage());
+  const { has, interpolate } = Ludus.i18n;
+  for (const lang of [language, "en", "es"]) {
+    // config.texts: the iPhone app's own wording (ios/texts.js).
+    const own = Ludus.config?.texts?.[lang]?.[key] ?? TRANSLATIONS[lang]?.[key];
+    if (own !== undefined) return interpolate(own, params, lang);
+    if (has(key, lang)) return Ludus.i18n.t(key, params, lang);
+  }
+  return key;
 }
 
 // Neutral like the profile's own default ("Participante"): "Jugador" was the masculine generic (CNT-035). The English default
@@ -1295,7 +1216,10 @@ const PIECE_IMAGES = {
   k: "assets/pieces/cburnett/bK.svg",
 };
 
-const INITIAL_LANGUAGE = detectInitialLanguage();
+// js/boot.js asks for the file of the reader's language. When it did not come (no connection), the page starts in English
+// and bootCore() asks again; the choice stored on this device is not touched.
+const LATE_LANGUAGE = Ludus.i18n.isReady(Ludus.i18n.lang()) ? "" : Ludus.i18n.lang();
+if (LATE_LANGUAGE) Ludus.i18n.setLanguage("en", { persist: false });
 const INITIAL_SETUP = loadSetupPreference();
 
 const STATE = {
@@ -1334,7 +1258,7 @@ const STATE = {
   sessionPlayed: 0,
   sessionHits: 0,
   sessionToken: 0,
-  language: INITIAL_LANGUAGE,
+  language: Ludus.i18n.lang(),
   scoringSystem: DEFAULT_SCORING_SYSTEM,
   sourceMode: "lichess",
   remotePgnSources: [],
@@ -1465,7 +1389,7 @@ function defaultDuelPlayerName(index, language = STATE.language) {
 }
 
 function knownDefaultPlayerNames(index) {
-  return SUPPORTED_LANGUAGES.map((language) => defaultDuelPlayerName(index, language));
+  return Ludus.i18n.supported.map((language) => defaultDuelPlayerName(index, language));
 }
 
 function shouldTranslatePlayerName(value, index) {
@@ -1485,7 +1409,7 @@ function syncLocalizedPlayerDefaults() {
 }
 
 function updateDocumentLanguage() {
-  document.documentElement.lang = preferredLocale();
+  document.documentElement.lang = STATE.language;
   const description = document.querySelector('meta[name="description"]');
   if (description) description.setAttribute("content", t("meta.description"));
   // Once the router owns the screens, each screen sets its own title (and
@@ -1499,11 +1423,9 @@ function updateDocumentLanguage() {
   if (!routed) document.title = t("meta.title");
 }
 
-function updateLanguageToggleUi() {
-  const current = preferredLocale();
-  if (languageBtnEs) languageBtnEs.setAttribute("aria-checked", current === "es" ? "true" : "false");
-  if (languageBtnEn) languageBtnEn.setAttribute("aria-checked", current === "en" ? "true" : "false");
-  setRadioGroupTabIndex(languageGroupEls, current === "en" ? languageBtnEn : languageBtnEs);
+function updateLanguageSelect() {
+  if (languageSelectEl) languageSelectEl.value = STATE.language;
+  if (languageCodeEl) languageCodeEl.textContent = STATE.language.toUpperCase();
 }
 
 function applyStaticTranslations() {
@@ -1537,52 +1459,27 @@ function joinPreferredTimeClasses(values = []) {
   return values.map((entry) => translateTimeClass(entry)).join("/");
 }
 
-// True while this file is the one changing the shared language, so the echo of
-// its own "language:changed" event does not run the refresh a second time.
-let languageEchoGuard = false;
-
-// Applies a language to everything app.js owns (its dictionary, the static
-// markup, the round UI). It does not touch the shared i18n: see setLanguage().
-function applyAppLanguage(language, options = {}) {
-  const nextLanguage = normalizeLanguage(language);
-  STATE.language = nextLanguage;
-  if (!options.skipPersist) saveLanguagePreference(nextLanguage);
+// Applies a language to everything app.js owns: the static markup, the round UI.
+function applyAppLanguage(language) {
+  STATE.language = language;
   updateDocumentLanguage();
-  updateLanguageToggleUi();
+  updateLanguageSelect();
   syncLocalizedPlayerDefaults();
   applyStaticTranslations();
   refreshLocalizedUi();
 }
 
-// The language switch of this page. The shared i18n changes first (it emits
-// "language:changed", which is how every other screen re-renders) and then the
-// game's own UI follows.
-function setLanguage(language, options = {}) {
-  const nextLanguage = normalizeLanguage(language);
-  const shared = ludusModule("i18n");
-  if (shared && typeof shared.setLanguage === "function") {
-    languageEchoGuard = true;
-    try {
-      shared.setLanguage(nextLanguage, options.skipPersist ? { persist: false } : undefined);
-    } catch (error) {
-      console.error("[Ludus] language change failed in a listener", error);
-    } finally {
-      languageEchoGuard = false;
-    }
-  }
-  applyAppLanguage(nextLanguage, options);
-}
-
-// The language can also be changed from elsewhere (the shell, the settings
-// screen, another tab through storage): follow it, without emitting it again.
-function watchSharedLanguage() {
-  const bus = ludusModule("bus");
-  if (!bus || typeof bus.on !== "function") return;
-  bus.on("language:changed", (payload) => {
-    if (languageEchoGuard) return;
-    const next = normalizeLanguage(payload && payload.lang);
-    if (next === STATE.language) return;
-    applyAppLanguage(next, { skipPersist: true });
+// Whoever changes the language does it through Ludus.i18n.setLanguage, which stores it and, once the texts are here,
+// emits "language:changed": this file follows like every screen.
+function watchLanguage() {
+  Ludus.bus.on("language:changed", ({ lang }) => {
+    if (lang !== STATE.language) applyAppLanguage(lang);
+    else updateLanguageSelect(); // chosen again while another one was still on its way
+  });
+  Ludus.bus.on("language:failed", ({ lang }) => {
+    updateLanguageSelect(); // it shows the one that was asked for
+    const asked = Ludus.i18n.languages.find((entry) => entry.code === lang);
+    showToast(t("core.language.failed", { language: asked ? asked.name : lang }), { kind: "error" });
   });
 }
 
@@ -1616,7 +1513,7 @@ function shuffle(array) {
 }
 
 // Roving tabindex for the exclusive-choice button groups (mode, platform,
-// position count, turn time, language): only the checked radio is in the
+// position count, turn time): only the checked radio is in the
 // Tab order, matching the WAI-ARIA radiogroup pattern.
 function setRadioGroupTabIndex(groupEls, checkedEl) {
   const target = checkedEl && groupEls.includes(checkedEl) ? checkedEl : groupEls[0];
@@ -1690,9 +1587,7 @@ function getRemoteProviderModeFromUi() {
 
 function updateOnlineProviderUi() {
   if (!onlineUserInputEl) return;
-  onlineUserInputEl.placeholder = getRemoteProviderModeFromUi() === "chesscom"
-    ? (preferredLocale() === "en" ? "e.g. Hikaru" : "Ej: Hikaru")
-    : (preferredLocale() === "en" ? "e.g. MagnusCarlsen" : "Ej: MagnusCarlsen");
+  onlineUserInputEl.placeholder = t("core.username.example", { name: getRemoteProviderModeFromUi() === "chesscom" ? "Hikaru" : "MagnusCarlsen" });
 }
 
 // The name the wizard will use: what is typed, without an "@" and as a profile address would give it (normalizeRemoteUsername).
@@ -3578,8 +3473,7 @@ function clearWizardSourceError() {
 // counts down and, at zero, the download starts again by itself (a wait the person does not have to watch).
 function showWizardSourceError(key = "common.sourceError", params = {}, field = null, options = {}) {
   stopWizardCountdown();
-  const hasTranslation = Object.prototype.hasOwnProperty.call(TRANSLATIONS[preferredLocale()] || {}, key)
-    || Object.prototype.hasOwnProperty.call(TRANSLATIONS.es || {}, key);
+  const hasTranslation = Object.prototype.hasOwnProperty.call(TRANSLATIONS.es, key);
   const text = hasTranslation ? t(key, params) : String(key || "").trim();
   const actions = Array.isArray(options.actions) ? options.actions : (field ? [] : ["user", "platform"]);
   const seconds = Math.max(0, Math.round(Number(options.seconds) || 0));
@@ -5081,24 +4975,23 @@ function updateScoringSystemHint() {
   scoringSystemHintEl.textContent = t(getScoringSystemMeta(STATE.scoringSystem).descriptionKey);
 }
 
-// Points are shown with at most two decimals ("7.4", "10"), with the decimal
-// comma in Spanish.
+// A number with the decimal mark of the page's language.
+function formatDecimal(value, options) {
+  return new Intl.NumberFormat(Ludus.i18n.locale(STATE.language), { useGrouping: false, ...options }).format(value);
+}
+
+// Points are shown with at most two decimals ("7.4", "10").
 function formatPoints(value, options = {}) {
   const { signed = false } = options;
   if (!Number.isFinite(value)) return "-";
   const rounded = Math.round(value * 100) / 100;
-  let text = Number.isInteger(rounded)
-    ? String(rounded)
-    : rounded.toFixed(2).replace(/\.?0+$/, "");
-  if (preferredLocale() === "es") text = text.replace(".", ",");
-  if (signed && rounded > 0) text = `+${text}`;
-  return text;
+  const text = formatDecimal(rounded + 0, { maximumFractionDigits: 2 }); // + 0: never "-0"
+  return signed && rounded > 0 ? `+${text}` : text;
 }
 
 // "0.4" / "0,4": always one decimal, so the counter does not jump.
 function elapsedSecondsText(ms) {
-  const text = (ms / 1000).toFixed(1);
-  return preferredLocale() === "es" ? text.replace(".", ",") : text;
+  return formatDecimal(ms / 1000, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 }
 
 function computeLossAgainstBest(bestMoverScore, choiceMoverScore) {
@@ -9543,9 +9436,9 @@ function refreshLocalizedUi() {
 
   if (positionSearchOverlayEl && !positionSearchOverlayEl.classList.contains("hidden") && STATE.ui.positionSearchState) {
     const overlayState = STATE.ui.positionSearchState;
-    const isFoundTitle = SUPPORTED_LANGUAGES.some((language) => rawTranslation("game.positionFound", language) === overlayState.title);
-    const isSearchTitle = SUPPORTED_LANGUAGES.some((language) => rawTranslation("overlay.searchingNext", language) === overlayState.title)
-      || SUPPORTED_LANGUAGES.some((language) => rawTranslation("game.searchingNext", language) === overlayState.title);
+    const isFoundTitle = Ludus.i18n.supported.some((language) => t("game.positionFound", {}, language) === overlayState.title);
+    const isSearchTitle = Ludus.i18n.supported.some((language) => t("overlay.searchingNext", {}, language) === overlayState.title)
+      || Ludus.i18n.supported.some((language) => t("game.searchingNext", {}, language) === overlayState.title);
     const translatedTitle = overlayState.showProgress
       ? (isDuelMode() ? t("overlay.evaluatingBoth") : t("overlay.evaluatingYours"))
       : (STATE.ui.phase === "loading_next_position" || isSearchTitle
@@ -10914,26 +10807,15 @@ function enterPlayModeWithFirstPosition(firstMistake, ctx) {
 
 // ---------- Events ----------
 
-// Arrow-key navigation for the five exclusive-choice button groups (mode,
-// platform, position count, turn time, language); see setRadioGroupTabIndex
+// Arrow-key navigation for the four exclusive-choice button groups (mode,
+// platform, position count, turn time); see setRadioGroupTabIndex
 // for the roving tabindex that keeps them a single Tab stop each.
-wireRadioGroupKeyboardNav(languageGroupEls);
 wireRadioGroupKeyboardNav(wizardModeGroupEls);
 wireRadioGroupKeyboardNav(wizardPlatformGroupEls);
 wireRadioGroupKeyboardNav(wizardSizeChipEls);
 wireRadioGroupKeyboardNav(wizardTimerChipEls);
 
-if (languageBtnEs) {
-  languageBtnEs.addEventListener("click", () => {
-    setLanguage("es");
-  });
-}
-
-if (languageBtnEn) {
-  languageBtnEn.addEventListener("click", () => {
-    setLanguage("en");
-  });
-}
+if (languageSelectEl) languageSelectEl.addEventListener("change", () => Ludus.i18n.setLanguage(languageSelectEl.value));
 
 if (sourceBackBtn) {
   sourceBackBtn.addEventListener("click", () => {
@@ -11454,6 +11336,14 @@ function registerPwaText() {
   }
 }
 
+// On a first visit the file of the language arrives before the worker does: asked for once more, it goes through the worker,
+// which keeps it (the other languages are not in the precache).
+function keepLanguageOffline() {
+  const { sources, lang } = Ludus.i18n;
+  if (sources.includes(lang())) return;
+  Promise.resolve(fetch(`js/lang/${lang()}.js?v=${encodeURIComponent(Ludus.version)}`)).catch(() => {});
+}
+
 function watchServiceWorker(registration) {
   const container = navigator.serviceWorker;
   // Automation and some privacy modes stub serviceWorker out: register() can resolve with nothing
@@ -11547,7 +11437,10 @@ function watchServiceWorker(registration) {
   container.addEventListener("controllerchange", () => {
     const wasControlled = controlled;
     controlled = Boolean(container.controller);
-    if (!wasControlled) return; // the first install claiming this page: nothing old to replace
+    if (!wasControlled) { // the first install claiming this page: nothing old to replace
+      keepLanguageOffline();
+      return;
+    }
     if (swapRequested) window.location.reload();
     else promptReload(); // another tab took the new worker: this page still runs the old code
   });
@@ -11806,7 +11699,8 @@ function bootCore() {
   } catch (error) {
     console.error("[Ludus] the profile could not start", error);
   }
-  watchSharedLanguage();
+  watchLanguage();
+  if (LATE_LANGUAGE) Ludus.i18n.setLanguage(LATE_LANGUAGE, { persist: false });
   watchSettings();
   registerLegacyScreens();
   try {
@@ -11834,7 +11728,7 @@ function bootCore() {
 
 skipBtn.disabled = true;
 updateDocumentLanguage();
-updateLanguageToggleUi();
+updateLanguageSelect();
 syncLocalizedPlayerDefaults();
 applyStaticTranslations();
 STATE.scoringSystem = normalizeScoringSystem(scoringSystemEl ? scoringSystemEl.value : DEFAULT_SCORING_SYSTEM);

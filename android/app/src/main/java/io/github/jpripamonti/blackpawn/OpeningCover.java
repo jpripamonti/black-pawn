@@ -6,6 +6,7 @@ import android.content.res.ColorStateList;
 import android.graphics.Color;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
+import android.os.LocaleList;
 import android.view.Gravity;
 import android.view.ViewGroup;
 import android.widget.FrameLayout;
@@ -14,7 +15,6 @@ import android.widget.LinearLayout;
 import android.widget.ProgressBar;
 import android.widget.TextView;
 import androidx.core.content.ContextCompat;
-import java.util.Locale;
 
 /**
  * What is seen while the page loads. The logo is where Android's own starting screen has it, so the words just appear
@@ -48,9 +48,8 @@ final class OpeningCover extends FrameLayout {
         logo.setPadding(-dp(LOGO / 4), -dp(LOGO / 4), -dp(LOGO / 4), -dp(LOGO / 4));
         addView(logo, new LayoutParams(dp(LOGO), dp(LOGO), Gravity.CENTER));
 
-        String saved = preferences(context).getString(LANGUAGE, Locale.getDefault().getLanguage());
         TextView words = new TextView(context);
-        words.setText(saved.startsWith("es") ? "Abriendo Black Pawn…" : "Opening Black Pawn…");
+        words.setText(text(context));
         words.setTextColor(Color.WHITE);
         words.setTextSize(17);
         words.setTypeface(Typeface.DEFAULT_BOLD);
@@ -72,6 +71,31 @@ final class OpeningCover extends FrameLayout {
 
         // A page that never says it is ready must not stay hidden: it may be showing what went wrong.
         postDelayed(giveUp, LONGEST);
+    }
+
+    /** In the language of the page or, before the first time, the first one of the phone's that the page has (js/ludus.js). */
+    private static String text(Context context) {
+        String chosen = text(preferences(context).getString(LANGUAGE, ""));
+        if (chosen != null) return chosen;
+        LocaleList phone = context.getResources().getConfiguration().getLocales();
+        for (int i = 0; i < phone.size(); i++) {
+            String text = text(phone.get(i).getLanguage());
+            if (text != null) return text;
+        }
+        return text("en");
+    }
+
+    private static String text(String language) {
+        switch (language) {
+            case "es": return "Abriendo Black Pawn…";
+            case "en": return "Opening Black Pawn…";
+            case "pt": return "Abrindo o Black Pawn…";
+            case "fr": return "Ouverture de Black Pawn…";
+            case "de": return "Black Pawn wird geöffnet …";
+            case "it": return "Apertura di Black Pawn…";
+            case "ru": return "Black Pawn открывается…";
+            default: return null;
+        }
     }
 
     /** The language chosen in the page, for the next time; before the first time, the phone's. */

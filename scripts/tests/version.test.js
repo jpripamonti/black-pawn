@@ -181,7 +181,7 @@ test("the smoke check reports every incoherence the QA findings describe, and no
   write(bad, "index.html", read(bad, "index.html").toString("utf8").replace("</head>", '<meta http-equiv="Permissions-Policy" content="camera=()" /></head>'));
   // (c) the service worker takes over a running page by itself (PERF-010) and deletes every cache (SEC-010 / PERF-008).
   let sw = read(bad, "sw.js").toString("utf8");
-  sw = sw.replace('event.waitUntil(precache());', "event.waitUntil(precache().then(() => self.skipWaiting()));");
+  sw = sw.replace("event.waitUntil(precache()", "event.waitUntil(precache().then(() => self.skipWaiting())");
   sw = sw.replace(".filter((key) => (key.startsWith(STATIC_PREFIX) && key !== CACHE_NAME) || (key.startsWith(ENGINE_PREFIX) && key !== ENGINE_CACHE))", "");
   write(bad, "sw.js", sw);
   // (d) the deploy workflow forgets the engine directory and grants the Pages token to every job (SEC-019).

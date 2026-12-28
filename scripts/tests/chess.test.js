@@ -420,8 +420,13 @@ PERFT_CASES.forEach(({ name, fen, counts }) => {
   assert.strictEqual(localizeSan("", "es"), "");
   assert.strictEqual(localizeSan(null, "es"), "");
   assert.strictEqual(localizeSan(undefined, "es"), "");
-  assert.strictEqual(localizeSan("Rg1", "fr", { style: "auto" }), "Rg1", "unknown languages read English letters");
+  assert.strictEqual(localizeSan("Rg1", "xx", { style: "auto" }), "Rg1", "unknown languages read English letters");
   assert.strictEqual(localizeSan("Rg1", "es-AR", { style: "auto" }), "Tg1", "regional Spanish is Spanish");
+  assert.strictEqual(localizeSan("Rg1", "fr", { style: "auto" }), "Tg1");
+  assert.strictEqual(localizeSan("Bxe8=Q+", "de", { style: "auto" }), "Lxe8=D+");
+  assert.strictEqual(localizeSan("Kf1", "ru", { style: "auto" }), "Крf1", "the Russian king has two letters");
+  assert.strictEqual(localizeSan("Nf3", "ru", { style: "auto" }), "Кf3", "and the knight one");
+  assert.strictEqual(localizeSan("Kf1", "ru", { style: "english" }), "Kf1");
 
   assert.deepStrictEqual(chessApi.NOTATION_STYLES, ["auto", "english", "spanish"]);
   assert.strictEqual(notationStyle("es", { style: "auto" }), "spanish");

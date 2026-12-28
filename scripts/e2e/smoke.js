@@ -22,7 +22,7 @@
 // script carries the build version; the start button opens the first position;
 // the own-games wizard (opened through Ludus.game.openOwnGamesSetup) still
 // steps forward/back and toggles duel mode, and its back button goes home;
-// the ES/EN toggle switches language. On the desktop run it also waits for the service worker
+// the language chooser switches language. On the desktop run it also waits for the service worker
 // and checks that the precache holds exactly the files sw.js lists.
 // Exits 0 on success, 1 on the first failed assertion, 2 if Playwright is
 // missing.
@@ -190,14 +190,18 @@ async function runViewport(browser, viewport) {
 
   // ----- Language toggle -----
   step("language toggle switches to English and back");
-  // On a phone the switch is out of sight here (it shows on the landing, settings and account), so it is pressed by script.
-  await page.locator("#language-btn-en").evaluate((button) => button.click());
+  // On a phone the chooser is out of sight here (it shows on the landing, settings and account), so it is changed by script.
+  const choose = (code) => page.locator("#language-select").evaluate((select, value) => {
+    select.value = value;
+    select.dispatchEvent(new Event("change", { bubbles: true }));
+  }, code);
+  await choose("en");
   await page.waitForFunction(() => document.documentElement.lang === "en");
-  assert.strictEqual(await page.locator("#language-btn-en").getAttribute("aria-checked"), "true");
-  assert.strictEqual(await page.locator("#language-btn-es").getAttribute("aria-checked"), "false");
+  assert.strictEqual(await page.locator("#language-select").inputValue(), "en");
+  assert.strictEqual(await page.locator("#language-code").textContent(), "EN");
   assert.match(await page.locator(".wizard-header h2").innerText(), /3 steps/, "wizard heading is English");
   assert.strictEqual(await page.evaluate(() => localStorage.getItem("ludus.language")), "en", "the choice is stored");
-  await page.locator("#language-btn-es").evaluate((button) => button.click());
+  await choose("es");
   await page.waitForFunction(() => document.documentElement.lang === "es");
   assert.match(await page.locator(".wizard-header h2").innerText(), /3 pasos/, "wizard heading is Spanish again");
 

@@ -72,15 +72,10 @@ function createEnv({ language = "es" } = {}) {
   const header = mk("header", { id: "shell-header", class: "sh-header" });
   const nav = mk("nav", { id: "shell-nav" });
   const status = mk("div", { id: "shell-status" });
-  const langSwitch = mk("div", { id: "language-switch" });
-  const btnEs = mk("button", { id: "language-btn-es" });
-  const btnEn = mk("button", { id: "language-btn-en" });
-  langSwitch.appendChild(btnEs);
-  langSwitch.appendChild(btnEn);
   header.appendChild(mk("a", { id: "shell-brand", href: "#/home" }));
   header.appendChild(nav);
   header.appendChild(status);
-  header.appendChild(langSwitch);
+  header.appendChild(mk("select", { id: "language-select" }));
   doc.body.appendChild(header);
   const landingEl = mk("main", { id: "landing-screen" });
   const startBtn = mk("button", { id: "landing-start-btn" });
@@ -106,7 +101,7 @@ function createEnv({ language = "es" } = {}) {
     openOwnGamesSetup: (options) => { calls.own.push(options); },
     isActive: () => false,
   };
-  return { Ludus, doc, context, advance, storageMap, location, shown, calls, els: { header, nav, status, landingEl, startBtn, homeEl, app, btnEs, btnEn } };
+  return { Ludus, doc, context, advance, storageMap, location, shown, calls, els: { header, nav, status, landingEl, startBtn, homeEl, app } };
 }
 
 const flush = async (times = 6) => {
@@ -566,26 +561,25 @@ test("landing: hero is localised, sections render, the start button is untouched
   assert.ok(text(findAll(root, byClass("ld-private"))[0]).includes("no tiene servidor"));
   const footer = findAll(root, byClass("ld-footer"))[0];
   assert.ok(text(footer).includes("GPL-3.0-or-later") && text(footer).includes("Stockfish") && text(footer).includes(`Versión ${Ludus.version}`));
-  assert.deepStrictEqual(findAll(footer, (el) => el.tagName === "A").map((el) => el.getAttribute("href")), ["privacy.html", "THIRD_PARTY_NOTICES.md"]);
+  assert.deepStrictEqual(findAll(footer, (el) => el.tagName === "A").map((el) => el.getAttribute("href")), ["privacy.html#es", "THIRD_PARTY_NOTICES.md"]);
   assert.ok(text(footer).includes("sin afiliación con Chess.com"), "Chess.com asks apps that use its games to say so");
   // The closing button forwards to the one app.js binds.
   findAll(root, byClass("ld-final"))[0].querySelector("button").click();
   assert.deepStrictEqual(clicks, ["start"]);
-  // Footer language switch clicks the header buttons app.js binds, then the page follows language:changed.
-  let headerClicks = 0;
-  els.els = null;
-  const en = doc.getElementById("language-btn-en");
-  en.addEventListener("click", () => { headerClicks += 1; Ludus.i18n.setLanguage("en", { persist: false }); });
-  const group = findAll(footer, (el) => el.getAttribute("role") === "radiogroup")[0];
-  const radios = findAll(group, (el) => el.getAttribute("role") === "radio");
-  assert.deepStrictEqual(radios.map((r) => r.getAttribute("aria-checked")), ["true", "false"]);
-  radios[1].click();
-  assert.strictEqual(headerClicks, 1);
+  // The chooser of the footer: every language by its own name; the page is drawn again and the focus stays in it.
+  const chooser = () => doc.getElementById("ld-language");
+  assert.strictEqual(chooser().children.map((option) => `${option.getAttribute("value")} ${text(option)}`).join(), Ludus.i18n.languages.map(({ code, name }) => `${code} ${name}`).join());
+  assert.strictEqual(chooser().value, "es");
+  chooser().focus();
+  const before = chooser();
+  before.value = "en";
+  before.dispatch("change");
+  assert.strictEqual(Ludus.i18n.lang(), "en");
   assert.ok(text(els.startBtn).includes("Start training"), "hero re-localised");
   assert.ok(text(root.querySelector(".ld-lead")).startsWith("Learn chess"));
   assert.ok(text(findAll(root, byClass("ld-step"))[0]).includes("See the position"));
-  const radiosAfter = findAll(findAll(root, byClass("ld-footer"))[0], (el) => el.getAttribute("role") === "radio");
-  assert.deepStrictEqual(radiosAfter.map((r) => r.getAttribute("aria-checked")), ["false", "true"]);
+  assert.ok(chooser() !== before && chooser().value === "en");
+  assert.strictEqual(doc.activeElement, chooser());
 });
 
 test("landing: the Google sync claim only appears when sign-in is configured", () => {

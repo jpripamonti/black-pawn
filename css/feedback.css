@@ -32,6 +32,10 @@
 @media (max-width: 719px) {
   body[data-shell="on"]:is([data-screen="settings"], [data-screen="account"]) .sh-header .fb-open { padding: 0; }
   body[data-shell="on"]:is([data-screen="settings"], [data-screen="account"]) .sh-header .fb-open-label { display: none; }
+  /* A long name of the screen, in some languages. */
+  body[data-title-long="yes"] .sh-header .fb-open { padding: 0; }
+  body[data-title-long="yes"] .sh-header .fb-open-label { display: none; }
+  body[data-shell="on"][data-title-long="yes"]:is([data-screen="settings"], [data-screen="account"]) .sh-brand { display: none; }
   /* A narrow phone or big text: the name of the screen keeps its room; Home is one tab away. */
   @container sh (max-width: 22rem) {
     body[data-titled="yes"] .sh-header .fb-open { padding: 0; }

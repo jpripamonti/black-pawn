@@ -189,7 +189,7 @@ assert.strictEqual(Facts.pick({ category: "mind", random: () => 0 }), Facts.byCa
   const plain = Facts.pick({ random: () => 0 });
   const es = Facts.pick({ random: () => 0, lang: "es" });
   const en = Facts.pick({ random: () => 0, lang: "en" });
-  const odd = Facts.pick({ random: () => 0, lang: "fr" });
+  const odd = Facts.pick({ random: () => 0, lang: "xx" });
   assert.strictEqual(plain, all[0]);
   assert.strictEqual(es.id, plain.id);
   assert.strictEqual(es.lang, "es");
@@ -528,6 +528,19 @@ function play(sans) {
   ["rd-carousel", "rd-card", "rd-chip", "rd-year", "rd-text", "rd-controls", "rd-btn", "rd-prev", "rd-next", "rd-toggle", "rd-progress", "rd-ring", "rd-live"].forEach((cls) => {
     assert.ok(doc.includes(cls), `Reader classes lists ${cls}`);
   });
+}
+
+// A translated language: found by the English text, English without one.
+{
+  const [one, two] = Facts.all();
+  globalThis.LUDUS_LANG = { fr: { ui: { "facts.cat.origins": "Origines", "facts.circa": "v. {year}" }, data: { [one.text.en]: "Un fait." } } };
+  assert.strictEqual(Facts.text(one, "fr"), "Un fait.");
+  assert.strictEqual(Facts.pick({ random: () => 0, lang: "fr" }).body, "Un fait.");
+  assert.strictEqual(Facts.text(two, "fr"), two.text.en);
+  assert.strictEqual(Facts.categoryLabel("origins", "fr"), "Origines");
+  assert.strictEqual(Facts.categoryLabel("rules", "fr"), "Rules");
+  assert.strictEqual(Facts.formatYear({ year: 600, approx: true }, "fr"), "v. 600");
+  delete globalThis.LUDUS_LANG;
 }
 
 console.log(`facts.test.js: all checks passed (${all.length} facts, ${timeline.length} timeline entries, ${CATEGORIES.length} categories)`);

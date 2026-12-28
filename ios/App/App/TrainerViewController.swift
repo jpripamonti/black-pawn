@@ -59,6 +59,16 @@ final class SafeAreaContainerViewController: UIViewController {
 /// The logo is where the launch screen has it, so the words just appear under it.
 final class OpeningCover: UIView {
     private static let languageKey = "opening.language"
+    /// The languages of the page (js/ludus.js).
+    private static let texts = [
+        "es": "Abriendo Black Pawn…",
+        "en": "Opening Black Pawn…",
+        "pt": "Abrindo o Black Pawn…",
+        "fr": "Ouverture de Black Pawn…",
+        "de": "Black Pawn wird geöffnet …",
+        "it": "Apertura di Black Pawn…",
+        "ru": "Black Pawn открывается…"
+    ]
     private let words = UILabel()
     private let spinner = UIActivityIndicatorView(style: .medium)
     private var turn = 0
@@ -100,8 +110,8 @@ final class OpeningCover: UIView {
     }
 
     func show() {
-        let language = UserDefaults.standard.string(forKey: Self.languageKey) ?? Locale.preferredLanguages.first ?? "en"
-        words.text = language.hasPrefix("es") ? "Abriendo Black Pawn…" : "Opening Black Pawn…"
+        let wanted = [UserDefaults.standard.string(forKey: Self.languageKey)].compactMap { $0 } + Locale.preferredLanguages
+        words.text = wanted.lazy.compactMap { Self.texts[String($0.prefix(2))] }.first ?? Self.texts["en"]
         spinner.startAnimating()
         layer.removeAllAnimations()
         alpha = 1

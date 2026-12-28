@@ -16,7 +16,7 @@
 //   offsets     a ring offset declared on a :focus-visible rule is the one the control computes (slider flush, promotion choice and
 //               board square inside, segmented choice inside, dock button the global 2px): the --focus-ring-offset pattern
 //   obscured    on a phone no Tab stop ends under the fixed tab bar
-//   forced      forced-colors: the selected language, segmented choice and current tab differ from their siblings; bars show
+//   forced      forced-colors: the selected segmented choice and current tab differ from their siblings; bars show
 //   dots        the legal-move dot has >= 3:1 against its own square in the six board themes, with and without high contrast
 //   targets     no interactive target under 44px on a phone (landing, wizard, every screen), 320 and 390 wide
 //   reflow      no sideways scroll at 320 / 390 with 130% text or the WCAG text-spacing override, nor with a 20-letter name
@@ -245,13 +245,13 @@ async function checkRings(browser) {
   console.log("focus rings");
   // The segmented controls and the header are the regression targets (their ring was clipped or never applied); the
   // other screens of F5 are reported, not asserted, because their own CSS is not this script's to fix.
-  const OWNED = /clipped by (\.segmented|#shell-nav|#language-switch|\.ld-lang|\.sh-)/;
+  const OWNED = /clipped by (\.segmented|#shell-nav|\.language-switch|\.sh-)/;
   for (const route of ROUTES) {
     const { context, page } = await newPage(browser);
     await boot(page, `#/${route}`);
     await page.waitForTimeout(400);
     const { stops, problems } = await tabProblems(page, 90);
-    const mine = problems.filter((entry) => OWNED.test(entry) || /^(A|BUTTON)#language-btn|no outline/.test(entry) && /language|sh-nav/.test(entry));
+    const mine = problems.filter((entry) => OWNED.test(entry) || /no outline/.test(entry) && /language|sh-nav/.test(entry));
     assert.deepStrictEqual(mine, [], `${route}: the ring of the header controls and segmented choices is complete`);
     if (problems.length) console.log(`    (note) ${route}: ${problems.length} other clipped/missing ring(s), e.g. ${problems[0]}`);
     assert.ok(stops >= 2, `${route}: has tab stops`);
@@ -260,9 +260,9 @@ async function checkRings(browser) {
   const landing = await newPage(browser, { seen: false });
   await boot(landing.page);
   const result = await tabProblems(landing.page, 30);
-  assert.deepStrictEqual(result.problems, [], "landing: every ring is complete (the footer language switch draws its ring inside the pill)");
+  assert.deepStrictEqual(result.problems, [], "landing: every ring is complete");
   await landing.context.close();
-  step("the keyboard ring of the header, the language switch and every segmented choice is fully visible");
+  step("the keyboard ring of the header, the language chooser and every segmented choice is fully visible");
 }
 
 // A ring offset declared as `.x:focus-visible { outline-offset: N }` loses to the global ring rule (styles.css, specificity 0,3,0); the
@@ -363,7 +363,6 @@ async function checkForcedColors(browser) {
   const { context, page } = await newPage(browser, { forced: true });
   await boot(page, "#/classics");
   const pairs = [
-    ["the selected language", ".language-switch-btn[aria-checked=true]", ".language-switch-btn[aria-checked=false]"],
     ["the current page in the nav", ".sh-nav-link.is-active", ".sh-nav-link:not(.is-active)"],
     ["the pressed segment", ".segmented > [aria-pressed=true]", ".segmented > [aria-pressed=false]"],
   ];

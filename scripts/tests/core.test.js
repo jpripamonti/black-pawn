@@ -179,14 +179,14 @@ function createFakeEngine(table, options = {}) {
 
 // Loads the logic layer and app.js. The screens (js/ui/*.js) are other people's
 // work and are replaced by tiny stand-ins: this file tests the core, not them.
-function loadApp(dom, consoleSpy, screenStubs) {
+function loadApp(dom, consoleSpy, screenStubs, pack) {
   const uiScripts = localScripts().filter((script) => script.startsWith("js/ui/"));
   const env = load({
     dom,
     console: consoleSpy,
     app: false,
     skip: uiScripts,
-    globals: { requestAnimationFrame: (fn) => setTimeout(fn, 0) },
+    globals: { requestAnimationFrame: (fn) => setTimeout(fn, 0), LUDUS_LANG: pack },
   });
   const Ludus = env.context.Ludus;
   Ludus.ui = {};
@@ -224,7 +224,7 @@ function makeEnv(options = {}) {
   // The very first session of a profile has no clock (first-run behaviour, tested on its own): every other test
   // plays as someone who has been here before.
   if (!options.firstRun) dom.storageMap.set("ludus.firstRun.v1", "1");
-  const env = loadApp(dom, consoleSpy, options.screens);
+  const env = loadApp(dom, consoleSpy, options.screens, options.pack);
   const Ludus = env.context.Ludus;
   const built = buildTable(env);
   const engine = options.engine === null ? null : createFakeEngine(built.table, options.engineOptions || {});
@@ -378,7 +378,7 @@ test("the language: app.js falls back to the shared dictionary and both directio
   Ludus.bus.on("language:changed", () => {
     changes += 1;
   });
-  env.run('setLanguage("es")');
+  env.run('Ludus.i18n.setLanguage("es")');
   assert.strictEqual(Ludus.i18n.lang(), "es", "setLanguage() drives the shared i18n");
   assert.strictEqual(state(t, "STATE.language"), "es");
   assert.strictEqual(changes, 1, "exactly one language:changed, no echo loop");
@@ -2098,24 +2098,24 @@ test("the thinking overlay no longer rotates facts by itself: it mounts and dest
 });
 
 // QA fixes (F1): language, copy, the clock, the guard rails of the play screen, daily, the record of a session.
-test("UX-005: only a Spanish-speaking browser gets Spanish; French, German, Portuguese... get English", async () => {
-  ["fr-FR", "pt-BR", "de-DE", "it-IT", "ca-ES"].forEach((code) => {
+test("UX-005: a browser in a language the app does not speak gets English, not Spanish", async () => {
+  ["ja", "zh-CN", "ca-ES"].forEach((code) => {
     const t = makeEnv({ languages: [code] });
     assert.strictEqual(state(t, "STATE.language"), "en", `${code} gets English`);
     assert.strictEqual(t.dom.document.documentElement.lang, "en");
   });
   assert.strictEqual(state(makeEnv({ languages: ["es-AR"] }), "STATE.language"), "es");
-  assert.strictEqual(state(makeEnv({ languages: ["fr-FR", "es-MX"] }), "STATE.language"), "es", "the first supported language of the list wins");
+  assert.strictEqual(state(makeEnv({ languages: ["ja", "es-MX"] }), "STATE.language"), "es", "the first supported language of the list wins");
   assert.strictEqual(state(makeEnv({ languages: ["en-GB", "es"] }), "STATE.language"), "en");
 });
 
 test("CNT-023/024/025/030: the hint names its piece with its article; plurals; no tuteo; no English inside Spanish", async () => {
   const t = makeEnv();
   const { env } = t;
-  env.run('setLanguage("es")');
+  env.run('Ludus.i18n.setLanguage("es")');
   assert.strictEqual(env.run('t("core.hint.said.1", { pieceDef: pieceDefiniteName("R"), square: "h1", pct: 15 }, "es")'), "Pista: mové la torre blanca de h1. Cuesta el 15% de los puntos.");
   assert.strictEqual(env.run('t("core.hint.said.2", { clue: hintClueText({ key: "attack", target: "b", extra: "withSacrifice" }), pct: 35 }, "es")'), "Pista: la jugada no captura ni da jaque, pero ataca un alfil rival, y entrega material a cambio de algo mejor. Cuesta el 35% de los puntos.");
-  env.run('setLanguage("en")');
+  env.run('Ludus.i18n.setLanguage("en")');
   assert.strictEqual(env.run('t("core.hint.said.1", { pieceDef: pieceDefiniteName("N"), square: "g1", pct: 15 }, "en")'), "Hint: move the white knight on g1. It costs 15% of the points.");
   assert.strictEqual(env.run('t("game.handoff.genericSubtitle", {}, "es")'), "Tocá para revelar", "vos, not tú");
   // One game, several games; one second, several seconds.
@@ -2135,35 +2135,61 @@ test("CNT-023/024/025/030: the hint names its piece with its article; plurals; n
   assert.deepStrictEqual(Object.keys(dictionary.es).sort(), Object.keys(dictionary.en).sort());
 });
 
-test("PC-4: app.js picks the language the way js/ludus.js and js/boot.js do", async () => {
-  // The same table scripts/tests/boot.test.js runs through js/boot.js and js/ludus.js: first es*/en* entry of the list wins, anything else is English,
-  // a stored choice wins (and an unknown stored value means the default, Spanish).
-  const table = [
-    [{ languages: ["es-AR"], language: "es-AR" }, null, "es"],
-    [{ languages: ["es"], language: "es" }, null, "es"],
-    [{ languages: ["en-US", "es"], language: "en-US" }, null, "en"],
-    [{ languages: ["fr-FR", "es-MX"], language: "fr-FR" }, null, "es"],
-    [{ languages: ["fr"], language: "fr" }, null, "en"],
-    [{ languages: [], language: undefined }, null, "en"],
-    [{ languages: undefined, language: undefined }, null, "en"],
-    [{ languages: undefined, language: "ES-ar" }, null, "es"],
-    [{ languages: [], language: "es-ES" }, null, "es"],
-    [{ languages: ["ast"], language: "ast" }, null, "en"],
-    [{ languages: ["est"], language: "est" }, null, "en"],
-    [{ languages: ["es_AR"], language: "es_AR" }, null, "es"],
-    [{ languages: ["es-AR"], language: "es-AR" }, "en", "en"],
-    [{ languages: ["en-US"], language: "en-US" }, "es", "es"],
-    [{ languages: ["en-US"], language: "en-US" }, "ES", "es"],
-    [{ languages: ["en-US"], language: "en-US" }, "fr", "es"],
-  ];
-  table.forEach(([navigator, stored, expected]) => {
-    const t = makeEnv();
-    t.dom.storageMap.delete("ludus.language");
-    if (stored) t.dom.storageMap.set("ludus.language", stored);
-    t.dom.navigator.languages = navigator.languages;
-    t.dom.navigator.language = navigator.language;
-    assert.strictEqual(t.env.run("detectInitialLanguage()"), expected, JSON.stringify([navigator, stored]));
-  });
+const FRENCH = { fr: { ui: { "buttons.start": "Commencer", "core.hint.done": "Coup montré", "provider.readyPreferred": "{total} {total|partie|parties}" }, data: {} } };
+
+test("a translated language: app.js reads its own texts and the shared ones from its file, and English without translation", async () => {
+  const t = makeEnv({ languages: ["fr-FR"], pack: FRENCH });
+  const { env, Ludus, dom } = t;
+  assert.strictEqual(state(t, "STATE.language"), "fr");
+  assert.strictEqual(dom.document.documentElement.lang, "fr");
+  assert.strictEqual(dom.document.getElementById("language-select").value, "fr");
+  assert.strictEqual(dom.document.getElementById("language-code").textContent, "FR");
+  assert.strictEqual(env.run('t("buttons.start")'), "Commencer", "a text of app.js");
+  assert.strictEqual(env.run('t("core.hint.done")'), "Coup montré", "a text of the shared dictionary");
+  assert.strictEqual(env.run('t("buttons.next")'), "Next", "English, never Spanish");
+  assert.strictEqual(env.run('t("provider.readyPreferred", { total: 0 })'), "0 partie", "the plural rule is the French one");
+  assert.strictEqual(env.run("formatPoints(7.25)"), "7,25");
+  assert.strictEqual(env.run('formatPoints(1234.5, { signed: true })'), "+1234,5");
+  assert.strictEqual(env.run("formatPoints(-0.001)"), "0");
+  assert.strictEqual(env.run("elapsedSecondsText(400)"), "0,4");
+  dom.document.getElementById("language-select").value = "en";
+  dom.document.getElementById("language-select").dispatch("change");
+  assert.strictEqual(Ludus.i18n.lang(), "en", "the chooser of the header changes the language");
+  assert.strictEqual(state(t, "STATE.language"), "en");
+  assert.strictEqual(env.run("formatPoints(7.25)"), "7.25");
+  assert.strictEqual(dom.storageMap.get("ludus.language"), "en", "and it is stored");
+  assertClean(t);
+});
+
+test("the file of the language did not come: the page starts in English, asks again and switches when it arrives", async () => {
+  const t = makeEnv({ languages: ["fr-FR"] });
+  const { dom, env, Ludus } = t;
+  const asked = () => dom.document.head.children.filter((node) => /^js\/lang\/fr\.js/.test(node.src));
+  assert.strictEqual(state(t, "STATE.language"), "en");
+  assert.strictEqual(Ludus.i18n.lang(), "en");
+  assert.strictEqual(asked().length, 1, "asked for again");
+  env.context.LUDUS_LANG = FRENCH;
+  asked()[0].onload();
+  await delay(5);
+  assert.strictEqual(state(t, "STATE.language"), "fr");
+  assert.strictEqual(env.run('t("buttons.start")'), "Commencer");
+  assert.strictEqual(dom.storageMap.has("ludus.language"), false, "nobody chose it: nothing is stored");
+  assertClean(t);
+});
+
+test("a language that cannot be downloaded: a message, and the chooser shows the one in use", async () => {
+  const t = makeEnv({ languages: ["en"] });
+  const { dom, events } = t;
+  const select = dom.document.getElementById("language-select");
+  select.value = "de";
+  select.dispatch("change");
+  assert.strictEqual(state(t, "STATE.language"), "en", "nothing changes while it downloads");
+  dom.document.head.children.find((node) => /^js\/lang\/de\.js/.test(node.src)).onerror();
+  await delay(5);
+  assert.strictEqual(state(t, "STATE.language"), "en");
+  assert.strictEqual(select.value, "en");
+  assert.ok(events.toasts.length === 1 && /could not be downloaded: Deutsch/.test(events.toasts[0].message), JSON.stringify(events.toasts));
+  assert.strictEqual(dom.storageMap.has("ludus.language"), false);
 });
 
 test("PC-1/CNT-029..034: one wording for the strings of app.js (win chance, points, American spelling, vos, ellipsis, plurals)", async () => {
@@ -2227,10 +2253,10 @@ test("PC-2: the exit and resume questions never say 'saved' when the profile's s
   await playAndWait(bad, "e2", "e4");
   const exitBody = await askExit(bad);
   assert.ok(/is not saving your progress/.test(exitBody) && !/saved in your progress/.test(exitBody), exitBody);
-  bad.env.run('setLanguage("es")');
+  bad.env.run('Ludus.i18n.setLanguage("es")');
   const exitEs = await askExit(bad);
   assert.ok(/no está guardando tu progreso/.test(exitEs) && /volvés/.test(exitEs) && !/queda guardado/.test(exitEs), exitEs);
-  bad.env.run('setLanguage("en")');
+  bad.env.run('Ludus.i18n.setLanguage("en")');
 
   // The tab keeps what is needed to resume, and whether it was saved.
   const sessionMap = new Map();
@@ -2284,11 +2310,11 @@ test("PC-2: the exit and resume questions never say 'saved' when the profile's s
 test("PC-1: a plural may carry its number; the clock says '1 second', not '1 seconds'", async () => {
   const t = makeEnv();
   const { env } = t;
-  assert.strictEqual(env.run('interpolate("{n?1 minuto|unos {n} minutos}", { n: 1 })'), "1 minuto");
-  assert.strictEqual(env.run('interpolate("{n?1 minuto|unos {n} minutos}", { n: 5 })'), "unos 5 minutos");
-  assert.strictEqual(env.run('interpolate("{n} {n?día|días}", { n: 1 })'), "1 día", "the older form is unchanged");
-  assert.strictEqual(env.run('interpolate("{n} {n?día|días}", { n: 0 })'), "0 días");
-  assert.strictEqual(env.run('interpolate("{a?x|y {b}} {b}", { a: 2, b: "<i>" })'), "y <i> <i>", "values stay plain text");
+  assert.strictEqual(env.run('Ludus.i18n.interpolate("{n?1 minuto|unos {n} minutos}", { n: 1 })'), "1 minuto");
+  assert.strictEqual(env.run('Ludus.i18n.interpolate("{n?1 minuto|unos {n} minutos}", { n: 5 })'), "unos 5 minutos");
+  assert.strictEqual(env.run('Ludus.i18n.interpolate("{n} {n?día|días}", { n: 1 })'), "1 día", "the older form is unchanged");
+  assert.strictEqual(env.run('Ludus.i18n.interpolate("{n} {n?día|días}", { n: 0 })'), "0 días");
+  assert.strictEqual(env.run('Ludus.i18n.interpolate("{a?x|y {b}} {b}", { a: 2, b: "<i>" })'), "y <i> <i>", "values stay plain text");
   assert.strictEqual(env.run('t("provider.completingBlitz", { count: 3, preferred: "Rápido", remaining: 1 }, "es")'), "Descargamos 3 partidas de ritmo Rápido. Completando con Blitz (falta 1)…");
   assert.strictEqual(env.run('t("provider.completingBlitz", { count: 3, preferred: "Rápido", remaining: 4 }, "es")'), "Descargamos 3 partidas de ritmo Rápido. Completando con Blitz (faltan 4)…");
   assert.strictEqual(env.run('t("core.clock.resumed.one", {}, "es")'), "El reloj sigue: te queda 1 segundo.");

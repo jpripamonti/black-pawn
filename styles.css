@@ -427,64 +427,43 @@ body.playing-mode { --page-gutter: 0px; }
 }
 .skip-link:focus { top: var(--space-3); }
 
-/* ── Language switch ──
-   The #language-switch group lives in the shell header (index.html) and app.js
-   binds its buttons by id, so the markup stays as is; only the look changes.
-   Two 44px targets inside one pill. */
+/* ── Language chooser ──
+   In the shell header (index.html): a pill with a globe and the code of the language, and over it the native <select>,
+   transparent, which takes the tap and opens the list of names. */
 .language-switch {
+  position: relative;
   display: inline-flex;
+  flex: none;
   align-items: center;
-  gap: 0;
-  padding: 0;
+  justify-content: center;
+  gap: 5px;
+  min-width: 68px;
+  min-height: var(--hit);
+  padding: 0 var(--space-3);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-pill);
   background: var(--color-surface-2);
-  /* Not overflow:hidden: the buttons paint nothing outside the pill (the selected pill is inset inside each one), and
-     clipping cut the keyboard focus ring of ES / EN to two side arcs. */
-}
-
-.language-switch-btn {
-  position: relative;
-  min-width: 46px;
-  min-height: var(--hit);
-  padding: 0 var(--space-3);
-  border: 0;
-  border-radius: var(--radius-pill);
-  background: transparent;
-  color: var(--color-text-muted);
-  font: inherit;
+  color: var(--color-text);
   font-family: var(--font-ui);
   font-size: var(--text-xs);
   font-weight: 700;
-  cursor: pointer;
-  transition: color var(--dur-1) ease;
 }
-
-.language-switch-btn:hover { color: var(--color-text); background: transparent; }
-
-.language-switch-btn[aria-checked="true"] {
-  background: transparent;
-  color: var(--color-accent);
-  border: 0;
-}
-
-/* The selected language is a pill drawn behind the label, inset so the
-   button itself keeps its full 44px hit area. */
-.language-switch-btn::before {
-  content: "";
+.language-switch:hover { background: var(--color-surface-3); }
+.language-switch:has(select:focus-visible) { outline: var(--focus-ring); outline-offset: var(--focus-ring-offset, 2px); }
+.language-switch select {
   position: absolute;
-  inset: 4px 3px;
-  border-radius: var(--radius-pill);
-  background: transparent;
-  border: 1px solid transparent;
-  z-index: -1;
-  transition: background var(--dur-2) var(--ease-out), border-color var(--dur-2) var(--ease-out);
+  /* Over the border too: the whole pill is the target. */
+  inset: -1px;
+  width: calc(100% + 2px);
+  height: calc(100% + 2px);
+  min-height: 0;
+  padding: 0;
+  /* Some systems paint the list with the colors of the select: not the header's white. */
+  background: Canvas;
+  color: CanvasText;
+  opacity: 0;
+  cursor: pointer;
 }
-.language-switch-btn[aria-checked="true"]::before {
-  background: var(--color-accent-bg);
-  border-color: var(--color-accent-mid);
-}
-.language-switch { isolation: isolate; }
 
 .hidden {
   display: none !important;
@@ -714,7 +693,7 @@ button:disabled {
    mover el anillo de un componente (p. ej. hacia adentro, dentro de un contenedor
    con overflow) se redefine la variable, que no compite por especificidad:
    `.componente { --focus-ring-offset: -3px; }` (así lo hacen `.segmented > *` y
-   `.ld-lang-btn`). */
+   `.slider`). */
 :is(button, [href], input, select, textarea, summary, [role="button"], [role="radio"], [role="tab"], [role="switch"], [role="menuitem"], [tabindex]:not([tabindex="-1"])):focus-visible {
   outline: var(--focus-ring);
   outline-offset: var(--focus-ring-offset);

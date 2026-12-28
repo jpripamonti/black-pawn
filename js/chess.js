@@ -570,6 +570,15 @@
   // "R" can only mean the king. Castling (O-O), pawn moves, captures (x), checks (+, #)
   // and the "=" of a promotion are the same in both.
   const SPANISH_LETTERS = Object.freeze({ K: "R", Q: "D", R: "T", B: "A", N: "C" });
+  // The letters of each language of the app; English is the stored form. Russian writes the king with two.
+  const LETTERS = Object.freeze({
+    es: SPANISH_LETTERS,
+    pt: Object.freeze({ K: "R", Q: "D", R: "T", B: "B", N: "C" }),
+    fr: Object.freeze({ K: "R", Q: "D", R: "T", B: "F", N: "C" }),
+    de: Object.freeze({ K: "K", Q: "D", R: "T", B: "L", N: "S" }),
+    it: Object.freeze({ K: "R", Q: "D", R: "T", B: "A", N: "C" }),
+    ru: Object.freeze({ K: "Кр", Q: "Ф", R: "Л", B: "С", N: "К" }),
+  });
   const NOTATION_STYLES = Object.freeze(["auto", "english", "spanish"]);
 
   function readNotationSetting() {
@@ -591,15 +600,17 @@
     }
   }
 
-  // "english" | "spanish": what a person sees, from the notation setting
-  // ("auto" follows `lang`, which defaults to the current language).
+  // The language whose letters a person sees ("en", "es", "fr"...), from the notation setting ("auto" follows `lang`,
+  // which defaults to the current language).
   // `options.style` overrides the stored setting (a preview in the settings screen).
   function notationStyle(lang, options) {
     let style = options && typeof options === "object" ? options.style : undefined;
     if (!NOTATION_STYLES.includes(style)) style = readNotationSetting();
-    if (style === "english" || style === "spanish") return style;
+    if (style === "english") return "english";
+    if (style === "spanish") return "spanish";
     const code = String(lang == null ? currentLanguageCode() : lang).toLowerCase();
-    return code === "spanish" || code.slice(0, 2) === "es" ? "spanish" : "english";
+    if (code === "spanish" || code.slice(0, 2) === "es") return "spanish";
+    return LETTERS[code.slice(0, 2)] ? code.slice(0, 2) : "english";
   }
 
   // English SAN -> the SAN as the person reads it. Never throws, never changes
@@ -608,15 +619,17 @@
   // text that was already localized ("Rg1" is a king move once it is Spanish).
   function localizeSan(san, lang, options) {
     if (typeof san !== "string" || !san) return san == null ? "" : String(san);
-    if (notationStyle(lang, options) !== "spanish") return san;
+    const style = notationStyle(lang, options);
+    if (style === "english") return san;
+    const letters = LETTERS[style === "spanish" ? "es" : style];
     return san
-      .replace(/^[KQRBN]/, (letter) => SPANISH_LETTERS[letter])
-      .replace(/=([QRBN])/, (match, letter) => `=${SPANISH_LETTERS[letter]}`);
+      .replace(/^[KQRBN]/, (letter) => letters[letter])
+      .replace(/=([QRBN])/, (match, letter) => `=${letters[letter]}`);
   }
 
   // A SAN as words, for a screen reader or a tooltip ("Rg1" is read "R g 1"):
   // "Nxf3+" -> "knight takes f3, check" / "caballo captura en f3, jaque".
-  // `lang` is "es" or "en"; text that is not SAN comes back unchanged.
+  // Text that is not SAN comes back unchanged.
   const SPOKEN = {
     es: {
       K: "rey", Q: "dama", R: "torre", B: "alfil", N: "caballo", P: "peón",
@@ -630,9 +643,22 @@
     },
   };
 
+  // The other languages have the same words as texts of their file: "spoken.K", "spoken.takes"...
+  const i18nOf = () => (root.Ludus && root.Ludus.i18n) || null;
+  if (i18nOf() && typeof i18nOf().register === "function") {
+    const texts = (lang) => Object.fromEntries(Object.keys(SPOKEN[lang]).map((word) => [`spoken.${word}`, SPOKEN[lang][word]]));
+    i18nOf().register({ es: texts("es"), en: texts("en") });
+  }
+
+  function spokenWords(lang) {
+    const code = String(lang == null ? currentLanguageCode() : lang).toLowerCase().slice(0, 2);
+    if (SPOKEN[code] || !LETTERS[code] || !i18nOf()) return SPOKEN[code] || SPOKEN.en;
+    return Object.fromEntries(Object.keys(SPOKEN.en).map((word) => [word, i18nOf().t(`spoken.${word}`, null, code)]));
+  }
+
   function spokenSan(san, lang) {
     if (typeof san !== "string") return san == null ? "" : String(san);
-    const words = SPOKEN[String(lang == null ? currentLanguageCode() : lang).toLowerCase().slice(0, 2) === "es" ? "es" : "en"];
+    const words = spokenWords(lang);
     const suffix = /#$/.test(san) ? `, ${words.mate}` : /\+$/.test(san) ? `, ${words.check}` : "";
     const core = san.replace(/[+#]+$/, "");
     if (core === "O-O") return `${words.castleShort}${suffix}`;

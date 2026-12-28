@@ -557,7 +557,8 @@
     const centre = size / 2;
     const rotate = `rotate(135 ${fmt(centre)} ${fmt(centre)})`;
     const plain = Number.isInteger(value) ? String(value) : String(Math.round(value * 10) / 10);
-    const shown = lang() === "es" ? plain.replace(".", ",") : plain;
+    // Every language but English writes the decimal comma.
+    const shown = lang() === "en" ? plain : plain.replace(".", ",");
     const track = h("svg:circle", {
       class: "gauge-track", cx: fmt(centre), cy: fmt(centre), r: fmt(radius), fill: "none", "stroke-width": stroke,
       "stroke-linecap": "round", "stroke-dasharray": `${fmt(sweep)} ${fmt(circumference)}`, transform: rotate,
@@ -647,10 +648,11 @@
       const last = points[points.length - 1];
       children.push(h("svg:circle", { class: "spark-dot", cx: fmt(last[0]), cy: fmt(last[1]), r: 2.6 }));
     }
+    const shown = (value) => (["es", "en"].includes(lang()) ? fmt(value) : fmt(value).replace(".", ","));
     const label = opts.label
       ? String(opts.label)
       : data.length
-        ? t("ui.sparkline.aria", { n: data.length, first: fmt(data[0]), last: fmt(data[data.length - 1]), min: fmt(Math.min(...data)), max: fmt(Math.max(...data)) })
+        ? t("ui.sparkline.aria", { n: data.length, first: shown(data[0]), last: shown(data[data.length - 1]), min: shown(Math.min(...data)), max: shown(Math.max(...data)) })
         : t("ui.sparkline.empty");
     return h("svg:svg", {
       class: cls("sparkline", opts.className), width, height, viewBox: `0 0 ${width} ${height}`, role: "img", "aria-label": label, focusable: "false",

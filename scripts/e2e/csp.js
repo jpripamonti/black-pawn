@@ -127,7 +127,7 @@ const step = (message) => console.log(`  - ${message}`);
       await page.waitForTimeout(300);
 
       step("language switch");
-      await page.locator(language === "es" ? "#language-btn-en" : "#language-btn-es").click().catch(() => {});
+      await page.locator("#language-select").selectOption(language === "es" ? "en" : "es").catch(() => {});
       await page.waitForTimeout(500);
 
       const seen = await page.evaluate(() => window.__csp);

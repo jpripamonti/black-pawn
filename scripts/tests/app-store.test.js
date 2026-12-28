@@ -32,4 +32,27 @@ assert.ok(version && notices.includes(`version ${version}`), `the notices were c
   "END OF TERMS AND CONDITIONS",
 ].forEach((text) => assert.ok(words.includes(text), `the notices carry: ${text}`));
 
+// ---------- the privacy policy and the help page, in every language ----------
+const { supported, sources } = require("../../js/ludus.js").i18n;
+const TOLD = ["account.title", "account.data.title", "account.export.all", "account.import.title", "account.import.merge", "account.sync.title", "account.sync.now",
+  "home.offline.title", "home.offline.prepare", "feedback.button"];
+["privacy.html", "support.html"].forEach((file) => {
+  const page = read(file);
+  const article = (lang) => (page.match(new RegExp(`<article id="${lang}" lang="${lang}">[^]*?</article>`)) || [""])[0];
+  const shape = (lang) => (article(lang).match(/<(h1|h2|ul|li|strong)\b/g) || []).join();
+  supported.forEach((lang) => {
+    assert.ok(page.includes(`<a href="#${lang}" lang="${lang}">`), `${file}: the link to ${lang}`);
+    assert.strictEqual(shape(lang), shape("en"), `${file}: ${lang} has the parts of the English one`);
+    assert.ok(article(lang).includes(`href="${file === "privacy.html" ? "support" : "privacy"}.html#${lang}"`), `${file}: ${lang} leads to the other page in ${lang}`);
+    if (sources.includes(lang)) return;
+    if (file === "privacy.html") assert.ok(article(lang).includes('<a href="#en">'), `${file}: ${lang} says that the English text counts`);
+    // The help names what is on screen, word for word.
+    const pack = path.join(ROOT, "js", "lang", `${lang}.js`);
+    if (file === "privacy.html" || !fs.existsSync(pack)) return;
+    require(pack);
+    const plain = (text) => text.replace(/['’]/g, "’").replace(/\s/g, " ");
+    TOLD.forEach((key) => assert.ok(plain(article(lang)).includes(plain(globalThis.LUDUS_LANG[lang].ui[key])), `${file} (${lang}) does not name "${globalThis.LUDUS_LANG[lang].ui[key]}" (${key})`));
+  });
+});
+
 console.log("app-store.test.js passed");

@@ -24,6 +24,7 @@ README.md covers features and layout; this file only holds what the code does no
 
 - Design and contracts: `docs/ARCHITECTURE.md`; scoring: `docs/SCORING.md`; classic games data:
   `docs/CLASSICS_DATA.md`; Google sign-in setup: `docs/GOOGLE_SIGNIN.md`; iPhone app: `docs/IOS_APP.md`; Android app: `docs/ANDROID_APP.md`; App Store text: `docs/APP_STORE.md`; Google Play text, forms and pictures: `docs/GOOGLE_PLAY.md`; privacy policy: `privacy.html`; help and contact: `support.html` (its address is `supportEmail` in `config.js`).
+- Translations: `data/i18n/<lang>/` -> `node scripts/build-lang.js` -> `js/lang/<lang>.js`; terms, rules and steps in `docs/TRANSLATIONS.md`.
 - App skills: `.claude/skills/capacitor-*` and `safe-area-handling` (Cap-go/capgo-skills, MIT, commit `1adb2f1`, read in full before installing; text only). They assume an
   npm Capacitor project: skip their `npx cap`/`npm` commands (this one uses Swift Package Manager). Pinch zoom stays on here, against their advice.
 - Open work: `PENDING.md`. Known unfixed findings: `docs/KNOWN_ISSUES.md`. Old audit reports: `docs/reports/`.
@@ -35,7 +36,7 @@ README.md covers features and layout; this file only holds what the code does no
   since 2026-12-27; web progress belongs to jpripamonti.github.io, so moving to another domain would lose it.
 - Solo project: commit straight to `main`. Pushing `main` deploys to GitHub Pages, so push only verified work.
 - `ios/native.js` is the page's side of both apps: what differs on Android goes in `android/host.js`, never in an `if`.
-- UI copy is bilingual (es/en): change both languages together.
+- UI copy is written in es and en in the code: change both together, then translate what changed into pt, fr, de, it and ru (`docs/TRANSLATIONS.md`); `npm test` fails until all five are complete.
 - A text that mentions the browser, a tab, the page or Google needs its iPhone wording in `ios/texts.js`; the Android one is made from it, with exceptions in `android/texts.js` (tests check both).
 - In browser checks, wait for the focus or the scroll to arrive (`waitForFunction`); never read it right after the key press.
 - Lichess answers 404 to game downloads that come from robots (`curl`, headless Chrome). That says nothing about the account or

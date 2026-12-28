@@ -33,7 +33,7 @@ Everything runs in your browser. There is no server: Stockfish (WebAssembly) ana
 
 ### Configurable
 
-Settings let you choose how the best move is decided and scored: engine strength (fast, balanced, deep), how many engine lines are shown, the scoring model (smooth precision or fixed tiers), strictness, and whether equivalent moves (within a tolerance) or the master's own move also count as best. A live preview shows what each setting does to example moves. You can also choose the board theme, coordinates, animation, sounds and vibration, a clock or no clock, hints, how sensitive mistake detection is for your own games, text size, high contrast and reduced motion. Spanish and English are built in.
+Settings let you choose how the best move is decided and scored: engine strength (fast, balanced, deep), how many engine lines are shown, the scoring model (smooth precision or fixed tiers), strictness, and whether equivalent moves (within a tolerance) or the master's own move also count as best. A live preview shows what each setting does to example moves. You can also choose the board theme, coordinates, animation, sounds and vibration, a clock or no clock, hints, how sensitive mistake detection is for your own games, text size, high contrast and reduced motion. The app speaks Spanish, English, Portuguese (Brazil), French, German, Italian and Russian.
 
 ### Profiles, progress and sync
 

@@ -580,7 +580,7 @@
     if (!known) return t("book.verdict.wait");
     // A loss of ten pawns or more is a mate or a lost queen: the number says nothing.
     if (known.verdict !== "bad" || !(known.lossCp < 1000)) return t(`book.verdict.${known.verdict}`);
-    return t("book.verdict.badBy", { pawns: (known.lossCp / 100).toLocaleString(lang() === "en" ? "en-US" : "es-AR", { minimumFractionDigits: 1, maximumFractionDigits: 1 }) });
+    return t("book.verdict.badBy", { pawns: (known.lossCp / 100).toLocaleString(L().i18n.locale(), { minimumFractionDigits: 1, maximumFractionDigits: 1 }) });
   }
 
   function playedNode(item) {

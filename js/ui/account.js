@@ -53,7 +53,7 @@
   function lang() {
     const i18n = L().i18n;
     try {
-      return i18n && typeof i18n.lang === "function" && i18n.lang() === "en" ? "en" : "es";
+      return i18n && typeof i18n.lang === "function" ? i18n.lang() : "es";
     } catch (error) {
       return "es";
     }
@@ -141,6 +141,9 @@
       "account.data.lead": "La copia es un archivo: guardalo como respaldo o cargalo en otro dispositivo.",
       "account.storage.title": "Espacio usado",
       "account.storage.used": "Usás {used} de unos {limit} que da el navegador.",
+      "account.size.b": "{n} B",
+      "account.size.kb": "{n} KB",
+      "account.size.mb": "{n} MB",
       "account.storage.aria": "Espacio de almacenamiento usado por Black Pawn",
       "account.storage.unavailable": "El almacenamiento del navegador no está disponible (por ejemplo, en una ventana privada): el progreso no se puede guardar.",
       "account.export.title": "Descargar tu progreso",
@@ -391,6 +394,9 @@
       "account.data.lead": "The copy is a file: keep it as a backup or load it on another device.",
       "account.storage.title": "Space used",
       "account.storage.used": "You use {used} of about {limit} that the browser allows.",
+      "account.size.b": "{n} B",
+      "account.size.kb": "{n} KB",
+      "account.size.mb": "{n} MB",
       "account.storage.aria": "Storage space used by Black Pawn",
       "account.storage.unavailable": "Browser storage is not available (for example in a private window): progress cannot be saved.",
       "account.export.title": "Download your progress",
@@ -632,14 +638,14 @@
     const n = Math.max(0, Number(bytes) || 0);
     const number = (value, digits) => {
       try {
-        return new Intl.NumberFormat(language === "en" ? "en" : "es", { minimumFractionDigits: digits, maximumFractionDigits: digits }).format(value);
+        return new Intl.NumberFormat(language || "es", { minimumFractionDigits: digits, maximumFractionDigits: digits }).format(value);
       } catch (error) {
         return value.toFixed(digits);
       }
     };
-    if (n < 1024) return `${Math.round(n)} B`;
-    if (n < 1024 * 1024) return `${number(n / 1024, n < 10 * 1024 ? 1 : 0)} KB`;
-    return `${number(n / (1024 * 1024), 1)} MB`;
+    if (n < 1024) return t("account.size.b", { n: Math.round(n) });
+    if (n < 1024 * 1024) return t("account.size.kb", { n: number(n / 1024, n < 10 * 1024 ? 1 : 0) });
+    return t("account.size.mb", { n: number(n / (1024 * 1024), 1) });
   }
 
   // Bytes the app's own keys take in localStorage (UTF-16: two bytes per character).
@@ -968,10 +974,16 @@
 
   // The words for the cloud in use, inside the texts both clouds share.
   function cloudWords() {
-    if (whereNow() === "icloud") return { cloud: "iCloud", Cloud: "iCloud", mine: "iCloud", short: "iCloud", place: lang() === "en" ? "your own iCloud" : "tu propio iCloud" };
-    return lang() === "en"
-      ? { cloud: "your Drive", Cloud: "Your Drive", mine: "my Drive", short: "Drive", place: "your own Google Drive" }
-      : { cloud: "tu Drive", Cloud: "Tu Drive", mine: "mi Drive", short: "Drive", place: "tu propio Google Drive" };
+    const pick = L().i18n.pick;
+    const icloud = pick({ es: "iCloud", en: "iCloud" }); // Portuguese puts "seu" before it
+    if (whereNow() === "icloud") return { cloud: icloud, Cloud: "iCloud", mine: icloud, short: "iCloud", place: pick({ es: "tu propio iCloud", en: "your own iCloud" }) };
+    return {
+      cloud: pick({ es: "tu Drive", en: "your Drive" }),
+      Cloud: pick({ es: "Tu Drive", en: "Your Drive" }),
+      mine: pick({ es: "mi Drive", en: "my Drive" }),
+      short: "Drive",
+      place: pick({ es: "tu propio Google Drive", en: "your own Google Drive" }),
+    };
   }
 
   const ct = (key, params) => t(key, Object.assign(cloudWords(), params));
@@ -1154,7 +1166,7 @@
 
   function colorLabel(value, index) {
     const entry = COLOR_NAMES[String(value).toLowerCase()];
-    return entry ? entry[lang() === "en" ? "en" : "es"] : t("account.create.color.aria", { n: index + 1 });
+    return entry ? L().i18n.pick(entry) : t("account.create.color.aria", { n: index + 1 });
   }
 
   const NAME_MAX = 24; // the same limit Profile enforces
@@ -2390,8 +2402,8 @@
       h("ul", { class: "account-list account-privacy" },
         ["account.privacy.1", clouds().includes("icloud") ? "account.icloud.privacy" : null, clouds().includes("google") ? "account.sync.drive" : null, "account.privacy.2", "account.privacy.3", "account.privacy.4"].filter(Boolean)
           .map((key) => h("li", null, icon("shield", { size: 16 }), h("span", null, t(key))))),
-      h("p", null, externalLink(`${(L().config && L().config.publicUrl) || ""}privacy.html`, t("account.privacy.full"))));
-    const support = h("p", null, externalLink(`${(L().config && L().config.publicUrl) || ""}support.html`, t("account.about.support")));
+      h("p", null, externalLink(`${(L().config && L().config.publicUrl) || ""}privacy.html#${lang()}`, t("account.privacy.full"))));
+    const support = h("p", null, externalLink(`${(L().config && L().config.publicUrl) || ""}support.html#${lang()}`, t("account.about.support")));
     const keys = h("div", { class: "account-block" },
       h("h3", { class: "account-h3" }, t("account.keys.title")),
       h("div", { class: "account-key-groups" }, SHORTCUTS.map((group) => h("div", { class: "account-key-group" },
