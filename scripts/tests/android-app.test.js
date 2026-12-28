@@ -140,6 +140,16 @@ const plain = (value) => JSON.parse(JSON.stringify(value));
     assert.ok(included.every((line) => line.includes('path="progress-backup.json"')), "Android's backup takes the copy of the progress and nothing else");
   });
 
+  // ---------- docs/GOOGLE_PLAY.md: the lengths Google allows, and no words of the iPhone ----------
+  const play = read("docs/GOOGLE_PLAY.md");
+  [["Name (30)", 30], ["Short description (80)", 80]].forEach(([field, most]) => {
+    const row = play.split("\n").find((line) => line.startsWith(`| ${field} |`)).split("|").slice(2, 4).map((cell) => cell.trim());
+    row.forEach((text) => assert.ok(text && text.length <= most, `${field} is ${text.length} long: ${text}`));
+  });
+  const descriptions = [...play.matchAll(/```text\n([\s\S]*?)\n```/g)].map((match) => match[1]);
+  assert.strictEqual(descriptions.length, 2, "Spanish and English");
+  descriptions.forEach((text) => assert.ok(text.length <= 4000 && !/iPhone|iPad|iCloud|App Store|Apple\b/.test(text), "a description for Android"));
+
   console.log("android-app tests passed");
 })().catch((error) => {
   console.error(error);
