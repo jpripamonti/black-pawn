@@ -39,21 +39,18 @@
   // stored means Spanish, the app's default); otherwise the first Spanish or English entry of the browser's list decides,
   // and a list with neither (French, German, Portuguese, an empty one...) gets English. scripts/tests/boot.test.js runs both
   // implementations over the same table of inputs and fails when they disagree: change them together.
+  var LANGUAGES = ["es", "en", "pt", "fr", "de", "it", "ru"];
+
   function normalizeLanguage(value) {
     var lower = String(value || "").toLowerCase();
-    return lower === "es" || lower === "en" ? lower : "es";
-  }
-
-  function startsWith(text, prefix) {
-    return text.indexOf(prefix) === 0;
+    return LANGUAGES.indexOf(lower) >= 0 ? lower : "es";
   }
 
   function languageFromBrowserList(list) {
     var languages = Array.isArray(list) ? list : [];
     for (var i = 0; i < languages.length; i += 1) {
-      var code = String(languages[i] || "").toLowerCase();
-      if (code === "es" || startsWith(code, "es-") || startsWith(code, "es_")) return "es";
-      if (code === "en" || startsWith(code, "en-") || startsWith(code, "en_")) return "en";
+      var code = String(languages[i] || "").toLowerCase().split(/[-_]/)[0];
+      if (LANGUAGES.indexOf(code) >= 0) return code;
     }
     return "en";
   }
@@ -156,6 +153,17 @@
     window.setTimeout(function () {
       try { root.removeAttribute("data-translating"); } catch (error) { /* nothing to undo */ }
     }, 4000);
+  }
+
+  // ---- The texts of a translated language ------------------------------------
+  // js/lang/<code>.js has to be there before the app's first screen, and only this language's: written into the page, it
+  // loads in order with the other scripts. Without it (no connection) the app starts in English and asks again (app.js).
+  if (language() !== "es" && language() !== "en" && !framed) {
+    try {
+      var own = document.currentScript && document.currentScript.getAttribute("src") || "";
+      var stamp = own.indexOf("?") >= 0 ? own.slice(own.indexOf("?")) : "";
+      document.write('<script src="js/lang/' + language() + ".js" + stamp + '"><\/script>');
+    } catch (error) { /* the app asks for it when it starts */ }
   }
 
   // ---- Browser baseline ---------------------------------------------------

@@ -2,7 +2,7 @@
 //
 //   Ludus.version / Ludus.config           build stamp and owner configuration
 //   Ludus.bus                              synchronous publish/subscribe
-//   Ludus.i18n                             es/en dictionaries, interpolation, language
+//   Ludus.i18n                             texts in every language, interpolation, plurals
 //   Ludus.storage                          JSON localStorage that never throws
 //   Ludus.router                           screen visibility + tiny history
 //   Ludus.util                             small pure helpers + safe DOM builder
@@ -23,7 +23,19 @@
   // Same key and format as app.js (LANGUAGE_STORAGE_KEY): a raw "es" / "en"
   // string, not JSON, so both sides read and write the same value.
   const LANGUAGE_STORAGE_KEY = "ludus.language";
-  const SUPPORTED_LANGUAGES = ["es", "en"];
+  // Spanish and English are written in the code. The others are translations of them, each in its own file
+  // (js/lang/<code>.js, made by scripts/build-lang.js from data/i18n/<code>), loaded only for whoever reads that language.
+  const LANGUAGES = [
+    { code: "es", name: "Español", locale: "es-AR" },
+    { code: "en", name: "English", locale: "en-US" },
+    { code: "pt", name: "Português (Brasil)", locale: "pt-BR" },
+    { code: "fr", name: "Français", locale: "fr-FR" },
+    { code: "de", name: "Deutsch", locale: "de-DE" },
+    { code: "it", name: "Italiano", locale: "it-IT" },
+    { code: "ru", name: "Русский", locale: "ru-RU" },
+  ];
+  const SUPPORTED_LANGUAGES = LANGUAGES.map((language) => language.code);
+  const SOURCE_LANGUAGES = ["es", "en"];
   const DEFAULT_LANGUAGE = "es";
   const ROUTER_HISTORY_LIMIT = 10;
   const STORAGE_PROBE_KEY = "ludus.__probe";
@@ -214,16 +226,14 @@
     return SUPPORTED_LANGUAGES.includes(lower) ? lower : DEFAULT_LANGUAGE;
   }
 
-  // The language a browser asks for: the first Spanish or English entry of its
-  // preference list wins, and anything else (French, German, Portuguese...) gets
-  // English, the language a stranger is most likely to read. Only a browser that
-  // really asks for Spanish gets Spanish. Mirrored by app.js detectInitialLanguage().
+  // The language a browser asks for: the first entry of its preference list that the app
+  // speaks wins, and a list with none of them gets English, the language a stranger is
+  // most likely to read. Mirrored by js/boot.js.
   function languageFromBrowserList(list) {
     const languages = Array.isArray(list) ? list : [];
     for (let i = 0; i < languages.length; i += 1) {
-      const code = String(languages[i] || "").toLowerCase();
-      if (code === "es" || code.startsWith("es-") || code.startsWith("es_")) return "es";
-      if (code === "en" || code.startsWith("en-") || code.startsWith("en_")) return "en";
+      const code = String(languages[i] || "").toLowerCase().split(/[-_]/)[0];
+      if (SUPPORTED_LANGUAGES.includes(code)) return code;
     }
     return "en";
   }
@@ -245,24 +255,66 @@
     }
   }
 
-  function interpolate(text, params) {
+  // Which form of a counted word goes with `n` in a language: 0 for the singular, then "few" and "many" where there
+  // are three (Russian). Spanish and English: exactly one is singular. French and Portuguese: zero too.
+  function pluralIndex(lang, n, forms) {
+    const count = Math.abs(Number(n));
+    if (!Number.isFinite(count)) return forms - 1;
+    let category = count === 1 ? "one" : "other";
+    if (!SOURCE_LANGUAGES.includes(lang)) {
+      try {
+        category = new Intl.PluralRules(localeFor(lang)).select(count);
+      } catch (error) {
+        // An old browser: the rule of one.
+      }
+    }
+    if (category === "one") return 0;
+    return forms > 2 && (category === "few" || category === "other") ? 1 : forms - 1;
+  }
+
+  // "{name}" is a value; "{n?1 minuto|unos {n} minutos}" chooses by "is it exactly 1"; "{n|позиция|позиции|позиций}" by the
+  // plural rule of the language (two forms, or three in Russian). A form may carry plain {name} tokens.
+  function interpolate(text, params, lang) {
     const values = params && typeof params === "object" ? params : {};
-    return String(text).replace(/\{(\w+)\}/g, (_, key) => {
-      const value = hasOwn(values, key) ? values[key] : undefined;
-      return value == null ? "" : String(value);
-    });
+    const valueOf = (key) => (hasOwn(values, key) ? values[key] : undefined);
+    return String(text)
+      .replace(/\{(\w+)\?((?:[^|{}]|\{\w+\})*)\|((?:[^{}]|\{\w+\})*)\}/g, (_, key, one, other) => (Number(valueOf(key)) === 1 ? one : other))
+      .replace(/\{(\w+)\|((?:[^{}]|\{\w+\})*)\}/g, (_, key, list) => {
+        const forms = list.split("|");
+        // A number already written for people ("1.234") does not count: its last digits do.
+        const value = valueOf(key);
+        const n = typeof value === "number" ? value : Number(String(value == null ? "" : value).replace(/[^\d]/g, "") || NaN);
+        return forms[pluralIndex(lang || DEFAULT_LANGUAGE, n, forms.length)];
+      })
+      .replace(/\{(\w+)\}/g, (_, key) => {
+        const value = valueOf(key);
+        return value == null ? "" : String(value);
+      });
   }
 
   function createI18n() {
     const dictionaries = { es: Object.create(null), en: Object.create(null) };
     let current = detectInitialLanguage();
 
+    // The file of a translated language (js/lang/<code>.js) leaves its texts here: js/boot.js asks for the one in use
+    // before the app starts, and setLanguage() for any other.
+    const packOf = (lang) => (root.LUDUS_LANG && root.LUDUS_LANG[lang]) || null;
+    const isReady = (lang) => SOURCE_LANGUAGES.includes(normalizeLanguage(lang)) || Boolean(packOf(normalizeLanguage(lang)));
+
+    function ensure(lang) {
+      const code = normalizeLanguage(lang);
+      if (isReady(code)) return Promise.resolve();
+      return loadScript(`js/lang/${code}.js`).then(() => {
+        if (!isReady(code)) throw new Error(`no texts for ${code}`);
+      });
+    }
+
     // Later registrations win. Only string values under a supported language
     // are kept; anything else is ignored rather than trusted.
     function register(bundle) {
       let added = 0;
       if (!bundle || typeof bundle !== "object") return added;
-      SUPPORTED_LANGUAGES.forEach((lang) => {
+      SOURCE_LANGUAGES.forEach((lang) => {
         const entries = bundle[lang];
         if (!entries || typeof entries !== "object") return;
         Object.keys(entries).forEach((key) => {
@@ -280,9 +332,31 @@
 
     function lookup(lang, key) {
       const own = overrides[lang];
-      if (own && Object.prototype.hasOwnProperty.call(own, key)) return own[key];
+      if (own && hasOwn(own, key)) return own[key];
       const dictionary = dictionaries[lang];
-      return dictionary && key in dictionary ? dictionary[key] : undefined;
+      if (dictionary) return key in dictionary ? dictionary[key] : undefined;
+      const pack = packOf(lang);
+      if (!pack) return undefined;
+      const device = (config && config.platform && pack[config.platform]) || {};
+      if (hasOwn(device, key)) return device[key];
+      return hasOwn(pack.ui, key) ? pack.ui[key] : undefined;
+    }
+
+    // The text of a { es, en } pair (or [es, en]) in one language. A translation is found by its English text, so
+    // whoever holds the pair needs no key; without one, English.
+    function pick(pair, lang) {
+      if (!pair || typeof pair !== "object") return "";
+      const [es, en] = Array.isArray(pair) ? pair : [pair.es, pair.en];
+      const language = lang ? normalizeLanguage(lang) : current;
+      if (language === "es") return String(es || en || "");
+      const pack = packOf(language);
+      return String((pack && hasOwn(pack.data, en) ? pack.data[en] : "") || en || es || "");
+    }
+
+    // The names of the openings of a translated language: { families, parts } by their English name (js/openings.js).
+    function openingNames(lang) {
+      const pack = packOf(normalizeLanguage(lang));
+      return (pack && pack.openings) || null;
     }
 
     function has(key, lang) {
@@ -291,7 +365,7 @@
 
     // Whether a text is, word for word, one the app wrote, with nothing filled in (js/ui/feedback.js).
     function isFixed(text) {
-      return !/[{}]/.test(text) && SUPPORTED_LANGUAGES.some((lang) => [dictionaries[lang], overrides[lang] || {}].some((texts) => Object.values(texts).includes(text)));
+      return !/[{}]/.test(text) && SUPPORTED_LANGUAGES.some((lang) => [dictionaries[lang] || (packOf(lang) || {}).ui || {}, overrides[lang] || {}].some((texts) => Object.values(texts).includes(text)));
     }
 
     // Unknown keys come back as the key itself (never interpolated) so a
@@ -301,9 +375,11 @@
       const id = String(key);
       const language = lang ? normalizeLanguage(lang) : current;
       let text = lookup(language, id);
+      if (text === undefined && !SOURCE_LANGUAGES.includes(language)) text = lookup("en", id);
       if (text === undefined) text = lookup(DEFAULT_LANGUAGE, id);
       if (text === undefined) return id;
-      return interpolate(text, params);
+      // "<key>.one" is the text for exactly one: a translation may write that 1 as {n}.
+      return interpolate(text, id.endsWith(".one") ? Object.assign({ n: 1 }, params) : params, language);
     }
 
     // Both supported languages use the same rule: exactly one is singular.
@@ -313,15 +389,27 @@
       const singular = Math.abs(Number(n)) === 1;
       const form = singular ? (source.one ?? source.other) : (source.other ?? source.one);
       if (typeof form !== "string") return "";
-      return interpolate(form, { n });
+      return interpolate(form, { n }, lang);
     }
 
     function lang() {
       return current;
     }
 
+    // A translated language that is not here yet is asked for first, and the change happens when it arrives;
+    // "language:failed" when it does not.
+    let wanted = null;
     function setLanguage(next, options) {
-      current = normalizeLanguage(next);
+      wanted = normalizeLanguage(next);
+      if (!isReady(wanted)) {
+        const asked = wanted;
+        ensure(asked).then(
+          () => { if (wanted === asked) setLanguage(asked, options); },
+          () => { if (wanted === asked) bus.emit("language:failed", { lang: asked }); },
+        );
+        return current;
+      }
+      current = wanted;
       if (!(options && options.persist === false)) {
         try {
           const storage = getLocalStorage();
@@ -340,13 +428,19 @@
       return current;
     }
 
-    // fn receives the new language code ("es" | "en").
+    // fn receives the new language code.
     function onChange(fn) {
       if (typeof fn !== "function") return noop;
       return bus.on("language:changed", (payload) => fn(payload && payload.lang));
     }
 
-    return { register, t, has, isFixed, plural, lang, setLanguage, onChange, supported: SUPPORTED_LANGUAGES.slice() };
+    return {
+      register, t, has, isFixed, plural, lang, setLanguage, onChange, pick, openingNames, isReady, ensure, interpolate,
+      locale: (lang) => localeFor(lang || current),
+      languages: LANGUAGES.map((language) => Object.assign({}, language)),
+      supported: SUPPORTED_LANGUAGES.slice(),
+      sources: SOURCE_LANGUAGES.slice(),
+    };
   }
 
   const i18n = createI18n();
@@ -483,7 +577,7 @@
   }
 
   function localeFor(lang) {
-    return normalizeLanguage(lang) === "en" ? "en-US" : "es-AR";
+    return LANGUAGES.find((language) => language.code === normalizeLanguage(lang)).locale;
   }
 
   function toDate(value) {
