@@ -89,7 +89,7 @@ function makeFakeAuth(initial) {
   };
 }
 
-function createEnv({ language = "es", skip = [], configured = false, userAgent = "Mozilla/5.0 (X11; Linux x86_64)", standalone = false, storage } = {}) {
+function createEnv({ language = "es", langs = null, skip = [], configured = false, userAgent = "Mozilla/5.0 (X11; Linux x86_64)", standalone = false, storage } = {}) {
   const doc = new FakeDocument();
   const storageMap = new Map();
   const clock = { now: 0, seq: 0, timers: new Map() };
@@ -114,6 +114,7 @@ function createEnv({ language = "es", skip = [], configured = false, userAgent =
     removeEventListener(type, fn) { winListeners.set(type, (winListeners.get(type) || []).filter((entry) => entry !== fn)); },
   };
   sandbox.window = sandbox;
+  if (langs) sandbox.LUDUS_LANG = langs;
   const context = vm.createContext(sandbox);
   SCRIPTS.filter((rel) => !skip.includes(rel)).forEach((rel) => vm.runInContext(fs.readFileSync(path.join(repoRoot, rel), "utf8"), context, { filename: rel }));
   const Ludus = context.Ludus;
@@ -1425,6 +1426,17 @@ test("install: the default of the browser is prevented so the button is the way 
   assert.strictEqual(qa(card(standalone, "install"), "button").length, 0);
 });
 
+test("a translated language: its texts, its numbers, the policy in it; English where it has none", () => {
+  const langs = { fr: { ui: { "account.title": "Profils et données", "account.size.kb": "{n} Ko", "account.profile.positions": "{n} {n|position jouée|positions jouées}", "account.link.title": "Choisis le profil à garder dans {cloud}" }, data: { "Green": "Vert", "your Drive": "Google Drive" } } };
+  const env = mountAndShow(createEnv({ language: "fr", langs, configured: true }));
+  const { Ludus, el } = env;
+  assert.ok(text(el).includes("Profils et données"));
+  assert.ok(text(el).includes("Your data") && !text(el).includes("Tus datos"), "what has no translation is in English, never in Spanish");
+  assert.strictEqual(Ludus.Screens.account.helpers.formatBytes(1536, "fr"), "1,5 Ko");
+  const hrefs = qa(el, "a").map((link) => link.getAttribute("href"));
+  assert.ok(hrefs.includes("privacy.html#fr") && hrefs.includes("support.html#fr"));
+});
+
 test("about: version, licence, engine, credits, links that open safely, the privacy notes and the shortcut cheat sheet", () => {
   const env = mountAndShow(createEnv({ language: "en" }));
   const about = card(env, "about");
@@ -1440,7 +1452,7 @@ test("about: version, licence, engine, credits, links that open safely, the priv
   assert.ok(content.includes("not affiliated with Chess.com or Lichess"), "Chess.com asks apps that use its games to say so");
   const hrefs = links.map((link) => link.getAttribute("href"));
   assert.ok(hrefs.includes("https://github.com/jpripamonti/black-pawn"));
-  assert.ok(hrefs.includes("privacy.html") && hrefs.includes("support.html"));
+  assert.ok(hrefs.includes("privacy.html#en") && hrefs.includes("support.html#en"));
   assert.ok(hrefs.some((href) => href.endsWith("/THIRD_PARTY_NOTICES.md")) && hrefs.some((href) => href.endsWith("/LICENSE")));
   links.forEach((link) => {
     assert.strictEqual(link.getAttribute("target"), "_blank");
@@ -1454,7 +1466,7 @@ test("about: version, licence, engine, credits, links that open safely, the priv
   assert.ok(details && !details.hasAttribute("open"));
   assert.ok(q(details, "[data-about=\"version\"]") && q(details, "[data-about=\"licence\"]"));
   assert.ok(qa(details, "a").some((link) => link.getAttribute("href").endsWith("/LICENSE")), "the licence text stays reachable");
-  ["privacy.html", "support.html"].forEach((page) => assert.ok(!details.contains(links.find((link) => link.getAttribute("href") === page)), `${page} is in view`));
+  ["privacy.html#en", "support.html#en"].forEach((page) => assert.ok(!details.contains(links.find((link) => link.getAttribute("href") === page)), `${page} is in view`));
   assert.ok(text(qa(card(env, "about"), ".account-privacy li")[3]).includes("no ads and no tracking"));
   // the cheat sheet has the keys the game listens to
   const keys = qa(card(env, "about"), "kbd").map((kbd) => text(kbd));

@@ -119,10 +119,12 @@
 
   const ideasOf = (family, color) => (L().IdeasData && L().IdeasData.openings[`${color}:${family}`]) || null;
 
-  // A move inside a text is written "[Nf3]".
+  // A text is [es, en]; a move inside it is written "[Nf3]" in every language.
   function words(text, lang) {
     if (!text) return "";
-    return text[lang === "en" ? 1 : 0].replace(/\[([^\]]+)\]/g, (match, san) => L().chess.localizeSan(san, lang));
+    const { i18n } = L();
+    const own = i18n && typeof i18n.pick === "function" && lang ? i18n.pick(text, lang) : text[lang === "en" ? 1 : 0];
+    return own.replace(/\[([^\]]+)\]/g, (match, san) => L().chess.localizeSan(san, lang));
   }
 
   function about(family, color, lang) {
@@ -152,9 +154,17 @@
 
   function search(text, color, max) {
     const data = prepare();
-    const words = plain(text).split(/[^a-z0-9]+/).filter(Boolean);
+    const words = plain(text).split(/[^\p{L}\p{N}]+/u).filter(Boolean);
     if (!data || !words.length) return { total: 0, lines: [] };
-    if (!data.search) data.search = data.lines.map((item) => plain(`${item.eco} ${item.name} ${L().Openings.displayName(item.name, "es")}`));
+    const { i18n, Openings } = L();
+    const lang = i18n && typeof i18n.lang === "function" ? i18n.lang() : "es";
+    const names = `${lang} ${Boolean(i18n && i18n.openingNames(lang))}`; // the file of the language may arrive later
+    if (data.searchNames !== names) {
+      // The names in English, in Spanish and in the language of the page: people know openings by any of them.
+      const langs = lang === "es" || lang === "en" ? ["es"] : ["es", lang];
+      data.search = data.lines.map((item) => plain([item.eco, item.name].concat(langs.map((one) => Openings.displayName(item.name, one))).join(" ")));
+      data.searchNames = names;
+    }
     const found = data.lines.filter((item, index) => ownMoves(item, color) > 0 && words.every((word) => data.search[index].includes(word)));
     // The line that names an opening before its variations, and the short ones first.
     found.sort((a, b) => a.name.split(/[:,]/).length - b.name.split(/[:,]/).length || a.sans.length - b.sans.length || a.index - b.index);

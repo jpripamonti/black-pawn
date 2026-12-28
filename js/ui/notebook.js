@@ -54,7 +54,7 @@
   function lang() {
     const i18n = L().i18n;
     try {
-      return i18n && typeof i18n.lang === "function" && i18n.lang() === "en" ? "en" : "es";
+      return i18n && typeof i18n.lang === "function" ? i18n.lang() : "es";
     } catch (error) {
       return "es";
     }
@@ -540,7 +540,7 @@
     } catch (error) {
       // compare as it is
     }
-    return text.replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+    return text.replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9а-яßœ]+/g, " ").trim();
   }
 
   // The accuracy bands Ludus.Profile uses to name a quality when the round has none.
@@ -1028,7 +1028,7 @@
     const value = Number(n);
     if (!Number.isFinite(value)) return "";
     try {
-      return new Intl.NumberFormat(lang() === "en" ? "en-US" : "es-AR", { maximumFractionDigits: digits === undefined ? 0 : digits }).format(value);
+      return new Intl.NumberFormat(L().i18n.locale(), { maximumFractionDigits: digits === undefined ? 0 : digits }).format(value);
     } catch (error) {
       return String(Math.round(value * 10) / 10);
     }

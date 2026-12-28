@@ -281,9 +281,11 @@
       .replace(/\{(\w+)\?((?:[^|{}]|\{\w+\})*)\|((?:[^{}]|\{\w+\})*)\}/g, (_, key, one, other) => (Number(valueOf(key)) === 1 ? one : other))
       .replace(/\{(\w+)\|((?:[^{}]|\{\w+\})*)\}/g, (_, key, list) => {
         const forms = list.split("|");
-        // A number already written for people ("1.234") does not count: its last digits do.
+        // A number already written for people: "7,5" has decimals, the point of "1.234" only separates thousands.
         const value = valueOf(key);
-        const n = typeof value === "number" ? value : Number(String(value == null ? "" : value).replace(/[^\d]/g, "") || NaN);
+        const written = String(value == null ? "" : value);
+        const decimal = /^\D*(\d+)[.,](\d{1,2})$/.exec(written);
+        const n = typeof value === "number" ? value : Number(decimal ? `${decimal[1]}.${decimal[2]}` : written.replace(/\D/g, "") || NaN);
         return forms[pluralIndex(lang || DEFAULT_LANGUAGE, n, forms.length)];
       })
       .replace(/\{(\w+)\}/g, (_, key) => {

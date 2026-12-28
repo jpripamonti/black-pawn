@@ -13,7 +13,7 @@ const read = (rel) => fs.readFileSync(path.join(ROOT, rel), "utf8");
 const flush = async () => { for (let i = 0; i < 8; i += 1) await new Promise((resolve) => setTimeout(resolve, 0)); };
 const text = (node) => node.textContent.replace(/\s+/g, " ").trim();
 
-function createEnv({ app = null, language = "es" } = {}) {
+function createEnv({ app = null, language = "es", langs = null } = {}) {
   const doc = new FakeDocument();
   const location = { hash: "", pathname: "/", search: "", href: "" };
   const sandbox = {
@@ -22,6 +22,7 @@ function createEnv({ app = null, language = "es" } = {}) {
     LUDUS_CONFIG: { supportEmail: "help@example.com" },
   };
   sandbox.window = sandbox;
+  if (langs) sandbox.LUDUS_LANG = langs;
   if (app) sandbox.LudusNative = { feedback: app };
   const context = vm.createContext(sandbox);
   ["js/ludus.js", "js/ui/kit.js", "js/ui/feedback.js"].forEach((rel) => vm.runInContext(read(rel), context, { filename: rel }));
@@ -257,13 +258,23 @@ const tests = {
     assert.ok(url.searchParams.get("body").startsWith("Hola & chau\r\n¿qué tal?"));
     assert.strictEqual(env.Ludus.Feedback._state.text, "Hola & chau\n¿qué tal?");
   },
+  "a translated language: its texts and its dates; English where it has none": async () => {
+    const env = createEnv({ language: "fr", langs: { fr: { ui: { "feedback.title": "Que penses-tu de Black Pawn ?", "feedback.send": "Envoyer", "feedback.mail.time": "Heure : {time}" }, data: {} } } });
+    await env.open();
+    env.write("Bonjour");
+    await env.press("Envoyer");
+    const mail = new URL(env.location.href).searchParams.get("body");
+    assert.ok(mail.startsWith("Bonjour") && mail.includes("Added by the app") && !mail.includes("Agregado"), mail);
+    const today = new Date().toLocaleString("fr", { dateStyle: "medium" });
+    assert.ok(mail.includes(`Heure : ${today}`), mail);
+  },
   "both languages have the same texts, and the project is wired": async () => {
     const { TEXT } = createEnv().Ludus.Feedback;
     assert.deepStrictEqual(Object.keys(TEXT.es), Object.keys(TEXT.en));
     assert.strictEqual((read("index.html").match(/data-feedback-open/g) || []).length, 2, "the header and the play screen");
     assert.ok(read("ios/App/App/Info.plist").includes("NSMicrophoneUsageDescription"));
     const reason = JSON.parse(read("ios/App/App/InfoPlist.xcstrings")).strings.NSMicrophoneUsageDescription.localizations;
-    assert.ok(reason.es && reason.en);
+    createEnv().Ludus.i18n.supported.forEach((lang) => assert.ok(reason[lang] && reason[lang].stringUnit.value, `the microphone question in ${lang}`));
     ["Feedback.swift in Sources", "InfoPlist.xcstrings in Resources"].forEach((name) => assert.ok(read("ios/App/App.xcodeproj/project.pbxproj").includes(name)));
   },
 };

@@ -53,7 +53,7 @@
   function lang() {
     const i18n = L().i18n;
     try {
-      return i18n && typeof i18n.lang === "function" && i18n.lang() === "en" ? "en" : "es";
+      return i18n && typeof i18n.lang === "function" ? i18n.lang() : "es";
     } catch (error) {
       return "es";
     }
@@ -79,9 +79,9 @@
     es: {
       "classics.title": "Partidas clásicas",
       "classics.sub": "Jugá las posiciones clave de las grandes partidas y descubrí qué se jugó de verdad.",
-      "classics.stat.games": "partidas",
+      "classics.stat.games": "{n|partida|partidas}",
       "classics.stat.games.one": "partida",
-      "classics.stat.positions": "posiciones",
+      "classics.stat.positions": "{n|posición|posiciones}",
       "classics.stat.positions.one": "posición",
       "classics.stat.years": "{from}–{to}",
       "classics.stat.span": "de historia del ajedrez",
@@ -260,9 +260,9 @@
     en: {
       "classics.title": "Classic games",
       "classics.sub": "Play the key positions of the great games and find out what was really played.",
-      "classics.stat.games": "games",
+      "classics.stat.games": "{n|game|games}",
       "classics.stat.games.one": "game",
-      "classics.stat.positions": "positions",
+      "classics.stat.positions": "{n|position|positions}",
       "classics.stat.positions.one": "position",
       "classics.stat.years": "{from}–{to}",
       "classics.stat.span": "of chess history",
@@ -479,15 +479,14 @@
     return text
       .replace(/[̀-ͯ]/g, "")
       .toLowerCase()
-      .replace(/[^a-z0-9ßæł]+/g, " ")
+      .replace(/[^a-z0-9а-яßæœł]+/g, " ")
       .trim();
   }
 
   function pickText(value, language) {
     if (typeof value === "string") return value;
     if (!value || typeof value !== "object") return "";
-    const l = language === "en" ? "en" : "es";
-    return value[l] || value.es || value.en || "";
+    return L().i18n.pick(value, language || "es");
   }
 
   function defaultFilters() {
@@ -521,16 +520,23 @@
 
   const haystackCache = new WeakMap();
 
-  // Everything a person may type: players, event, place, year, opening and title in both languages, ECO.
+  // Everything a person may type: players, event, place, year, opening and title in Spanish, English and the language of the page, ECO.
   function haystackOf(game) {
-    if (game && typeof game === "object" && haystackCache.has(game)) return haystackCache.get(game);
+    const language = lang();
+    const cached = game && typeof game === "object" ? haystackCache.get(game) : null;
+    if (cached && cached.language === language) return cached.text;
     const parts = [
       game && game.white, game && game.black, game && game.event, game && game.site, game && game.year, game && game.eco,
       pickText(game && game.title, "es"), pickText(game && game.title, "en"),
       pickText(game && game.opening, "es"), pickText(game && game.opening, "en"),
     ];
+    // A translation may also write the names its own way ("Каспаров").
+    if (game && !L().i18n.sources.includes(language)) {
+      parts.push(pickText(game.title, language), pickText(game.opening, language), displayName(game.white, language), displayName(game.black, language),
+        eventLabel(game.event, language), siteLabel(game.site, language));
+    }
     const text = normalizeText(parts.filter((part) => part !== undefined && part !== null).join(" "));
-    if (game && typeof game === "object") haystackCache.set(game, text);
+    if (game && typeof game === "object") haystackCache.set(game, { language, text });
     return text;
   }
 
@@ -554,7 +560,7 @@
 
   function compareText(a, b, language) {
     try {
-      return String(a).localeCompare(String(b), language === "en" ? "en" : "es", { sensitivity: "base" });
+      return String(a).localeCompare(String(b), language || "es", { sensitivity: "base" });
     } catch (error) {
       return String(a) < String(b) ? -1 : String(a) > String(b) ? 1 : 0;
     }
@@ -783,18 +789,17 @@
   // ----- Display names (the data is written in English/ASCII: proper nouns get their accents) -----
 
   const NAME_FIX = {
-    "Jose Raul Capablanca": "José Raúl Capablanca",
-    "Richard Reti": "Richard Réti",
-    "Friedrich Saemisch": "Friedrich Sämisch",
-    "Stepan Levitsky": "Stepan Levitsky",
-    "Duke Karl of Brunswick and Count Isouard": "Duke Karl of Brunswick and Count Isouard",
-  };
-  const NAME_FIX_ES = {
-    "Duke Karl of Brunswick and Count Isouard": "el duque Carlos de Brunswick y el conde Isouard",
+    "Jose Raul Capablanca": { es: "José Raúl Capablanca", en: "José Raúl Capablanca" },
+    "Richard Reti": { es: "Richard Réti", en: "Richard Réti" },
+    "Friedrich Saemisch": { es: "Friedrich Sämisch", en: "Friedrich Sämisch" },
+    "Duke Karl of Brunswick and Count Isouard": { es: "el duque Carlos de Brunswick y el conde Isouard", en: "Duke Karl of Brunswick and Count Isouard" },
     // One Spanish spelling per person, the one the notes use (QA CNT-028).
-    "Garry Kasparov": "Garry Kaspárov",
-    "Anatoly Karpov": "Anatoli Kárpov",
+    "Garry Kasparov": { es: "Garry Kaspárov", en: "Garry Kasparov" },
+    "Anatoly Karpov": { es: "Anatoli Kárpov", en: "Anatoly Karpov" },
   };
+  // A raw form through a table of pairs. One the table does not have may still be the English of a translation.
+  const own = (table, key) => (Object.prototype.hasOwnProperty.call(table, key) ? table[key] : null);
+  const fromTable = (table, raw, language) => pickText(own(table, raw) || { es: raw, en: raw }, language);
 
   // The display forms of the raw PGN tags come from the classics data (Ludus.Classics.displayName / displayEvent over the `names` and
   // `events` tables of notes.json, docs/CLASSICS_DATA.md), so every screen spells a person and an event one way per language. The local
@@ -810,7 +815,7 @@
     const fn = Classics && (kind === "names" ? Classics.displayName : Classics.displayEvent);
     if (typeof fn !== "function" || !dataLoaded()) return null;
     try {
-      const shown = fn.call(Classics, raw, language === "en" ? "en" : "es");
+      const shown = fn.call(Classics, raw, language || "es");
       // Unchanged = the data has nothing to say (an old stored tag, somebody's own game): the local table may still know it.
       return typeof shown === "string" && shown && shown !== raw ? shown : null;
     } catch (error) {
@@ -822,8 +827,7 @@
     const raw = String(name === undefined || name === null ? "" : name);
     const fromData = dataForm("names", raw, language);
     if (fromData !== null) return fromData;
-    if (language === "es" && NAME_FIX_ES[raw]) return NAME_FIX_ES[raw];
-    return NAME_FIX[raw] || raw;
+    return fromTable(NAME_FIX, raw, language);
   }
 
   const EVENT_TEXT = {
@@ -855,8 +859,7 @@
     const raw = String(event === undefined || event === null ? "" : event);
     const fromData = dataForm("events", raw, language);
     if (fromData !== null) return fromData;
-    const entry = EVENT_TEXT[raw];
-    return entry ? entry[language === "en" ? "en" : "es"] : raw;
+    return fromTable(EVENT_TEXT, raw, language);
   }
 
   // The display form of a stored `meta` ({ players: "A vs B", event, ... }): the classics data is English / ASCII and the other
@@ -889,22 +892,38 @@
     LAT: { es: "Letonia", en: "Latvia" },
     UAE: { es: "Emiratos Árabes Unidos", en: "United Arab Emirates" },
   };
-  const CITY_ES = {
-    London: "Londres", Paris: "París", Berlin: "Berlín", Vienna: "Viena", Copenhagen: "Copenhague", Belgrade: "Belgrado",
-    Moscow: "Moscú", Reykjavik: "Reikiavik", Dubai: "Dubái", "New York": "Nueva York", Lodz: "Łódź", Riga: "Riga", Breslau: "Breslavia",
-    Amsterdam: "Ámsterdam",
-  };
   // The place is spelled the way the event of the same game is ("Łódź tournament"), so a line never has two spellings of one city.
-  const CITY_EN = { Lodz: "Łódź" };
+  const CITY = {
+    Amsterdam: { es: "Ámsterdam", en: "Amsterdam" },
+    Belgrade: { es: "Belgrado", en: "Belgrade" },
+    Berlin: { es: "Berlín", en: "Berlin" },
+    Bled: { es: "Bled", en: "Bled" },
+    Breslau: { es: "Breslavia", en: "Breslau" },
+    Copenhagen: { es: "Copenhague", en: "Copenhagen" },
+    Dubai: { es: "Dubái", en: "Dubai" },
+    Hastings: { es: "Hastings", en: "Hastings" },
+    Leningrad: { es: "Leningrad", en: "Leningrad" },
+    Lodz: { es: "Łódź", en: "Łódź" },
+    London: { es: "Londres", en: "London" },
+    Moscow: { es: "Moscú", en: "Moscow" },
+    "New York": { es: "Nueva York", en: "New York" },
+    Paris: { es: "París", en: "Paris" },
+    Reykjavik: { es: "Reikiavik", en: "Reykjavik" },
+    Riga: { es: "Riga", en: "Riga" },
+    Rotterdam: { es: "Rotterdam", en: "Rotterdam" },
+    Sochi: { es: "Sochi", en: "Sochi" },
+    Tilburg: { es: "Tilburg", en: "Tilburg" },
+    Vienna: { es: "Viena", en: "Vienna" },
+    "Wijk aan Zee": { es: "Wijk aan Zee", en: "Wijk aan Zee" },
+  };
 
   // "London ENG" -> "Londres, Inglaterra" / "London, England". Unknown sites are shown as they are.
   function siteLabel(site, language) {
     const raw = String(site === undefined || site === null ? "" : site).trim();
     const match = /^(.*?)\s+([A-Z]{3})$/.exec(raw);
-    const country = match && COUNTRY[match[2]] ? COUNTRY[match[2]][language === "en" ? "en" : "es"] : "";
+    const country = match && COUNTRY[match[2]] ? pickText(COUNTRY[match[2]], language) : "";
     const city = match && country ? match[1] : raw;
-    const names = language === "es" ? CITY_ES : CITY_EN;
-    const shown = Object.prototype.hasOwnProperty.call(names, city) ? names[city] : city;
+    const shown = fromTable(CITY, city, language);
     return country ? `${shown}, ${country}` : shown;
   }
 
@@ -931,9 +950,11 @@
     const source = meta && typeof meta === "object" ? meta : {};
     const event = eventLabel(source.event, language);
     const city = cityLabel(source.site, language);
+    // A translation may decline the city inside the event ("Турнир в Вене"): the English forms say whether it is there.
+    const compared = L().i18n.sources.includes(language || "es") ? language : "en";
     const parts = [];
     if (event) parts.push(event);
-    if (city && !eventNamesCity(event, city)) parts.push(city);
+    if (city && !eventNamesCity(eventLabel(source.event, compared), cityLabel(source.site, compared))) parts.push(city);
     if (source.year !== undefined && source.year !== null && source.year !== "") parts.push(String(source.year));
     return parts;
   }
@@ -1965,8 +1986,8 @@
     const stat = (value, label) => h("li", { class: "classics-stat" }, h("strong", { class: "classics-stat-value" }, value), h("span", { class: "classics-stat-label" }, label));
     const stats = [];
     if (summary && summary.games) {
-      stats.push(stat(String(summary.games), t(summary.games === 1 ? "classics.stat.games.one" : "classics.stat.games")));
-      stats.push(stat(String(summary.positions), t(summary.positions === 1 ? "classics.stat.positions.one" : "classics.stat.positions")));
+      stats.push(stat(String(summary.games), tCount("classics.stat.games", summary.games)));
+      stats.push(stat(String(summary.positions), tCount("classics.stat.positions", summary.positions)));
       if (summary.from && summary.to && summary.to > summary.from) stats.push(stat(t("classics.stat.years", { from: summary.from, to: summary.to }), t("classics.stat.span")));
     }
     return h("header", { class: "classics-head" },

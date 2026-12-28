@@ -1138,8 +1138,18 @@
 
   // ---------- Helpers ----------
 
+  // Spanish and English are here; the translated languages need Ludus.i18n.
   function langKey(lang) {
+    const i18n = root.Ludus && root.Ludus.i18n;
+    if (i18n && Array.isArray(i18n.supported) && i18n.supported.includes(lang)) return lang;
     return lang === "en" ? "en" : "es";
+  }
+
+  // The text of a { es, en } pair in any language of the app.
+  function pickText(pair, lang) {
+    const i18n = root.Ludus && root.Ludus.i18n;
+    const key = langKey(lang);
+    return (i18n && typeof i18n.pick === "function" ? i18n.pick(pair, key) : pair[key]) || "";
   }
 
   function currentLang() {
@@ -1192,7 +1202,7 @@
 
   function localized(fact, lang) {
     const key = langKey(lang);
-    return Object.freeze(Object.assign({}, fact, { lang: key, body: fact.text[key] }));
+    return Object.freeze(Object.assign({}, fact, { lang: key, body: pickText(fact.text, key) }));
   }
 
   // ---------- Public API ----------
@@ -1238,11 +1248,12 @@
     return shuffleCopy(poolFor(opts.category), opts.random);
   }
 
-  // The text of a fact (an id or a fact object) in one language.
+  // The text of a fact (an id or a fact object) in one language. A translation quotes its moves with English letters:
+  // Ludus.Classics.localizeQuotedMoves writes the reader's.
   function text(idOrFact, lang) {
     const fact = idOrFact && typeof idOrFact === "object" ? idOrFact : get(idOrFact);
     if (!fact || !fact.text) return "";
-    return fact.text[langKey(lang || currentLang())] || "";
+    return pickText(fact.text, lang || currentLang());
   }
 
   // Timeline milestones, oldest first. The objects are frozen; the array is new.
@@ -1253,7 +1264,8 @@
   function categoryLabel(category, lang) {
     const labels = CATEGORY_LABELS[category];
     if (!labels) return "";
-    return labels[langKey(lang || currentLang())];
+    const key = langKey(lang || currentLang());
+    return labels[key] || root.Ludus.i18n.t(`facts.cat.${category}`, null, key);
   }
 
   // [{ id, label:{es,en}, labelKey, count }] in display order.

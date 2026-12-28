@@ -87,6 +87,14 @@ const plain = (value) => JSON.parse(JSON.stringify(value));
     ["Phone", "saveFile", { name: "p.json", text: "{}" }],
   ]);
 
+  // A translated language carries its own wording for each app: the one of this platform wins.
+  const { createCore } = require("../../js/ludus.js");
+  const LUDUS_LANG = { fr: { ui: { "account.sub": "web" }, data: {}, ios: { "account.sub": "iPhone" }, android: { "account.sub": "Android" } } };
+  const core = createCore({ LUDUS_CONFIG: fresh.win.LUDUS_CONFIG, LUDUS_LANG });
+  assert.strictEqual(core.i18n.t("account.sub", null, "fr"), "Android");
+  const cover = read("android/app/src/main/java/io/github/jpripamonti/blackpawn/OpeningCover.java");
+  core.i18n.supported.forEach((lang) => assert.ok(new RegExp(`case "${lang}": return "[^"]*Black Pawn[^"]*…";`).test(cover), `the opening words in ${lang}`));
+
   // Every method the page asks for exists on the native side.
   const java = "android/app/src/main/java/io/github/jpripamonti/blackpawn/";
   const feedback = read(`${java}Feedback.java`);

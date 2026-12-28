@@ -9,7 +9,7 @@
 //   Ludus.Classics.random(count, { exclude, maxDifficulty, gameIds, random, includeTrivial })
 //   Ludus.Classics.daily(dateKey, { maxDifficulty, includeTrivial })   same position for the same "YYYY-MM-DD"
 //   Ludus.Classics.story(gameId)          the whole game as a playable list of plies
-//   Ludus.Classics.displayName(raw, lang) / displayEvent(raw, lang)   the es/en form of a raw PGN White/Black/Event tag
+//   Ludus.Classics.displayName(raw, lang) / displayEvent(raw, lang)   the reader's form of a raw PGN White/Black/Event tag
 //   Ludus.Classics.localizeQuotedMoves(text, textLang)   the moves quoted inside a blurb or note, spelled as the notation setting says
 //
 // Position objects have the shape of docs/ARCHITECTURE.md section 9 (source
@@ -148,35 +148,46 @@
     try {
       const i18n = root.Ludus && root.Ludus.i18n;
       const lang = i18n && typeof i18n.lang === "function" ? i18n.lang() : "es";
-      return lang === "en" ? "en" : "es";
+      return isLanguage(lang) ? lang : "es";
     } catch (error) {
       return "es";
     }
   }
 
-  function pickLang(text, lang) {
-    const l = lang === "en" ? "en" : lang === "es" ? "es" : currentLang();
-    return text[l] || text.es;
+  // Spanish and English are here; the translated languages need Ludus.i18n.
+  function isLanguage(lang) {
+    const i18n = root.Ludus && root.Ludus.i18n;
+    return lang === "es" || lang === "en" || Boolean(i18n && Array.isArray(i18n.supported) && i18n.supported.includes(lang));
+  }
+
+  const isTranslated = (lang) => isLanguage(lang) && lang !== "es" && lang !== "en";
+
+  // `key` is the text that registerI18n() gave the pair; a pair of the data has none and is translated by its English.
+  function pickLang(text, lang, key) {
+    const l = isLanguage(lang) ? lang : currentLang();
+    if (!isTranslated(l)) return text[l] || text.es;
+    registerI18n();
+    return key ? root.Ludus.i18n.t(key, null, l) : root.Ludus.i18n.pick(text, l);
   }
 
   function kindLabel(kind, lang) {
-    return KIND_TEXT[kind] ? pickLang(KIND_TEXT[kind].label, lang) : String(kind || "");
+    return KIND_TEXT[kind] ? pickLang(KIND_TEXT[kind].label, lang, `cdata.kind.${kind}`) : String(kind || "");
   }
 
   function kindHint(kind, lang) {
-    return KIND_TEXT[kind] ? pickLang(KIND_TEXT[kind].hint, lang) : "";
+    return KIND_TEXT[kind] ? pickLang(KIND_TEXT[kind].hint, lang, `cdata.kindHint.${kind}`) : "";
   }
 
   function themeLabel(id, lang) {
-    return THEMES[id] ? pickLang(THEMES[id], lang) : String(id || "");
+    return THEMES[id] ? pickLang(THEMES[id], lang, `cdata.theme.${id}`) : String(id || "");
   }
 
   function difficultyLabel(n, lang) {
-    return DIFFICULTY_TEXT[n] ? pickLang(DIFFICULTY_TEXT[n], lang) : "";
+    return DIFFICULTY_TEXT[n] ? pickLang(DIFFICULTY_TEXT[n], lang, `cdata.difficulty.${n}`) : "";
   }
 
   function playingLabel(side, lang) {
-    return PLAYING_TEXT[side] ? pickLang(PLAYING_TEXT[side], lang) : "";
+    return PLAYING_TEXT[side] ? pickLang(PLAYING_TEXT[side], lang, `cdata.playing.${side}`) : "";
   }
 
   // The data keeps the raw PGN tags ("Garry Kasparov", "Casual game": stable keys that stored notebook cards also carry);
@@ -259,7 +270,10 @@
     return word.replace(/^[RDTAC]/, (letter) => ES_TO_EN_LETTER[letter]).replace(/=([RDTAC])/, (match, letter) => `=${ES_TO_EN_LETTER[letter]}`);
   }
 
-  // `textLang` is the language the text was written in ("es" | "en"). The moves come out as Ludus.chess.localizeSan would
+  // In a translation every quoted move, numbered or not, has English letters: "after Bxh7+" has to be re-spelled too.
+  const TRANSLATED_MOVE = /(?<![\p{L}\p{N}])(?:[KQRBN][a-h]?[1-8]?x?[a-h][1-8]|(?:[a-h]x)?[a-h][18]=[QRBN])(?![\p{L}\p{N}])/gu;
+
+  // `textLang` is the language the text was written in. The moves come out as Ludus.chess.localizeSan would
   // write them for the current notation setting (auto = the language of the page). Without that helper the text is unchanged.
   function localizeQuotedMoves(text, textLang, options) {
     const source = String(text === undefined || text === null ? "" : text);
@@ -267,6 +281,7 @@
     if (!chess || typeof chess.localizeSan !== "function") return source;
     const from = textLang === "es" ? "es" : "en";
     const lang = options && options.lang ? options.lang : currentLang();
+    if (isTranslated(textLang)) return source.replace(TRANSLATED_MOVE, (san) => chess.localizeSan(san, lang, options));
     let out = "";
     let last = 0;
     quotedMoveRuns(source).forEach((run) => {

@@ -58,7 +58,7 @@
   function lang() {
     const i18n = L().i18n;
     try {
-      return i18n && typeof i18n.lang === "function" && i18n.lang() === "en" ? "en" : "es";
+      return i18n && typeof i18n.lang === "function" ? i18n.lang() : "es";
     } catch (error) {
       return "es";
     }
@@ -73,7 +73,8 @@
     if (root.console && typeof root.console.error === "function") root.console.error(...args);
   }
 
-  // "1 session" / "{n} sessions": the singular lives under "<key>.one".
+  // "1 session" / "{n} sessions": the singular lives under "<key>.one". A noun drawn apart from its number
+  // carries its forms ("{n|day in a row|days in a row}"): that tells a translation that the number chooses them.
   function tCount(key, n, params) {
     return t(n === 1 ? `${key}.one` : key, Object.assign({ n }, params || {}));
   }
@@ -97,7 +98,7 @@
       "progress.xp.rule": "Cada posición nueva, o repaso que ya tocaba, suma hasta 100 XP (puntos de experiencia), según los puntos que saques.",
 
       "progress.streak.title": "Racha",
-      "progress.streak.days": "días seguidos",
+      "progress.streak.days": "{n|día seguido|días seguidos}",
       "progress.streak.days.one": "día seguido",
       "progress.streak.best": "Mejor racha: {n} días",
       "progress.streak.best.one": "Mejor racha: 1 día",
@@ -128,9 +129,9 @@
       "progress.activity.lead": "Tus últimas 12 semanas: cuanto más oscuro el cuadro, más posiciones jugaste ese día.",
       "progress.activity.aria": "Actividad de las últimas 12 semanas: {days} de {total} días con práctica y {positions} posiciones.",
       "progress.activity.fact.days": "de {total} días con práctica",
-      "progress.activity.fact.positions": "posiciones jugadas",
+      "progress.activity.fact.positions": "{n|posición jugada|posiciones jugadas}",
       "progress.activity.fact.positions.one": "posición jugada",
-      "progress.activity.fact.best": "posiciones en tu mejor día ({date})",
+      "progress.activity.fact.best": "{n|posición|posiciones} en tu mejor día ({date})",
       "progress.activity.fact.best.one": "posición en tu mejor día ({date})",
       "progress.activity.less": "Menos",
       "progress.activity.more": "Más",
@@ -264,7 +265,7 @@
       "progress.xp.rule": "Every new position, or review that was due, is worth up to 100 XP (experience points), depending on the points you score.",
 
       "progress.streak.title": "Streak",
-      "progress.streak.days": "days in a row",
+      "progress.streak.days": "{n|day in a row|days in a row}",
       "progress.streak.days.one": "day in a row",
       "progress.streak.best": "Best streak: {n} days",
       "progress.streak.best.one": "Best streak: 1 day",
@@ -295,9 +296,9 @@
       "progress.activity.lead": "Your last 12 weeks: the darker the square, the more positions you played that day.",
       "progress.activity.aria": "Activity of the last 12 weeks: {days} of {total} days with practice and {positions} positions.",
       "progress.activity.fact.days": "of {total} days with practice",
-      "progress.activity.fact.positions": "positions played",
+      "progress.activity.fact.positions": "{n|position played|positions played}",
       "progress.activity.fact.positions.one": "position played",
-      "progress.activity.fact.best": "positions on your best day ({date})",
+      "progress.activity.fact.best": "{n|position|positions} on your best day ({date})",
       "progress.activity.fact.best.one": "position on your best day ({date})",
       "progress.activity.less": "Less",
       "progress.activity.more": "More",
@@ -471,7 +472,7 @@
     if (!Number.isFinite(n)) return "";
     const d = Number.isInteger(digits) ? digits : 0;
     try {
-      return new Intl.NumberFormat(language === "en" ? "en-US" : "es-AR", { minimumFractionDigits: 0, maximumFractionDigits: d }).format(n);
+      return new Intl.NumberFormat(L().i18n.locale(language || "es"), { minimumFractionDigits: 0, maximumFractionDigits: d }).format(n);
     } catch (error) {
       return String(round1(n));
     }

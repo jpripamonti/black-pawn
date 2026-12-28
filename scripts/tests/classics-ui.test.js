@@ -69,7 +69,7 @@ function createHistoryWindow(fire) {
 }
 
 // Timers of the sandbox are manual, so nothing here waits in real time.
-function createEnv({ language = "es", withBoard = false, homeStub = false, realHistory = false } = {}) {
+function createEnv({ language = "es", langs = null, withBoard = false, homeStub = false, realHistory = false } = {}) {
   const doc = new FakeDocument();
   const storageMap = new Map();
   const clock = { now: 0, seq: 0, timers: new Map() };
@@ -88,6 +88,7 @@ function createEnv({ language = "es", withBoard = false, homeStub = false, realH
     removeEventListener(type, fn) { winListeners.set(type, (winListeners.get(type) || []).filter((entry) => entry !== fn)); },
   };
   sandbox.window = sandbox;
+  if (langs) sandbox.LUDUS_LANG = langs;
   sandbox.history = win ? win.history : { state: null, replaceState(_state, _title, url) { location.hash = (String(url).match(/#.*$/) || [""])[0]; } };
   const context = vm.createContext(sandbox);
   const scripts = SCRIPTS.slice();
@@ -1248,6 +1249,42 @@ test("training: a failing session shows a toast, a missing game core says so; bu
   await flush();
   assert.strictEqual(toasts[1].kind, "warn");
   assert.strictEqual(calls.sessions.length, 0);
+});
+
+const RU = {
+  ui: {
+    "classics.title": "Классические партии",
+    "classics.stat.games": "{n|партия|партии|партий}",
+    "classics.count": "{shown} {shown|партия|партии|партий} из {total}",
+    "classics.card.moves": "{n} {n|ход|хода|ходов}",
+  },
+  data: {
+    "The Opera Game": "Партия в опере", "Paul Morphy": "Пол Морфи", "Paris": "Париж", "France": "Франция", "Vienna": "Вена",
+    "Vienna tournament": "Турнир в Вене", "Casual game": "Товарищеская партия",
+  },
+};
+
+test("a translated language: the gallery, the names, the places and the search; English where it has none", async () => {
+  const { Ludus, el, advance } = createEnv({ language: "ru", langs: { ru: RU } });
+  Ludus.Screens.classics.mount(el);
+  Ludus.router.show("classics");
+  await flush();
+  const h = Ludus.Screens.classics.helpers;
+  assert.strictEqual(text(q(el, ".classics-title")), "Классические партии");
+  const opera = () => text(one(el, (n) => n.getAttribute("data-game") === "opera-1858"));
+  ["Партия в опере", "Пол Морфи", "Париж", "17 ходов"].forEach((part) => assert.ok(opera().includes(part), `${part}: ${opera()}`));
+  assert.ok(/philidor defense/i.test(opera()), "an opening without a translation is in English, not in Spanish");
+  assert.strictEqual(h.siteLabel("Paris FRA", "ru"), "Париж, Франция");
+  assert.strictEqual(h.siteLabel("London ENG", "ru"), "London, England");
+  assert.strictEqual(h.whereParts({ event: "Vienna", site: "Vienna AUT", year: 1910 }, "ru").join(" · "), "Турнир в Вене · 1910", "a declined city is not said twice");
+  const search = q(el, "#classics-search");
+  ["морфи опере", "la opera", "opera game"].forEach((query) => {
+    search.value = query;
+    search.dispatch("input");
+    advance(1000);
+    deepEq(cardIds(el), ["opera-1858"], `the search finds it by "${query}"`);
+  });
+  assert.strictEqual(text(q(el, ".classics-count")).includes("undefined"), false);
 });
 
 test("language: the gallery and the game page re-render in place (filters and position kept)", async () => {

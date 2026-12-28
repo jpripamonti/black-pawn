@@ -32,7 +32,7 @@ const NOW = new Date(2026, 8, 30, 12, 0, 0).getTime();
 const DAY = 86400000;
 const at = (y, m, d, hh = 12, mm = 0) => new Date(y, m, d, hh, mm).getTime();
 
-function createEnv({ language = "es", skip = [], now = NOW } = {}) {
+function createEnv({ language = "es", langs = null, skip = [], now = NOW } = {}) {
   const doc = new FakeDocument();
   const storageMap = new Map();
   const clock = { now: 0, seq: 0, timers: new Map() };
@@ -49,6 +49,7 @@ function createEnv({ language = "es", skip = [], now = NOW } = {}) {
     removeEventListener(type, fn) { winListeners.set(type, (winListeners.get(type) || []).filter((entry) => entry !== fn)); },
   };
   sandbox.window = sandbox;
+  if (langs) sandbox.LUDUS_LANG = langs;
   const context = vm.createContext(sandbox);
   SCRIPTS.filter((rel) => !skip.includes(rel)).forEach((rel) => vm.runInContext(fs.readFileSync(path.join(repoRoot, rel), "utf8"), context, { filename: rel }));
   const Ludus = context.Ludus;
@@ -891,6 +892,22 @@ test("events: a completed session repaints while visible; a hidden screen waits"
   assert.strictEqual(pr(env)._state.dirty, true);
   env.Ludus.router.show("progress");
   assert.strictEqual(all(env.el, ".progress-session").length, 2);
+});
+
+test("a translated language: plurals chosen by a number drawn apart, decimals, dates and a week that starts on Monday", () => {
+  const langs = { ru: { ui: {
+    "progress.heading": "Ваш прогресс", "progress.streak.days": "{n|день|дня|дней} подряд", "progress.activity.fact.positions": "{n|позиция сыграна|позиции сыграны|позиций сыграно}",
+  }, data: {} } };
+  const env = createEnv({ language: "ru", langs });
+  fullLearner(env, { days: 14, perDay: 3 });
+  open(env);
+  const stats = env.Ludus.Profile.stats();
+  assert.strictEqual(text(q(env.el, "h1")), "Ваш прогресс");
+  assert.strictEqual(text(q(env.el, ".progress-streak-unit")), "дней подряд");
+  assert.ok(text(q(env.el, ".progress-activity-facts")).includes("42позиции сыграны"), text(q(env.el, ".progress-activity-facts")));
+  assert.strictEqual(text(q(all(env.el, ".progress-stat")[1], ".progress-stat-value")), `${String(stats.overallAccuracy).replace(".", ",")}%`);
+  assert.strictEqual(text(all(env.el, ".progress-heat-label").slice(-3)[0]), "пн", "Monday first");
+  assert.ok(text(q(env.el, ".progress-ach-card")).includes("unlocked"), "what has no translation is in English, never in Spanish");
 });
 
 test("language: the dashboard is redrawn in English (decimal points, dates, labels) and back", () => {

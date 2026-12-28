@@ -61,7 +61,7 @@ function createHistoryWindow(fire) {
   return { history, location, entries, type, at: () => index };
 }
 
-function createEnv({ language = "es", skip = [], realHistory = false } = {}) {
+function createEnv({ language = "es", langs = null, skip = [], realHistory = false } = {}) {
   const doc = new FakeDocument();
   const storageMap = new Map();
   const clock = { now: 0, seq: 0, timers: new Map() };
@@ -80,6 +80,7 @@ function createEnv({ language = "es", skip = [], realHistory = false } = {}) {
     removeEventListener(type, fn) { winListeners.set(type, (winListeners.get(type) || []).filter((entry) => entry !== fn)); },
   };
   sandbox.window = sandbox;
+  if (langs) sandbox.LUDUS_LANG = langs;
   sandbox.history = win ? win.history : { state: null, replaceState(_state, _title, url) { location.hash = (String(url).match(/#.*$/) || [""])[0]; } };
   const context = vm.createContext(sandbox);
   SCRIPTS.filter((rel) => !skip.includes(rel)).forEach((rel) => vm.runInContext(fs.readFileSync(path.join(repoRoot, rel), "utf8"), context, { filename: rel }));
@@ -758,6 +759,20 @@ test("hash: cold start on #/museum/<tab>, hashchange, and a running session is n
   Ludus.router.show("home");
   env.fire("hashchange");
   assert.strictEqual(Ludus.router.current(), "home", "nothing follows once destroyed");
+});
+
+test("a translated language: titles, facts and the search in it; English where it has none", () => {
+  const langs = { ru: { ui: { "museum.heading": "История и факты" }, data: {} } };
+  const { Ludus, el } = createEnv({ language: "ru", langs });
+  const [first, second] = Ludus.Facts.all();
+  langs.ru.data[first.text.en] = "Ёлка и слон на f8";
+  Ludus.Screens.museum.mount(el);
+  Ludus.router.show("museum", { tab: "curiosities" });
+  assert.ok(text(el).includes("История и факты"));
+  const h = Ludus.Screens.museum.helpers;
+  assert.ok(text(el).includes("Ёлка и слон на f8"));
+  assert.ok(text(el).includes(second.text.en.slice(0, 30)), "without a translation, English");
+  assert.deepStrictEqual(Array.from(h.filterFacts(Ludus.Facts.all(), { query: "елка СЛОН" }, "ru"), (fact) => fact.id), [first.id], "Cyrillic can be searched");
 });
 
 test("language: every tab is redrawn in place and keeps its state", async () => {

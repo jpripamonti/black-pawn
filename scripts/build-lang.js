@@ -62,7 +62,7 @@ function dataTexts() {
   };
   const files = ["js", "js/ui"].flatMap((dir) => fs.readdirSync(path.join(ROOT, dir)).filter((name) => name.endsWith(".js")).map((name) => `${dir}/${name}`)).concat("app.js");
   files.sort().forEach((file) => {
-    if (file === "js/classics.js") return; // its pairs are registered as texts ("cdata.*")
+    if (["js/classics.js", "js/concepts.js"].includes(file)) return; // their pairs are registered as texts ("cdata.*", "concept.*")
     for (const match of read(file).matchAll(/\bes: ("(?:[^"\\]|\\.)*"),\s*en: ("(?:[^"\\]|\\.)*")/g)) add(JSON.parse(match[1]), JSON.parse(match[2]));
   });
   walk(JSON.parse(read("data/classics/notes.json")));

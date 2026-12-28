@@ -5,7 +5,12 @@
       "extractionState" : "manual",
       "localizations" : {
         "en" : { "stringUnit" : { "state" : "translated", "value" : "To record the voice message you choose to send as feedback." } },
-        "es" : { "stringUnit" : { "state" : "translated", "value" : "Para grabar el audio que elijas mandar con tu opinión." } }
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Para grabar el audio que elijas mandar con tu opinión." } },
+        "pt" : { "stringUnit" : { "state" : "translated", "value" : "Para gravar a mensagem de voz que você decidir enviar com sua opinião." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Pour enregistrer le message vocal que tu choisis d’envoyer avec ton avis." } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Um die Sprachnachricht aufzunehmen, die du als Feedback senden möchtest." } },
+        "it" : { "stringUnit" : { "state" : "translated", "value" : "Per registrare il messaggio vocale che scegli di inviare come feedback." } },
+        "ru" : { "stringUnit" : { "state" : "translated", "value" : "Чтобы записать голосовое сообщение, которое вы решите отправить как отзыв." } }
       }
     }
   },

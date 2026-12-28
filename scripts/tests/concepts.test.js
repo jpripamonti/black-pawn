@@ -60,7 +60,7 @@ all.forEach((concept) => {
   assert.strictEqual(globalThis.Ludus.i18n.t(`concept.${concept.id}.body`, null, "es"), concept.body.es);
 });
 assert.strictEqual(Concepts.text("nope", "en"), null);
-assert.strictEqual(Concepts.text("fork", "fr").title, Concepts.get("fork").title.es, "unknown language falls back to Spanish");
+assert.strictEqual(Concepts.text("fork", "xx").title, Concepts.get("fork").title.es, "unknown language falls back to Spanish");
 
 // Spanish stays in the rioplatense "vos" register.
 assert.ok(/\b(movés|atacás|capturás|enrocá|peleá|Poné|Evitá|fijate|Antes de mover)\b/i.test(all.map((concept) => concept.body.es).join(" ")), "vos forms appear");
@@ -320,6 +320,24 @@ async function checkExercisesWithEngine() {
   } finally {
     engine.quit();
   }
+}
+
+// A translated language: its own texts, and the example apart although the translation joined two sentences of the idea.
+{
+  const english = Concepts.parts("fork", "en");
+  assert.deepStrictEqual(Concepts.parts("fork", "fr"), english, "without a translation, English");
+  globalThis.LUDUS_LANG = { fr: { ui: {
+    "concept.fork.title": "Fourchette",
+    "concept.fork.body": "Une fourchette attaque deux cibles, et les cavaliers y excellent. Ici, le cavalier saute en c7. Il gagne la dame.",
+  }, data: {} } };
+  assert.strictEqual(Concepts.text("fork", "fr").title, "Fourchette");
+  const own = Concepts.parts("fork", "fr");
+  assert.strictEqual(own.idea, "Une fourchette attaque deux cibles, et les cavaliers y excellent.");
+  assert.ok(own.example.startsWith("Ici, le cavalier"));
+  // Without that word: by the number of sentences.
+  globalThis.LUDUS_LANG.fr.ui["concept.fork.body"] = "Une. Deux. Le cavalier saute en c7.";
+  assert.deepStrictEqual(Concepts.parts("fork", "fr"), { idea: "Une. Deux.", example: "Le cavalier saute en c7." });
+  delete globalThis.LUDUS_LANG;
 }
 
 checkExercisesWithEngine().then(() => console.log("concepts.test.js: all assertions passed")).catch((error) => {

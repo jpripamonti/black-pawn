@@ -741,7 +741,7 @@ async function aboutFlow(browser) {
   assert.match(await text(about), /Colin M\. L\. Burnett/);
   const links = about.locator("a");
   assert.strictEqual(await links.count(), 5);
-  assert.strictEqual(await about.locator("a[href=\"support.html\"]").count(), 1, "help and contact is one of them");
+  assert.strictEqual(await about.locator("a[href^=\"support.html\"]").count(), 1, "help and contact is one of them");
   for (let i = 0; i < 5; i += 1) {
     const link = links.nth(i);
     assert.match(await link.getAttribute("href"), /^((privacy|support)\.html$|https:\/\/github\.com\/jpripamonti\/black-pawn)/);

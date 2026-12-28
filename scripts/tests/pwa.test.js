@@ -53,7 +53,7 @@ function boot(options = {}) {
   dom.document.addEventListener = (type, fn) => { (documentHandlers[type] = documentHandlers[type] || []).push(fn); };
   dom.document.visibilityState = "visible";
   if (options.container !== undefined) dom.navigator.serviceWorker = options.container;
-  const env = load({ dom, console: fakeConsole });
+  const env = load({ dom, console: fakeConsole, globals: options.globals });
   const toasts = [];
   env.run(`Ludus.ui.toast = function (message, options) { globalThis.__toasts.push({ message, options }); return { dismiss() {} }; };`);
   // Reach the capture array from the context.
@@ -267,6 +267,21 @@ test("a page opened on the very first visit still gets the whole update flow lat
   eq(JSON.stringify(waiting.posted), '[{"type":"SKIP_WAITING"}]');
   container.emit("controllerchange");
   eq(a.reloads.count, 1, "and the reload happens when the new worker has taken over (not ignored as a first claim)");
+});
+
+test("a first visit in a translated language: once the worker controls the page, its file is asked for again so the worker keeps it", async () => {
+  for (const [language, expected] of [["fr", ["js/lang/fr.js?v=dev"]], ["es", []]]) {
+    const container = fakeContainer({ installing: worker("installing") });
+    const a = boot({ container, language, globals: { LUDUS_LANG: { fr: { ui: {}, data: {} } } } });
+    const fetched = [];
+    a.env.context.fetch = (url) => { fetched.push(url); return Promise.reject(new Error("offline")); };
+    await a.fire();
+    container.controller = container.registration.installing;
+    container.emit("controllerchange");
+    same(fetched, expected);
+    container.registration.installing = null;
+    same(a.logs.error, []);
+  }
 });
 
 test("a first install that fails is logged as a warning (offline mode is off), and nothing else happens", async () => {

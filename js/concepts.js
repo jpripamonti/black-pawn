@@ -334,14 +334,34 @@
   function text(id, lang) {
     const concept = get(id);
     if (!concept) return null;
+    const i18n = root.Ludus && root.Ludus.i18n;
+    if (isTranslated(lang)) return { title: i18n.t(`concept.${concept.id}.title`, null, lang), body: i18n.t(`concept.${concept.id}.body`, null, lang) };
     const key = lang === "en" ? "en" : "es";
     return { title: concept.title[key], body: concept.body[key] };
   }
+
+  // Spanish and English are here; the translated languages are texts of Ludus.i18n.
+  function isTranslated(lang) {
+    const i18n = root.Ludus && root.Ludus.i18n;
+    return Boolean(i18n && Array.isArray(i18n.supported) && i18n.supported.includes(lang) && !i18n.sources.includes(lang));
+  }
+
+  const EXAMPLE_START = /^(?:Here|Aqui|Ici|Hier|Qui|Здесь|Тут|(?:From the|Da|À partir de la|Depuis la|Aus der|Dalla|Из) (?:starting position|posição inicial|position initiale|Grundstellung|Ausgangsstellung|posizione iniziale|начальной позиции))(?![\p{L}])/u;
+  const sentences = (body) => body.match(/.+?(?:[.!?…]+[»”“"')]*(?=\s|$)|$)\s*/gsu) || [];
 
   // { idea, example } of a body: `example` starts at the sentence that tells the move.
   function parts(id, lang) {
     const copy = text(id, lang);
     if (!copy) return null;
+    if (isTranslated(lang)) {
+      // The example starts where the translation says "here"; failing that, at the same sentence as in English, and when the
+      // two do not have as many sentences the doubtful one goes with the example: the idea must never give the move away.
+      const english = parts(id, "en");
+      const own = sentences(copy.body);
+      const here = own.findIndex((one, i) => i > 0 && EXAMPLE_START.test(one));
+      const ideas = here > 0 ? here : Math.max(1, Math.min(sentences(english.idea).length, own.length - sentences(english.example).length));
+      return { idea: own.slice(0, ideas).join("").trim(), example: own.slice(ideas).join("") };
+    }
     const at = copy.body.search(/(?:Acá|Here|Desde la posición inicial|From the starting position)[ ,]/);
     return at > 0 ? { idea: copy.body.slice(0, at).trim(), example: copy.body.slice(at) } : { idea: copy.body, example: "" };
   }

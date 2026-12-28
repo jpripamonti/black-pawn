@@ -245,7 +245,7 @@
   }
 
   function contextLines(context) {
-    const locale = L().i18n.lang() === "es" ? "es" : "en";
+    const locale = L().i18n.lang();
     const time = (at, options) => new Date(at).toLocaleString(locale, options);
     const names = context.screens.map(screenName);
     const things = ["session", "preparing", "offline"].filter((key) => context[key]).map((key) => t(`feedback.mail.${key}`));

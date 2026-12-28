@@ -53,7 +53,7 @@
   function lang() {
     const i18n = L().i18n;
     try {
-      return i18n && typeof i18n.lang === "function" && i18n.lang() === "en" ? "en" : "es";
+      return i18n && typeof i18n.lang === "function" ? i18n.lang() : "es";
     } catch (error) {
       return "es";
     }
@@ -68,10 +68,10 @@
     if (root.console && typeof root.console.error === "function") root.console.error(...args);
   }
 
-  // The singular form lives under "<key>.one" (both languages use one rule: exactly 1 is singular, 0 and the rest are plural).
+  // The singular form lives under "<key>.one" (it is for exactly 1; the plural forms of a translation go inside the other text).
   function tCount(key, n, params) {
     const i18n = L().i18n;
-    const singular = n === 1 && i18n && typeof i18n.has === "function" && i18n.has(`${key}.one`);
+    const singular = n === 1 && i18n && typeof i18n.has === "function" && i18n.has(`${key}.one`, "es");
     return t(singular ? `${key}.one` : key, Object.assign({ n }, params || {}));
   }
 
@@ -348,7 +348,7 @@
     } catch (error) {
       // compare as it is
     }
-    return text.replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+    return text.replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9а-яßœ]+/g, " ").trim();
   }
 
   // What a person reads of a move: the SAN through the notation setting (Ludus.chess.localizeSan) and the moves quoted in a fact or a
@@ -378,7 +378,7 @@
     const Classics = L().Classics;
     if (!text || !Classics || typeof Classics.localizeQuotedMoves !== "function") return text;
     try {
-      return Classics.localizeQuotedMoves(text, language === "en" ? "en" : "es");
+      return Classics.localizeQuotedMoves(text, language || "es");
     } catch (error) {
       return text;
     }
@@ -386,7 +386,7 @@
 
   function factText(fact, language) {
     if (!fact || !fact.text) return "";
-    return fact.text[language === "en" ? "en" : "es"] || fact.text.es || "";
+    return pickLocalized(fact.text, language);
   }
 
   // Facts of a category (or "all") whose text, year or category label contain every word of the query.
@@ -481,7 +481,7 @@
 
   function pickLocalized(value, language) {
     if (!value || typeof value !== "object") return typeof value === "string" ? value : "";
-    return value[language === "en" ? "en" : "es"] || value.es || "";
+    return L().i18n.pick(value, language || "es");
   }
 
   // ---------- Private icons (the kit has none for "search") ----------

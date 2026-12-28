@@ -9,7 +9,7 @@
 //   Ludus.Openings.entry(fen)             -> null (not a book position) | { named, eco, name, family }
 //   Ludus.Openings.familyOf(name)         "Italian Game: Giuoco Piano" -> "Italian Game"
 //   Ludus.Openings.displayName(name, lang) the name as the person reads it ("Defensa Siciliana: Variante Najdorf"); what
-//                                         has no Spanish name stays English. Only for the screen: the English name is
+//                                         has no name in it stays English. Only for the screen: the English name is
 //                                         the key everywhere (groups, the training focus, positions)
 //   Ludus.Openings.classifyGame(game)     game = { startFen?, sanMoves } -> null (not from the initial position, or
 //                                         nothing named) | { eco, name, family, ply, leftPly, leftBy }: the deepest named
@@ -92,22 +92,24 @@
     return (cut === -1 ? text : text.slice(0, cut)).trim();
   }
 
-  // lang: "es" | "en" (default: the page language). A piece without a Spanish name stays in English; the moves inside a
+  // lang: any of the app's (default: the page language). A piece without a name in it stays in English; the moves inside a
   // name ("with Nf3") follow the notation setting.
   function displayName(name, lang) {
     const text = String(name || "");
     const i18n = root.Ludus && root.Ludus.i18n;
     const language = lang || (i18n && typeof i18n.lang === "function" ? i18n.lang() : "en");
     const data = rawData();
-    if (language !== "es" || !data || !data.es) return text;
+    const translated = Boolean(i18n && Array.isArray(i18n.supported) && i18n.supported.includes(language) && !i18n.sources.includes(language));
+    const names = translated ? i18n.openingNames(language) || { families: {}, parts: {} } : language === "es" && data ? data.es : null;
+    if (!names) return text;
     const pick = (table, key) => (Object.prototype.hasOwnProperty.call(table, key) ? table[key] : key);
     const family = familyOf(text);
     const rest = text.slice(family.length).replace(/^\s*:\s*/, "");
-    const familyName = pick(data.es.families, family);
-    const spanish = rest ? `${familyName}: ${rest.split(", ").map((part) => pick(data.es.parts, part)).join(", ")}` : familyName;
+    const familyName = pick(names.families, family);
+    const shown = rest ? `${familyName}: ${rest.split(", ").map((part) => pick(names.parts, part)).join(", ")}` : familyName;
     const chess = root.Ludus.chess;
-    if (!chess || typeof chess.localizeSan !== "function") return spanish;
-    return spanish.replace(/\b[KQRBN][a-h1-8]?x?[a-h][1-8]/g, (san) => chess.localizeSan(san, language));
+    if (!chess || typeof chess.localizeSan !== "function") return shown;
+    return shown.replace(/\b[KQRBN][a-h1-8]?x?[a-h][1-8]/g, (san) => chess.localizeSan(san, language));
   }
 
   function rawData() {

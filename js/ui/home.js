@@ -67,7 +67,7 @@
     const Classics = L().Classics;
     if (!text || !Classics || typeof Classics.localizeQuotedMoves !== "function") return text;
     try {
-      return Classics.localizeQuotedMoves(text, language === "en" ? "en" : "es");
+      return Classics.localizeQuotedMoves(text, language);
     } catch (error) {
       return text;
     }
@@ -79,7 +79,7 @@
     return chess && typeof chess.localizeSan === "function" ? chess.localizeSan(san, lang()) : san;
   }
 
-  // A count in words: the singular form lives under "<key>.one" (both languages use one rule: exactly 1 is singular, 0 and the rest are plural).
+  // A count in words: the singular form lives under "<key>.one" (exactly 1; the plural of a translation has its own forms, {n|...}).
   function tCount(key, n, params) {
     const i18n = L().i18n;
     const singular = Number(n) === 1 && i18n && typeof i18n.has === "function" && i18n.has(`${key}.one`);
@@ -107,8 +107,7 @@
       "home.level.max": "{xp} XP · nivel máximo",
       "home.level.first": "Cada posición suma hasta 100 XP. Jugá una para empezar a subir de nivel.",
       "home.stat.streak": "Racha",
-      "home.stat.streak.hint": "días seguidos",
-      "home.stat.streak.hint.one": "día seguido",
+      "home.stat.streak.hint": "{n|día seguido|días seguidos}",
       "home.stat.positions": "Posiciones jugadas",
       "home.stat.accuracy": "Precisión media",
       "home.stat.accuracy.hint": "de 100",
@@ -295,8 +294,7 @@
       "home.level.max": "{xp} XP · top level",
       "home.level.first": "Each position is worth up to 100 XP. Play one to start leveling up.",
       "home.stat.streak": "Streak",
-      "home.stat.streak.hint": "days in a row",
-      "home.stat.streak.hint.one": "day in a row",
+      "home.stat.streak.hint": "{n|day in a row|days in a row}",
       "home.stat.positions": "Positions played",
       "home.stat.accuracy": "Average accuracy",
       "home.stat.accuracy.hint": "out of 100",
@@ -499,7 +497,7 @@
   // "martes, 30 de septiembre" / "Tuesday, September 30" (upper-cased by the eyebrow style).
   function todayLabel() {
     try {
-      return new Intl.DateTimeFormat(lang() === "en" ? "en-US" : "es-AR", { weekday: "long", day: "numeric", month: "long" }).format(new Date());
+      return new Intl.DateTimeFormat(L().i18n.locale(), { weekday: "long", day: "numeric", month: "long" }).format(new Date());
     } catch (error) {
       return "";
     }
@@ -507,7 +505,7 @@
 
   function formatNumber(value) {
     try {
-      return new Intl.NumberFormat(lang() === "en" ? "en-US" : "es-AR").format(value);
+      return new Intl.NumberFormat(L().i18n.locale()).format(value);
     } catch (error) {
       return String(value);
     }
@@ -739,41 +737,13 @@
     if (btn && typeof btn.click === "function") btn.click();
   }
 
-  function footerLanguageSwitch() {
-    const current = lang();
-    const buttons = ["es", "en"].map((code) => h("button", {
-      type: "button",
-      class: "ld-lang-btn",
-      role: "radio",
-      "aria-checked": current === code ? "true" : "false",
-      tabindex: current === code ? "0" : "-1",
-      "data-lang": code,
-      // polish-corecopy: named in its own language, like the header buttons in index.html ("ES" alone is spelled out letter by letter).
-      lang: code,
-      "aria-label": code === "es" ? "Español" : "English",
-      onclick: () => setLanguageFromFooter(code),
-      onkeydown: (event) => {
-        if (!event) return;
-        const keys = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 };
-        if (!(event.key in keys)) return;
-        if (typeof event.preventDefault === "function") event.preventDefault();
-        setLanguageFromFooter(code === "es" ? "en" : "es", true);
-      },
-    }, code.toUpperCase()));
-    return h("div", { class: "ld-lang", role: "radiogroup", "aria-label": t("ld.footer.language") }, buttons);
-  }
-
-  // Goes through the header buttons app.js binds, so app.js's own language
-  // handling (persisting, re-translating the legacy screens) runs exactly once.
-  function setLanguageFromFooter(code, focusNew) {
-    const doc = getDoc();
-    const headerBtn = doc && typeof doc.getElementById === "function" ? doc.getElementById(`language-btn-${code}`) : null;
-    if (headerBtn && typeof headerBtn.click === "function") headerBtn.click();
-    else if (L().i18n) L().i18n.setLanguage(code);
-    if (focusNew && landingState.container && typeof landingState.container.querySelector === "function") {
-      const next = landingState.container.querySelector(`.ld-lang-btn[data-lang="${code}"]`);
-      if (next && typeof next.focus === "function") next.focus();
-    }
+  // Each language in its own words: whoever cannot read the page has to find theirs.
+  function footerLanguageSelect() {
+    const { languages, setLanguage } = L().i18n;
+    const select = h("select", { class: "select", id: "ld-language", onchange: () => setLanguage(select.value) },
+      languages.map(({ code, name }) => h("option", { value: code, lang: code }, name)));
+    select.value = lang();
+    return select;
   }
 
   function scrollToHow(event) {
@@ -842,7 +812,7 @@
     const privacy = h("section", { class: "ld-section ld-private", "aria-labelledby": "ld-private-title" },
       h("h2", { class: "ld-h2", id: "ld-private-title" }, t("ld.private.title")),
       h("p", { class: "ld-private-body" }, googleSyncConfigured() ? `${t("ld.private.body")} ${t("ld.private.sync")}` : t("ld.private.body")),
-      h("p", { class: "ld-private-link" }, newTabLink("privacy.html", t("ld.private.link"))));
+      h("p", { class: "ld-private-link" }, newTabLink(`privacy.html#${lang()}`, t("ld.private.link"))));
 
     const finalCta = h("section", { class: "ld-section ld-final", "aria-labelledby": "ld-final-title" },
       h("h2", { class: "ld-h2", id: "ld-final-title" }, t("ld.final.title")),
@@ -858,8 +828,8 @@
           h("li", null, t("ld.footer.license")),
           h("li", null, t("ld.footer.engine")),
           h("li", null, t("ld.footer.independent")),
-          [["privacy.html", "ld.footer.privacy"], ["THIRD_PARTY_NOTICES.md", "ld.footer.notices"]].map(([file, key]) => h("li", null, newTabLink(file, t(key))))),
-        h("div", { class: "ld-footer-lang" }, h("span", { class: "ld-footer-lang-label" }, t("ld.footer.language")), footerLanguageSwitch())));
+          [[`privacy.html#${lang()}`, "ld.footer.privacy"], ["THIRD_PARTY_NOTICES.md", "ld.footer.notices"]].map(([file, key]) => h("li", null, newTabLink(file, t(key))))),
+        h("div", { class: "ld-footer-lang" }, h("label", { class: "ld-footer-lang-label", for: "ld-language" }, t("ld.footer.language")), footerLanguageSelect())));
 
     [steps, finalCta, privacy, footer].forEach((node) => body.appendChild(node));
   }
@@ -873,7 +843,12 @@
   function renderLanding() {
     if (!landingState.mounted) return;
     localizeHero(landingState.container);
+    // The body is drawn again: whoever chose the language in the footer stays there.
+    const doc = getDoc();
+    const chooser = () => doc.getElementById("ld-language");
+    const focused = chooser() && chooser() === doc.activeElement;
     renderLandingBody();
+    if (focused && chooser()) chooser().focus();
   }
 
   const landing = {
@@ -900,6 +875,7 @@
       if (startBtn) startBtn.addEventListener("click", () => root.setTimeout(startFromLanding, 0));
       renderLanding();
       on("language:changed", renderLanding, landingState.offs);
+      on("language:failed", renderLanding, landingState.offs); // the chooser shows the language in use again
     },
     show() {},
     hide() {},
@@ -1000,7 +976,7 @@
         ui.stat({
           label: t("home.stat.streak"),
           value: formatNumber(streak),
-          hint: streak === 1 ? t("home.stat.streak.hint.one") : t("home.stat.streak.hint"),
+          hint: t("home.stat.streak.hint", { n: streak }),
           icon: "flame",
           tone: streak > 0 ? "gold" : null,
         }),

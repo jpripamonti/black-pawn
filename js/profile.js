@@ -2055,8 +2055,9 @@
       return name && name !== "profile.defaultName" ? name : "Player";
     }
 
-    // The name a first profile gets by itself, in either language.
-    const isDefaultName = (name) => [defaultName(), tr("profile.defaultName", null, "es"), tr("profile.defaultName", null, "en")].some((item) => nameKey(item) === nameKey(name));
+    // The name a first profile gets by itself, in any language whose texts are here.
+    const languages = () => ((options.i18n || getLudus().i18n || {}).supported || ["es", "en"]);
+    const isDefaultName = (name) => [defaultName()].concat(languages().map((lang) => tr("profile.defaultName", null, lang))).some((item) => nameKey(item) === nameKey(name));
 
     const hasProgress = (data) => Boolean(data.rounds.length || data.sessions.length || data.notebook.length || data.theory.length || data.xp);
 

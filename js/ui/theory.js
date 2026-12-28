@@ -371,7 +371,7 @@
     return h("div", { class: "field theory-search" },
       h("label", { for: "theory-search" }, t("theory.search")),
       input,
-      h("p", { class: "field-hint", id: "theory-search-hint" }, t("theory.search.hint", { n: theory().count().toLocaleString(lang() === "en" ? "en-US" : "es-AR") })));
+      h("p", { class: "field-hint", id: "theory-search-hint" }, t("theory.search.hint", { n: theory().count().toLocaleString(L().i18n.locale()) })));
   }
 
   function listNode() {

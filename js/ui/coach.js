@@ -67,7 +67,25 @@
     }
   }
 
-  const langOf = (value) => (value === "en" ? "en" : value === "es" ? "es" : currentLang() === "en" ? "en" : "es");
+  // Spanish and English are here; the translated languages need Ludus.i18n.
+  const isSource = (value) => value === "es" || value === "en";
+  const isLanguage = (value) => isSource(value) || Boolean(L().i18n && Array.isArray(L().i18n.supported) && L().i18n.supported.includes(value));
+  const langOf = (value) => (isLanguage(value) ? value : isLanguage(currentLang()) ? currentLang() : "es");
+
+  // The text of a { es, en } pair in any language of the app.
+  function pickText(pair, lang) {
+    if (!pair || typeof pair !== "object") return "";
+    const i18n = L().i18n;
+    if (i18n && typeof i18n.pick === "function") return i18n.pick(pair, langOf(lang));
+    return String(pair[lang] || pair.es || pair.en || "");
+  }
+
+  // A translation quotes its moves with English letters; the Spanish and English texts already have their own.
+  function quotedMoves(text, lang) {
+    const classics = L().Classics;
+    if (isSource(lang) || !text || !classics || typeof classics.localizeQuotedMoves !== "function") return text;
+    return classics.localizeQuotedMoves(text, lang, { lang });
+  }
 
   function ui() {
     return L().ui || {};
@@ -167,6 +185,8 @@
       "coach.chip.hint": "Pista usada (-{pct}%)",
       "coach.chip.revealed": "Jugada revelada",
       "coach.chip.time": "{seconds} s",
+      "coach.time.minutes": "{m} min {s} s",
+      "coach.time.hours": "{h} h {m} min",
       "coach.chip.timeOut": "Tiempo agotado",
       "coach.chip.xp": "+{xp} XP",
       "coach.chip.backup": "Motor de respaldo: estimación",
@@ -375,6 +395,8 @@
       "coach.chip.hint": "Hint used (-{pct}%)",
       "coach.chip.revealed": "Move revealed",
       "coach.chip.time": "{seconds} s",
+      "coach.time.minutes": "{m} min {s} s",
+      "coach.time.hours": "{h} h {m} min",
       "coach.chip.timeOut": "Time ran out",
       "coach.chip.xp": "+{xp} XP",
       "coach.chip.backup": "Backup engine: estimate",
@@ -583,14 +605,14 @@
     return { code: known, glyph, label, tone: known.replace(/_/g, "-"), hit: HIT_QUALITIES.includes(known) };
   }
 
-  // "7.4" / "7,4" / "10": one decimal at most, the decimal comma in Spanish.
+  // "7.4" / "7,4" / "10": one decimal at most, the decimal comma in every language but English.
   function formatNumber(value, lang, decimals) {
     const digits = decimals === undefined ? 1 : decimals;
     if (!Number.isFinite(value)) return "-";
     const factor = Math.pow(10, digits);
     const rounded = Math.round(value * factor) / factor;
     let text = Number.isInteger(rounded) ? String(rounded) : rounded.toFixed(digits).replace(/\.?0+$/, "");
-    if (langOf(lang) === "es") text = text.replace(".", ",");
+    if (langOf(lang) !== "en") text = text.replace(".", ",");
     return text;
   }
 
@@ -601,10 +623,10 @@
     return t(`coach.unit.${kind}.${singular ? "one" : "other"}`, { n: formatNumber(value, lang) }, lang);
   }
 
-  // "2nd choice" in English; Spanish keeps the plain number ("la opción 2 del motor").
+  // "2nd choice" in English; the others keep the plain number ("la opción 2 del motor").
   function rankText(rank, lang) {
     const n = Math.round(Number(rank));
-    if (langOf(lang) === "es" || !Number.isFinite(n) || n < 1) return String(Number.isFinite(n) ? n : rank);
+    if (langOf(lang) !== "en" || !Number.isFinite(n) || n < 1) return String(Number.isFinite(n) ? n : rank);
     const teen = n % 100 >= 11 && n % 100 <= 13;
     const suffix = teen ? "th" : { 1: "st", 2: "nd", 3: "rd" }[n % 10] || "th";
     return `${n}${suffix}`;
@@ -811,7 +833,7 @@
     const classics = L().Classics;
     try {
       const game = gameId && classics && typeof classics.get === "function" ? classics.get(gameId) : null;
-      return game && game.title ? String(game.title[lang] || game.title.es || "") : "";
+      return game && game.title ? pickText(game.title, lang) : "";
     } catch (error) {
       return "";
     }
@@ -847,7 +869,7 @@
     // An exercise of the chess school is played like a review, but nobody missed it before.
     const eyebrowKind = position.lesson ? "school" : ["classic", "own", "review", "daily"].includes(kind) ? kind : "own";
     const link = kind === "own" || position.source === "own" ? safeGameUrl(meta.site) : null;
-    const note = classic && classic.note && typeof classic.note === "object" ? classic.note[lang] || classic.note.es || "" : "";
+    const note = classic && classic.note && typeof classic.note === "object" ? noteText(classic.note, lang) : "";
     return {
       eyebrow: t(`coach.think.eyebrow.${eyebrowKind}`, {}, lang),
       title: classicTitle(classic && classic.gameId, lang),
@@ -1066,7 +1088,9 @@
       lines.push(t("coach.share.head", { title: summary.title || t("coach.sum.title", {}, lang), points, max, acc }, lang));
     }
     // A duel has no merged mix: the two players' moves are not one set of answers.
-    const mix = summary.mode === "duel" ? "" : (summary.segments || []).map((segment) => `${segment.count} ${segment.info.label.toLowerCase()}`).join(", ");
+    // A translated label does not agree with a number before it: "Brillant × 3".
+    const mixOf = ({ count, info }) => (isSource(lang) ? `${count} ${info.label.toLowerCase()}` : `${info.label} × ${count}`);
+    const mix = summary.mode === "duel" ? "" : (summary.segments || []).map(mixOf).join(", ");
     if (mix) lines.push(mix);
     const xp = summary.rewards && Number.isFinite(summary.rewards.xp) ? summary.rewards.xp : 0;
     if (xp > 0) lines.push(t("coach.share.xp", { xp }, lang));
@@ -1462,11 +1486,11 @@
     return rows;
   }
 
-  // The historical note of a classic comes in both languages ({ es, en }).
+  // The historical note of a classic comes as a pair ({ es, en }).
   function noteText(note, lang) {
     if (!note) return "";
     if (typeof note === "string") return note;
-    return String(note[lang] || note.es || note.en || "");
+    return quotedMoves(pickText(note, lang), langOf(lang));
   }
 
   function noteQuote(context, lang) {
@@ -1810,10 +1834,11 @@
     const facts = L().Facts;
     let text = "";
     try {
-      text = facts && typeof facts.text === "function" ? facts.text(fact, lang) : fact.text[lang] || fact.text.es || "";
+      text = facts && typeof facts.text === "function" ? facts.text(fact, lang) : pickText(fact.text, lang);
     } catch (error) {
-      text = fact.text[lang] || "";
+      text = pickText(fact.text, lang);
     }
+    text = quotedMoves(text, lang);
     if (!text) return null;
     let category = "";
     let year = "";
@@ -1990,8 +2015,8 @@
     const total = Math.max(0, Math.round((Number(ms) || 0) / 1000));
     const minutes = Math.floor(total / 60);
     const seconds = total % 60;
-    if (minutes >= 60) return `${Math.floor(minutes / 60)} h ${minutes % 60} min`;
-    return minutes > 0 ? `${minutes} min ${String(seconds).padStart(2, "0")} s` : `${seconds} s`;
+    if (minutes >= 60) return t("coach.time.hours", { h: Math.floor(minutes / 60), m: minutes % 60 }, lang);
+    return minutes > 0 ? t("coach.time.minutes", { m: minutes, s: String(seconds).padStart(2, "0") }, lang) : t("coach.chip.time", { seconds }, lang);
   }
 
   // The bar and its legend for a list of { code, count, info } segments (one player, or the solo session).
@@ -2083,7 +2108,7 @@
       h("button", { type: "button", class: "co-lead", "aria-label": name, onclick: () => { if (api && typeof api.onOpenRound === "function") api.onOpenRound(round.index); } },
         board ? h("span", { class: "co-pos-board" }, board) : null,
         h("span", { class: "co-lead-copy" },
-          h("span", { class: "co-lead-move", "data-q": info.code }, h("span", { class: "co-glyph", "aria-hidden": "true" }, info.glyph), h("span", null, round.san ? `${played(showSan)}: ${info.label.toLowerCase()}` : played(showSan))),
+          h("span", { class: "co-lead-move", "data-q": info.code }, h("span", { class: "co-glyph", "aria-hidden": "true" }, info.glyph), h("span", null, round.san ? `${played(showSan)}: ${lang === "de" ? info.label : info.label.toLowerCase()}` : played(showSan))),
           best(showSan) ? h("span", { class: "co-lead-best" }, best(showSan)) : null,
           h("span", { class: "co-lead-open" }, t("coach.sum.lead.open", {}, lang), icon("arrow-right", 16)))));
   }

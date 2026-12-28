@@ -586,10 +586,16 @@
     const i18n = root.Ludus && root.Ludus.i18n;
     try {
       const lang = i18n && typeof i18n.lang === "function" ? i18n.lang() : "es";
-      return lang === "en" ? "en" : "es";
+      return isLanguage(lang) ? lang : "es";
     } catch (error) {
       return "es";
     }
+  }
+
+  // Spanish and English are here; the translated languages need Ludus.i18n.
+  function isLanguage(lang) {
+    const i18n = root.Ludus && root.Ludus.i18n;
+    return lang === "es" || lang === "en" || Boolean(i18n && Array.isArray(i18n.supported) && i18n.supported.includes(lang));
   }
 
   function interpolate(text, params) {
@@ -601,13 +607,14 @@
 
   function translate(key, params, lang) {
     ensureStrings();
-    const language = lang === "en" ? "en" : lang === "es" ? "es" : currentLang();
+    const language = isLanguage(lang) ? lang : currentLang();
     const i18n = root.Ludus && root.Ludus.i18n;
     if (i18n && typeof i18n.t === "function") {
       const out = i18n.t(key, params, language);
       if (out !== key) return out;
     }
-    const own = STRINGS[language][key] !== undefined ? STRINGS[language][key] : STRINGS.es[key];
+    const table = STRINGS[language] || STRINGS.en;
+    const own = table[key] !== undefined ? table[key] : STRINGS.es[key];
     return own === undefined ? key : interpolate(own, params);
   }
 
@@ -618,6 +625,20 @@
     } catch (error) {
       return san;
     }
+  }
+
+  // "a, b y c" / "a, b and c"; a translated language joins them by its own rules.
+  function joinList(parts, lang) {
+    if (parts.length <= 1) return parts.join("");
+    const language = isLanguage(lang) ? lang : currentLang();
+    if (!STRINGS[language]) {
+      try {
+        return new Intl.ListFormat(root.Ludus.i18n.locale(language), { type: "conjunction" }).format(parts);
+      } catch (error) {
+        // An old browser: the word of the texts.
+      }
+    }
+    return `${parts.slice(0, -1).join(", ")}${translate("insight.fmt.and", null, language)}${parts[parts.length - 1]}`;
   }
 
   // Raw params keep language-neutral codes (piece letters, squares, English
@@ -634,9 +655,7 @@
           piece: translate(`insight.pieceDef.${entry.p}`, null, lang),
           sq: entry.sq,
         }, lang));
-        const joiner = translate("insight.fmt.and", null, lang);
-        out.targets = parts.length <= 1 ? parts.join("")
-          : `${parts.slice(0, -1).join(", ")}${joiner}${parts[parts.length - 1]}`;
+        out.targets = joinList(parts, lang);
       } else if (key === "why" && typeof value === "string") {
         out.why = translate(`insight.why.${value}`, null, lang);
       } else if (SAN_KEYS.includes(key) && typeof value === "string") {

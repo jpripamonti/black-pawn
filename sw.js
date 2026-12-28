@@ -21,8 +21,10 @@
 //      stale HTTP-cache copy, a half-deployed site or a tampered file is refused
 //      (the page then falls back to the built-in engine) instead of pinned forever.
 //   3. Everything else that is ours: precached files (CORE_ASSETS, cache-first) and,
-//      on demand, files under assets/ and js/data/ (bounded, same-origin 200 responses
-//      only, no odd query strings). Anything else is not intercepted at all.
+//      on demand, files under assets/, js/data/ and js/lang/ (bounded, same-origin 200
+//      responses only, no odd query strings). A translation (js/lang/<code>.js) is kept
+//      for whoever reads it: a new build downloads again, while it installs, the ones the
+//      old build had. Anything else is not intercepted at all.
 //
 // Only caches whose name starts with CACHE_PREFIX are ever deleted: on a GitHub Pages
 // user site every project shares one origin and one Cache Storage.
@@ -35,7 +37,7 @@ const STATIC_PREFIX = `${CACHE_PREFIX}static-`;
 const ENGINE_PREFIX = `${CACHE_PREFIX}engine-`;
 
 // generated
-const CACHE_NAME = "ludus-scaccorum-static-ee5c6fb3efd7";
+const CACHE_NAME = "ludus-scaccorum-static-8b03b0d51a8e";
 // generated
 const ENGINE_CACHE = "ludus-scaccorum-engine-64d9ab68faad";
 // generated: SHA-256 of every engine file this build was made for
@@ -47,63 +49,63 @@ const ENGINE_FILES = {
 const CORE_ASSETS = [
   "./",
   "./index.html",
-  "./js/boot.js?v=ee5c6fb3efd7",
-  "./styles.css?v=ee5c6fb3efd7",
-  "./css/system.css?v=ee5c6fb3efd7",
-  "./css/shell.css?v=ee5c6fb3efd7",
-  "./css/board.css?v=ee5c6fb3efd7",
-  "./css/coach.css?v=ee5c6fb3efd7",
-  "./css/home.css?v=ee5c6fb3efd7",
-  "./css/classics.css?v=ee5c6fb3efd7",
-  "./css/notebook.css?v=ee5c6fb3efd7",
-  "./css/progress.css?v=ee5c6fb3efd7",
-  "./css/museum.css?v=ee5c6fb3efd7",
-  "./css/settings.css?v=ee5c6fb3efd7",
-  "./css/account.css?v=ee5c6fb3efd7",
-  "./css/openings.css?v=ee5c6fb3efd7",
-  "./css/theory.css?v=ee5c6fb3efd7",
-  "./css/book.css?v=ee5c6fb3efd7",
-  "./css/practice.css?v=ee5c6fb3efd7",
-  "./css/feedback.css?v=ee5c6fb3efd7",
-  "./css/large-text.css?v=ee5c6fb3efd7",
-  "./config.js?v=ee5c6fb3efd7",
-  "./js/ludus.js?v=ee5c6fb3efd7",
-  "./js/chess.js?v=ee5c6fb3efd7",
-  "./js/pgn.js?v=ee5c6fb3efd7",
-  "./js/engine.js?v=ee5c6fb3efd7",
-  "./js/scoring.js?v=ee5c6fb3efd7",
-  "./js/insights.js?v=ee5c6fb3efd7",
-  "./js/concepts.js?v=ee5c6fb3efd7",
-  "./js/settings.js?v=ee5c6fb3efd7",
-  "./js/profile.js?v=ee5c6fb3efd7",
-  "./js/facts.js?v=ee5c6fb3efd7",
-  "./js/reader.js?v=ee5c6fb3efd7",
-  "./js/audio.js?v=ee5c6fb3efd7",
-  "./js/auth.js?v=ee5c6fb3efd7",
-  "./js/classics.js?v=ee5c6fb3efd7",
-  "./js/openings.js?v=ee5c6fb3efd7",
-  "./js/theory.js?v=ee5c6fb3efd7",
-  "./js/ui/kit.js?v=ee5c6fb3efd7",
-  "./js/ui/shell.js?v=ee5c6fb3efd7",
-  "./js/ui/board.js?v=ee5c6fb3efd7",
-  "./js/ui/coach.js?v=ee5c6fb3efd7",
-  "./js/ui/home.js?v=ee5c6fb3efd7",
-  "./js/ui/classics.js?v=ee5c6fb3efd7",
-  "./js/ui/notebook.js?v=ee5c6fb3efd7",
-  "./js/ui/progress.js?v=ee5c6fb3efd7",
-  "./js/ui/museum.js?v=ee5c6fb3efd7",
-  "./js/ui/settings.js?v=ee5c6fb3efd7",
-  "./js/ui/account.js?v=ee5c6fb3efd7",
-  "./js/ui/practice-board.js?v=ee5c6fb3efd7",
-  "./js/ui/openings.js?v=ee5c6fb3efd7",
-  "./js/ui/theory.js?v=ee5c6fb3efd7",
-  "./js/ui/book.js?v=ee5c6fb3efd7",
-  "./js/ui/feedback.js?v=ee5c6fb3efd7",
-  "./app.js?v=ee5c6fb3efd7",
-  "./js/data/classics.data.js?v=ee5c6fb3efd7",
-  "./js/data/ideas.data.js?v=ee5c6fb3efd7",
-  "./js/data/openings.data.js?v=ee5c6fb3efd7",
-  "./js/data/theory.data.js?v=ee5c6fb3efd7",
+  "./js/boot.js?v=8b03b0d51a8e",
+  "./styles.css?v=8b03b0d51a8e",
+  "./css/system.css?v=8b03b0d51a8e",
+  "./css/shell.css?v=8b03b0d51a8e",
+  "./css/board.css?v=8b03b0d51a8e",
+  "./css/coach.css?v=8b03b0d51a8e",
+  "./css/home.css?v=8b03b0d51a8e",
+  "./css/classics.css?v=8b03b0d51a8e",
+  "./css/notebook.css?v=8b03b0d51a8e",
+  "./css/progress.css?v=8b03b0d51a8e",
+  "./css/museum.css?v=8b03b0d51a8e",
+  "./css/settings.css?v=8b03b0d51a8e",
+  "./css/account.css?v=8b03b0d51a8e",
+  "./css/openings.css?v=8b03b0d51a8e",
+  "./css/theory.css?v=8b03b0d51a8e",
+  "./css/book.css?v=8b03b0d51a8e",
+  "./css/practice.css?v=8b03b0d51a8e",
+  "./css/feedback.css?v=8b03b0d51a8e",
+  "./css/large-text.css?v=8b03b0d51a8e",
+  "./config.js?v=8b03b0d51a8e",
+  "./js/ludus.js?v=8b03b0d51a8e",
+  "./js/chess.js?v=8b03b0d51a8e",
+  "./js/pgn.js?v=8b03b0d51a8e",
+  "./js/engine.js?v=8b03b0d51a8e",
+  "./js/scoring.js?v=8b03b0d51a8e",
+  "./js/insights.js?v=8b03b0d51a8e",
+  "./js/concepts.js?v=8b03b0d51a8e",
+  "./js/settings.js?v=8b03b0d51a8e",
+  "./js/profile.js?v=8b03b0d51a8e",
+  "./js/facts.js?v=8b03b0d51a8e",
+  "./js/reader.js?v=8b03b0d51a8e",
+  "./js/audio.js?v=8b03b0d51a8e",
+  "./js/auth.js?v=8b03b0d51a8e",
+  "./js/classics.js?v=8b03b0d51a8e",
+  "./js/openings.js?v=8b03b0d51a8e",
+  "./js/theory.js?v=8b03b0d51a8e",
+  "./js/ui/kit.js?v=8b03b0d51a8e",
+  "./js/ui/shell.js?v=8b03b0d51a8e",
+  "./js/ui/board.js?v=8b03b0d51a8e",
+  "./js/ui/coach.js?v=8b03b0d51a8e",
+  "./js/ui/home.js?v=8b03b0d51a8e",
+  "./js/ui/classics.js?v=8b03b0d51a8e",
+  "./js/ui/notebook.js?v=8b03b0d51a8e",
+  "./js/ui/progress.js?v=8b03b0d51a8e",
+  "./js/ui/museum.js?v=8b03b0d51a8e",
+  "./js/ui/settings.js?v=8b03b0d51a8e",
+  "./js/ui/account.js?v=8b03b0d51a8e",
+  "./js/ui/practice-board.js?v=8b03b0d51a8e",
+  "./js/ui/openings.js?v=8b03b0d51a8e",
+  "./js/ui/theory.js?v=8b03b0d51a8e",
+  "./js/ui/book.js?v=8b03b0d51a8e",
+  "./js/ui/feedback.js?v=8b03b0d51a8e",
+  "./app.js?v=8b03b0d51a8e",
+  "./js/data/classics.data.js?v=8b03b0d51a8e",
+  "./js/data/ideas.data.js?v=8b03b0d51a8e",
+  "./js/data/openings.data.js?v=8b03b0d51a8e",
+  "./js/data/theory.data.js?v=8b03b0d51a8e",
   "./manifest.json",
   "./assets/icons/icon-192.png",
   "./assets/icons/icon-512.png",
@@ -130,8 +132,10 @@ const CORE_ASSETS = [
 
 const VERSION = CACHE_NAME.slice(STATIC_PREFIX.length);
 const SCOPE_URL = new URL("./", self.location.href);
-const RUNTIME_MAX_ENTRIES = 40; // files cached on demand next to the precache
-const RUNTIME_PATHS = ["assets/", "js/data/"];
+const RUNTIME_MAX_ENTRIES = 40; // files cached on demand next to the precache (translations apart: a handful, needed offline)
+const LANGUAGE_PATH = "js/lang/";
+const RUNTIME_PATHS = ["assets/", "js/data/", LANGUAGE_PATH];
+const LANGUAGES_TIMEOUT_MS = 20000; // for the translations a new build brings along
 const UPDATE_CHECK_MS = 15 * 60 * 1000;
 const NAVIGATION_TIMEOUT_MS = 8000; // only when the precached shell is missing
 
@@ -202,8 +206,33 @@ async function precache() {
   }
 }
 
+// The translations the previous builds kept on this device, in this build's version, so that whoever reads one does not lose
+// it offline with an update. Best effort: without it the page asks for the file when it needs it.
+async function carryLanguages() {
+  const paths = new Set();
+  for (const key of (await caches.keys()).filter((name) => name.startsWith(STATIC_PREFIX))) {
+    for (const request of await (await caches.open(key)).keys()) {
+      const path = scopedPath(new URL(request.url));
+      if (path && path.startsWith(LANGUAGE_PATH)) paths.add(path);
+    }
+  }
+  const cache = await caches.open(CACHE_NAME);
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), LANGUAGES_TIMEOUT_MS);
+  await Promise.all(Array.from(paths, async (path) => {
+    try {
+      const url = new URL(`${path}?v=${VERSION}`, SCOPE_URL);
+      const response = await fetch(new Request(url.href, { cache: "reload", credentials: "same-origin" }), { signal: controller.signal });
+      if (storable(url, path, response)) await cache.put(url.href, response);
+    } catch (error) {
+      // Offline again, or a language that is no longer there.
+    }
+  }));
+  clearTimeout(timer);
+}
+
 self.addEventListener("install", (event) => {
-  event.waitUntil(precache());
+  event.waitUntil(precache().then(() => carryLanguages().catch(() => {})));
 });
 
 // ---------- Activate: migrate the engine, drop only our own old caches ----------
@@ -319,7 +348,7 @@ function storable(url, path, response) {
 async function trim(cache) {
   const extra = (await cache.keys()).filter((key) => {
     const url = new URL(key.url);
-    return !CORE_SET.has(url.pathname + url.search);
+    return !CORE_SET.has(url.pathname + url.search) && !scopedPath(url).startsWith(LANGUAGE_PATH);
   });
   for (let i = 0; i < extra.length - RUNTIME_MAX_ENTRIES; i += 1) await cache.delete(extra[i]);
 }
@@ -340,7 +369,7 @@ async function staticResponse(event, request, url, path) {
   // A lazily loaded script of ANOTHER build (an old tab, after an update): refuse it
   // rather than mix versions; the page reports that loading failed and offers a reload.
   const version = versionOf(url);
-  if (path.startsWith("js/data/") && version !== null && version !== VERSION) return Response.error();
+  if ((path.startsWith("js/data/") || path.startsWith(LANGUAGE_PATH)) && version !== null && version !== VERSION) return Response.error();
   const response = await fetch(request);
   if (storable(url, path, response)) event.waitUntil(remember(cache, request, response.clone()));
   return response;

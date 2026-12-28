@@ -32,7 +32,7 @@ const SCRIPTS = [
 const NOW = new Date(2026, 8, 30, 12, 0, 0).getTime(); // Wednesday 30 September 2026, noon
 const DAY = 86400000;
 
-function createEnv({ language = "es", skip = [], now = NOW } = {}) {
+function createEnv({ language = "es", langs = null, skip = [], now = NOW } = {}) {
   const doc = new FakeDocument();
   const storageMap = new Map();
   const clock = { now: 0, seq: 0, timers: new Map() };
@@ -48,6 +48,7 @@ function createEnv({ language = "es", skip = [], now = NOW } = {}) {
     removeEventListener() {},
   };
   sandbox.window = sandbox;
+  if (langs) sandbox.LUDUS_LANG = langs;
   const context = vm.createContext(sandbox);
   SCRIPTS.filter((rel) => !skip.includes(rel)).forEach((rel) => vm.runInContext(fs.readFileSync(path.join(repoRoot, rel), "utf8"), context, { filename: rel }));
   const Ludus = context.Ludus;
@@ -1283,6 +1284,20 @@ test("events: a recorded round or a removed card repaints while visible; a hidde
   assert.strictEqual(nb(env)._state.dirty, true);
   env.Ludus.router.show("notebook");
   assert.strictEqual(cardEls(env.el).length, 5);
+});
+
+test("a translated language: its texts and its plurals, and the search in its letters", () => {
+  const langs = { ru: { ui: {
+    "notebook.heading": "Тетрадь ошибок", "notebook.review.start": "Повторить {n} {n|позицию|позиции|позиций}", "notebook.count": "{n} {n|позиция|позиции|позиций}",
+  }, data: {} } };
+  const env = createEnv({ language: "ru", langs });
+  seedCards(env, 4);
+  open(env);
+  assert.strictEqual(text(q(env.el, "h1")), "Тетрадь ошибок");
+  assert.strictEqual(text(startBtn(env.el)), "Повторить 4 позиции");
+  assert.ok(text(cardEls(env.el)[0]).includes("Your move"), "what has no translation is in English, never in Spanish");
+  const h = env.Ludus.Screens.notebook.helpers;
+  assert.strictEqual(h.normalizeText("Кf3 Защита Нимцовича"), "кf3 защита нимцовича");
 });
 
 test("language: the screen is redrawn in English and back, keeping the filters", () => {

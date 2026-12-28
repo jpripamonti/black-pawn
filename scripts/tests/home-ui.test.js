@@ -240,6 +240,7 @@ test("plurals: one is singular, 0 and the rest plural, in both languages (PD-3)"
     ["home.mode.review.due", 1, {}, "1 posición te espera. Repasarla hoy es lo que más rinde.", "1 position is waiting. Reviewing it today pays off the most."],
     ["home.mode.review.clear", 1, {}, "Estás al día. Tu cuaderno guarda 1 posición para más adelante.", "You are up to date. Your notebook keeps 1 position for later."],
     ["home.stat.streak.hint", 1, {}, "día seguido", "day in a row"],
+    ["home.stat.streak.hint", 3, {}, "días seguidos", "days in a row"],
   ];
   forms.forEach(([key, n, params, es, en]) => {
     Ludus.i18n.setLanguage("es", { persist: false });
@@ -249,7 +250,7 @@ test("plurals: one is singular, 0 and the rest plural, in both languages (PD-3)"
   });
   // The singular and its plural exist for every string that counts something, in both languages.
   const { es, en } = Ludus.Screens.home.TEXT;
-  ["home.sub.risk", "home.review.title", "home.review.start", "home.daily.line.streak", "duel.start.count", "home.level.progress", "home.daily.risk", "home.daily.streak", "home.mode.review.due", "home.mode.review.clear", "home.stat.streak.hint"].forEach((key) => {
+  ["home.sub.risk", "home.review.title", "home.review.start", "home.daily.line.streak", "duel.start.count", "home.level.progress", "home.daily.risk", "home.daily.streak", "home.mode.review.due", "home.mode.review.clear"].forEach((key) => {
     assert.ok(`${key}.one` in es && `${key}.one` in en, `${key} has a singular`);
     assert.ok(!/\b1 (días|posiciones|partidas|jugadas)\b/.test(es[`${key}.one`]), `${key}.one: "1" followed by a plural`);
   });

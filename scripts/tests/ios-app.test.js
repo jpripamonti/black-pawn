@@ -123,6 +123,19 @@ const ROOT = path.resolve(__dirname, "..", "..");
   const core = require("../../js/ludus.js").createCore({ LUDUS_CONFIG });
   core.i18n.register({ es: { "account.privacy.1": "web" }, en: { "account.privacy.1": "web" } });
   assert.notStrictEqual(core.i18n.t("account.privacy.1"), "web", "the app's wording wins over the website's");
+  // A translated language carries its own wording for each app: the one of this platform wins.
+  const LUDUS_LANG = { fr: { ui: { "account.privacy.1": "web" }, data: {}, ios: { "account.privacy.1": "iPhone" }, android: { "account.privacy.1": "Android" } } };
+  assert.strictEqual(LUDUS_CONFIG.platform, "ios");
+  assert.strictEqual(require("../../js/ludus.js").createCore({ LUDUS_CONFIG, LUDUS_LANG }).i18n.t("account.privacy.1", null, "fr"), "iPhone");
+  // What iOS or the app shows before the page is there: every language of the page.
+  const plist = fs.readFileSync(path.join(ROOT, "ios/App/App/Info.plist"), "utf8");
+  const cover = fs.readFileSync(path.join(ROOT, "ios/App/App/TrainerViewController.swift"), "utf8");
+  const known = /knownRegions = \(([^)]*)\)/.exec(fs.readFileSync(path.join(ROOT, "ios/App/App.xcodeproj/project.pbxproj"), "utf8"))[1];
+  core.i18n.supported.forEach((lang) => {
+    assert.ok(/<key>CFBundleLocalizations<\/key>\s*<array>([^]*?)<\/array>/.exec(plist)[1].includes(`<string>${lang}</string>`), `Info.plist names ${lang}`);
+    assert.ok(new RegExp(`\\b${lang},`).test(known), `the project knows ${lang}`);
+    assert.ok(new RegExp(`"${lang}": "[^"]*Black Pawn[^"]*…"`).test(cover), `the opening words in ${lang}`);
+  });
 
   win.localStorage.setItem("ludus.a", "1");
   win.localStorage.setItem("ludus.b", "2");

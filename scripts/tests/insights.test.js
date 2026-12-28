@@ -1048,4 +1048,18 @@ assert.deepStrictEqual(positionFeatures("4k3/8/8/8/8/8/8/R3K3 w - - 0 1").materi
   Object.keys(table).forEach((key) => assert.ok(!BRITISH.test(table[key]), `${key}: British spelling "${(table[key].match(BRITISH) || [])[0]}"`));
 }
 
+{
+  // A translated language: its pieces, its letters for the moves and its way to join a list; English for what it lacks.
+  globalThis.LUDUS_LANG = {
+    fr: { ui: { "insight.fork": "{best} fait fourchette : {targets}.", "insight.pieceDef.Q": "la dame", "insight.pieceDef.R": "la tour", "insight.fmt.on": "{piece} en {sq}" }, data: {} },
+    ru: { ui: { "insight.good.line": "{best}: {n} {n|очко|очка|очков}.", "insight.good.mate": "{best}: мат." }, data: {} },
+  };
+  const fork = { key: "insight.fork", raw: { best: "Nc7+", piece: "N", targets: [{ p: "Q", sq: "a6" }, { p: "R", sq: "a8" }] } };
+  assert.strictEqual(renderMessage(fork, "fr"), "Cc7+ fait fourchette : la dame en a6 et la tour en a8.");
+  assert.strictEqual(renderMessage({ key: "insight.good.line", raw: { best: "Kf1", n: 3 } }, "ru"), "Крf1: 3 очка.");
+  assert.strictEqual(renderMessage({ key: "insight.good.line", raw: { best: "Nf3", n: 5 } }, "ru"), "Кf3: 5 очков.");
+  assert.strictEqual(renderMessage({ key: "insight.good.mate", raw: { best: "Qh7#" } }, "fr"), "Dh7# is checkmate: the enemy king has no way out.");
+  delete globalThis.LUDUS_LANG;
+}
+
 console.log("insights.test.js: all assertions passed");

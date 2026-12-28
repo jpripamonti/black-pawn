@@ -56,7 +56,7 @@
   function lang() {
     const i18n = L().i18n;
     try {
-      return i18n && typeof i18n.lang === "function" && i18n.lang() === "en" ? "en" : "es";
+      return i18n && typeof i18n.lang === "function" ? i18n.lang() : "es";
     } catch (error) {
       return "es";
     }
@@ -163,6 +163,8 @@
       "settings.ui.strength.deep": "El juicio más fino, con más espera. Unos {s}.",
       "settings.ui.strength.custom": "Vos elegís el tiempo, justo abajo.",
       "settings.ui.strength.estimate": "El motor piensa entre {lo} y {hi} por posición (menos si la posición ya trae su análisis). Con más tiempo la evaluación es más confiable; no cambia cómo se calculan los puntos.",
+      "settings.ui.unit.s": "s",
+      "settings.ui.unit.min": "min",
       "settings.ui.lines.one": "Con 1 línea el motor no puede reconocer las «jugadas únicas», las que se marcan como excelentes.",
       "settings.ui.lines.many": "Con {n} líneas se comparan más alternativas y se reconocen las jugadas únicas.",
       "settings.ui.desc.scoring.model.precision": "Los puntos bajan de forma suave a medida que tu jugada empeora.",
@@ -321,6 +323,8 @@
       "settings.ui.strength.deep": "The finest judgment, with a longer wait. About {s}.",
       "settings.ui.strength.custom": "You choose the time, right below.",
       "settings.ui.strength.estimate": "The engine thinks {lo} to {hi} per position (less when the position already comes with its analysis). More time makes the evaluation more reliable; it does not change how points are calculated.",
+      "settings.ui.unit.s": "s",
+      "settings.ui.unit.min": "min",
       "settings.ui.lines.one": "With 1 line the engine cannot recognize “only moves”, the ones marked as great.",
       "settings.ui.lines.many": "With {n} lines the engine compares more alternatives and can recognize “only moves”, the ones where a single move clearly beats every other.",
       "settings.ui.desc.scoring.model.precision": "Points fall smoothly as your move gets worse.",
@@ -499,10 +503,14 @@
   function formatNumber(value, decimals, language) {
     const digits = clamp(Math.round(decimals || 0), 0, 3);
     try {
-      return new Intl.NumberFormat(language === "en" ? "en" : "es", { minimumFractionDigits: digits, maximumFractionDigits: digits }).format(value);
+      return new Intl.NumberFormat(L().i18n.locale(language), { minimumFractionDigits: digits, maximumFractionDigits: digits }).format(value);
     } catch (error) {
       return Number(value).toFixed(digits);
     }
+  }
+
+  function unit(name, language) {
+    return L().i18n.t(`settings.ui.unit.${name}`, null, language);
   }
 
   // The value of a number setting as a person reads it: "50%", "1.5 s", "90 s".
@@ -511,8 +519,8 @@
     if (!spec || !Number.isFinite(n)) return String(value);
     const scale = Number(spec.displayScale) || 1;
     const decimals = decimalsOf(Number(spec.step) * scale || 1);
-    if (spec.unit === "ms") return `${formatNumber(n / 1000, n % 1000 === 0 ? 0 : 1, language)}${NBSP}s`;
-    if (spec.unit === "s") return `${formatNumber(n, 0, language)}${NBSP}s`;
+    if (spec.unit === "ms") return `${formatNumber(n / 1000, n % 1000 === 0 ? 0 : 1, language)}${NBSP}${unit("s", language)}`;
+    if (spec.unit === "s") return `${formatNumber(n, 0, language)}${NBSP}${unit("s", language)}`;
     if (spec.unit === "%") return `${formatNumber(n * scale, decimals, language)}%`;
     return formatNumber(n * scale, decimals, language);
   }
@@ -520,8 +528,8 @@
   // Seconds as a person reads them: 90 -> "1:30", 360 -> "6 min", 45 -> "45 s".
   function formatClock(seconds) {
     const total = Math.max(0, Math.round(Number(seconds) || 0));
-    if (total < 60) return `${total}${NBSP}s`;
-    if (total % 60 === 0) return `${total / 60}${NBSP}min`;
+    if (total < 60) return `${total}${NBSP}${unit("s")}`;
+    if (total % 60 === 0) return `${total / 60}${NBSP}${unit("min")}`;
     return `${Math.floor(total / 60)}:${String(total % 60).padStart(2, "0")}`;
   }
 
@@ -577,7 +585,7 @@
   function formatSeconds(ms, language) {
     const seconds = Number(ms) / 1000;
     const whole = Math.abs(seconds - Math.round(seconds)) < 0.05;
-    return `${formatNumber(seconds, whole ? 0 : 1, language)}${NBSP}s`;
+    return `${formatNumber(seconds, whole ? 0 : 1, language)}${NBSP}${unit("s", language)}`;
   }
 
   // Win% -> the centipawns that lose that much from an equal position (about

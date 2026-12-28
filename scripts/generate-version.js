@@ -27,7 +27,9 @@
 // plays) is deliberately NOT precached: the service worker stores it the first
 // time it is used, in its OWN cache named after the SHA-256 of the engine files
 // (ENGINE_CACHE), which survives deploys that do not touch the engine, and only
-// serves bytes whose SHA-256 is listed in ENGINE_FILES.
+// serves bytes whose SHA-256 is listed in ENGINE_FILES. The translations
+// (js/lang/*.js) are hashed like everything under js/ but not precached either:
+// the service worker keeps only the ones the person reads.
 //
 // Usage: node scripts/generate-version.js  (rewrites index.html and sw.js;
 // running it again changes nothing)

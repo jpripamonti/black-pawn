@@ -536,6 +536,18 @@ test("the entry: two options, theory first with what is due; texts in both langu
   });
 });
 
+test("displayName: a translated language, with the moves in its letters and English for what it lacks", async () => {
+  await Openings.load();
+  globalThis.LUDUS_LANG = { fr: { ui: {}, data: {}, openings: { families: { "Sicilian Defense": "Défense sicilienne", "London System": "Système de Londres" }, parts: { "Najdorf Variation": "Variante Najdorf", "with Bd3": "avec Bd3" } } } };
+  try {
+    assert.strictEqual(Openings.displayName("Sicilian Defense: Najdorf Variation, English Attack", "fr"), "Défense sicilienne: Variante Najdorf, English Attack");
+    assert.strictEqual(Openings.displayName("London System, with Bd3", "fr").replace(/^.*?(?=\S+$)/, ""), "Fd3");
+    assert.strictEqual(Openings.displayName("Sicilian Defense", "ru"), "Sicilian Defense");
+  } finally {
+    delete globalThis.LUDUS_LANG;
+  }
+});
+
 (async () => {
   let failed = 0;
   for (const { name, fn } of tests) {

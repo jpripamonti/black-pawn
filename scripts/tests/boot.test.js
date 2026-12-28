@@ -11,6 +11,7 @@ const path = require("path");
 const vm = require("vm");
 
 const repoRoot = path.resolve(__dirname, "..", "..");
+const I18N_CODES = require("../../js/ludus.js").i18n.supported;
 const source = fs.readFileSync(path.join(repoRoot, "js", "boot.js"), "utf8");
 const html = fs.readFileSync(path.join(repoRoot, "index.html"), "utf8");
 const css = fs.readFileSync(path.join(repoRoot, "css", "system.css"), "utf8");
@@ -38,7 +39,10 @@ function run(options = {}) {
   const head = makeElement("head");
   const body = makeElement("body");
   const listeners = {};
+  const written = [];
   const document = {
+    write: (markup) => written.push(markup),
+    currentScript: { getAttribute: () => "js/boot.js?v=abc" },
     documentElement: root,
     head,
     body: options.bodyReady === false ? null : body,
@@ -81,7 +85,7 @@ function run(options = {}) {
   win.window = win;
   const context = vm.createContext(win);
   vm.runInContext(source, context, { filename: "js/boot.js" });
-  return { root, head, body, document, win, listeners, textOf, timers };
+  return { root, head, body, document, win, listeners, textOf, timers, written };
 }
 
 // ---------- a first visit ----------
@@ -181,7 +185,14 @@ function run(options = {}) {
   const es = run({ supports: () => false, languages: ["es-AR"] });
   assert.ok(es.textOf(es.body.children[0]).includes("Tu navegador es demasiado viejo"));
   const fr = run({ supports: () => false, languages: ["fr-FR"] });
-  assert.ok(fr.textOf(fr.body.children[0]).includes("Your browser is too old"), "only Spanish browsers get Spanish");
+  assert.ok(fr.textOf(fr.body.children[0]).includes("Ton navigateur est trop ancien"), "a translated language has its own notice");
+  const ja = run({ supports: () => false, languages: ["ja-JP"] });
+  assert.ok(ja.textOf(ja.body.children[0]).includes("Your browser is too old"), "only Spanish browsers get Spanish");
+  I18N_CODES.forEach((code) => {
+    const page = run({ framed: true, languages: [code] });
+    assert.ok(/^\S.*Black Pawn/.test(page.textOf(page.body.children[0])) && !page.textOf(page.body.children[0]).includes("undefined"), `${code}: the framed notice`);
+  });
+  assert.ok(run({ framed: true, languages: ["fr-FR"] }).body.children.length === 1, "the notice of a framed page too");
 }
 
 // ---------- PC-4: the page language before the app loads is the one the app will pick ----------
@@ -204,7 +215,9 @@ function run(options = {}) {
     return context.Ludus.i18n.lang();
   }
   function bootLanguage(navigator, stored, storageThrows) {
-    // The language shows in the notice a framed page gets, the only visible output of boot.js.
+    // A translated language shows in the file boot.js asks for; Spanish and English in the notice a framed page gets.
+    const file = /^<script src="js\/lang\/(\w+)\.js\?v=abc"><\/script>$/.exec(run({ navigator, stored, storageThrows }).written.join(""));
+    if (file) return file[1];
     const framed = run({ framed: true, navigator, stored, storageThrows });
     const text = framed.textOf(framed.body.children[0]);
     if (text.includes("Abrir Black Pawn")) return "es";
@@ -216,9 +229,12 @@ function run(options = {}) {
     ["es-AR", nav(["es-AR"], "es-AR"), null, "es"],
     ["es", nav(["es"], "es"), null, "es"],
     ["en-US, es: the first of the two supported languages wins", nav(["en-US", "es"], "en-US"), null, "en"],
-    ["fr, es-MX: a language that is neither is skipped", nav(["fr-FR", "es-MX"], "fr-FR"), null, "es"],
-    ["fr", nav(["fr"], "fr"), null, "en"],
-    ["pt-BR, de", nav(["pt-BR", "de"], "pt-BR"), null, "en"],
+    ["ja, es-MX: a language the app does not speak is skipped", nav(["ja", "es-MX"], "ja"), null, "es"],
+    ["fr", nav(["fr"], "fr"), null, "fr"],
+    ["pt-BR, de", nav(["pt-BR", "de"], "pt-BR"), null, "pt"],
+    ["zh-CN, ru-RU", nav(["zh-CN", "ru-RU"], "zh-CN"), null, "ru"],
+    ["ja", nav(["ja"], "ja"), null, "en"],
+    ["stored it", nav(["es-AR"], "es-AR"), { "ludus.language": "it" }, "it"],
     ["an empty list and no language", nav([], undefined), null, "en"],
     ["no list and no language", nav(undefined, undefined), null, "en"],
     ["no list, language ES-ar (any case)", nav(undefined, "ES-ar"), null, "es"],
@@ -231,7 +247,7 @@ function run(options = {}) {
     ["stored en beats a Spanish browser", nav(["es-AR"], "es-AR"), { "ludus.language": "en" }, "en"],
     ["stored es beats an English browser", nav(["en-US"], "en-US"), { "ludus.language": "es" }, "es"],
     ["stored value in capitals", nav(["en-US"], "en-US"), { "ludus.language": "ES" }, "es"],
-    ["stored value that is no language means the default (Spanish)", nav(["en-US"], "en-US"), { "ludus.language": "fr" }, "es"],
+    ["stored value that is no language means the default (Spanish)", nav(["en-US"], "en-US"), { "ludus.language": "ja" }, "es"],
     ["an empty stored value is no choice", nav(["en-US"], "en-US"), { "ludus.language": "" }, "en"],
   ];
   table.forEach(([label, navigator, stored, expected]) => {
@@ -242,7 +258,7 @@ function run(options = {}) {
   });
   // Blocked storage: the browser's language decides, in both.
   assert.strictEqual(bootLanguage(nav(["es-AR"], "es-AR"), null, true), "es");
-  assert.strictEqual(bootLanguage(nav(["fr"], "fr"), null, true), "en");
+  assert.strictEqual(bootLanguage(nav(["ja"], "ja"), null, true), "en");
   assert.strictEqual(appLanguage(nav(["es-AR"], "es-AR"), null, true), "es");
   // A navigator that throws on access is English in both (no guess).
   const throwing = {};
@@ -250,13 +266,14 @@ function run(options = {}) {
   assert.strictEqual(bootLanguage(throwing, null, false), "en");
 }
 
-// ---------- PC-3: the language buttons are named, and the landing says what own-game rounds keep ----------
+// ---------- PC-3: the language chooser names each language, and the landing says what own-game rounds keep ----------
 
 {
-  // "ES" / "EN" alone are read out letter by letter: each button is named in its own language, with that language as its lang.
-  const button = (id) => new RegExp(`<button id="${id}"[^>]*>`).exec(html)[0];
-  assert.ok(/lang="es"/.test(button("language-btn-es")) && /aria-label="Español"/.test(button("language-btn-es")));
-  assert.ok(/lang="en"/.test(button("language-btn-en")) && /aria-label="English"/.test(button("language-btn-en")));
+  // Each one in its own language, with that language as its lang: the same list as js/ludus.js.
+  const select = /<select id="language-select" aria-label="[^"]+"[^>]*>([\s\S]*?)<\/select>/.exec(html)[1];
+  const { languages } = require(path.join(repoRoot, "js", "ludus.js")).i18n;
+  assert.deepStrictEqual(Array.from(select.matchAll(/<option value="(\w+)" lang="(\w+)">([^<]+)<\/option>/g), ([, code, lang, name]) => [code, lang, name]),
+    languages.map(({ code, name }) => [code, code, name]));
   // The landing (js/ui/home.js) says, in both languages, where progress is kept and that no server receives it; what own-game rounds
   // store and how to delete it is in the policy it links to.
   const home = fs.readFileSync(path.join(repoRoot, "js", "ui", "home.js"), "utf8");
@@ -264,7 +281,7 @@ function run(options = {}) {
   const [es, en] = [...home.matchAll(/"ld\.private\.body": "([^"]*)"/g)].map((match) => match[1]);
   assert.ok(/navegador/.test(es) && /no tiene servidor/.test(es) && /no recibe/.test(es), es);
   assert.ok(/browser/.test(en) && /no server/.test(en) && /never receives/.test(en), en);
-  assert.ok(home.includes('newTabLink("privacy.html", t("ld.private.link"))'));
+  assert.ok(home.includes('newTabLink(`privacy.html#${lang()}`, t("ld.private.link"))'));
   assert.ok(/nombres de usuario de quienes jugaron y el enlace a cada partida/.test(privacy) && /players' usernames and a link to each game/.test(privacy));
   // README and the Google notes say it too, in both languages.
   const readme = fs.readFileSync(path.join(repoRoot, "README.md"), "utf8");
@@ -278,7 +295,7 @@ function run(options = {}) {
 {
   const page = fs.readFileSync(path.join(repoRoot, "support.html"), "utf8");
   const privacy = fs.readFileSync(path.join(repoRoot, "privacy.html"), "utf8");
-  ["en", "es"].forEach((lang) => {
+  I18N_CODES.forEach((lang) => {
     const article = page.slice(page.indexOf(`<article id="${lang}"`), page.indexOf("</article>", page.indexOf(`<article id="${lang}"`)));
     assert.ok(/<p data-support-email hidden>/.test(article), `${lang}: the address stays hidden until there is one`);
     assert.ok(article.includes("https://github.com/jpripamonti/black-pawn/issues"), `${lang}: the GitHub route`);

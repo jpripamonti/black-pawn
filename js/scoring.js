@@ -235,7 +235,7 @@
   }
 
   // "+0.35" | "-1.20" | "0.00" | "M3" | "-M2". Pawn units with two decimals;
-  // Spanish uses the decimal comma ("+0,35"). "?" when the score is unusable.
+  // every language but English uses the decimal comma ("+0,35"). "?" when the score is unusable.
   function formatEval(score, lang) {
     const decoded = decodeScore(score);
     if (!decoded) return "?";
@@ -243,7 +243,7 @@
       return `${decoded.mateMoves > 0 ? "" : "-"}M${Math.abs(decoded.mateMoves)}`;
     }
     let text = (Math.abs(decoded.cp) / 100).toFixed(2);
-    if ((lang || currentLanguage()) === "es") text = text.replace(".", ",");
+    if ((lang || currentLanguage()) !== "en") text = text.replace(".", ",");
     if (decoded.cp > 0) return `+${text}`;
     if (decoded.cp < 0) return `-${text}`;
     return text;

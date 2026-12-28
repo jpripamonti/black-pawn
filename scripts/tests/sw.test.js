@@ -522,6 +522,46 @@ test("lazily loaded data: a script of another build is refused, not mixed in; th
   eq(await text(w.fetch(`${SCOPE}js/data/lib.data.js?v=${VERSION}`).response), "/*data*/", "and it is there offline from the first visit");
 });
 
+test("translations: kept when they are read, never precached, and brought along by the next build", async () => {
+  const state = { stores: new Map() };
+  const pack = (code, version) => [`/app/js/lang/${code}.js?v=${version}`, { body: `/*${code} ${version}*/`, headers: { "content-type": "text/javascript" } }];
+  const siteOf = (version, codes) => Object.assign(defaultSite(version), Object.fromEntries(codes.map((code) => pack(code, version))));
+  const old = await readyWorker({ state, site: siteOf(VERSION, ["fr", "de", "it"]) });
+  eq(old.cacheUrls(CACHE_STATIC).some((url) => url.startsWith("/js/lang/")), false, "none is downloaded for everybody");
+  for (const code of ["fr", "de"]) {
+    const ev = old.fetch(`${SCOPE}js/lang/${code}.js?v=${VERSION}`);
+    await ev.response;
+    await ev.done();
+  }
+  old.net.down = true;
+  eq(await text(old.fetch(`${SCOPE}js/lang/fr.js?v=${VERSION}`).response), `/*fr ${VERSION}*/`, "offline from then on");
+  eq((await old.fetch(`${SCOPE}js/lang/fr.js?v=oldbuildold1`).response).type, "error", "another build's is refused");
+  old.net.down = false;
+  for (let i = 0; i < 45; i += 1) {
+    old.site[`/app/assets/n${i}.png`] = { body: "n" };
+    const ev = old.fetch(`${SCOPE}assets/n${i}.png`);
+    await ev.response;
+    await ev.done();
+  }
+  ok(old.cacheUrls(CACHE_STATIC).includes(`/js/lang/fr.js?v=${VERSION}`), "images do not push it out");
+
+  // The next build has French and lost German: it installs with what there is.
+  const NEXT = "cccccccccccc";
+  const next = makeWorker({ state, version: NEXT, site: siteOf(NEXT, ["fr", "it"]) });
+  await next.install();
+  await next.activate();
+  same(next.cacheUrls(`ludus-scaccorum-static-${NEXT}`).filter((url) => url.startsWith("/js/lang/")), [`/js/lang/fr.js?v=${NEXT}`]);
+  next.net.down = true;
+  eq(await text(next.fetch(`${SCOPE}js/lang/fr.js?v=${NEXT}`).response), `/*fr ${NEXT}*/`);
+
+  // A translation that never answers does not stop the install.
+  const LAST = "dddddddddddd";
+  const last = makeWorker({ state, version: LAST, net: { down: false, hang: false, calls: [], handler: (call) => (call.url.includes("/js/lang/")
+    ? new Promise((resolve, reject) => { call.signal.addEventListener("abort", () => reject(new DOMException("aborted", "AbortError"))); }) : null) } });
+  await last.install();
+  ok(last.cacheUrls(`ludus-scaccorum-static-${LAST}`).includes("/index.html"));
+});
+
 test("on-demand entries are capped and never push out the precache", async () => {
   const w = await readyWorker();
   for (let i = 0; i < 55; i += 1) {

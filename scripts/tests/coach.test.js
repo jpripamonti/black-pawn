@@ -2006,6 +2006,29 @@ test("every dock button has a translated tooltip with its key, and its accessibl
   assert.strictEqual(createEnv({ withDocument: false }).Coach.syncDockTitles(null), 0);
 });
 
+test("a translated language: labels, decimals, notes with their moves, the mix and the times; English for what it lacks", () => {
+  const { Ludus, Coach, doc, context } = createEnv({ language: "en" });
+  context.LUDUS_LANG = { fr: { ui: {
+    "quality.brilliant": "Brillant", "coach.verdict.good": "Ça marche, mais {best} était plus fort.", "coach.time.minutes": "{m} min et {s} s",
+  }, data: { "After 15.Bxh7+ it is over.": "Après 15.Bxh7+, c'est fini." } } };
+  Ludus.i18n.setLanguage("fr", { persist: false });
+  assert.strictEqual(Coach.formatNumber(7.5, "fr"), "7,5");
+  assert.strictEqual(Coach.qualityInfo("brilliant", "fr").label, "Brillant");
+  assert.strictEqual(Coach.qualityInfo("good", "fr").label, "Good");
+  assert.strictEqual(Coach.showSan("Bxh7+", "fr"), "Fxh7+");
+  const context2 = { best: { san: "Nf3", uci: "g1f3", score: 40 }, answers: [{ uci: "e2e4", assessment: { qualityCode: "good", rank: 2 } }] };
+  assert.strictEqual(Coach.verdictText(context2, null, "fr"), "Ça marche, mais Cf3 était plus fort.");
+  const model = Coach.positionModel({ position: { source: "classic", classic: { note: { es: "Tras 15.Axh7+ se acabó.", en: "After 15.Bxh7+ it is over." } } } });
+  assert.strictEqual(model.note, "Après 15.Fxh7+, c'est fini.");
+  const summary = Coach.summaryModel({ record: { points: 7.5, positions: 1, byQuality: { brilliant: 3 }, durationMs: 65000 }, rounds: [] });
+  assert.strictEqual(summary.lang, "fr");
+  assert.ok(Coach.shareText(summary).includes("Brillant × 3"));
+  const el = doc.createElement("div");
+  Coach.renderSummary(el, summary);
+  assert.ok(text(el).includes("1 min et 05 s"), text(el));
+  assert.strictEqual(all(el, "gauge-value")[0].textContent, "7,5");
+});
+
 runAll().then(
   () => console.log(`coach.test.js: ${passed} tests passed`),
   (error) => {

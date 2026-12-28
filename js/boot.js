@@ -35,9 +35,9 @@
   }
 
   // The very rule of Ludus.i18n (js/ludus.js: normalizeLanguage, languageFromBrowserList and detectInitialLanguage), copied
-  // because this file runs before any module and cannot import: a stored choice wins ("es" or "en" in any case, anything else
-  // stored means Spanish, the app's default); otherwise the first Spanish or English entry of the browser's list decides,
-  // and a list with neither (French, German, Portuguese, an empty one...) gets English. scripts/tests/boot.test.js runs both
+  // because this file runs before any module and cannot import: a stored choice wins (in any case; a code the app does not have
+  // means Spanish, the app's default); otherwise the first entry of the browser's list that the app speaks decides, and a
+  // list with none of them (or an empty one) gets English. scripts/tests/boot.test.js runs both
   // implementations over the same table of inputs and fails when they disagree: change them together.
   var LANGUAGES = ["es", "en", "pt", "fr", "de", "it", "ru"];
 
@@ -80,6 +80,41 @@
       framedTitle: "Black Pawn opens in its own tab",
       framedBody: "For your safety the app is not shown inside another page.",
       framedLink: "Open Black Pawn"
+    },
+    pt: {
+      unsupportedTitle: "Seu navegador é antigo demais para o Black Pawn",
+      unsupportedBody: "Para treinar, você precisa de uma versão recente do Chrome, Edge, Firefox ou Safari (Safari 16 ou mais novo, Chrome 105, Firefox 121). Atualize e abra esta página de novo: seu progresso, se houver, continua salvo neste aparelho.",
+      framedTitle: "O Black Pawn abre na própria aba",
+      framedBody: "Por segurança, o app não aparece dentro de outra página.",
+      framedLink: "Abrir o Black Pawn"
+    },
+    fr: {
+      unsupportedTitle: "Ton navigateur est trop ancien pour Black Pawn",
+      unsupportedBody: "Pour t’entraîner, il te faut une version récente de Chrome, Edge, Firefox ou Safari (Safari 16 ou plus récent, Chrome 105, Firefox 121). Mets-le à jour et rouvre cette page : tes progrès, s’il y en a, sont toujours enregistrés sur cet appareil.",
+      framedTitle: "Black Pawn s’ouvre dans son propre onglet",
+      framedBody: "Par sécurité, l’application ne s’affiche pas dans une autre page.",
+      framedLink: "Ouvrir Black Pawn"
+    },
+    de: {
+      unsupportedTitle: "Dein Browser ist zu alt für Black Pawn",
+      unsupportedBody: "Zum Trainieren brauchst du eine aktuelle Version von Chrome, Edge, Firefox oder Safari (Safari 16 oder neuer, Chrome 105, Firefox 121). Aktualisiere ihn und öffne diese Seite noch einmal: Dein Fortschritt, falls vorhanden, ist weiterhin auf diesem Gerät gespeichert.",
+      framedTitle: "Black Pawn öffnet sich in einem eigenen Tab",
+      framedBody: "Zu deiner Sicherheit wird die App nicht innerhalb einer anderen Seite angezeigt.",
+      framedLink: "Black Pawn öffnen"
+    },
+    it: {
+      unsupportedTitle: "Il tuo browser è troppo vecchio per Black Pawn",
+      unsupportedBody: "Per allenarti serve una versione recente di Chrome, Edge, Firefox o Safari (Safari 16 o successivo, Chrome 105, Firefox 121). Aggiornalo e riapri questa pagina: i tuoi progressi, se ce ne sono, restano salvati su questo dispositivo.",
+      framedTitle: "Black Pawn si apre in una scheda tutta sua",
+      framedBody: "Per sicurezza l’app non viene mostrata dentro un’altra pagina.",
+      framedLink: "Apri Black Pawn"
+    },
+    ru: {
+      unsupportedTitle: "Ваш браузер слишком старый для Black Pawn",
+      unsupportedBody: "Для тренировок нужна свежая версия Chrome, Edge, Firefox или Safari (Safari 16 или новее, Chrome 105, Firefox 121). Обновите браузер и снова откройте эту страницу: ваш прогресс, если он был, по-прежнему сохранён на этом устройстве.",
+      framedTitle: "Black Pawn открывается в отдельной вкладке",
+      framedBody: "В целях безопасности приложение не показывается внутри другой страницы.",
+      framedLink: "Открыть Black Pawn"
     }
   };
 
@@ -146,7 +181,7 @@
   }
 
   // ---- The static landing is in Spanish ------------------------------------
-  // An English visitor would read it for a moment before the app paints it in English: css/system.css keeps it blank until
+  // Anybody else would read it for a moment before the app paints it in their language: css/system.css keeps it blank until
   // the app shows its first screen (body[data-screen]), or for 4 seconds at most if a script failed.
   if (language() !== "es") {
     flag("translating");

@@ -5,7 +5,7 @@
 //
 //   Ludus.shell.mount(appEl)     enhances the header that index.html ships
 //                                (#shell-header, #shell-nav, #shell-status and the
-//                                #language-switch group app.js binds), builds the
+//                                #language-select chooser app.js binds), builds the
 //                                bottom tab bar, subscribes to the bus. Idempotent.
 //   Ludus.shell.update()         re-reads profile / notebook / language and repaints
 //   Ludus.shell.setVisible(bool) manual show / hide (it also hides itself on the
@@ -55,7 +55,7 @@
 
   function formatNumber(value) {
     try {
-      return new Intl.NumberFormat(L().i18n.lang() === "en" ? "en-US" : "es-AR").format(value);
+      return new Intl.NumberFormat(L().i18n.locale()).format(value);
     } catch (error) {
       return String(value);
     }
@@ -594,7 +594,7 @@
     }
 
     // Why Profile.create refused: the form's own sentence for the code (shell.profile.error.<code>), else the reason Profile itself names for
-    // it (Profile.errorKey, in both languages: "duplicate-name" and any code added later), else the generic line.
+    // it (Profile.errorKey: "duplicate-name" and any code added later), else the generic line.
     function profileErrorText(code, max) {
       const i18n = L().i18n;
       const own = `shell.profile.error.${code}`;
@@ -929,7 +929,7 @@
     let header = doc.getElementById("shell-header");
     if (header) return header;
     // index.html normally ships the header; this is the fallback for a page
-    // that does not (the language switch is then left to whoever owns it).
+    // that does not (the language chooser is then left to whoever owns it).
     header = h("header", { class: "sh-header", id: "shell-header" },
       h("div", { class: "sh-inner" },
         h("a", { class: "sh-brand", id: "shell-brand", href: "#/home" },

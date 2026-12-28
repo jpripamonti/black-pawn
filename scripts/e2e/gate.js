@@ -195,10 +195,10 @@ async function runViewport(browser, viewport) {
     step("the language toggle changes <html lang> and the screen text, and back");
     // Phones keep the switch out of the bar except on Settings and Profiles and data.
     const switchTo = async (lang) => {
-      const button = page.locator(`#language-btn-${lang}`);
-      const away = !(await button.isVisible());
+      const chooser = page.locator("#language-select");
+      const away = !(await chooser.isVisible());
       if (away) await page.evaluate(() => Ludus.router.show("settings"));
-      await button.click();
+      await chooser.selectOption(lang);
       if (away) await page.evaluate(() => Ludus.router.show("home"));
       await waitForScreen(page, "home");
     };
