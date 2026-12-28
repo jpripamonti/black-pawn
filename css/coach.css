@@ -550,6 +550,9 @@ body:has(#consent-overlay:not(.hidden)) .co-play[data-phase="thinking"] .board {
   .co-head-pos-word, .co-score-max { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
   .co-score-label { display: none; }
   .co-score-line::after { content: "pts"; color: var(--color-text-muted); font-size: var(--text-sm); font-weight: 650; }
+  .co-score-line:lang(de)::after { content: "Pkt."; }
+  .co-score-line:lang(it)::after { content: "pt"; }
+  .co-score-line:lang(ru)::after { content: "очк."; }
   .co-clock { padding-right: 8px; }
   .co-panel { border-inline: 0; }
   /* In a result the handle of the sheet is a button beside "next": the row it had over the verdict goes to the verdict. */
@@ -1697,3 +1700,8 @@ button.co-concept { min-height: 44px; }
 html[data-motion="reduce"] .co-result > *,
 html[data-motion="reduce"] .co-thinking > *,
 html[data-motion="reduce"] .co-bar-fill { animation: none; }
+
+/* "1 von 3" on one line, where there is room for it (a very narrow phone breaks it in two). */
+@media (min-width: 360px) and (max-width: 719px) and (orientation: portrait) {
+  html:not([data-text="large"]) .co-head-pos { white-space: nowrap; }
+}

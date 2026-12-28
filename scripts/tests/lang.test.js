@@ -3,7 +3,9 @@
 // The translated languages: every text of the app has its translation, made from the English it has today, with the same
 // tokens, counts and moves; and js/lang/*.js is what data/i18n/ gives.
 const assert = require("assert");
-const { LANGS, check, problem, packText } = require("../build-lang.js");
+const fs = require("fs");
+const path = require("path");
+const { LANGS, check, problem, packText, sources } = require("../build-lang.js");
 
 const bad = (lang, id, en, text) => assert.ok(problem(lang, id, en, text), `${lang}: "${text}" should not pass for "${en}"`);
 const good = (lang, id, en, text) => assert.strictEqual(problem(lang, id, en, text), "", text);
@@ -18,6 +20,15 @@ good("de", "a", "15.Bxh7+ wins", "15.Bxh7+ gewinnt");
 bad("de", "a", "15.Bxh7+ wins", "15.Lxh7+ gewinnt");
 bad("it", "a", "Play [Nf3]", "Gioca Nf3");
 bad("it", "a", "Play", " ");
+
+// Every key written in the code reaches the translators, however late it is registered.
+const root = path.join(__dirname, "..", "..");
+const files = ["app.js"].concat(["js", "js/ui"].flatMap((dir) => fs.readdirSync(path.join(root, dir)).filter((name) => name.endsWith(".js")).map((name) => `${dir}/${name}`)));
+files.forEach((file) => {
+  const keys = Array.from(fs.readFileSync(path.join(root, file), "utf8").matchAll(/^\s*"([a-zA-Z][\w-]*(?:\.[\w-]+)+)": ["`]/gm), (match) => match[1]);
+  assert.deepStrictEqual(keys.filter((key) => !sources().ui[key] && !/\.(com|org)$/.test(key)), [], `${file}: texts nobody translates`);
+});
+assert.ok(sources().ui["cdata.difficulty.1"] && sources().ui["spoken.K"], "the keys made in code too");
 
 const problems = check();
 assert.deepStrictEqual(problems, [], `\n${problems.join("\n")}\nSee docs/TRANSLATIONS.md`);

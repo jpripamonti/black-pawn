@@ -895,6 +895,8 @@
     const key = TITLE_KEYS[state.screen] || (item && item.key);
     state.refs.title.textContent = key ? t(key) : "";
     if (doc.body) doc.body.dataset.titled = key ? "yes" : "no";
+    // "Eröffnungen", "Impostazioni": the bar makes room for them (css/feedback.css).
+    if (doc.body) doc.body.dataset.titleLong = state.refs.title.textContent.length > 10 ? "yes" : "no";
   }
 
   function onScreenChanged(payload) {

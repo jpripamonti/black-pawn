@@ -975,7 +975,8 @@
   // The words for the cloud in use, inside the texts both clouds share.
   function cloudWords() {
     const pick = L().i18n.pick;
-    if (whereNow() === "icloud") return { cloud: "iCloud", Cloud: "iCloud", mine: "iCloud", short: "iCloud", place: pick({ es: "tu propio iCloud", en: "your own iCloud" }) };
+    const icloud = pick({ es: "iCloud", en: "iCloud" }); // Portuguese puts "seu" before it
+    if (whereNow() === "icloud") return { cloud: icloud, Cloud: "iCloud", mine: icloud, short: "iCloud", place: pick({ es: "tu propio iCloud", en: "your own iCloud" }) };
     return {
       cloud: pick({ es: "tu Drive", en: "your Drive" }),
       Cloud: pick({ es: "Tu Drive", en: "Your Drive" }),

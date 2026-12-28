@@ -1,0 +1,214 @@
+{
+ "account.about.engine.value": [
+  "Stockfish 18 (GPL-3.0), running on your iPhone.",
+  "Stockfish 18 (GPL-3.0), работает прямо на вашем iPhone."
+ ],
+ "account.about.newTab": [
+  "(opens outside the app)",
+  "(откроется вне приложения)"
+ ],
+ "account.danger.lead": [
+  "Erases every profile, the progress, the settings and the saved games from this iPhone.",
+  "Стирает с этого iPhone все профили, прогресс, настройки и сохранённые партии."
+ ],
+ "account.danger.modal.body": [
+  "This erases, for good, from this iPhone: every profile and its progress, the settings and the downloaded games.",
+  "С этого iPhone навсегда будут стёрты все профили с их прогрессом, настройки и скачанные партии."
+ ],
+ "account.error.storage": [
+  "Could not save: the app's storage is full or blocked.",
+  "Не удалось сохранить: хранилище приложения заполнено или заблокировано."
+ ],
+ "account.privacy.1": [
+  "On this iPhone: your profiles, your progress and your settings.",
+  "На этом iPhone: ваши профили, прогресс и настройки."
+ ],
+ "account.privacy.2": [
+  "Games from Lichess or Chess.com are downloaded straight to your iPhone, and only after you confirm.",
+  "Партии с Lichess или Chess.com скачиваются прямо на ваш iPhone и только после вашего согласия."
+ ],
+ "account.privacy.3": [
+  "You do not need to sign up or sign in to use the app.",
+  "Чтобы пользоваться приложением, не нужно ни регистрироваться, ни входить в аккаунт."
+ ],
+ "account.storage.unavailable": [
+  "The app cannot store data on this iPhone: progress is not kept.",
+  "Приложение не может хранить данные на этом iPhone: прогресс не сохраняется."
+ ],
+ "account.storage.used": [
+  "You use {used} of about {limit} available to the app.",
+  "Занято {used} из примерно {limit}, доступных приложению."
+ ],
+ "account.sub": [
+  "Your progress is saved only on this iPhone. To move it to another device, download a copy.",
+  "Ваш прогресс хранится только на этом iPhone. Чтобы перенести его на другое устройство, скачайте копию."
+ ],
+ "account.sync.lead": [
+  "It is always on this iPhone. You choose whether to keep it in a cloud of yours too.",
+  "На этом iPhone он есть всегда. Хранить ли его ещё и в своём облаке, решаете вы."
+ ],
+ "account.sync.sub": [
+  "Your progress is saved on this iPhone. If you like, in a cloud of yours too. There is no need to sign up.",
+  "Ваш прогресс хранится на этом iPhone, а если хотите, то и в вашем облаке. Регистрация не нужна."
+ ],
+ "account.where.device": [
+  "Only on this iPhone",
+  "Только на этом iPhone"
+ ],
+ "account.where.google": [
+  "iPhone + Google Drive",
+  "iPhone + Google Drive"
+ ],
+ "analysis.status.roundError": [
+  "We could not evaluate the move. Try again; if it keeps happening, close the app and open it again.",
+  "Не удалось оценить ход. Попробуйте ещё раз; если это повторится, закройте приложение и откройте его снова."
+ ],
+ "auth.error.link-failed": [
+  "Could not link the profile on this iPhone. The app may not be able to store data.",
+  "Не удалось привязать профиль на этом iPhone. Возможно, приложение не может хранить данные."
+ ],
+ "auth.error.not-configured": [
+  "This option is not available in this version of the app.",
+  "В этой версии приложения такой возможности нет."
+ ],
+ "auth.error.remote-newer": [
+  "The progress in the cloud comes from a newer version of the app. Update it from the App Store.",
+  "Прогресс в облаке создан в более новой версии приложения. Обновите приложение в App Store."
+ ],
+ "book.unavailable": [
+  "This part is not available on this iPhone.",
+  "Этот раздел недоступен на этом iPhone."
+ ],
+ "classics.newTab": [
+  "(opens outside the app)",
+  "(откроется вне приложения)"
+ ],
+ "classics.replay.start.hint": [
+  "Step forward with the button or by tapping a move in the list.",
+  "Листайте ходы кнопкой или нажмите на ход в списке."
+ ],
+ "coach.link.aria": [
+  "{label} (opens outside the app)",
+  "{label} (откроется вне приложения)"
+ ],
+ "confirm.restartToSetup.unsaved": [
+  "Your iPhone is not saving your progress, so what you have answered so far ({answered}) may be lost if you go back to the start, and you will not see this session's summary either. Go back to the start anyway?",
+  "Ваш iPhone не сохраняет прогресс, поэтому при возврате в начало ваши ответы ({answered}) могут пропасть, а итогов этой тренировки вы не увидите. Всё равно вернуться в начало?"
+ ],
+ "core.engine.unsupported": [
+  "This iPhone cannot run the strong engine: we analyze with a simpler one, which looks less deeply.",
+  "Этот iPhone не может запустить сильный движок: анализируем более простым, он считает не так глубоко."
+ ],
+ "core.resume.unsaved.blocked": [
+  "But it was not saved: the app cannot store data on this iPhone, so what you answered is only kept while it stays open.",
+  "Но это не сохранено: приложение не может хранить данные на этом iPhone, поэтому ваши ответы сохраняются, только пока оно открыто."
+ ],
+ "core.resume.unsaved.quota": [
+  "But it may not have been saved: the app's storage is full. Download a copy from Profiles and data and clear saved data.",
+  "Но это могло не сохраниться: хранилище приложения заполнено. Скачайте копию в разделе «Профили и данные» и удалите сохранённые данные."
+ ],
+ "core.unsaved.blocked": [
+  "This session was not saved: the app cannot store data on this iPhone. Your progress is lost when you close it.",
+  "Эта тренировка не сохранена: приложение не может хранить данные на этом iPhone. Когда вы закроете приложение, прогресс пропадёт."
+ ],
+ "core.unsaved.quota": [
+  "This session may not have been saved: the app's storage is full. Download a copy from Profiles and data and clear saved data to keep saving.",
+  "Эта тренировка могла не сохраниться: хранилище приложения заполнено. Скачайте копию в разделе «Профили и данные» и удалите сохранённые данные, чтобы сохранять дальше."
+ ],
+ "download.error.consentUnavailable": [
+  "We could not show the privacy confirmation, so nothing was downloaded. Close the app, open it again and try once more.",
+  "Не удалось показать запрос о конфиденциальности, поэтому ничего не скачано. Закройте приложение, откройте его снова и попробуйте ещё раз."
+ ],
+ "download.lastUser": [
+  "Username remembered on this iPhone. It is removed with “Clear saved game data”.",
+  "Имя запомнено на этом iPhone. Его удаляет кнопка «Удалить сохранённые партии»."
+ ],
+ "home.offline.modal.body": [
+  "We download your games and look for your mistakes now, so that you can play later without internet. They do not expire: they stay until you delete them in Settings.",
+  "Мы скачаем ваши партии и найдём ошибки сейчас, чтобы потом вы могли играть без интернета. Срока хранения нет: партии остаются, пока вы не удалите их в настройках."
+ ],
+ "home.offline.wait": [
+  "This can take several minutes. Leave the app open. If you start a session, what we have found so far stays saved.",
+  "Это может занять несколько минут. Не закрывайте приложение. Если начнёте тренировку, всё уже найденное сохранится."
+ ],
+ "ld.assure": [
+  "Your progress is saved on your iPhone.",
+  "Прогресс хранится на вашем iPhone."
+ ],
+ "ld.footer.newTab": [
+  "(opens outside the app)",
+  "(откроется вне приложения)"
+ ],
+ "ld.private.body": [
+  "Your progress is saved on your iPhone: this app has no server and never receives your data. It only downloads games from Lichess or Chess.com when you ask it to.",
+  "Прогресс хранится на вашем iPhone: у приложения нет сервера, и ваших данных оно не получает. Партии с Lichess или Chess.com скачиваются, только когда вы об этом просите."
+ ],
+ "ld.private.sync": [
+  "From Profiles and data you can download it as a file or choose a cloud of your own to keep it there too.",
+  "В разделе «Профили и данные» прогресс можно скачать в файл или выбрать своё облако, чтобы хранить его и там."
+ ],
+ "museum.room.hint": [
+  "The fact changes by itself once there was time to read it. Touch it and it waits.",
+  "Факт сменяется сам, когда прошло достаточно времени, чтобы его прочитать. Коснитесь его, и он подождёт."
+ ],
+ "offline.error.storage": [
+  "We could not save your games on this iPhone. It may be out of space.",
+  "Не удалось сохранить партии на этом iPhone. Возможно, закончилось место."
+ ],
+ "privacy.remoteFetchConfirm": [
+  "We are going to ask {provider} for the public games of {user}. They are kept on this iPhone for up to 7 days, along with your username and what the analysis finds.",
+  "Мы запросим у {provider} публичные партии пользователя {user}. Они хранятся на этом iPhone до 7 дней вместе с именем пользователя и результатами анализа."
+ ],
+ "privacy.remoteFetchConfirmOffline": [
+  "We are going to ask {provider} for the public games of {user}. They are kept on this iPhone until you delete them, along with your username and what the analysis finds.",
+  "Мы запросим у {provider} публичные партии пользователя {user}. Они хранятся на этом iPhone, пока вы их не удалите, вместе с именем пользователя и результатами анализа."
+ ],
+ "privacy.remoteFetchMore": [
+  "The request goes straight from your iPhone to that site: this app has no server of its own. You can delete the games whenever you like with “Clear saved game data”. If you train with them, your profile also keeps the players' names and the link to each game; you can delete that from Profiles and data.",
+  "Запрос идёт прямо с вашего iPhone на этот сайт: у приложения нет своего сервера. Удалить партии можно в любой момент кнопкой «Удалить сохранённые партии». Если вы на них тренируетесь, в профиле также остаются имена игроков и ссылка на каждую партию; удалить их можно в разделе «Профили и данные»."
+ ],
+ "profile.import.error.storage-failed": [
+  "Could not save: the app's storage is full or blocked.",
+  "Не удалось сохранить: хранилище приложения заполнено или заблокировано."
+ ],
+ "settings.a11y.textScale.hint": [
+  "Makes all text in the app larger. It is never smaller than the size you chose in your iPhone's settings.",
+  "Увеличивает весь текст в приложении. Он не бывает мельче, чем задано в настройках iPhone."
+ ],
+ "settings.ui.haptics.unsupported": [
+  "This device does not vibrate.",
+  "Это устройство не вибрирует."
+ ],
+ "settings.ui.privacy.clear.body": [
+  "The games you downloaded and the remembered usernames are deleted from this iPhone. Your progress, profiles and notebook are not touched, and you can download your games again whenever you like.",
+  "Скачанные партии и запомненные имена пользователей удалятся с этого iPhone. Прогресс, профили и тетрадь не изменятся, а партии можно скачать снова в любой момент."
+ ],
+ "settings.ui.privacy.keep.hint": [
+  "Keeps the games you download from Lichess or Chess.com, what the analysis found in them and your username on this iPhone for up to 7 days, so they are not requested or analyzed again. The ones you prepare to play without a connection stay until you delete them. If you turn it off, everything is deleted now and only lasts while the app is open.",
+  "Хранит на этом iPhone до 7 дней партии, скачанные с Lichess или Chess.com, найденное в них при анализе и ваше имя пользователя, чтобы не запрашивать и не анализировать их снова. Партии, подготовленные для игры без интернета, остаются, пока вы их не удалите. Если выключить, всё удалится сейчас, а новое будет храниться, только пока открыто приложение."
+ ],
+ "settings.ui.sound.unsupported": [
+  "This iPhone cannot play sounds.",
+  "Этот iPhone не может воспроизводить звуки."
+ ],
+ "shell.profile.error.storage": [
+  "Could not save: the app's storage is full or blocked.",
+  "Не удалось сохранить: хранилище приложения заполнено или заблокировано."
+ ],
+ "shell.storage.blocked.body": [
+  "The app cannot store data. You can keep playing, but rounds, notebook and streaks are lost when you close it.",
+  "Приложение не может хранить данные. Играть можно, но результаты, тетрадь и серии пропадут, когда вы его закроете."
+ ],
+ "shell.storage.blocked.title": [
+  "Your iPhone is not saving your progress",
+  "Ваш iPhone не сохраняет прогресс"
+ ],
+ "shell.storage.quota.body": [
+  "The app's storage is full, so your latest rounds may not have been saved. Download a copy from Profiles and data and clear saved data to keep saving.",
+  "Хранилище приложения заполнено, поэтому последние результаты могли не сохраниться. Скачайте копию в разделе «Профили и данные» и удалите сохранённые данные, чтобы сохранять дальше."
+ ],
+ "wizard.step2.clearCacheDone": [
+  "Saved games were cleared from this iPhone.",
+  "Сохранённые партии удалены с этого iPhone."
+ ]
+}

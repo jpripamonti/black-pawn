@@ -1,0 +1,242 @@
+{
+ "account.about.engine.value": [
+  "Stockfish 18 (GPL-3.0), running on your device.",
+  "Stockfish 18 (GPL-3.0), работает прямо на вашем устройстве."
+ ],
+ "account.about.newTab": [
+  "(opens outside the app)",
+  "(откроется вне приложения)"
+ ],
+ "account.danger.lead": [
+  "Erases every profile, the progress, the settings and the saved games from this device.",
+  "Стирает с этого устройства все профили, прогресс, настройки и сохранённые партии."
+ ],
+ "account.danger.modal.body": [
+  "This erases, for good, from this device: every profile and its progress, the settings and the downloaded games.",
+  "С этого устройства навсегда будут стёрты все профили с их прогрессом, настройки и скачанные партии."
+ ],
+ "account.error.storage": [
+  "Could not save: the app's storage is full or blocked.",
+  "Не удалось сохранить: хранилище приложения заполнено или заблокировано."
+ ],
+ "account.privacy.1": [
+  "On this device: your profiles, your progress and your settings. If you have Android's backup turned on, they go in it too.",
+  "На этом устройстве: ваши профили, прогресс и настройки. Если включено резервное копирование Android, они попадут и в резервную копию."
+ ],
+ "account.privacy.2": [
+  "Games from Lichess or Chess.com are downloaded straight to your device, and only after you confirm.",
+  "Партии с Lichess или Chess.com скачиваются прямо на ваше устройство и только после вашего согласия."
+ ],
+ "account.privacy.3": [
+  "You do not need to sign up or sign in to use the app.",
+  "Чтобы пользоваться приложением, не нужно ни регистрироваться, ни входить в аккаунт."
+ ],
+ "account.storage.unavailable": [
+  "The app cannot store data on this device: progress is not kept.",
+  "Приложение не может хранить данные на этом устройстве: прогресс не сохраняется."
+ ],
+ "account.storage.used": [
+  "You use {used} of about {limit} available to the app.",
+  "Занято {used} из примерно {limit}, доступных приложению."
+ ],
+ "account.sub": [
+  "Your progress is saved on this device and, if you have it turned on, in Android's backup. You can also download a copy.",
+  "Ваш прогресс хранится на этом устройстве, а также в резервной копии Android, если она включена. Кроме того, копию можно скачать."
+ ],
+ "account.sync.lead": [
+  "It is always on this device. You choose whether to keep it in a cloud of yours too.",
+  "На этом устройстве он есть всегда. Хранить ли его ещё и в своём облаке, решаете вы."
+ ],
+ "account.sync.sub": [
+  "Your progress is saved on this device. If you like, in a cloud of yours too. There is no need to sign up.",
+  "Ваш прогресс хранится на этом устройстве, а если хотите, то и в вашем облаке. Регистрация не нужна."
+ ],
+ "account.where.device": [
+  "Only on this device",
+  "Только на этом устройстве"
+ ],
+ "account.where.google": [
+  "device + Google Drive",
+  "Устройство + Google Drive"
+ ],
+ "analysis.status.roundError": [
+  "We could not evaluate the move. Try again; if it keeps happening, close the app and open it again.",
+  "Не удалось оценить ход. Попробуйте ещё раз; если это повторится, закройте приложение и откройте его снова."
+ ],
+ "auth.error.link-failed": [
+  "Could not link the profile on this device. The app may not be able to store data.",
+  "Не удалось привязать профиль на этом устройстве. Возможно, приложение не может хранить данные."
+ ],
+ "auth.error.not-configured": [
+  "This option is not available in this version of the app.",
+  "В этой версии приложения такой возможности нет."
+ ],
+ "auth.error.remote-newer": [
+  "The progress in the cloud comes from a newer version of the app. Update it from Google Play.",
+  "Прогресс в облаке создан в более новой версии приложения. Обновите приложение в Google Play."
+ ],
+ "book.unavailable": [
+  "This part is not available on this device.",
+  "Этот раздел недоступен на этом устройстве."
+ ],
+ "classics.newTab": [
+  "(opens outside the app)",
+  "(откроется вне приложения)"
+ ],
+ "classics.replay.start.hint": [
+  "Step forward with the button or by tapping a move in the list.",
+  "Листайте ходы кнопкой или нажмите на ход в списке."
+ ],
+ "coach.link.aria": [
+  "{label} (opens outside the app)",
+  "{label} (откроется вне приложения)"
+ ],
+ "confirm.restartToSetup.unsaved": [
+  "Your device is not saving your progress, so what you have answered so far ({answered}) may be lost if you go back to the start, and you will not see this session's summary either. Go back to the start anyway?",
+  "Ваше устройство не сохраняет прогресс, поэтому при возврате в начало ваши ответы ({answered}) могут пропасть, а итогов этой тренировки вы не увидите. Всё равно вернуться в начало?"
+ ],
+ "core.engine.unsupported": [
+  "This device cannot run the strong engine: we analyze with a simpler one, which looks less deeply.",
+  "Это устройство не может запустить сильный движок: анализируем более простым, он считает не так глубоко."
+ ],
+ "core.resume.unsaved.blocked": [
+  "But it was not saved: the app cannot store data on this device, so what you answered is only kept while it stays open.",
+  "Но это не сохранено: приложение не может хранить данные на этом устройстве, поэтому ваши ответы сохраняются, только пока оно открыто."
+ ],
+ "core.resume.unsaved.quota": [
+  "But it may not have been saved: the app's storage is full. Download a copy from Profiles and data and clear saved data.",
+  "Но это могло не сохраниться: хранилище приложения заполнено. Скачайте копию в разделе «Профили и данные» и удалите сохранённые данные."
+ ],
+ "core.unsaved.blocked": [
+  "This session was not saved: the app cannot store data on this device. Your progress is lost when you close it.",
+  "Эта тренировка не сохранена: приложение не может хранить данные на этом устройстве. Когда вы закроете приложение, прогресс пропадёт."
+ ],
+ "core.unsaved.quota": [
+  "This session may not have been saved: the app's storage is full. Download a copy from Profiles and data and clear saved data to keep saving.",
+  "Эта тренировка могла не сохраниться: хранилище приложения заполнено. Скачайте копию в разделе «Профили и данные» и удалите сохранённые данные, чтобы сохранять дальше."
+ ],
+ "download.error.consentUnavailable": [
+  "We could not show the privacy confirmation, so nothing was downloaded. Close the app, open it again and try once more.",
+  "Не удалось показать запрос о конфиденциальности, поэтому ничего не скачано. Закройте приложение, откройте его снова и попробуйте ещё раз."
+ ],
+ "download.lastUser": [
+  "Username remembered on this device. It is removed with “Clear saved game data”.",
+  "Имя запомнено на этом устройстве. Его удаляет кнопка «Удалить сохранённые партии»."
+ ],
+ "feedback.denied": [
+  "The device does not let Black Pawn use the microphone. You can turn it on in Settings, under Permissions, or write to us.",
+  "Устройство не разрешает Black Pawn пользоваться микрофоном. Включите доступ в настройках, в разделе «Разрешения», или напишите нам."
+ ],
+ "feedback.denied.settings": [
+  "Open Settings",
+  "Открыть настройки"
+ ],
+ "feedback.includes": [
+  "It is sent from your email, with a few lines about the app, your device and the last screens you opened. You can read or delete them there.",
+  "Сообщение уйдёт с вашей почты, с несколькими строками о приложении, вашем устройстве и последних открытых экранах. Там их можно прочитать или удалить."
+ ],
+ "feedback.mail.phone": [
+  "Device: {model}",
+  "Устройство: {model}"
+ ],
+ "feedback.noMail": [
+  "This device has no email app. The button copies this address: paste it as the recipient in the app you choose.",
+  "На этом устройстве нет почтового приложения. Кнопка скопирует этот адрес: вставьте его как получателя в выбранном приложении."
+ ],
+ "feedback.saved": [
+  "Your message is in the drafts of your email.",
+  "Ваше сообщение лежит в черновиках вашей почты."
+ ],
+ "feedback.shared": [
+  "Your message went to the other app. If you did not send it, look for it there.",
+  "Ваше сообщение передано в другое приложение. Если вы его не отправили, ищите его там."
+ ],
+ "home.offline.modal.body": [
+  "We download your games and look for your mistakes now, so that you can play later without internet. They do not expire: they stay until you delete them in Settings.",
+  "Мы скачаем ваши партии и найдём ошибки сейчас, чтобы потом вы могли играть без интернета. Срока хранения нет: партии остаются, пока вы не удалите их в настройках."
+ ],
+ "home.offline.wait": [
+  "This can take several minutes. Leave the app open. If you start a session, what we have found so far stays saved.",
+  "Это может занять несколько минут. Не закрывайте приложение. Если начнёте тренировку, всё уже найденное сохранится."
+ ],
+ "ld.assure": [
+  "Your progress is saved on your device.",
+  "Прогресс хранится на вашем устройстве."
+ ],
+ "ld.footer.newTab": [
+  "(opens outside the app)",
+  "(откроется вне приложения)"
+ ],
+ "ld.private.body": [
+  "Your progress is saved on your device: this app has no server and never receives your data. It only downloads games from Lichess or Chess.com when you ask it to.",
+  "Прогресс хранится на вашем устройстве: у приложения нет сервера, и ваших данных оно не получает. Партии с Lichess или Chess.com скачиваются, только когда вы об этом просите."
+ ],
+ "ld.private.sync": [
+  "From Profiles and data you can download it as a file or choose a cloud of your own to keep it there too.",
+  "В разделе «Профили и данные» прогресс можно скачать в файл или выбрать своё облако, чтобы хранить его и там."
+ ],
+ "museum.room.hint": [
+  "The fact changes by itself once there was time to read it. Touch it and it waits.",
+  "Факт сменяется сам, когда прошло достаточно времени, чтобы его прочитать. Коснитесь его, и он подождёт."
+ ],
+ "offline.error.storage": [
+  "We could not save your games on this device. It may be out of space.",
+  "Не удалось сохранить партии на этом устройстве. Возможно, закончилось место."
+ ],
+ "privacy.remoteFetchConfirm": [
+  "We are going to ask {provider} for the public games of {user}. They are kept on this device for up to 7 days, along with your username and what the analysis finds.",
+  "Мы запросим у {provider} публичные партии пользователя {user}. Они хранятся на этом устройстве до 7 дней вместе с именем пользователя и результатами анализа."
+ ],
+ "privacy.remoteFetchConfirmOffline": [
+  "We are going to ask {provider} for the public games of {user}. They are kept on this device until you delete them, along with your username and what the analysis finds.",
+  "Мы запросим у {provider} публичные партии пользователя {user}. Они хранятся на этом устройстве, пока вы их не удалите, вместе с именем пользователя и результатами анализа."
+ ],
+ "privacy.remoteFetchMore": [
+  "The request goes straight from your device to that site: this app has no server of its own. You can delete the games whenever you like with “Clear saved game data”. If you train with them, your profile also keeps the players' names and the link to each game; you can delete that from Profiles and data.",
+  "Запрос идёт прямо с вашего устройства на этот сайт: у приложения нет своего сервера. Удалить партии можно в любой момент кнопкой «Удалить сохранённые партии». Если вы на них тренируетесь, в профиле также остаются имена игроков и ссылка на каждую партию; удалить их можно в разделе «Профили и данные»."
+ ],
+ "profile.import.error.storage-failed": [
+  "Could not save: the app's storage is full or blocked.",
+  "Не удалось сохранить: хранилище приложения заполнено или заблокировано."
+ ],
+ "settings.a11y.textScale.hint": [
+  "Makes all text in the app larger. It is never smaller than the size you chose in your device's settings.",
+  "Увеличивает весь текст в приложении. Он не бывает мельче, чем задано в настройках устройства."
+ ],
+ "settings.ui.haptics.unsupported": [
+  "This device does not vibrate.",
+  "Это устройство не вибрирует."
+ ],
+ "settings.ui.privacy.clear.body": [
+  "The games you downloaded and the remembered usernames are deleted from this device. Your progress, profiles and notebook are not touched, and you can download your games again whenever you like.",
+  "Скачанные партии и запомненные имена пользователей удалятся с этого устройства. Прогресс, профили и тетрадь не изменятся, а партии можно скачать снова в любой момент."
+ ],
+ "settings.ui.privacy.keep.hint": [
+  "Keeps the games you download from Lichess or Chess.com, what the analysis found in them and your username on this device for up to 7 days, so they are not requested or analyzed again. The ones you prepare to play without a connection stay until you delete them. If you turn it off, everything is deleted now and only lasts while the app is open.",
+  "Хранит на этом устройстве до 7 дней партии, скачанные с Lichess или Chess.com, найденное в них при анализе и ваше имя пользователя, чтобы не запрашивать и не анализировать их снова. Партии, подготовленные для игры без интернета, остаются, пока вы их не удалите. Если выключить, всё удалится сейчас, а новое будет храниться, только пока открыто приложение."
+ ],
+ "settings.ui.sound.unsupported": [
+  "This device cannot play sounds.",
+  "Это устройство не может воспроизводить звуки."
+ ],
+ "shell.profile.error.storage": [
+  "Could not save: the app's storage is full or blocked.",
+  "Не удалось сохранить: хранилище приложения заполнено или заблокировано."
+ ],
+ "shell.storage.blocked.body": [
+  "The app cannot store data. You can keep playing, but rounds, notebook and streaks are lost when you close it.",
+  "Приложение не может хранить данные. Играть можно, но результаты, тетрадь и серии пропадут, когда вы его закроете."
+ ],
+ "shell.storage.blocked.title": [
+  "Your device is not saving your progress",
+  "Ваше устройство не сохраняет прогресс"
+ ],
+ "shell.storage.quota.body": [
+  "The app's storage is full, so your latest rounds may not have been saved. Download a copy from Profiles and data and clear saved data to keep saving.",
+  "Хранилище приложения заполнено, поэтому последние результаты могли не сохраниться. Скачайте копию в разделе «Профили и данные» и удалите сохранённые данные, чтобы сохранять дальше."
+ ],
+ "wizard.step2.clearCacheDone": [
+  "Saved games were cleared from this device.",
+  "Сохранённые партии удалены с этого устройства."
+ ]
+}

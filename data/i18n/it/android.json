@@ -1,0 +1,242 @@
+{
+ "account.about.engine.value": [
+  "Stockfish 18 (GPL-3.0), running on your device.",
+  "Stockfish 18 (GPL-3.0), in esecuzione sul tuo dispositivo."
+ ],
+ "account.about.newTab": [
+  "(opens outside the app)",
+  "(si apre fuori dall'app)"
+ ],
+ "account.danger.lead": [
+  "Erases every profile, the progress, the settings and the saved games from this device.",
+  "Cancella da questo dispositivo tutti i profili, i progressi, le impostazioni e le partite salvate."
+ ],
+ "account.danger.modal.body": [
+  "This erases, for good, from this device: every profile and its progress, the settings and the downloaded games.",
+  "Vengono cancellati per sempre da questo dispositivo: tutti i profili con i loro progressi, le impostazioni e le partite scaricate."
+ ],
+ "account.error.storage": [
+  "Could not save: the app's storage is full or blocked.",
+  "Salvataggio non riuscito: lo spazio dell'app è pieno o bloccato."
+ ],
+ "account.privacy.1": [
+  "On this device: your profiles, your progress and your settings. If you have Android's backup turned on, they go in it too.",
+  "Su questo dispositivo: i tuoi profili, i tuoi progressi e le tue impostazioni. Se hai attivato il backup di Android, finiscono anche lì."
+ ],
+ "account.privacy.2": [
+  "Games from Lichess or Chess.com are downloaded straight to your device, and only after you confirm.",
+  "Le partite di Lichess o Chess.com vengono scaricate direttamente sul tuo dispositivo, e solo dopo la tua conferma."
+ ],
+ "account.privacy.3": [
+  "You do not need to sign up or sign in to use the app.",
+  "Per usare l'app non serve registrarsi né accedere."
+ ],
+ "account.storage.unavailable": [
+  "The app cannot store data on this device: progress is not kept.",
+  "L'app non può salvare dati su questo dispositivo: i progressi non vengono conservati."
+ ],
+ "account.storage.used": [
+  "You use {used} of about {limit} available to the app.",
+  "Usi {used} dei circa {limit} a disposizione dell'app."
+ ],
+ "account.sub": [
+  "Your progress is saved on this device and, if you have it turned on, in Android's backup. You can also download a copy.",
+  "I tuoi progressi sono salvati su questo dispositivo e, se lo hai attivato, nel backup di Android. Puoi anche scaricarne una copia."
+ ],
+ "account.sync.lead": [
+  "It is always on this device. You choose whether to keep it in a cloud of yours too.",
+  "Sono sempre su questo dispositivo. Scegli tu se conservarli anche in un tuo cloud."
+ ],
+ "account.sync.sub": [
+  "Your progress is saved on this device. If you like, in a cloud of yours too. There is no need to sign up.",
+  "I tuoi progressi sono salvati su questo dispositivo e, se vuoi, anche in un tuo cloud. Non serve registrarsi."
+ ],
+ "account.where.device": [
+  "Only on this device",
+  "Solo su questo dispositivo"
+ ],
+ "account.where.google": [
+  "device + Google Drive",
+  "Questo dispositivo + Google Drive"
+ ],
+ "analysis.status.roundError": [
+  "We could not evaluate the move. Try again; if it keeps happening, close the app and open it again.",
+  "Non siamo riusciti a valutare la mossa. Riprova; se continua a succedere, chiudi l'app e riaprila."
+ ],
+ "auth.error.link-failed": [
+  "Could not link the profile on this device. The app may not be able to store data.",
+  "Impossibile collegare il profilo su questo dispositivo. Forse l'app non riesce a salvare dati."
+ ],
+ "auth.error.not-configured": [
+  "This option is not available in this version of the app.",
+  "Questa opzione non è disponibile in questa versione dell'app."
+ ],
+ "auth.error.remote-newer": [
+  "The progress in the cloud comes from a newer version of the app. Update it from Google Play.",
+  "I progressi nel cloud vengono da una versione più recente dell'app. Aggiornala da Google Play."
+ ],
+ "book.unavailable": [
+  "This part is not available on this device.",
+  "Questa parte non è disponibile su questo dispositivo."
+ ],
+ "classics.newTab": [
+  "(opens outside the app)",
+  "(si apre fuori dall'app)"
+ ],
+ "classics.replay.start.hint": [
+  "Step forward with the button or by tapping a move in the list.",
+  "Vai avanti con il pulsante o toccando una mossa dell'elenco."
+ ],
+ "coach.link.aria": [
+  "{label} (opens outside the app)",
+  "{label} (si apre fuori dall'app)"
+ ],
+ "confirm.restartToSetup.unsaved": [
+  "Your device is not saving your progress, so what you have answered so far ({answered}) may be lost if you go back to the start, and you will not see this session's summary either. Go back to the start anyway?",
+  "Il tuo dispositivo non sta salvando i progressi: se torni all'inizio, le risposte che hai dato finora ({answered}) potrebbero andare perse, e non vedrai nemmeno il riepilogo di questa sessione. Tornare comunque all'inizio?"
+ ],
+ "core.engine.unsupported": [
+  "This device cannot run the strong engine: we analyze with a simpler one, which looks less deeply.",
+  "Questo dispositivo non può usare il motore potente: analizziamo con uno più semplice, che va meno in profondità."
+ ],
+ "core.resume.unsaved.blocked": [
+  "But it was not saved: the app cannot store data on this device, so what you answered is only kept while it stays open.",
+  "Ma non è stato salvato nulla: l'app non può salvare dati su questo dispositivo, quindi le tue risposte restano solo finché l'app è aperta."
+ ],
+ "core.resume.unsaved.quota": [
+  "But it may not have been saved: the app's storage is full. Download a copy from Profiles and data and clear saved data.",
+  "Ma forse le tue risposte non sono state salvate: lo spazio dell'app è pieno. Scarica una copia da Profili e dati e cancella i dati salvati."
+ ],
+ "core.unsaved.blocked": [
+  "This session was not saved: the app cannot store data on this device. Your progress is lost when you close it.",
+  "Questa sessione non è stata salvata: l'app non può salvare dati su questo dispositivo. Chiudendola perdi i tuoi progressi."
+ ],
+ "core.unsaved.quota": [
+  "This session may not have been saved: the app's storage is full. Download a copy from Profiles and data and clear saved data to keep saving.",
+  "Questa sessione forse non è stata salvata: lo spazio dell'app è pieno. Scarica una copia da Profili e dati e cancella i dati salvati per continuare a salvare."
+ ],
+ "download.error.consentUnavailable": [
+  "We could not show the privacy confirmation, so nothing was downloaded. Close the app, open it again and try once more.",
+  "Non siamo riusciti a mostrare la conferma sulla privacy, quindi non è stato scaricato nulla. Chiudi l'app, riaprila e riprova."
+ ],
+ "download.lastUser": [
+  "Username remembered on this device. It is removed with “Clear saved game data”.",
+  "Nome utente memorizzato su questo dispositivo. Si rimuove con «Cancella i dati delle partite salvate»."
+ ],
+ "feedback.denied": [
+  "The device does not let Black Pawn use the microphone. You can turn it on in Settings, under Permissions, or write to us.",
+  "Il dispositivo non permette a Black Pawn di usare il microfono. Puoi attivarlo nelle Impostazioni, alla voce Autorizzazioni, oppure scriverci."
+ ],
+ "feedback.denied.settings": [
+  "Open Settings",
+  "Apri le Impostazioni"
+ ],
+ "feedback.includes": [
+  "It is sent from your email, with a few lines about the app, your device and the last screens you opened. You can read or delete them there.",
+  "Parte dalla tua email, con qualche riga sull'app, sul tuo dispositivo e sulle ultime schermate che hai aperto. Lì puoi leggerle o cancellarle."
+ ],
+ "feedback.mail.phone": [
+  "Device: {model}",
+  "Dispositivo: {model}"
+ ],
+ "feedback.noMail": [
+  "This device has no email app. The button copies this address: paste it as the recipient in the app you choose.",
+  "Questo dispositivo non ha un'app di posta. Il pulsante copia questo indirizzo: incollalo come destinatario nell'app che scegli."
+ ],
+ "feedback.saved": [
+  "Your message is in the drafts of your email.",
+  "Il tuo messaggio è nelle bozze della tua email."
+ ],
+ "feedback.shared": [
+  "Your message went to the other app. If you did not send it, look for it there.",
+  "Il tuo messaggio è passato all'altra app. Se non lo hai inviato, cercalo lì."
+ ],
+ "home.offline.modal.body": [
+  "We download your games and look for your mistakes now, so that you can play later without internet. They do not expire: they stay until you delete them in Settings.",
+  "Scarichiamo ora le tue partite e cerchiamo i tuoi errori, così potrai giocare più tardi senza internet. Non scadono: restano finché non le elimini nelle Impostazioni."
+ ],
+ "home.offline.wait": [
+  "This can take several minutes. Leave the app open. If you start a session, what we have found so far stays saved.",
+  "Può richiedere diversi minuti. Lascia aperta l'app. Se inizi una sessione, quello che abbiamo trovato finora resta salvato."
+ ],
+ "ld.assure": [
+  "Your progress is saved on your device.",
+  "I tuoi progressi sono salvati sul tuo dispositivo."
+ ],
+ "ld.footer.newTab": [
+  "(opens outside the app)",
+  "(si apre fuori dall'app)"
+ ],
+ "ld.private.body": [
+  "Your progress is saved on your device: this app has no server and never receives your data. It only downloads games from Lichess or Chess.com when you ask it to.",
+  "I tuoi progressi sono salvati sul tuo dispositivo: questa app non ha un server e non riceve mai i tuoi dati. Scarica partite da Lichess o Chess.com solo quando glielo chiedi."
+ ],
+ "ld.private.sync": [
+  "From Profiles and data you can download it as a file or choose a cloud of your own to keep it there too.",
+  "Da Profili e dati puoi scaricarli in un file o scegliere un tuo cloud per conservarli anche lì."
+ ],
+ "museum.room.hint": [
+  "The fact changes by itself once there was time to read it. Touch it and it waits.",
+  "La curiosità cambia da sola dopo il tempo necessario per leggerla. Toccala e ti aspetta."
+ ],
+ "offline.error.storage": [
+  "We could not save your games on this device. It may be out of space.",
+  "Non siamo riusciti a salvare le tue partite su questo dispositivo. Forse lo spazio è esaurito."
+ ],
+ "privacy.remoteFetchConfirm": [
+  "We are going to ask {provider} for the public games of {user}. They are kept on this device for up to 7 days, along with your username and what the analysis finds.",
+  "Stiamo per chiedere a {provider} le partite pubbliche di {user}. Restano su questo dispositivo per un massimo di 7 giorni, insieme al tuo nome utente e a quello che trova l'analisi."
+ ],
+ "privacy.remoteFetchConfirmOffline": [
+  "We are going to ask {provider} for the public games of {user}. They are kept on this device until you delete them, along with your username and what the analysis finds.",
+  "Stiamo per chiedere a {provider} le partite pubbliche di {user}. Restano su questo dispositivo finché non le elimini, insieme al tuo nome utente e a quello che trova l'analisi."
+ ],
+ "privacy.remoteFetchMore": [
+  "The request goes straight from your device to that site: this app has no server of its own. You can delete the games whenever you like with “Clear saved game data”. If you train with them, your profile also keeps the players' names and the link to each game; you can delete that from Profiles and data.",
+  "La richiesta va direttamente dal tuo dispositivo a quel sito: questa app non ha un server proprio. Puoi eliminare le partite quando vuoi con «Cancella i dati delle partite salvate». Se ti alleni con quelle partite, il tuo profilo conserva anche i nomi dei giocatori e il link a ogni partita; puoi eliminarli da Profili e dati."
+ ],
+ "profile.import.error.storage-failed": [
+  "Could not save: the app's storage is full or blocked.",
+  "Non è stato possibile salvare: lo spazio dell'app è pieno o bloccato."
+ ],
+ "settings.a11y.textScale.hint": [
+  "Makes all text in the app larger. It is never smaller than the size you chose in your device's settings.",
+  "Ingrandisce tutto il testo dell'app. Non è mai più piccolo della dimensione scelta nelle impostazioni del dispositivo."
+ ],
+ "settings.ui.haptics.unsupported": [
+  "This device does not vibrate.",
+  "Questo dispositivo non vibra."
+ ],
+ "settings.ui.privacy.clear.body": [
+  "The games you downloaded and the remembered usernames are deleted from this device. Your progress, profiles and notebook are not touched, and you can download your games again whenever you like.",
+  "Le partite che hai scaricato e i nomi utente ricordati vengono eliminati da questo dispositivo. I tuoi progressi, i profili e il quaderno non si toccano, e puoi scaricare di nuovo le partite quando vuoi."
+ ],
+ "settings.ui.privacy.keep.hint": [
+  "Keeps the games you download from Lichess or Chess.com, what the analysis found in them and your username on this device for up to 7 days, so they are not requested or analyzed again. The ones you prepare to play without a connection stay until you delete them. If you turn it off, everything is deleted now and only lasts while the app is open.",
+  "Conserva su questo dispositivo, per un massimo di 7 giorni, le partite che scarichi da Lichess o Chess.com, quello che l'analisi vi ha trovato e il tuo nome utente, così non vengono richieste né analizzate di nuovo. Quelle che prepari per giocare senza connessione restano finché non le elimini. Se disattivi l'opzione, tutto viene eliminato subito e d'ora in poi dura solo finché l'app è aperta."
+ ],
+ "settings.ui.sound.unsupported": [
+  "This device cannot play sounds.",
+  "Questo dispositivo non può riprodurre suoni."
+ ],
+ "shell.profile.error.storage": [
+  "Could not save: the app's storage is full or blocked.",
+  "Non è stato possibile salvare: lo spazio dell'app è pieno o bloccato."
+ ],
+ "shell.storage.blocked.body": [
+  "The app cannot store data. You can keep playing, but rounds, notebook and streaks are lost when you close it.",
+  "L'app non può salvare dati. Puoi continuare a giocare, ma posizioni giocate, quaderno e serie vanno persi quando la chiudi."
+ ],
+ "shell.storage.blocked.title": [
+  "Your device is not saving your progress",
+  "Il dispositivo non sta salvando i tuoi progressi"
+ ],
+ "shell.storage.quota.body": [
+  "The app's storage is full, so your latest rounds may not have been saved. Download a copy from Profiles and data and clear saved data to keep saving.",
+  "Lo spazio dell'app è pieno, quindi le ultime posizioni che hai giocato potrebbero non essere state salvate. Scarica una copia da Profili e dati e cancella i dati salvati per continuare a salvare."
+ ],
+ "wizard.step2.clearCacheDone": [
+  "Saved games were cleared from this device.",
+  "Le partite salvate sono state eliminate da questo dispositivo."
+ ]
+}

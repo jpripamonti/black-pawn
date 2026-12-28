@@ -48,6 +48,8 @@ function uiTexts() {
   collect({ es: { "meta.title": page.Ludus.i18n.t("meta.title", null, "es") }, en: { "meta.title": page.Ludus.i18n.t("meta.title", null, "en") } });
   localScripts().filter((file) => !["config.js", "js/ludus.js"].includes(file)).forEach((file) => page.run(read(file), file));
   collect(page.run("TRANSLATIONS"));
+  // Two that register when they are first needed.
+  page.run("registerPwaText(); Ludus.Classics.difficultyLabel(1, 'ru')");
   return Object.fromEntries(Object.keys(texts.en).filter((key) => typeof texts.en[key] === "string").sort()
     .map((key) => [key, { en: texts.en[key], es: texts.es[key] || "" }]));
 }

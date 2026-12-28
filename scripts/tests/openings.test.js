@@ -540,7 +540,7 @@ test("displayName: a translated language, with the moves in its letters and Engl
   await Openings.load();
   globalThis.LUDUS_LANG = { fr: { ui: {}, data: {}, openings: { families: { "Sicilian Defense": "Défense sicilienne", "London System": "Système de Londres" }, parts: { "Najdorf Variation": "Variante Najdorf", "with Bd3": "avec Bd3" } } } };
   try {
-    assert.strictEqual(Openings.displayName("Sicilian Defense: Najdorf Variation, English Attack", "fr"), "Défense sicilienne: Variante Najdorf, English Attack");
+    assert.strictEqual(Openings.displayName("Sicilian Defense: Najdorf Variation, English Attack", "fr"), "Défense sicilienne\u00a0: Variante Najdorf, English Attack");
     assert.strictEqual(Openings.displayName("London System, with Bd3", "fr").replace(/^.*?(?=\S+$)/, ""), "Fd3");
     assert.strictEqual(Openings.displayName("Sicilian Defense", "ru"), "Sicilian Defense");
   } finally {

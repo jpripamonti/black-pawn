@@ -106,7 +106,7 @@
     const family = familyOf(text);
     const rest = text.slice(family.length).replace(/^\s*:\s*/, "");
     const familyName = pick(names.families, family);
-    const shown = rest ? `${familyName}: ${rest.split(", ").map((part) => pick(names.parts, part)).join(", ")}` : familyName;
+    const shown = rest ? `${familyName}${language === "fr" ? "\u00a0" : ""}: ${rest.split(", ").map((part) => pick(names.parts, part)).join(", ")}` : familyName;
     const chess = root.Ludus.chess;
     if (!chess || typeof chess.localizeSan !== "function") return shown;
     return shown.replace(/\b[KQRBN][a-h1-8]?x?[a-h][1-8]/g, (san) => chess.localizeSan(san, language));

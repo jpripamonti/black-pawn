@@ -744,7 +744,7 @@ async function aboutFlow(browser) {
   assert.strictEqual(await about.locator("a[href^=\"support.html\"]").count(), 1, "help and contact is one of them");
   for (let i = 0; i < 5; i += 1) {
     const link = links.nth(i);
-    assert.match(await link.getAttribute("href"), /^((privacy|support)\.html$|https:\/\/github\.com\/jpripamonti\/black-pawn)/);
+    assert.match(await link.getAttribute("href"), /^((privacy|support)\.html#en$|https:\/\/github\.com\/jpripamonti\/black-pawn)/);
     assert.strictEqual(await link.getAttribute("target"), "_blank");
     assert.match(await link.getAttribute("rel"), /noopener.*noreferrer|noreferrer.*noopener/);
   }
