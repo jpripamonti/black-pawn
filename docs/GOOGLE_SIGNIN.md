@@ -61,7 +61,7 @@ if a label moved, the concepts are the same.
      Google Workspace organizations).
    * **Contact information**: your address.
 2. **Branding** (optional): app home page
-   `https://jpripamonti.github.io/ludus_scaccorum/`. Leave the logo empty: a logo
+   `https://jpripamonti.github.io/black-pawn/`. Leave the logo empty: a logo
    on an external app in production triggers a brand verification review, and
    nothing here needs one.
 3. **Data Access** (scopes): add exactly these and nothing else:
@@ -332,7 +332,7 @@ pero si algún rótulo cambió de lugar, los conceptos son los mismos.
      para organizaciones de Google Workspace).
    * **Datos de contacto**: tu correo.
 2. **Branding / Marca** (opcional): página principal de la app
-   `https://jpripamonti.github.io/ludus_scaccorum/`. Dejá el logo vacío: un logo
+   `https://jpripamonti.github.io/black-pawn/`. Dejá el logo vacío: un logo
    en una app externa en producción dispara una revisión de verificación de marca,
    y acá no hace falta.
 3. **Acceso a los datos** (scopes): agregá exactamente estos y ninguno más:

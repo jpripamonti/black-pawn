@@ -960,7 +960,7 @@ test("sync: not configured is a quiet card with the sentence, the owner's pointe
   const ownerCard = card(env, "sync");
   assert.ok(text(ownerCard).includes("docs/GOOGLE_SIGNIN.md"), "and with ?debug");
   const link = q(ownerCard, "a");
-  assert.strictEqual(link.getAttribute("href"), "https://github.com/jpripamonti/ludus_scaccorum/blob/main/docs/GOOGLE_SIGNIN.md");
+  assert.strictEqual(link.getAttribute("href"), "https://github.com/jpripamonti/black-pawn/blob/main/docs/GOOGLE_SIGNIN.md");
   assert.strictEqual(link.getAttribute("target"), "_blank");
   assert.ok(link.getAttribute("rel").includes("noopener"));
 });
@@ -1439,7 +1439,7 @@ test("about: version, licence, engine, credits, links that open safely, the priv
   assert.strictEqual(links.length, 5);
   assert.ok(content.includes("not affiliated with Chess.com or Lichess"), "Chess.com asks apps that use its games to say so");
   const hrefs = links.map((link) => link.getAttribute("href"));
-  assert.ok(hrefs.includes("https://github.com/jpripamonti/ludus_scaccorum"));
+  assert.ok(hrefs.includes("https://github.com/jpripamonti/black-pawn"));
   assert.ok(hrefs.includes("privacy.html") && hrefs.includes("support.html"));
   assert.ok(hrefs.some((href) => href.endsWith("/THIRD_PARTY_NOTICES.md")) && hrefs.some((href) => href.endsWith("/LICENSE")));
   links.forEach((link) => {

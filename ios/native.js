@@ -38,7 +38,7 @@
   root.LUDUS_CONFIG = Object.assign({}, root.LUDUS_CONFIG, {
     googleClientId: host.googleClientId || "",
     platform: host.platform,
-    publicUrl: "https://jpripamonti.github.io/ludus_scaccorum/",
+    publicUrl: "https://jpripamonti.github.io/black-pawn/",
     texts: host.texts || {},
   });
 

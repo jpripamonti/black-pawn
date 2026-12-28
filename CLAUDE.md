@@ -31,7 +31,8 @@ README.md covers features and layout; this file only holds what the code does no
 ## Rules
 
 - The app is called Black Pawn (first name: Ludus Scaccorum). Internal ids keep `ludus` (the `Ludus` namespace, storage keys,
-  caches, the `app` field of progress files, the repository): renaming them would lose people's progress.
+  caches, the `app` field of progress files): renaming them would lose people's progress. The repository and the web address are `black-pawn`
+  since 2026-12-27; web progress belongs to jpripamonti.github.io, so moving to another domain would lose it.
 - Solo project: commit straight to `main`. Pushing `main` deploys to GitHub Pages, so push only verified work.
 - `ios/native.js` is the page's side of both apps: what differs on Android goes in `android/host.js`, never in an `if`.
 - UI copy is bilingual (es/en): change both languages together.

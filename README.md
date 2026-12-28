@@ -6,7 +6,7 @@ Everything runs in your browser. There is no server: Stockfish (WebAssembly) ana
 
 ## Live URL
 
-- https://jpripamonti.github.io/ludus_scaccorum/ (GitHub Pages; needs **Settings -> Pages -> Source: GitHub Actions**)
+- https://jpripamonti.github.io/black-pawn/ (GitHub Pages; needs **Settings -> Pages -> Source: GitHub Actions**)
 
 ---
 

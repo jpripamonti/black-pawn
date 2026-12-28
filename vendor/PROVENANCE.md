@@ -115,7 +115,7 @@ The corresponding source for the exact Stockfish binaries shipped in this reposi
 commit `a0a62e0d2426009a2d0239a2def92514c97e76e0` (the `vendor/` files themselves were last
 changed in commit `79d9794850ac249b2b8f3ae1f85c27f18ba12bc0`) is available on request.
 Contact the repository owner via GitHub issues at
-`https://github.com/jpripamonti/ludus_scaccorum/issues`, or see the upstream repositories
+`https://github.com/jpripamonti/black-pawn/issues`, or see the upstream repositories
 linked above (`github.com/nmrugg/stockfish.js`, `github.com/official-stockfish/Stockfish`)
 for the general source. This offer is the standard GPLv3 compliance fallback for the case
 where full independent build-reproducibility has not (yet) been established in-house; it

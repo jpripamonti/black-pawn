@@ -9,8 +9,8 @@ What to paste in App Store Connect. The app is free, with no purchases and no ad
 | Keywords (100) | ajedrez,entrenador,táctica,errores,partidas,maestros,análisis,aperturas,stockfish | trainer,tactics,mistakes,puzzles,analysis,openings,grandmaster,classic games,stockfish |
 
 - Category: Games > Board. Secondary: Education.
-- Privacy policy: https://jpripamonti.github.io/ludus_scaccorum/privacy.html
-- Support: https://jpripamonti.github.io/ludus_scaccorum/support.html
+- Privacy policy: https://jpripamonti.github.io/black-pawn/privacy.html
+- Support: https://jpripamonti.github.io/black-pawn/support.html
 - App privacy form: "Data Not Collected". The developer receives nothing; the request for a person's public games goes
   straight from the phone to Lichess or Chess.com. Checked on 2026-12-24 against
   [Apple's definition](https://developer.apple.com/app-store/app-privacy-details/): data is "collected" when it leaves the
@@ -66,7 +66,7 @@ Y ADEMÁS
 TUYO DE VERDAD
 Sin cuentas, sin compras y sin seguimiento. El motor Stockfish analiza en tu iPhone, y tu progreso queda ahí y, si querés, en tu iCloud.
 
-El código está a la vista de todos (GPL-3.0): https://github.com/jpripamonti/ludus_scaccorum. Es un proyecto independiente, sin afiliación con Chess.com ni Lichess.
+El código está a la vista de todos (GPL-3.0): https://github.com/jpripamonti/black-pawn. Es un proyecto independiente, sin afiliación con Chess.com ni Lichess.
 ```
 
 (Sin iCloud: "y tu progreso queda ahí.")
@@ -96,7 +96,7 @@ AND ALSO
 TRULY YOURS
 No accounts, no purchases and no tracking. The Stockfish engine runs on your iPhone, and your progress stays there and, if you like, in your iCloud.
 
-The code is open for everyone to see (GPL-3.0): https://github.com/jpripamonti/ludus_scaccorum. It is an independent project, not affiliated with Chess.com or Lichess.
+The code is open for everyone to see (GPL-3.0): https://github.com/jpripamonti/black-pawn. It is an independent project, not affiliated with Chess.com or Lichess.
 ```
 
 (Without iCloud: "and your progress stays there.")
@@ -130,7 +130,7 @@ Only downloading games needs the internet. Everything else works offline: the ch
 
 External services: the public game downloads of Lichess and Chess.com, used only when the person asks for their own games, and the person's own iCloud, if they choose it. The "Feedback" button at the top of every screen records a voice message or takes a written one, can add a picture of the screen if the person asks for it, and opens an email to us that the person sends from their own Mail app; the microphone is used for nothing else. There is no server of ours, no analytics, no ads and no AI service. There are no purchases. The app works the same in every region, in Spanish and English.
 
-The engine is Stockfish 18 (GPL-3.0). The full source code of the app is at https://github.com/jpripamonti/ludus_scaccorum
+The engine is Stockfish 18 (GPL-3.0). The full source code of the app is at https://github.com/jpripamonti/black-pawn
 
 ---
 

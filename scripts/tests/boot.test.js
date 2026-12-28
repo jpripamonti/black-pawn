@@ -77,7 +77,7 @@ function run(options = {}) {
     },
   });
   Object.defineProperty(win, "localStorage", { get() { return storage; } });
-  Object.defineProperty(self, "location", { value: { href: "https://example.org/ludus_scaccorum/?x=1#/account" } });
+  Object.defineProperty(self, "location", { value: { href: "https://example.org/black-pawn/?x=1#/account" } });
   win.window = win;
   const context = vm.createContext(win);
   vm.runInContext(source, context, { filename: "js/boot.js" });
@@ -141,7 +141,7 @@ function run(options = {}) {
   assert.ok(notice && notice.id === "boot-notice", "a notice takes the place of the app");
   const link = notice.children.find((child) => child.tagName === "A");
   assert.ok(link, "the notice offers the app in its own tab");
-  assert.strictEqual(link.href, "https://example.org/ludus_scaccorum/?x=1", "the link drops the hash: a frame cannot choose the screen");
+  assert.strictEqual(link.href, "https://example.org/black-pawn/?x=1", "the link drops the hash: a frame cannot choose the screen");
   assert.strictEqual(link.target, "_blank");
   assert.strictEqual(link.rel, "noopener");
   assert.ok(framed.textOf(notice).includes("Open Black Pawn"), "English for an English browser");
@@ -281,7 +281,7 @@ function run(options = {}) {
   ["en", "es"].forEach((lang) => {
     const article = page.slice(page.indexOf(`<article id="${lang}"`), page.indexOf("</article>", page.indexOf(`<article id="${lang}"`)));
     assert.ok(/<p data-support-email hidden>/.test(article), `${lang}: the address stays hidden until there is one`);
-    assert.ok(article.includes("https://github.com/jpripamonti/ludus_scaccorum/issues"), `${lang}: the GitHub route`);
+    assert.ok(article.includes("https://github.com/jpripamonti/black-pawn/issues"), `${lang}: the GitHub route`);
     assert.ok(privacy.includes(`href="support.html#${lang}"`), `the ${lang} privacy policy links to it`);
   });
   assert.ok(!/@|mailto:/.test(page), "no address is written in the page: it comes from config.js");

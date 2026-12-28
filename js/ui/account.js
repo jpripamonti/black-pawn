@@ -70,7 +70,7 @@
 
   const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
   const cls = (...names) => names.filter(Boolean).join(" ");
-  const REPO_URL = "https://github.com/jpripamonti/ludus_scaccorum";
+  const REPO_URL = "https://github.com/jpripamonti/black-pawn";
   const REPO_BLOB = `${REPO_URL}/blob/main`;
   const LICENCE = "GPL-3.0-or-later";
   const STORAGE_PREFIX = "ludus.";
