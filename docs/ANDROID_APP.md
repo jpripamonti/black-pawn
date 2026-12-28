@@ -31,6 +31,7 @@ For Google Play: `./gradlew bundleRelease`, signed with the key described in `an
 | Download of the progress file | The system's screen to choose a place (`Phone.java`, `saveFile`). |
 | Feedback | `Feedback.java`: the same as on the iPhone. With one email app it opens directly; with several, a list of only those; with none, the share sheet with the address copied. Android does not tell whether the email was sent, so the message says it went to the other app. What is handed over is a copy in `cache/outbox`, deleted from the second day on. |
 | Edges and keyboard | `MainActivity.java` ends the web view where the bars, the camera hole and the keyboard start; Capacitor's own handling is off (`capacitor.config.json`). The page sees no safe-area insets. |
+| Opening | `OpeningCover.java` covers the web view with the logo, "Opening Black Pawn…" and a spinner until the page says it is ready, 12 seconds at most. The logo is where Android's own starting screen has it (Android 12 or newer), and that screen is taken away without its fade, which made the logo blink. The language is the last one used in the page. |
 | Back | The page's own history; with nowhere to go back to, the app goes to the background. |
 | Text size | The page enlarges its own text from the system's size (`LUDUS_TEXT_SCALE`), and the web view's zoom of text is fixed at 100%. |
 | Share | `navigator.share` is provided by `android/host.js`: the web view has none. |

@@ -8,6 +8,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.view.WindowManager;
 import android.webkit.WebView;
+import android.window.SplashScreenView;
 import androidx.activity.EdgeToEdge;
 import androidx.activity.OnBackPressedCallback;
 import androidx.activity.SystemBarStyle;
@@ -35,6 +36,8 @@ public class MainActivity extends BridgeActivity {
         registerPlugin(Phone.class);
         registerPlugin(Feedback.class);
         EdgeToEdge.enable(this, SystemBarStyle.dark(Color.TRANSPARENT), SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT));
+        // Android would fade its starting screen out and the logo would blink: the same one is already drawn behind it.
+        if (Build.VERSION.SDK_INT >= 31) getSplashScreen().setOnExitAnimationListener(SplashScreenView::remove);
         super.onCreate(savedInstanceState);
         if (bridge == null) return; // no web view on this device: Capacitor shows its own notice
         opening = new OpeningCover(this, () -> {
