@@ -9,7 +9,7 @@
 - [ ] Un perfil vinculado a una cuenta de Google no se puede pasar a otra cuenta sin entrar antes en la primera: decidir si se agrega «pasarlo a esta cuenta».
 - [ ] Con la pregunta de salir de una partida abierta, un segundo Atrás no la cancela (`showConfirmModal` en `app.js`).
 - [ ] Unión Europea: la cuenta de Apple quedó declarada «no comerciante» el 25/12/2026. Antes de publicar una app paga en la misma cuenta: pasar la cuenta a comerciante (Business > Compliance > Digital Services Act) y dejar Black Pawn como no comerciante (App Compliance).
-- [ ] App Store, antes de enviar: la ficha está completa, con la compilación 11 (commit `3c25e6c`). Falta el visto bueno del dueño para mandarla a revisión, y ponerle una etiqueta a ese commit.
+- [ ] App Store: la compilación 11 (commit `3c25e6c`) espera la revisión de Apple desde el 2026-12-28; si la aprueban, se publica sola. Falta ver la respuesta y, con el visto bueno del dueño, ponerle una etiqueta a ese commit.
 - [ ] Teoría de aperturas, si se quieren más líneas: respuestas comunes a nivel de club que siguen sin línea propia. Con negras: 3.Bc4 contra la Siciliana con 2...d6, 2.Nc3 contra la Caro-Kann, 3.c4 contra 2...Nf6 en la Escandinava, 4.d3 en la Italiana con 3...Nf6. Con blancas: 2...d6 en el Gambito de Rey, 3...Bc5 en los Cuatro Caballos, 2...Nc6 en la Siciliana con 2.c3.
 - [ ] App de Android (`docs/ANDROID_APP.md`): probarla en un teléfono real (enviar «Opinar» desde Gmail con una cuenta, vibración, velocidad del motor) y en un Android viejo; hasta ahora solo se probó en un emulador con Android 16.
 - [ ] App de Android: entre el logo de arranque y la primera pantalla queda un momento en blanco; en el iPhone ya se cubre con «Abriendo Black Pawn…».
