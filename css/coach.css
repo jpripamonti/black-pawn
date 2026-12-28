@@ -1701,7 +1701,13 @@ html[data-motion="reduce"] .co-result > *,
 html[data-motion="reduce"] .co-thinking > *,
 html[data-motion="reduce"] .co-bar-fill { animation: none; }
 
-/* "1 von 3" on one line, where there is room for it (a very narrow phone breaks it in two). */
-@media (min-width: 360px) and (max-width: 719px) and (orientation: portrait) {
+/* "2 de 2" on one line: on a narrow phone it needs the room of the word beside the points. */
+@media (max-width: 719px) and (orientation: portrait) {
   html:not([data-text="large"]) .co-head-pos { white-space: nowrap; }
+}
+@media (max-width: 379px) and (orientation: portrait) {
+  .co-play .co-score-line.co-score-line::after { content: none; }
+}
+@media (max-width: 340px) and (orientation: portrait) {
+  html:not([data-text="large"]) .co-head-pos { font-size: var(--text-xs); letter-spacing: -0.02em; }
 }
