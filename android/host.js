@@ -30,6 +30,7 @@
     post(message) {
       if (message.type === "backup") phone.saveProgress(message.text);
       if (message.type === "awake") phone.keepAwake(message.on);
+      if (message.type === "ready") phone.ready(message.language);
     },
     ask: (type, method, extra) => ask({ feedback: "Feedback" }[type], method, extra),
     // Resolves true when the file was saved, false when the person closed the screen; rejects on failure.

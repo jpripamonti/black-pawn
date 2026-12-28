@@ -41,24 +41,25 @@ const plain = (value) => JSON.parse(JSON.stringify(value));
   const asked = [];
   let answer = {};
   function start(saved, before) {
-    const calls = { saved: [], awake: [] };
+    const calls = { saved: [], awake: [], ready: [] };
     const vibrate = () => true;
     const listeners = {};
     const win = {
       Storage, localStorage: new Storage(), sessionStorage: new Storage(), Object, JSON, Promise, console,
       LUDUS_CONFIG: { googleClientId: "web", googleIosClientId: "ios" },
-      LudusPhone: { textScale: () => 1.3, savedProgress: () => saved, saveProgress: (text) => calls.saved.push(text), keepAwake: (on) => calls.awake.push(on) },
+      LudusPhone: { textScale: () => 1.3, savedProgress: () => saved, saveProgress: (text) => calls.saved.push(text), keepAwake: (on) => calls.awake.push(on), ready: (language) => calls.ready.push(language) },
       Capacitor: { nativePromise: (plugin, method, options) => { asked.push(plain([plugin, method, options])); return Promise.resolve(answer); } },
       navigator: { vibrate },
       setTimeout: () => 1,
       clearTimeout() {},
-      addEventListener() {},
-      document: { visibilityState: "visible", addEventListener: (type, fn) => { listeners[type] = fn; } },
+      addEventListener: (type, fn) => { listeners[type] = fn; },
+      requestAnimationFrame: (fn) => fn(),
+      document: { documentElement: { lang: "es" }, visibilityState: "visible", addEventListener: (type, fn) => { listeners[type] = fn; } },
     };
     win.window = win;
     Object.entries(before || {}).forEach(([key, value]) => win.localStorage.map.set(key, value));
     ["ios/texts.js", "android/texts.js", "android/host.js", "ios/native.js"].forEach((file) => vm.runInNewContext(read(file), win));
-    return { win, calls, vibrate, leave() { win.document.visibilityState = "hidden"; listeners.visibilitychange(); } };
+    return { win, calls, vibrate, load: () => listeners.load(), leave() { win.document.visibilityState = "hidden"; listeners.visibilitychange(); } };
   }
 
   const fresh = start(JSON.stringify({ "ludus.a": "1", "ludus.native.v1": "1" }));
@@ -71,6 +72,8 @@ const plain = (value) => JSON.parse(JSON.stringify(value));
   assert.strictEqual(fresh.win.LUDUS_TEXT_SCALE, 1.3);
   assert.strictEqual(fresh.win.navigator.vibrate, fresh.vibrate, "the web view's own vibration stays");
   assert.deepStrictEqual(fresh.calls.awake, [false], "a page that starts lets the phone lock again");
+  fresh.load();
+  assert.deepStrictEqual(fresh.calls.ready, ["es"], "a page that finished loading takes away 'Abriendo Black Pawn…'");
   fresh.leave();
   assert.strictEqual(JSON.parse(fresh.calls.saved.pop())["ludus.a"], "1", "leaving the app saves the copy at once");
 

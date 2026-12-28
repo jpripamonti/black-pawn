@@ -47,6 +47,11 @@ public class Phone extends Plugin {
         public void keepAwake(boolean on) {
             ((MainActivity) getActivity()).keepAwake("page", on);
         }
+
+        @JavascriptInterface
+        public void ready(String language) {
+            ((MainActivity) getActivity()).pageReady(language);
+        }
     }
 
     // The web view only ever shows the app's own files: a link to anywhere else opens outside.

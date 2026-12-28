@@ -5,6 +5,7 @@ import android.graphics.Color;
 import android.os.Build;
 import android.os.Bundle;
 import android.view.View;
+import android.view.ViewGroup;
 import android.view.WindowManager;
 import android.webkit.WebView;
 import androidx.activity.EdgeToEdge;
@@ -27,6 +28,7 @@ import java.util.Set;
 public class MainActivity extends BridgeActivity {
 
     private final Set<String> reasonsToStayAwake = new HashSet<>();
+    private OpeningCover opening; // null once the page is ready
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -35,6 +37,11 @@ public class MainActivity extends BridgeActivity {
         EdgeToEdge.enable(this, SystemBarStyle.dark(Color.TRANSPARENT), SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT));
         super.onCreate(savedInstanceState);
         if (bridge == null) return; // no web view on this device: Capacitor shows its own notice
+        opening = new OpeningCover(this, () -> {
+            opening = null;
+            colorBarIcons();
+        });
+        ((ViewGroup) getWindow().getDecorView()).addView(opening); // over everything, bars included
         keepClearOfTheEdges();
         followBack();
     }
@@ -64,11 +71,11 @@ public class MainActivity extends BridgeActivity {
         content.post(this::colorBarIcons); // after Capacitor's own style, which gives both bars the same one
     }
 
-    /** White over the blue at the top, dark over the grey at the bottom. */
+    /** White over the blue at the top, dark over the grey at the bottom (blue too while the page opens). */
     private void colorBarIcons() {
         WindowInsetsControllerCompat bars = WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView());
         bars.setAppearanceLightStatusBars(false);
-        bars.setAppearanceLightNavigationBars(true);
+        bars.setAppearanceLightNavigationBars(opening == null);
     }
 
     /** Back is the page's own (js/ludus.js keeps its history); with nowhere to go back to, the app steps aside. */
@@ -89,6 +96,14 @@ public class MainActivity extends BridgeActivity {
         if (bridge == null) return;
         colorBarIcons();
         tellPage(String.format(Locale.US, "window.Ludus && Ludus.Settings && Ludus.Settings.setSystemTextScale(%f)", changed.fontScale));
+    }
+
+    /** The page can be seen: what covered it goes away. */
+    void pageReady(String language) {
+        OpeningCover.remember(this, language);
+        runOnUiThread(() -> {
+            if (opening != null) opening.hide();
+        });
     }
 
     void tellPage(String script) {
