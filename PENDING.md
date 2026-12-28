@@ -15,3 +15,5 @@
 - [ ] Google Play (`docs/GOOGLE_PLAY.md`): falta que el dueño apruebe textos, imágenes y respuestas de los formularios; abrir la cuenta de desarrollador (25 dólares; una cuenta personal nueva exige 12 personas probando 14 días seguidos); y crear la clave que firma la app y guardarla fuera del repositorio.
 - [ ] Google Drive en la app de Android: no se ofrece; haría falta el inicio de sesión nativo de Google. El progreso ya vuelve con la copia de seguridad de Android.
 - [ ] Primera actualización de la app de iPhone: tabla de posiciones con Game Center (puntos, rachas y tabla semanal; aparecer es una elección de cada persona). Los perfiles públicos con la evolución de cada uno se evalúan después, si la gente usa la tabla.
+- [ ] Idiomas nuevos (portugués de Brasil, francés, alemán, italiano, ruso; `docs/TRANSLATIONS.md`): los tradujo y revisó una IA. Falta que un ajedrecista nativo lea cada uno, el ruso primero.
+- [ ] Idiomas nuevos en las tiendas: llegan al iPhone con la primera actualización; falta traducir la ficha del App Store y la de Google Play, con el visto bueno del dueño.
