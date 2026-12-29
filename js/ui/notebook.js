@@ -164,6 +164,7 @@
       "notebook.source.own": "Tus partidas",
       "notebook.source.classic": "Clásicos",
       "notebook.source.daily": "Desafío diario",
+      "notebook.source.opening": "Aperturas",
       "notebook.source.notebook": "Cuaderno",
       "notebook.phase.opening": "Apertura",
       "notebook.phase.middlegame": "Medio juego",
@@ -184,6 +185,7 @@
       "notebook.origin.own.vs": "Tu partida contra {name}",
       "notebook.origin.classic": "Partida clásica",
       "notebook.origin.daily": "Desafío diario",
+      "notebook.origin.opening": "Duelo de aperturas",
       "notebook.origin.notebook": "Cuaderno",
       "notebook.origin.move": "Jugada {n}",
       "notebook.side.w": "Juegan las blancas",
@@ -328,6 +330,7 @@
       "notebook.source.own": "Your games",
       "notebook.source.classic": "Classics",
       "notebook.source.daily": "Daily challenge",
+      "notebook.source.opening": "Openings",
       "notebook.source.notebook": "Notebook",
       "notebook.phase.opening": "Opening",
       "notebook.phase.middlegame": "Middlegame",
@@ -348,6 +351,7 @@
       "notebook.origin.own.vs": "Your game against {name}",
       "notebook.origin.classic": "Classic game",
       "notebook.origin.daily": "Daily challenge",
+      "notebook.origin.opening": "Openings duel",
       "notebook.origin.notebook": "Notebook",
       "notebook.origin.move": "Move {n}",
       "notebook.side.w": "White to move",
@@ -429,7 +433,7 @@
   // The "Your move" filter: the quality codes of Ludus.Scoring, worst first. Their words come from Scoring.qualityLabel only (the coach, the
   // progress screen and the classics say the same), so this file keeps no quality words of its own (QA CNT-014).
   const QUALITY_FILTERS = ["blunder", "bad", "dubious", "interesting"];
-  const SOURCES = ["own", "classic", "daily", "notebook"];
+  const SOURCES = ["own", "classic", "daily", "opening", "notebook"];
   const PREFS_KEY = "ludus.notebook.prefs.v1";
   const UCI_RE = /^[a-h][1-8][a-h][1-8][qrbn]?$/;
 

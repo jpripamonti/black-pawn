@@ -182,6 +182,7 @@
       "progress.source.classic": "Clásicos",
       "progress.source.notebook": "Repaso del cuaderno",
       "progress.source.daily": "Desafío diario",
+      "progress.source.opening": "Duelos de aperturas",
       "progress.bar.aria": "{label}: {acc}% de precisión en {n} posiciones",
       "progress.bar.aria.one": "{label}: {acc}% de precisión en 1 posición",
       "progress.bar.aria.none": "{label}: sin datos todavía",
@@ -243,6 +244,7 @@
       "progress.sessions.kind.classic": "Clásicos",
       "progress.sessions.kind.review": "Repaso",
       "progress.sessions.kind.daily": "Desafío diario",
+      "progress.sessions.kind.openings": "Aperturas",
       "progress.sessions.kind.duel": "Duelo",
       "progress.sessions.untitled": "Sesión",
 
@@ -349,6 +351,7 @@
       "progress.source.classic": "Classics",
       "progress.source.notebook": "Notebook review",
       "progress.source.daily": "Daily challenge",
+      "progress.source.opening": "Openings duels",
       "progress.bar.aria": "{label}: {acc}% accuracy over {n} positions",
       "progress.bar.aria.one": "{label}: {acc}% accuracy over 1 position",
       "progress.bar.aria.none": "{label}: no data yet",
@@ -410,6 +413,7 @@
       "progress.sessions.kind.classic": "Classics",
       "progress.sessions.kind.review": "Review",
       "progress.sessions.kind.daily": "Daily challenge",
+      "progress.sessions.kind.openings": "Openings",
       "progress.sessions.kind.duel": "Duel",
       "progress.sessions.untitled": "Session",
 
@@ -438,7 +442,7 @@
   const ROUND_CAP = 600;
   const QUALITY_ORDER = ["brilliant", "great", "perfect", "very_good", "good", "interesting", "dubious", "bad", "blunder", "no_move"];
   const PHASES = ["opening", "middlegame", "endgame"];
-  const SOURCES = ["own", "classic", "notebook", "daily"];
+  const SOURCES = ["own", "classic", "notebook", "daily", "opening"];
   const ACH_FILTERS = ["all", "done", "todo"];
   const RANK_PIECE = { pawn: "P", knight: "N", bishop: "B", rook: "R", queen: "Q", king: "K", grandmaster: "K" };
 

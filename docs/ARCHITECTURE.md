@@ -225,7 +225,7 @@ encoded exactly like `app.js` does (`±(100000 − 1000·min(50, n))`).
 Scoring.encodeScore({type, value}) -> number      Scoring.decodeScore(n) -> {kind:"cp"|"mate", cp?, matePly?}
 Scoring.winPercent(n) -> 0..100                   // Lichess logistic on clamped cp; mate -> ~cp equivalent
 Scoring.formatEval(n, lang) -> "+0.35" | "-1.20" | "M3" | "-M2"   // pawn units, sign, mate
-Scoring.DEFAULTS = { model:"precision", strictness:"standard", bestMode:"band", tolerancePct:1, hintCost:{ level1:0.15, level2:0.35, reveal:1 } }
+Scoring.DEFAULTS = { model:"precision", strictness:"standard", bestMode:"band", tolerancePct:1, hintCost:{ level1:0.3, level2:0.5, reveal:1 } }
 Scoring.normalizeSettings(partial) -> full
 
 Scoring.assess({
@@ -304,7 +304,7 @@ they do not add tags either.
 ```js
 { id,                       // stable string; source:hash(fen)
   fen,
-  source: "own"|"classic"|"notebook"|"daily",
+  source: "own"|"classic"|"notebook"|"daily"|"opening",
   meta: { players, event, year, site, eco, result, moveNumber, sideToMove },  // same shape app.js builds today
   gameMoveUci?, gameMoveSan?, gameEvalText?,   // the move actually played in the game
   bestMoveUci?, bestMoveSan?, bestEvalText?,   // when present app.js does NOT search for a best move
@@ -328,7 +328,7 @@ they do not add tags either.
 ### SessionRecord (`session:completed`)
 
 ```js
-{ id, ts, profileId|null, kind: "own"|"classic"|"review"|"daily", title, mode: "solo"|"duel",
+{ id, ts, profileId|null, kind: "own"|"classic"|"review"|"daily"|"openings", title, mode: "solo"|"duel",
   positions, points, maxPoints, avgAccuracy, durationMs, byQuality: {...}, roundIds: [...] , duel?: {names, scores} }
 ```
 
@@ -336,7 +336,7 @@ they do not add tags either.
 
 ```js
 Ludus.game.startSession({
-  kind: "classic"|"review"|"daily"|"own",
+  kind: "classic"|"review"|"daily"|"own"|"openings",
   title: string,                     // shown in the play header
   mode: "solo"|"duel", names?: [a, b], profileIds?: [id|null, id|null],
   positions: Position[],             // fixed list; the session length is positions.length
@@ -710,7 +710,7 @@ this section lists the differences that matter to integrators. Per-module detail
 
 **Public API, `Ludus.game`** (defined at boot, before the screens mount):
 
-* `startSession({ kind: "classic"|"review"|"daily"|"own", title, mode: "solo"|"duel", names?, profileIds?, positions, options? })`
+* `startSession({ kind: "classic"|"review"|"daily"|"own"|"openings", title, mode: "solo"|"duel", names?, profileIds?, positions, options? })`
   -> `Promise<void>`, resolved once round 1 is on screen. Fixed list: the session ends after `positions.length`. `options`:
   `clock: { mode, seconds }`, `hints: boolean`, `scoring: partial Scoring settings`; whatever is missing comes from the
   settings. Rejects when no position is playable. An unfinished session is ended quietly first. `profileIds` for a duel: `[id|null, id|null]`
@@ -1001,10 +1001,14 @@ the learner's move is searched on the best line's terms) and `gate.js`.
 
 ### Openings (`js/ui/openings.js` = `Ludus.Screens.openings`, `css/openings.css`)
 
-One home card and one screen (`#/openings`) with two options: "Learn theory" (`#/theory`) and "Where I left the book" (`#/book`). The home
-card counts only the theory lines that are due: the positions of the other part need downloaded games, which may be gone. Both parts play
+One home card and one screen (`#/openings`) with three options: "Learn theory" (`#/theory`), "Where I left the book" (`#/book`) and "Openings duel". The home
+card counts only the theory lines that are due: the positions of the other part need downloaded games, which may be gone. The first two play
 on `Ludus.PracticeBoard` (`js/ui/practice-board.js`, `css/practice.css`): it draws the board and the words around it, the screen decides
 what a move means.
+
+The duel opens the duel dialog of the home screen with "Openings" chosen (it is also one of its sources) and is an ordinary duel session of
+kind `openings` with the positions of `Ludus.Theory.duelPositions()`: every move of the short list in that position is worth full points
+(`accepted` of `Scoring.assess`), any other earns half of what the engine's score is worth, or a quiet nothing-move would tie with it. Browser: `scripts/e2e/openings-duel.js`.
 
 ### The book (`js/openings.js` = `Ludus.Openings`)
 

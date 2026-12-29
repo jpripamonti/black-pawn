@@ -1,5 +1,5 @@
-// Screen "openings" («Aperturas»): the one entry to everything about openings, with two options: learn theory (js/ui/theory.js)
-// and "where I left the book" (js/ui/book.js). Contract: docs/ARCHITECTURE.md section 19; styles in css/openings.css
+// Screen "openings" («Aperturas»): the one entry to everything about openings, with three options: learn theory (js/ui/theory.js),
+// "where I left the book" (js/ui/book.js) and a duel of openings (the dialog of js/ui/home.js). Contract: docs/ARCHITECTURE.md section 19; styles in css/openings.css
 // (prefix .openings-).
 (function (root, factory) {
   const api = factory(root);
@@ -23,6 +23,8 @@
       "openings.theory.due.one": "Tenés 1 línea para repasar hoy.",
       "openings.book.title": "Donde me fui del libro",
       "openings.book.body": "Volvé a las posiciones de tus partidas donde dejaste la teoría y encontrá la jugada del libro.",
+      "openings.duel.title": "Duelo de aperturas",
+      "openings.duel.body": "Dos personas, un dispositivo: gana quien sepa más teoría.",
     },
     en: {
       "openings.title": "Openings",
@@ -32,14 +34,18 @@
       "openings.theory.due.one": "You have 1 line to review today.",
       "openings.book.title": "Where I left the book",
       "openings.book.body": "Go back to the positions of your games where you left theory and find the book move.",
+      "openings.duel.title": "Openings duel",
+      "openings.duel.body": "Two people, one device: whoever knows more theory wins.",
     },
   };
   if (L().i18n) L().i18n.register(TEXT);
 
   const state = { container: null, offs: [] };
 
+  const OPEN = { duel: () => L().Screens.home.openDuelSetup({ source: "openings" }) };
+
   function option(id, iconName, body, due) {
-    return h("li", null, h("button", { type: "button", class: "openings-option", "data-openings": id, onclick: () => L().router.show(id) },
+    return h("li", null, h("button", { type: "button", class: "openings-option", "data-openings": id, onclick: OPEN[id] || (() => L().router.show(id)) },
       h("span", { class: "openings-option-icon", "aria-hidden": "true" }, L().ui.icon(iconName, { size: 26 })),
       h("span", { class: "openings-option-text" },
         h("span", { class: "openings-option-title" }, t(`openings.${id}.title`)),
@@ -59,7 +65,8 @@
       h("h1", { class: "screen-title", "data-screen-title": "", tabindex: "-1" }, t("openings.title")),
       h("ul", { class: "openings-options" },
         option("theory", "lightbulb", t("openings.theory.body"), due ? t(due === 1 ? "openings.theory.due.one" : "openings.theory.due", { n: due }) : ""),
-        option("book", "book", t("openings.book.body")))));
+        option("book", "book", t("openings.book.body")),
+        option("duel", "swords", t("openings.duel.body")))));
     const again = key && container.querySelector(`[data-openings="${key}"]`);
     if (again) again.focus({ preventScroll: true });
   }

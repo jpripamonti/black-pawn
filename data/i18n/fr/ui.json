@@ -1871,6 +1871,10 @@
   "{name} played",
   "Coup joué par {name}"
  ],
+ "buttons.revealTheory": [
+  "Show the theory",
+  "Voir la théorie"
+ ],
  "buttons.revealYourGame": [
   "Your game",
   "Ta partie"
@@ -2720,8 +2724,8 @@
   "Indices"
  ],
  "classics.train.hints.hint": [
-  "You can ask for help in exchange for a few points.",
-  "Tu peux demander de l'aide en échange de quelques points."
+  "You can ask for help in exchange for points.",
+  "Tu peux demander de l'aide en échange de points."
  ],
  "classics.train.how": [
   "{playing}: in each position you pick your move, we score you by how close you get to the engine's best move, and then we show you what was played in the game.",
@@ -2838,6 +2842,14 @@
  "coach.cmp.master.rank": [
   "{name}'s move was the engine's {rank} choice.",
   "Le coup joué par {name} était le choix n° {rank} du moteur."
+ ],
+ "coach.cmp.theory.out": [
+  "The theory move was not among the engine's top choices.",
+  "Le coup de la théorie n'était pas parmi les premiers choix du moteur."
+ ],
+ "coach.cmp.theory.rank": [
+  "The theory move was the engine's {rank} choice.",
+  "Le coup de la théorie était le choix n° {rank} du moteur."
  ],
  "coach.concept.aria": [
   "See the concept: {title}",
@@ -3151,6 +3163,10 @@
   "Your progress",
   "Tes progrès"
  ],
+ "coach.section.theoryNote": [
+  "The idea behind the theory",
+  "L'idée de la théorie"
+ ],
  "coach.section.why": [
   "Why",
   "Pourquoi"
@@ -3367,6 +3383,10 @@
   "Theme of the position",
   "Thème de la position"
  ],
+ "coach.theoryMove": [
+  "Theory",
+  "Théorie"
+ ],
  "coach.think.backup": [
   "The strong engine is not ready yet: for now the backup engine scores, and it looks less deeply.",
   "Le moteur puissant n'est pas encore prêt : en attendant, le moteur de secours note les coups, et il calcule moins loin."
@@ -3386,6 +3406,10 @@
  "coach.think.eyebrow.daily": [
   "Daily challenge",
   "Défi du jour"
+ ],
+ "coach.think.eyebrow.openings": [
+  "Opening",
+  "Ouverture"
  ],
  "coach.think.eyebrow.own": [
   "Your game",
@@ -3422,6 +3446,14 @@
  "coach.think.scoring": [
   "The closer your move is to the engine's choice, the more points you earn.",
   "Plus ton coup est proche du choix du moteur, plus tu gagnes de points."
+ ],
+ "coach.think.theoryGoal": [
+  "Find the theory move.",
+  "Trouve le coup de la théorie."
+ ],
+ "coach.think.theoryScoring": [
+  "The theory move earns full points. Any other move, even a good one, earns half.",
+  "Le coup de la théorie rapporte tous les points. Tout autre coup, même bon, en rapporte la moitié."
  ],
  "coach.time.hours": [
   "{h} h {m} min",
@@ -3531,6 +3563,10 @@
   "You did not choose a move. The best move was {best}.",
   "Tu n'as pas choisi de coup. Le meilleur était {best}."
  ],
+ "coach.verdict.offTheory": [
+  "This is not the theory move: it earns half the points.",
+  "Ce n'est pas le coup de la théorie : il rapporte la moitié des points."
+ ],
  "coach.verdict.perfect": [
   "You found the best move.",
   "Tu as trouvé le meilleur coup."
@@ -3554,6 +3590,10 @@
  "coach.verdict.stalemate": [
   "That is stalemate, and the game ends in a draw. {best} was better.",
   "C'est pat, et la partie est nulle. {best} était meilleur."
+ ],
+ "coach.verdict.theory": [
+  "This is the theory move.",
+  "C'est le coup de la théorie."
  ],
  "coach.verdict.timeout": [
   "Time ran out before you moved. The best move was {best}.",
@@ -4027,6 +4067,10 @@
   "Daily challenge",
   "Défi du jour"
  ],
+ "core.session.default.openings": [
+  "Openings",
+  "Ouvertures"
+ ],
  "core.session.default.own": [
   "Your games",
   "Tes parties"
@@ -4203,6 +4247,10 @@
   "We could not load the classic games. Check your connection and try again.",
   "Nous n'avons pas pu charger les parties classiques. Vérifie ta connexion et réessaie."
  ],
+ "duel.error.openings": [
+  "We could not load the openings. Check your connection and try again.",
+  "Nous n'avons pas pu charger les ouvertures. Vérifie ta connexion et réessaie."
+ ],
  "duel.error.same": [
   "Pick two different players.",
   "Choisis deux joueurs différents."
@@ -4251,6 +4299,14 @@
   "Random positions from several games in history.",
   "Des positions au hasard, tirées de plusieurs parties de l'histoire."
  ],
+ "duel.source.openings": [
+  "Openings",
+  "Ouvertures"
+ ],
+ "duel.source.openings.hint": [
+  "Find the next move of the theory.",
+  "Trouve le prochain coup de la théorie."
+ ],
  "duel.source.own": [
   "Your games",
   "Tes parties"
@@ -4283,6 +4339,10 @@
   "Duel: classic mix",
   "Duel : mélange de classiques"
  ],
+ "duel.title.openings": [
+  "Duel: openings",
+  "Duel : ouvertures"
+ ],
  "duel.who": [
   "Player {n}",
   "Joueur {n}"
@@ -4298,6 +4358,10 @@
  "evaluation.noMoveMadeZeroPts": [
   "You did not play a move: 0 pts.",
   "Tu n'as pas joué de coup : 0 pt."
+ ],
+ "evaluation.theoryPrefix": [
+  "Theory: {san}",
+  "Théorie : {san}"
  ],
  "evaluation.timeoutZeroPts": [
   "Time ran out: 0 pts.",
@@ -6783,6 +6847,10 @@
   "Notebook",
   "Carnet"
  ],
+ "notebook.origin.opening": [
+  "Openings duel",
+  "Duel d'ouvertures"
+ ],
  "notebook.origin.own": [
   "Your game",
   "Ta partie"
@@ -6914,6 +6982,10 @@
  "notebook.source.notebook": [
   "Notebook",
   "Carnet"
+ ],
+ "notebook.source.opening": [
+  "Openings",
+  "Ouvertures"
  ],
  "notebook.source.own": [
   "Your games",
@@ -7050,6 +7122,14 @@
  "openings.book.title": [
   "Where I left the book",
   "Où j'ai quitté la théorie"
+ ],
+ "openings.duel.body": [
+  "Two people, one device: whoever knows more theory wins.",
+  "Deux personnes, un seul appareil : la victoire revient à qui connaît le mieux la théorie."
+ ],
+ "openings.duel.title": [
+  "Openings duel",
+  "Duel d'ouvertures"
  ],
  "openings.theory.body": [
   "Pick an opening and learn its moves by heart, with the ideas behind them.",
@@ -7250,6 +7330,10 @@
  "play.key.next": [
   "Next",
   "Suivant"
+ ],
+ "play.key.theory": [
+  "Theory",
+  "Théorie"
  ],
  "play.panel.aria": [
   "Coach",
@@ -7767,6 +7851,10 @@
   "Duel",
   "Duel"
  ],
+ "progress.sessions.kind.openings": [
+  "Openings",
+  "Ouvertures"
+ ],
  "progress.sessions.kind.own": [
   "Your games",
   "Tes parties"
@@ -7814,6 +7902,10 @@
  "progress.source.notebook": [
   "Notebook review",
   "Révision du carnet"
+ ],
+ "progress.source.opening": [
+  "Openings duels",
+  "Duels d'ouvertures"
  ],
  "progress.source.own": [
   "Your games",

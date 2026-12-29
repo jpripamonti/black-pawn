@@ -461,7 +461,7 @@ test("rows of the breakdowns: phase and origin with their sample size; a small s
   deepEq(phases.map((r) => r.key), ["opening", "middlegame", "endgame"]);
   deepEq(phases.map((r) => [r.small, r.empty]), [[false, false], [true, false], [false, true]]);
   const sources = h.sourceRows(stats, 5);
-  deepEq(sources.map((r) => r.key), ["own", "classic", "notebook", "daily"], "the four origins, even the ones without data");
+  deepEq(sources.map((r) => r.key), ["own", "classic", "notebook", "daily", "opening"], "the five origins, even the ones without data");
   assert.strictEqual(sources[3].empty, true);
   assert.strictEqual(sources[2].small, false, "5 is enough");
   assert.strictEqual(h.phaseRows(null, 5).every((r) => r.empty), true);
@@ -574,7 +574,7 @@ test("partial data: 3 rounds and 1 session say what is still missing, with numbe
   assert.ok(text(q(el, ".progress-trend-card")).includes("Con una sesión ya hay un punto"));
   assert.strictEqual(all(el, ".progress-trend-svg .progress-line").length, 0, "no line from a single point");
   const bars = all(el, ".progress-bar-row");
-  assert.strictEqual(bars.length, 7, "3 phases and 4 origins");
+  assert.strictEqual(bars.length, 8, "3 phases and 5 origins");
   assert.ok(bars.some((b) => text(b).includes("Sin datos todavía")), "an empty phase says so");
   assert.ok(bars.some((b) => text(b).includes("Pocos datos: 1 posición")), "a sample of 1 is called small");
   assert.ok(bars.every((b) => b.getAttribute("role") === null && q(b, '[role="img"]').getAttribute("aria-label")), "a list item holding a picture with its text alternative");
@@ -630,7 +630,7 @@ test("a full dashboard: every number is what Profile reports", () => {
   assert.ok(text(list[0]).includes("4 posiciones"));
   // phases, origins, qualities
   const bars = all(el, ".progress-bar-row");
-  assert.strictEqual(bars.length, 7);
+  assert.strictEqual(bars.length, 8);
   ["opening", "middlegame", "endgame"].forEach((phase, i) => {
     assert.ok(text(bars[i]).includes(`${stats.byPhase[phase].accuracy}`.replace(".", ",")), `phase ${phase}`);
     assert.ok(text(bars[i]).includes(`${stats.byPhase[phase].count} posiciones`));

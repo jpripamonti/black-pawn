@@ -196,7 +196,7 @@ test("text: every key the coach asks for exists in es and en, and none is left u
   // Keys built from a template: the families and what fills them.
   const families = [];
   Coach.QUALITY_CODES.forEach((code2) => families.push(`coach.verdict.${code2}`));
-  ["classic", "own", "review", "daily"].forEach((kind) => families.push(`coach.think.eyebrow.${kind}`));
+  ["classic", "own", "review", "daily", "openings"].forEach((kind) => families.push(`coach.think.eyebrow.${kind}`));
   ["great", "good", "ok", "low"].forEach((tone) => families.push(`coach.sum.tone.${tone}`));
   families.forEach((key) => asked.add(key));
   asked.forEach((key) => {
@@ -709,7 +709,7 @@ test("renderRound: a weak move says what it gave up; no move, hints, the backup 
   Coach.renderRound(el, weak, { lang: "en" });
   assert.strictEqual(first(el, "co-hero").getAttribute("data-q"), weak.answers[0].assessment.qualityCode);
   assert.ok(/win chance|%/i.test(text(first(el, "co-compare"))), "what the move gives up");
-  assert.ok(text(first(el, "co-hero")).includes("15"), "the hint chip says what it cost");
+  assert.ok(text(first(el, "co-hero")).includes("30"), "the hint chip says what it cost");
   const notes = all(el, "co-note").map(text);
   assert.strictEqual(notes.length, 2, "provisional and backup engine");
   // No move: skipped, timed out, revealed.
@@ -1722,7 +1722,7 @@ test("every SAN the coach renders follows the notation setting: letters through 
 test("the game core writes its moves the same way: the confirm button, the reveal buttons and the live-region announcements (PL-6)", () => {
   const app = fs.readFileSync(path.join(repoRoot, "app.js"), "utf8");
   // Every place that puts a SAN into a sentence goes through sanForPerson: letters for the eye, words for a live region.
-  [["core.move.confirmSan", false], ["core.move.pending", true], ["core.hint.said.3", true], ["evaluation.bestPrefix", false], ["evaluation.gamePrefix", false]].forEach(([key, spoken]) => {
+  [["core.move.confirmSan", false], ["core.move.pending", true], ["core.hint.said.3", true], ["evaluation.bestPrefix", false], ["evaluation.gamePrefix", false], ["evaluation.theoryPrefix", false]].forEach(([key, spoken]) => {
     const lines = app.split("\n").filter((line) => line.includes(`t("${key}", {`) && !/^\s*"/.test(line));
     assert.ok(lines.length >= 1, `${key} is used`);
     lines.forEach((line) => {

@@ -260,7 +260,7 @@ test("preview under the defaults: the canned cases, in order, with the documente
   assert.strictEqual(by("blunder").quality, "blunder");
   assert.strictEqual(by("mate").reason, "missed_mate");
   assert.ok(by("mate").points <= 1);
-  assert.ok(Math.abs(by("hint").points - 8.5) < 0.05, "a level 1 hint costs 15 %");
+  assert.ok(Math.abs(by("hint").points - 7) < 0.05, "a level 1 hint costs 30 %");
   // Points never grow as the move gets worse.
   const order = ["best", "equal", "close", "inaccuracy", "mistake", "blunder"].map((id) => by(id).points);
   for (let i = 1; i < order.length; i += 1) assert.ok(order[i] <= order[i - 1], `monotonic at ${i}: ${order.join(", ")}`);
@@ -662,8 +662,8 @@ test("screen: mistake sensitivity says the threshold now in force, in pawns and 
   assert.ok(text(row(el, "mistakes.sensitivity")).includes("more than about 1.5 pawns"));
   assert.strictEqual(Ludus.Settings.mistakeThresholdCp(), 150);
   // hints: the costs come from Scoring
-  assert.ok(text(row(el, "hints.enabled")).includes("level 1 (marks the piece) costs 15%"));
-  assert.ok(text(row(el, "hints.enabled")).includes("35%"));
+  assert.ok(text(row(el, "hints.enabled")).includes("level 1 (marks the piece) costs 30%"));
+  assert.ok(text(row(el, "hints.enabled")).includes("50%"));
 });
 
 test("screen: sound tests, one per sound of Audio; they follow the sound setting", () => {

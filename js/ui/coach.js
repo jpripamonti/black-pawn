@@ -145,6 +145,7 @@
       "coach.best": "La mejor",
       "coach.masterMove": "Jugó {name}",
       "coach.gameMove": "Tu partida",
+      "coach.theoryMove": "Teoría",
       "coach.section.compare": "Tu jugada contra la mejor",
       "coach.section.compareDuel": "Las jugadas contra la mejor",
       "coach.section.why": "Por qué",
@@ -153,6 +154,7 @@
       "coach.section.progress": "Tu progreso",
       "coach.section.fact": "¿Sabías que…?",
       "coach.section.note": "Nota del maestro",
+      "coach.section.theoryNote": "La idea de la teoría",
       "coach.section.duel": "Participantes",
       "coach.winChance": "Chances de ganar",
       "coach.winChance.aria": "Chances de ganar: {pct}%",
@@ -166,6 +168,8 @@
       "coach.cmp.equivalent": "Tan buena como la mejor: la diferencia es mínima.",
       "coach.cmp.master.rank": "La jugada de {name} era la opción {rank} del motor.",
       "coach.cmp.master.out": "La jugada de {name} no estaba entre las primeras opciones del motor.",
+      "coach.cmp.theory.rank": "La jugada de la teoría era la opción {rank} del motor.",
+      "coach.cmp.theory.out": "La jugada de la teoría no estaba entre las primeras opciones del motor.",
       "coach.cmp.game.rank": "La jugada de tu partida era la opción {rank} del motor.",
       "coach.cmp.game.out": "La jugada de tu partida no estaba entre las primeras opciones del motor.",
       "coach.help.toggle": "¿Cómo leer estos números?",
@@ -219,6 +223,8 @@
       "coach.verdict.equivalent": "Tan buena como la mejor: el motor lista {best} primero, pero la diferencia en chances de ganar es mínima.",
       "coach.verdict.helped": "Con las pistas llegaste a la mejor jugada.",
       "coach.verdict.helpedMaster": "Con las pistas llegaste a la jugada de {master}, la mejor.",
+      "coach.verdict.theory": "Es la jugada de la teoría.",
+      "coach.verdict.offTheory": "No es la jugada de la teoría: vale la mitad de los puntos.",
       "coach.verdict.masterSame": "Encontraste la jugada de {master}, la mejor.",
       "coach.verdict.masterSameEquivalent": "Jugaste lo mismo que {master}. El motor prefiere {best} por muy poco: las dos son igual de buenas.",
       "coach.verdict.very_good": "Muy cerca de la mejor: el motor prefiere {best}, pero la tuya casi no pierde nada.",
@@ -282,9 +288,12 @@
       "coach.sum.winnerTag": "Ganó el duelo",
       "coach.duel.noMove": "Sin jugada",
       "coach.think.goal": "Encontrá la mejor jugada.",
+      "coach.think.theoryGoal": "Encontrá la jugada de la teoría.",
+      "coach.think.theoryScoring": "La jugada de la teoría vale todos los puntos. Otra jugada, aunque sea buena, vale la mitad.",
       "coach.think.scoring": "Cuanto más cerca esté tu jugada de la del motor, más puntos.",
       "coach.think.players": "{a} contra {b}",
       "coach.think.eyebrow.classic": "Partida clásica",
+      "coach.think.eyebrow.openings": "Apertura",
       "coach.think.eyebrow.own": "Tu partida",
       "coach.think.eyebrow.review": "Repaso de errores",
       "coach.think.eyebrow.school": "Escuela de ajedrez",
@@ -355,6 +364,7 @@
       "coach.best": "Best",
       "coach.masterMove": "{name} played",
       "coach.gameMove": "Your game",
+      "coach.theoryMove": "Theory",
       "coach.section.compare": "Your move vs the best move",
       "coach.section.compareDuel": "The moves vs the best move",
       "coach.section.why": "Why",
@@ -363,6 +373,7 @@
       "coach.section.progress": "Your progress",
       "coach.section.fact": "Did you know?",
       "coach.section.note": "Note from the master",
+      "coach.section.theoryNote": "The idea behind the theory",
       "coach.section.duel": "Both players",
       "coach.winChance": "Win chance",
       "coach.winChance.aria": "Win chance: {pct}%",
@@ -376,6 +387,8 @@
       "coach.cmp.equivalent": "As good as the best: the difference is tiny.",
       "coach.cmp.master.rank": "{name}'s move was the engine's {rank} choice.",
       "coach.cmp.master.out": "{name}'s move was not among the engine's top choices.",
+      "coach.cmp.theory.rank": "The theory move was the engine's {rank} choice.",
+      "coach.cmp.theory.out": "The theory move was not among the engine's top choices.",
       "coach.cmp.game.rank": "The move from your game was the engine's {rank} choice.",
       "coach.cmp.game.out": "The move from your game was not among the engine's top choices.",
       "coach.help.toggle": "How to read these numbers",
@@ -429,6 +442,8 @@
       "coach.verdict.equivalent": "As good as the best: the engine lists {best} first, but the difference in win chance is negligible.",
       "coach.verdict.helped": "With the hints, you got to the best move.",
       "coach.verdict.helpedMaster": "With the hints, you got to {master}'s move, the best one.",
+      "coach.verdict.theory": "This is the theory move.",
+      "coach.verdict.offTheory": "This is not the theory move: it earns half the points.",
       "coach.verdict.masterSame": "You found {master}'s move, the best one.",
       "coach.verdict.masterSameEquivalent": "You played the same move as {master}. The engine prefers {best} by a hair: both are equally good.",
       "coach.verdict.very_good": "Very close to the best: the engine prefers {best}, but yours loses almost nothing.",
@@ -492,9 +507,12 @@
       "coach.sum.winnerTag": "Duel winner",
       "coach.duel.noMove": "No move",
       "coach.think.goal": "Find the best move.",
+      "coach.think.theoryGoal": "Find the theory move.",
+      "coach.think.theoryScoring": "The theory move earns full points. Any other move, even a good one, earns half.",
       "coach.think.scoring": "The closer your move is to the engine's choice, the more points you earn.",
       "coach.think.players": "{a} vs {b}",
       "coach.think.eyebrow.classic": "Classic game",
+      "coach.think.eyebrow.openings": "Opening",
       "coach.think.eyebrow.own": "Your game",
       "coach.think.eyebrow.review": "Mistake review",
       "coach.think.eyebrow.school": "Chess school",
@@ -727,6 +745,7 @@
       }
       return { key: "coach.verdict.missed_mate", params };
     }
+    if (context && context.theory) return { key: assessment.accepted ? "coach.verdict.theory" : "coach.verdict.offTheory", params };
     const code = knownQuality(assessment.qualityCode);
     // "Perfect", "Great" and "Brilliant" only need the move to be as good as the best one (inside the tolerance band):
     // when the engine lists another move first, the sentence must not claim that this was the best move.
@@ -839,6 +858,12 @@
     }
   }
 
+  // The opening of a position of a duel of openings, in the language of the page.
+  function openingName(theory, lang) {
+    const { Openings } = L();
+    return Openings ? Openings.displayName(theory.family, lang) : theory.family;
+  }
+
   // The kind of a classic position ("sacrifice", "only-move"...) in words. It names the idea of the position, so it is
   // never shown before the answer (see renderThinking): the result card shows it afterwards.
   function themeInfo(code, lang) {
@@ -867,13 +892,14 @@
     const kindInfo = classic && classic.kind ? themeInfo(classic.kind, lang) : null;
     const side = meta.sideToMove === "b" ? "b" : "w";
     // An exercise of the chess school is played like a review, but nobody missed it before.
-    const eyebrowKind = position.lesson ? "school" : ["classic", "own", "review", "daily"].includes(kind) ? kind : "own";
+    const eyebrowKind = position.lesson ? "school" : ["classic", "own", "review", "daily", "openings"].includes(kind) ? kind : "own";
     const link = kind === "own" || position.source === "own" ? safeGameUrl(meta.site) : null;
     const note = classic && classic.note && typeof classic.note === "object" ? noteText(classic.note, lang) : "";
     return {
       eyebrow: t(`coach.think.eyebrow.${eyebrowKind}`, {}, lang),
-      title: classicTitle(classic && classic.gameId, lang),
-      event: String(meta.event || "").trim(),
+      title: position.theory ? openingName(position.theory, lang) : classicTitle(classic && classic.gameId, lang),
+      theory: Boolean(position.theory),
+      event: position.theory ? "" : String(meta.event || "").trim(),
       year: String(meta.year || "").trim(),
       players: String(meta.players || "").trim(),
       moveNumber: Number.isFinite(Number(meta.moveNumber)) ? Number(meta.moveNumber) : null,
@@ -1317,10 +1343,10 @@
     }
     el.appendChild(h("section", { class: "co-brief" },
       // The hint that tells the idea takes the place of the goal: the first line is what a phone shows.
-      h("p", { class: "co-goal" }, icon(opts.hint ? "lightbulb" : "target", 18), h("span", null, opts.hint || t("coach.think.goal", {}, lang))),
+      h("p", { class: "co-goal" }, icon(opts.hint ? "lightbulb" : "target", 18), h("span", null, opts.hint || t(model.theory ? "coach.think.theoryGoal" : "coach.think.goal", {}, lang))),
       h("div", { class: "co-ctx" }, ctx),
       h("div", { class: "co-rules" },
-        h("p", null, t("coach.think.scoring", {}, lang)),
+        h("p", null, t(model.theory ? "coach.think.theoryScoring" : "coach.think.scoring", {}, lang)),
         opts.hintCosts ? h("p", null, t("coach.think.hints", { p1: opts.hintCosts[0], p2: opts.hintCosts[1] }, lang)) : null)));
   }
 
@@ -1477,7 +1503,7 @@
     if (context.master && context.master.uci) {
       const name = context.masterName || "";
       put(context.master.uci, {
-        tag: { kind: "master", text: name ? t("coach.masterMove", { name }, lang) : t("coach.gameMove", {}, lang) },
+        tag: { kind: "master", text: name ? t("coach.masterMove", { name }, lang) : t(context.theory ? "coach.theoryMove" : "coach.gameMove", {}, lang) },
         san: showSan(context.master.san, lang),
         evalText: Number.isFinite(context.master.score) ? formatEval(context.master.score, lang) : context.master.evalText || "",
         pct: bars.master,
@@ -1494,8 +1520,10 @@
   }
 
   function noteQuote(context, lang) {
-    const note = noteText(context.masterNote, lang);
-    return note ? h("figure", { class: "co-quote" }, h("figcaption", { class: "co-quote-cap" }, t("coach.section.note", {}, lang)), h("blockquote", null, note)) : null;
+    const { theory } = context;
+    const { Theory } = L();
+    const note = theory && Theory ? Theory.why(theory.sans, theory.color, lang, theory.family) : noteText(context.masterNote, lang);
+    return note ? h("figure", { class: "co-quote" }, h("figcaption", { class: "co-quote-cap" }, t(theory ? "coach.section.theoryNote" : "coach.section.note", {}, lang)), h("blockquote", null, note)) : null;
   }
 
   // The colour of a bar: the best move is green whoever found it; in a duel the two players keep their own colours.
@@ -1533,9 +1561,9 @@
     if (masterFoundBest) {
       // The tags on the row of the best move say it.
     } else if (context.master && Number.isFinite(context.master.rank)) {
-      foot.push(h("p", { class: "co-cmp-note" }, t(context.masterName ? "coach.cmp.master.rank" : "coach.cmp.game.rank", { name: context.masterName || "", rank: rankText(context.master.rank, lang) }, lang)));
+      foot.push(h("p", { class: "co-cmp-note" }, t(`coach.cmp.${context.masterName ? "master" : context.theory ? "theory" : "game"}.rank`, { name: context.masterName || "", rank: rankText(context.master.rank, lang) }, lang)));
     } else if (context.master && context.master.uci) {
-      foot.push(h("p", { class: "co-cmp-note" }, t(context.masterName ? "coach.cmp.master.out" : "coach.cmp.game.out", { name: context.masterName || "" }, lang)));
+      foot.push(h("p", { class: "co-cmp-note" }, t(`coach.cmp.${context.masterName ? "master" : context.theory ? "theory" : "game"}.out`, { name: context.masterName || "" }, lang)));
     }
     // Alone, the note of the master belongs to "Why" (insightsCard); a duel has no such card.
     if (options.duel) foot.push(noteQuote(context, lang));
@@ -1735,7 +1763,7 @@
       if (line.isBest) marks.push(pill(t("coach.lines.best", {}, lang), "best"));
       if (duel) context.answers.filter((answer) => answer && answer.uci && answer.uci === line.uci).forEach((answer) => marks.push(pill(answer.name, "user")));
       else if (line.isUser) marks.push(pill(t("coach.lines.you", {}, lang), "user"));
-      if (line.isMaster) marks.push(pill(context.masterName || t("coach.lines.master", {}, lang), "master"));
+      if (line.isMaster) marks.push(pill(context.masterName || t(context.theory ? "coach.theoryMove" : "coach.lines.master", {}, lang), "master"));
       const pvText = tokens.slice(0, 6).map((tok) => (tok.number ? `${tok.number} ${showSan(tok.san, lang)}` : showSan(tok.san, lang))).join(" ");
       const button = h("button", {
         type: "button",
@@ -1958,6 +1986,8 @@
       h("div", { class: "co-player-gauge" }, gaugeNode(points, max, 84, info.tone, "", lang)),
       h("p", { class: "co-player-q" }, h("span", { class: "co-glyph", "aria-hidden": "true" }, info.glyph), h("span", null, info.label)),
       h("p", { class: "co-player-move" }, answer.uci ? showSan(answer.san, lang) : t("coach.duel.noMove", {}, lang)),
+      // In a duel of openings, why a good move may be worth only half.
+      context.theory && answer.uci ? h("p", { class: "co-player-why" }, verdictText(context, answer, lang)) : null,
       insight ? h("p", { class: "co-player-why" }, insight.text) : null,
       reward && reward.xp > 0 ? h("p", { class: "co-player-xp" }, t("coach.chip.xp", { xp: reward.xp }, lang)) : null,
       // Celebrations belong to the card of the player who earned them (a toast over the play screen would hide the verdict).

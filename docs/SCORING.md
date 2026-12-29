@@ -154,7 +154,7 @@ and "interesting" is a positive word for a clear loss) and `bad` reads "Mistake"
 A move that scores 10.0 is always *Perfect* (the label threshold is the loss that
 still rounds to 10.0, `PERFECT_E = 0.06`, so a 1.01 % loss no longer scores 10.0 and
 reads "Very good"). A hint never changes the label (section 8), so a perfect move
-played with a level-1 hint is *Perfect* at 8.5 points.
+played with a level-1 hint is *Perfect* at 7 points.
 
 `brilliant` and `great` are only awarded when **no hint was used**: a move you
 were pointed to is not brilliant. `qualityMeta(code)` gives `{ order, colorToken,
@@ -229,9 +229,12 @@ See Table 4 for concrete numbers.
 ## 8. Hints
 
 `hintsUsed` 0, 1, 2, 3 multiplies the raw points by `(1 - cost)` with
-`DEFAULTS.hintCost`: level 1 (piece highlight) 15 %, level 2 (the idea of the
-move in words: capture, check, what it attacks, where it heads; never its square) 35 %,
+`DEFAULTS.hintCost`: level 1 (piece highlight) 30 %, level 2 (the idea of the
+move in words: capture, check, what it attacks, where it heads; never its square) 50 %,
 reveal 100 % (0 points). Costs are not cumulative: the level reached is the cost.
+The figures come from 260 classic positions: the piece leaves 6.5 of 40 legal moves, and
+piece plus idea 1.9; at 30 % asking pays when you expect about 5 points or fewer, not when
+you already have a decent move (at 15 % it paid up to about 7).
 Values above 3 count as a reveal, negative or non-numeric as 0. `hintPenalty` is
 the number of points deducted (`rawPoints - points`), `hintCost` the fraction.
 Hints never change `accuracy` or `qualityCode`: they describe the move, not the
@@ -360,8 +363,8 @@ Each cell: `win% loss -> points (label)`. Best move worth the evaluation in the 
 | hints used | cost | perfect move | 50 cp inaccuracy |
 | --- | ---: | ---: | ---: |
 | 0 - none | 0 % | 10.0 | 7.5 |
-| 1 - level 1 (piece highlight) | 15 % | 8.5 | 6.4 |
-| 2 - level 2 (destination) | 35 % | 6.5 | 4.9 |
+| 1 - level 1 (piece highlight) | 30 % | 7.0 | 5.3 |
+| 2 - level 2 (the idea) | 50 % | 5.0 | 3.8 |
 | 3 - reveal | 100 % | 0.0 | 0.0 |
 
 ### Table 6 - win% of common evaluations

@@ -457,7 +457,7 @@ function make(options = {}) {
   const saved = globalThis.Ludus.Scoring;
   delete globalThis.Ludus.Scoring;
   try {
-    same(noScoring.scoringSettings().hintCost, { level1: 0.15, level2: 0.35, reveal: 1 }, "falls back to built-in hint costs without Scoring");
+    same(noScoring.scoringSettings().hintCost, { level1: 0.3, level2: 0.5, reveal: 1 }, "falls back to built-in hint costs without Scoring");
   } finally {
     globalThis.Ludus.Scoring = saved;
   }

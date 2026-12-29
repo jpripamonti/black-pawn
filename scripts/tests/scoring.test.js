@@ -177,7 +177,7 @@ test("formatEval: pawn units, sign, mate, Spanish decimal comma", () => {
 
 test("DEFAULTS are the contract's and frozen", () => {
   assert.deepStrictEqual(JSON.parse(JSON.stringify(DEFAULTS)), {
-    model: "precision", strictness: "standard", bestMode: "band", tolerancePct: 1, hintCost: { level1: 0.15, level2: 0.35, reveal: 1 },
+    model: "precision", strictness: "standard", bestMode: "band", tolerancePct: 1, hintCost: { level1: 0.3, level2: 0.5, reveal: 1 },
   });
   assert.ok(Object.isFrozen(DEFAULTS) && Object.isFrozen(DEFAULTS.hintCost));
 });
@@ -204,12 +204,12 @@ test("normalizeSettings: fills, validates, clamps and never aliases", () => {
   assert.strictEqual(normalizeSettings({ tolerancePct: 0 }).tolerancePct, 0, "0 is a valid tolerance");
   // Hint costs are clamped to 0..1 and kept non-decreasing.
   assert.deepStrictEqual(normalizeSettings({ hintCost: { level1: 5, level2: -1, reveal: 0 } }).hintCost, { level1: 1, level2: 1, reveal: 1 });
-  assert.deepStrictEqual(normalizeSettings({ hintCost: { level1: 0.4 } }).hintCost, { level1: 0.4, level2: 0.4, reveal: 1 });
+  assert.deepStrictEqual(normalizeSettings({ hintCost: { level1: 0.6 } }).hintCost, { level1: 0.6, level2: 0.6, reveal: 1 });
   // No aliasing of the frozen defaults or of the caller's objects.
   const a = normalizeSettings({});
   a.hintCost.level1 = 0.99;
   a.model = "tiers";
-  assert.strictEqual(DEFAULTS.hintCost.level1, 0.15);
+  assert.strictEqual(DEFAULTS.hintCost.level1, 0.3);
   assert.strictEqual(normalizeSettings({}).model, "precision");
   const input = { hintCost: { level1: 0.2 } };
   normalizeSettings(input).hintCost.level1 = 0.9;
@@ -435,7 +435,7 @@ test("tiers model: fixed points per quality (10 / 7.5 / 5 / 2.5 / 0 / 0 / 0)", (
   assert.ok(score(0, -50, { settings: { model: "tiers", strictness: "strict" } }).points <= t.points);
   assert.ok(score(0, -50, { settings: { model: "tiers", strictness: "relaxed" } }).points >= t.points);
   // Hints and mate blunders behave the same way in the tiers model.
-  assert.strictEqual(score(0, 0, { settings: { model: "tiers" }, hintsUsed: 1 }).points, 8.5);
+  assert.strictEqual(score(0, 0, { settings: { model: "tiers" }, hintsUsed: 1 }).points, 7);
   assert.strictEqual(score(mate(2), 300, { settings: { model: "tiers" } }).points, 0);
 });
 
@@ -628,6 +628,18 @@ test("mate: cpLoss for mate cases follows the legacy convention", () => {
 
 // ---------- hints ----------
 
+test("accepted: a move of the opening theory earns full points, whatever the engine prefers; hints still cost", () => {
+  const input = { lines: [{ uci: "e2e4", score: 60 }, { uci: "d2d4", score: 0 }], userUci: "d2d4" };
+  const plain = Scoring.assess(input);
+  assert.ok(plain.points < 9 && !plain.isBest && !plain.accepted);
+  const theory = Scoring.assess({ ...input, accepted: true });
+  assert.deepStrictEqual([theory.points, theory.accuracy, theory.isBest, theory.accepted], [10, 100, true, true]);
+  assert.strictEqual(theory.winLossPct, plain.winLossPct, "what the engine thinks of it is still told");
+  assert.strictEqual(Scoring.assess({ ...input, accepted: true, hintsUsed: 1 }).points, 7);
+  const best = Scoring.assess({ ...input, userUci: "e2e4", accepted: false });
+  assert.deepStrictEqual([best.points, best.accuracy], [5, 100], "outside the theory a good move earns half");
+});
+
 test("hints multiply the raw points by (1 - cost); reveal is worth nothing", () => {
   const raw = score(0, -50); // 7.5
   assert.strictEqual(raw.points, raw.rawPoints);
@@ -636,14 +648,14 @@ test("hints multiply the raw points by (1 - cost); reveal is worth nothing", () 
   const l2 = score(0, -50, { hintsUsed: 2 });
   const l3 = score(0, -50, { hintsUsed: 3 });
   assert.strictEqual(l1.rawPoints, raw.rawPoints);
-  assert.strictEqual(l1.points, Math.round(raw.rawPoints * 0.85 * 10) / 10);
-  assert.strictEqual(l2.points, Math.round(raw.rawPoints * 0.65 * 10) / 10);
+  assert.strictEqual(l1.points, Math.round(raw.rawPoints * 0.7 * 10) / 10);
+  assert.strictEqual(l2.points, Math.round(raw.rawPoints * 0.5 * 10) / 10);
   assert.strictEqual(l3.points, 0);
   assert.strictEqual(l1.hintPenalty, Math.round((raw.rawPoints - l1.points) * 10) / 10);
   assert.strictEqual(l3.hintPenalty, raw.rawPoints);
   assert.ok(raw.points > l1.points && l1.points > l2.points && l2.points > l3.points);
   // A perfect move with each hint level.
-  assert.deepStrictEqual([0, 1, 2, 3].map((hintsUsed) => score(0, 0, { hintsUsed }).points), [10, 8.5, 6.5, 0]);
+  assert.deepStrictEqual([0, 1, 2, 3].map((hintsUsed) => score(0, 0, { hintsUsed }).points), [10, 7, 5, 0]);
   // The quality of the move itself is not changed by hints.
   assert.strictEqual(l3.qualityCode, raw.qualityCode);
   assert.strictEqual(l3.accuracy, raw.accuracy);
@@ -654,9 +666,9 @@ test("hints multiply the raw points by (1 - cost); reveal is worth nothing", () 
   assert.strictEqual(score(0, 0, { hintsUsed: 7 }).points, 0, "above 3 counts as a reveal");
   assert.strictEqual(score(0, 0, { hintsUsed: -2 }).points, 10);
   assert.strictEqual(score(0, 0, { hintsUsed: NaN }).points, 10);
-  assert.strictEqual(score(0, 0, { hintsUsed: "2" }).points, 6.5);
+  assert.strictEqual(score(0, 0, { hintsUsed: "2" }).points, 5);
   assert.strictEqual(score(0, 0, { hintsUsed: true }).points, 10);
-  assert.strictEqual(score(0, 0, { hintsUsed: 1.6 }).points, 6.5, "rounded to the nearest level");
+  assert.strictEqual(score(0, 0, { hintsUsed: 1.6 }).points, 5, "rounded to the nearest level");
 });
 
 test("hints never make points negative or above the raw value", () => {
@@ -1109,7 +1121,7 @@ function buildDocTables() {
   out.push("", "### Table 5 - hints (a perfect move, raw 10.0, and a 50 cp inaccuracy, raw 7.5)", "");
   out.push("| hints used | cost | perfect move | 50 cp inaccuracy |");
   out.push("| --- | ---: | ---: | ---: |");
-  [[0, "none", 0], [1, "level 1 (piece highlight)", 0.15], [2, "level 2 (destination)", 0.35], [3, "reveal", 1]].forEach(([used, name, cost]) => {
+  [[0, "none", 0], [1, "level 1 (piece highlight)", 0.3], [2, "level 2 (the idea)", 0.5], [3, "reveal", 1]].forEach(([used, name, cost]) => {
     out.push(`| ${used} - ${name} | ${Math.round(cost * 100)} % | ${score(0, 0, { hintsUsed: used }).points.toFixed(1)} | ${score(0, -50, { hintsUsed: used }).points.toFixed(1)} |`);
   });
 

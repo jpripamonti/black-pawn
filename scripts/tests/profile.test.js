@@ -867,7 +867,7 @@ const CTRL = String.fromCharCode(0, 7, 27);
   eq(stats.byPhase.endgame.accuracy, 26);
   eq(stats.byPhase.endgame.avgPoints, 2.6);
   eq(stats.byPhase.endgame.errorRate, 1, "every endgame answer was below 70");
-  same(Object.keys(stats.bySource).sort(), ["classic", "daily", "notebook", "own"]);
+  same(Object.keys(stats.bySource).sort(), ["classic", "daily", "notebook", "opening", "own"]);
   eq(stats.bySource.classic.count, 4);
   eq(stats.bySource.own.accuracy, 60);
   eq(stats.bySource.notebook.count, 3);

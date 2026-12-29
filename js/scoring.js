@@ -67,6 +67,7 @@
   });
 
   const ONLY_MOVE_GAP_PCT = 12; // best beats EVERY other line by this many win% -> "only move" (others clearly worse)
+  const OUTSIDE_THEORY_SHARE = 0.5; // a duel of openings: what a move outside the theory keeps of its points
   const MASTER_TOLERANCE_PCT = 3; // bestMode "masters": the master's move counts within this loss
   const UNKNOWN_MOVE_MARGIN_PCT = 8; // move not in the lines and no userScore: worst line minus this
   const UNKNOWN_MOVE_MARGIN_CP = 80;
@@ -127,7 +128,7 @@
     strictness: "standard",
     bestMode: "band",
     tolerancePct: 1,
-    hintCost: Object.freeze({ level1: 0.15, level2: 0.35, reveal: 1 }),
+    hintCost: Object.freeze({ level1: 0.3, level2: 0.5, reveal: 1 }),
   });
 
   // ---------- small helpers ----------
@@ -381,6 +382,7 @@
       // Extras beyond the contract:
       needsEvaluation: false,
       isMasterMove: false,
+      accepted: false,
       mateExtraMoves: 0,
       keptWin: false,
       hintCost: 0,
@@ -512,7 +514,9 @@
     result.keptWin = missedMate && userWin >= KEPT_WIN_PCT;
 
     // Best or equivalent?
-    const band = bandFor(settings, result.isMasterMove);
+    // `accepted`: the caller knows the move is a right answer (the theory of an opening): it loses nothing.
+    result.accepted = inp.accepted === true;
+    const band = result.accepted ? Math.max(loss, bandFor(settings, result.isMasterMove)) : bandFor(settings, result.isMasterMove);
     const inBand = loss <= band + EPS;
     result.isBest = !provisional && !allowsMate && !missedMate && mateExtra === 0 && inBand;
 
@@ -534,7 +538,9 @@
     result.qualityCode = quality;
 
     const rawPoints = settings.model === "tiers" ? TIER_POINTS[quality] : accuracy / 10;
-    return applyHints(result, clamp(rawPoints, 0, MAX_POINTS), cost);
+    // `accepted: false` (not merely absent): the move is outside the theory asked for, and good or not it earns half.
+    const share = inp.accepted === false ? OUTSIDE_THEORY_SHARE : 1;
+    return applyHints(result, clamp(rawPoints, 0, MAX_POINTS) * share, cost);
   }
 
   // ---------- labels, meta, summary ----------

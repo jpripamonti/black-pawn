@@ -906,7 +906,7 @@ test("hints: three levels, their cost, and the last one reveals the move for zer
   // The words of the button live in its label (the icon and the cost chip are decoration).
   const hintText = () => dom.document.getElementById("hint-btn-label").textContent;
   assert.strictEqual(hintBtn.disabled, false, "a position with a known best move offers a hint");
-  assert.ok(hintText().includes("15%"), `the button says what level 1 costs: ${hintText()}`);
+  assert.ok(hintText().includes("30%"), `the button says what level 1 costs: ${hintText()}`);
 
   // A position whose best move is not known before the answer offers none.
   const blind = { fen: t.fens[0], source: "own", meta: {} };
@@ -922,12 +922,12 @@ test("hints: three levels, their cost, and the last one reveals the move for zer
   // A hint speaks through a live region of its own (the clock's milestones cannot overwrite it), in words, with its article.
   assert.strictEqual(dom.document.getElementById("hint-announce").textContent.includes("e2"), true, "announced once, in words");
   assert.ok(/move the white pawn on e2/.test(dom.document.getElementById("hint-announce").textContent), dom.document.getElementById("hint-announce").textContent);
-  assert.ok(hintText().includes("35%"), `next: level 2 (${hintText()})`);
+  assert.ok(hintText().includes("50%"), `next: level 2 (${hintText()})`);
   const level2 = Ludus.game.hint();
   assert.deepStrictEqual(plain(level2), { level: 2, from: "e2", clue: "forward" }, "the idea, never the destination");
   await delay(60);
   const said = dom.document.getElementById("hint-announce").textContent;
-  assert.ok(/goes forward\. It costs 35%/.test(said) && !said.includes("e4"), said);
+  assert.ok(/goes forward\. It costs 50%/.test(said) && !said.includes("e4"), said);
   assert.strictEqual(state(t, "boardModel().hint.to"), null, "the board does not mark the destination either");
   assert.strictEqual(state(t, "boardArrowList().length"), 0);
   assert.ok(hintText().includes("0 pts"), `next: the reveal (${hintText()})`);
@@ -937,20 +937,20 @@ test("hints: three levels, their cost, and the last one reveals the move for zer
   const hinted = events.rounds[0];
   assert.strictEqual(hinted.hintsUsed, 2);
   const full = scoring.assess({ lines: [{ uci: "e2e4", score: 30 }], userUci: "e2e4", settings: Ludus.Settings.scoringSettings() });
-  assert.strictEqual(hinted.points, Math.round(full.points * (1 - 0.35) * 10) / 10, "level 2 costs 35% of the points");
-  assert.strictEqual(hinted.points, 6.5);
+  assert.strictEqual(hinted.points, Math.round(full.points * (1 - 0.5) * 10) / 10, "level 2 costs 50% of the points");
+  assert.strictEqual(hinted.points, 5);
   assert.strictEqual(hinted.accuracy, 100, "hints never change the accuracy");
   assert.ok(!["brilliant", "great"].includes(hinted.qualityCode));
   assert.strictEqual(Ludus.game.hint(), null, "no hint once the round is scored");
   assert.strictEqual(hintBtn.disabled, true);
 
-  // Level 1 only: 15%.
+  // Level 1 only: 30%.
   await t.env.context.nextPosition();
   assert.deepStrictEqual(plain(Ludus.game.hint()), { level: 1, from: "e7" });
   click(t, "e7", "e5");
   await waitForResult(t);
   assert.strictEqual(events.rounds[1].hintsUsed, 1);
-  assert.strictEqual(events.rounds[1].points, 8.5);
+  assert.strictEqual(events.rounds[1].points, 7);
 
   // The third level shows the move and closes the round: 0 points, "skip".
   await t.env.context.nextPosition();

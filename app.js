@@ -296,6 +296,7 @@ const TRANSLATIONS = {
     "buttons.revealBest": "Mejor jugada",
     "buttons.revealGame": "Jugada de la partida",
     "buttons.revealPlayedBy": "Jugó {name}",
+    "buttons.revealTheory": "Ver la teoría",
     "buttons.revealYourGame": "Tu partida",
     "buttons.exploreBoard": "Explorar tablero",
     "buttons.resetAnalysis": "Volver a la posición",
@@ -336,6 +337,7 @@ const TRANSLATIONS = {
     "play.key.explore": "Explorar",
     "play.key.best": "Mejor",
     "play.key.master": "Maestro",
+    "play.key.theory": "Teoría",
     "buttons.cancelSearch": "Cancelar búsqueda",
     "confirm.restartTitle": "¿Volver al inicio?",
     "confirm.restartToSetup": "Lo que respondiste hasta ahora ({answered}) queda guardado en tu progreso y en tu cuaderno, pero no vas a ver el resumen de esta sesión. ¿Volver al inicio igual?",
@@ -493,6 +495,7 @@ const TRANSLATIONS = {
     "evaluation.noMoveMadeZeroPts": "No hiciste jugada: 0 pts.",
     "evaluation.bestPrefix": "Mejor: {san}",
     "evaluation.gamePrefix": "Partida: {san}",
+    "evaluation.theoryPrefix": "Teoría: {san}",
     "game.searchingNext": "Buscando próxima posición…",
     "game.positionFound": "Posición encontrada",
     "game.handoff.genericTitle": "Cambio de turno",
@@ -597,6 +600,7 @@ const TRANSLATIONS = {
     "buttons.revealBest": "Best move",
     "buttons.revealGame": "Move of the game",
     "buttons.revealPlayedBy": "{name} played",
+    "buttons.revealTheory": "Show the theory",
     "buttons.revealYourGame": "Your game",
     "buttons.exploreBoard": "Explore board",
     "buttons.resetAnalysis": "Back to the position",
@@ -637,6 +641,7 @@ const TRANSLATIONS = {
     "play.key.explore": "Explore",
     "play.key.best": "Best",
     "play.key.master": "Master",
+    "play.key.theory": "Theory",
     "buttons.cancelSearch": "Cancel search",
     "confirm.restartTitle": "Go back to the start?",
     "confirm.restartToSetup": "What you have answered so far ({answered}) stays saved in your progress and your notebook, but you will not see this session's summary. Go back to the start anyway?",
@@ -794,6 +799,7 @@ const TRANSLATIONS = {
     "evaluation.noMoveMadeZeroPts": "You did not play a move: 0 pts.",
     "evaluation.bestPrefix": "Best: {san}",
     "evaluation.gamePrefix": "Game: {san}",
+    "evaluation.theoryPrefix": "Theory: {san}",
     "game.searchingNext": "Searching for the next position…",
     "game.positionFound": "Position found",
     "game.handoff.genericTitle": "Turn change",
@@ -974,6 +980,7 @@ Ludus.i18n.register({
     "core.session.default.classic": "Partidas clásicas",
     "core.session.default.review": "Repaso de errores",
     "core.session.default.daily": "Desafío diario",
+    "core.session.default.openings": "Aperturas",
   },
   en: {
     "core.title.play": "Training",
@@ -1057,6 +1064,7 @@ Ludus.i18n.register({
     "core.session.default.classic": "Classic games",
     "core.session.default.review": "Mistake review",
     "core.session.default.daily": "Daily challenge",
+    "core.session.default.openings": "Openings",
   },
 });
 
@@ -1746,6 +1754,7 @@ function gameMoveAuthorName() {
 
 function revealGameButtonLabel() {
   if (STATE.session && STATE.session.kind === "own") return t("buttons.revealYourGame");
+  if (STATE.session && STATE.session.kind === "openings") return t("buttons.revealTheory");
   return t("buttons.revealPlayedBy", { name: gameMoveAuthorName() });
 }
 
@@ -2899,7 +2908,7 @@ function renderKeyLegend() {
   } else if (!reviewing || STATE.resultView.snapshotFen) {
     legendEl.appendChild(entry("E", t("play.key.explore")));
     if (revealsNewMove("best")) legendEl.appendChild(entry("B", t("play.key.best")));
-    if (revealsNewMove("game")) legendEl.appendChild(entry("M", t("play.key.master")));
+    if (revealsNewMove("game")) legendEl.appendChild(entry("M", t(STATE.session && STATE.session.kind === "openings" ? "play.key.theory" : "play.key.master")));
   }
 }
 
@@ -5489,7 +5498,9 @@ async function evaluateRoundAnswers(base, position, answers, plan, hooks = {}) {
     } catch (error) {
       isSacrifice = false;
     }
-    const input = { lines, userUci: uci, masterUci, settings, reason, hintsUsed };
+    // In a duel of openings every move of the theory is a right answer, whatever the engine prefers, and any other earns half.
+    const accepted = position.theory ? Boolean(uci) && position.theory.ucis.includes(uci) : undefined;
+    const input = { lines, userUci: uci, masterUci, settings, reason, hintsUsed, accepted };
     let assessment = scoring.assess(input, { isSacrifice });
     // The engine's line after a move that is not among the lines: what the coach checks its claims about material against.
     let userPv;
@@ -5545,7 +5556,7 @@ async function evaluateRoundAnswers(base, position, answers, plan, hooks = {}) {
       // What the rival answers to this move, when the engine's line goes that far.
       replySan: uci ? pvToSan(fen, userPv || (lines.find((line) => lineFirstUci(line) === uci) || {}).pv, 2)[1] || "" : "",
       userEvalText: Number.isFinite(userScore) ? formatScoreText(userScore) : t("common.notAvailable"),
-      hit: Boolean(uci) && !estimated && hintsUsed < 3 && (assessment.isBest || assessment.accuracy >= HIT_ACCURACY),
+      hit: Boolean(uci) && (!estimated || accepted === true) && hintsUsed < 3 && (assessment.isBest || assessment.accuracy >= HIT_ACCURACY),
       insights: insight,
     });
   }
@@ -7205,7 +7216,7 @@ async function submitNoMove(reason = "no_move") {
 
 function hintCostPercent(level) {
   const settings = sessionScoringSettings();
-  const cost = settings && settings.hintCost ? settings.hintCost : { level1: 0.15, level2: 0.35, reveal: 1 };
+  const cost = settings && settings.hintCost ? settings.hintCost : { level1: 0.3, level2: 0.5, reveal: 1 };
   const fraction = level <= 1 ? cost.level1 : level === 2 ? cost.level2 : cost.reveal;
   return Math.round((Number(fraction) || 0) * 100);
 }
@@ -7238,9 +7249,9 @@ function peekRootAnalysis(position, base) {
 // The move a hint is about, fixed the first time a hint is asked for so level 2
 // and 3 keep saying what level 1 said. The position's own lines come first
 // (classics, notebook), then the deeper analysis if it has finished, then the
-// best move the mistake search found.
+// best move the mistake search found. In a duel of openings the hint is about the move of the theory.
 function findHintTarget(position, base) {
-  let uci = lineFirstUci(referenceLinesOf(position)[0]);
+  let uci = position.theory ? position.gameMoveUci : lineFirstUci(referenceLinesOf(position)[0]);
   if (!uci) {
     const cached = peekRootAnalysis(position, base);
     if (cached && cached.lines.length) uci = lineFirstUci(cached.lines[0]);
@@ -7904,9 +7915,10 @@ function playResultSound(answer) {
 }
 
 function positionSourceOf(position) {
-  if (["own", "classic", "notebook", "daily"].includes(position.source)) return position.source;
+  if (POSITION_SOURCES.includes(position.source)) return position.source;
   const kind = STATE.session ? STATE.session.kind : "own";
   if (kind === "review") return "notebook";
+  if (kind === "openings") return "opening";
   return ["classic", "daily"].includes(kind) ? kind : "own";
 }
 
@@ -7979,8 +7991,10 @@ function buildRoundContext(kind, position, evaluation) {
     best: { uci: evaluation.bestUci, san: evaluation.bestSan, score: evaluation.bestScore, evalText: evaluation.bestEvalText },
     master: evaluation.master,
     // Who made the move of the game and what its notes say (a classic brings a note in both languages).
-    masterName: evaluation.master && !(STATE.session && STATE.session.kind === "own") ? gameMoveAuthorName() : "",
+    masterName: evaluation.master && !position.theory && !(STATE.session && STATE.session.kind === "own") ? gameMoveAuthorName() : "",
     masterNote: position.classic && position.classic.note ? { es: position.classic.note.es || "", en: position.classic.note.en || "" } : null,
+    // A duel of openings: the move of the game is the one of the theory.
+    theory: position.theory || null,
     lines: evaluation.linesView,
     answers,
     assessment: primary.assessment,
@@ -8478,7 +8492,7 @@ function reviewCardCount(profileId) {
 // A classic or an own-games session can be played again (a review or the daily challenge
 // cannot: they are made from what the profile holds today).
 function canReplaySession() {
-  return Boolean(STATE.session && (STATE.session.kind === "classic" || STATE.session.kind === "own"));
+  return Boolean(STATE.session && ["classic", "own", "openings"].includes(STATE.session.kind));
 }
 
 // A duel: one "review" button per profile player that has cards to review (each profile has its own notebook; a guest has none).
@@ -8598,6 +8612,10 @@ function backToSummary() {
 // explicitly (options.samePositions, "same positions" button of the summary: equal ground for a
 // comparison of the players on purpose). The own games go back to the wizard.
 async function drawFreshPositions(played) {
+  if (played.every((position) => position.theory)) {
+    await ludusModule("Theory").load();
+    return ludusModule("Theory").duelPositions(played.length, { exclude: played.map((position) => position.id) });
+  }
   const classics = ludusModule("Classics");
   if (!classics) return [];
   if (typeof classics.load === "function") await classics.load();
@@ -9208,7 +9226,8 @@ function markFirstRunDone() {
 // "session:started" {session}, "round:completed" {round} per answer and
 // "session:completed" {session} (see docs/ARCHITECTURE.md section 9).
 
-const SESSION_KINDS = ["own", "classic", "review", "daily"];
+const SESSION_KINDS = ["own", "classic", "review", "daily", "openings"];
+const POSITION_SOURCES = ["own", "classic", "notebook", "daily", "opening"];
 
 function defaultSessionTitle(kind) {
   return t(`core.session.default.${kind}`);
@@ -9218,7 +9237,7 @@ function defaultSessionTitle(kind) {
 // needs filled in (an id, a source, meta). Anything that is not a playable
 // position (no FEN, an illegal FEN, no legal move) is left out.
 function normalizeSessionPositions(list, kind) {
-  const fallbackSource = kind === "review" ? "notebook" : (["classic", "daily"].includes(kind) ? kind : "own");
+  const fallbackSource = kind === "review" ? "notebook" : kind === "openings" ? "opening" : (["classic", "daily"].includes(kind) ? kind : "own");
   const out = [];
   (Array.isArray(list) ? list : []).forEach((raw) => {
     if (!raw || typeof raw !== "object" || typeof raw.fen !== "string") return;
@@ -9232,7 +9251,7 @@ function normalizeSessionPositions(list, kind) {
     // (it would be worth 10 points for playing the only move there is).
     if (!board || board.generateMoves().length < 2) return;
     const position = { ...raw, fen: raw.fen.trim() };
-    if (!["own", "classic", "notebook", "daily"].includes(position.source)) position.source = fallbackSource;
+    if (!POSITION_SOURCES.includes(position.source)) position.source = fallbackSource;
     position.id = raw.id ? String(raw.id) : `${position.source}:${Ludus.util.hashString(position.fen)}`;
     position.meta = raw.meta && typeof raw.meta === "object" ? { ...raw.meta } : {};
     if (!position.meta.sideToMove) position.meta.sideToMove = board.turn;
@@ -9507,7 +9526,10 @@ function syncRevealButtons() {
     const on = Boolean(shown.game && round && context.master);
     revealGameBtn.setAttribute("aria-pressed", on ? "true" : "false");
     revealGameBtn.classList.toggle("revealed-state", on);
-    if (revealGameLabelEl) revealGameLabelEl.textContent = on ? t("evaluation.gamePrefix", { san: sanForPerson(context.master.san) || "-" }) : revealGameButtonLabel();
+    let label = revealGameButtonLabel();
+    if (on && context.theory) label = t("evaluation.theoryPrefix", { san: sanForPerson(context.master.san) || "-" });
+    else if (on) label = t("evaluation.gamePrefix", { san: sanForPerson(context.master.san) || "-" });
+    if (revealGameLabelEl) revealGameLabelEl.textContent = label;
   }
 }
 

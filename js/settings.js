@@ -39,7 +39,7 @@
   // Loss (centipawns) above which an own-game move counts as a mistake.
   const MISTAKE_THRESHOLD_CP = Object.freeze({ high: 50, standard: 80, low: 150 });
   // Only used when Ludus.Scoring is not loaded (it owns the real defaults).
-  const HINT_COST_FALLBACK = Object.freeze({ level1: 0.15, level2: 0.35, reveal: 1 });
+  const HINT_COST_FALLBACK = Object.freeze({ level1: 0.3, level2: 0.5, reveal: 1 });
 
   const GROUP_IDS = Object.freeze(["board", "sound", "clock", "engine", "scoring", "hints", "mistakes", "a11y"]);
 

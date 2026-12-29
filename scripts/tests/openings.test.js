@@ -516,13 +516,17 @@ test("without games: the download is asked for right there; its error is told, a
   assert.strictEqual(all(broken.el, "book-error").length, 1);
 });
 
-test("the entry: two options, theory first with what is due; texts in both languages", () => {
+test("the entry: three options, theory first with what is due; texts in both languages", () => {
   const { Ludus, doc } = screenEnv({ language: "es" });
   const el = doc.createElement("section");
   doc.body.appendChild(el);
   Ludus.Screens.openings.mount(el);
   const options = all(el, "openings-option");
-  assert.deepStrictEqual(options.map((node) => node.getAttribute("data-openings")), ["theory", "book"]);
+  assert.deepStrictEqual(options.map((node) => node.getAttribute("data-openings")), ["theory", "book", "duel"]);
+  let asked = null;
+  Ludus.Screens.home = { openDuelSetup: (choice) => { asked = choice; } };
+  options[2].dispatch("click");
+  assert.strictEqual(asked && asked.source, "openings");
   assert.ok(/^Aprender teoría.*Tenés 2 líneas para repasar hoy/.test(text(options[0])), text(options[0]));
   assert.ok(/^Donde me fui del libro/.test(text(options[1])));
   const holes = (value) => Array.from(String(value).matchAll(/\{(\w+)\}/g), (m) => m[1]).sort().join(",");

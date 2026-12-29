@@ -1871,6 +1871,10 @@
   "{name} played",
   "Партия: {name}"
  ],
+ "buttons.revealTheory": [
+  "Show the theory",
+  "Показать теорию"
+ ],
  "buttons.revealYourGame": [
   "Your game",
   "Ваша партия"
@@ -2720,8 +2724,8 @@
   "Подсказки"
  ],
  "classics.train.hints.hint": [
-  "You can ask for help in exchange for a few points.",
-  "Помощь можно взять в обмен на несколько очков."
+  "You can ask for help in exchange for points.",
+  "Помощь можно взять в обмен на очки."
  ],
  "classics.train.how": [
   "{playing}: in each position you pick your move, we score you by how close you get to the engine's best move, and then we show you what was played in the game.",
@@ -2838,6 +2842,14 @@
  "coach.cmp.master.rank": [
   "{name}'s move was the engine's {rank} choice.",
   "Ход из партии ({name}) у движка на {rank}-м месте."
+ ],
+ "coach.cmp.theory.out": [
+  "The theory move was not among the engine's top choices.",
+  "Теоретический ход не вошёл в число лучших у движка."
+ ],
+ "coach.cmp.theory.rank": [
+  "The theory move was the engine's {rank} choice.",
+  "Теоретический ход у движка на {rank}-м месте."
  ],
  "coach.concept.aria": [
   "See the concept: {title}",
@@ -3151,6 +3163,10 @@
   "Your progress",
   "Ваш прогресс"
  ],
+ "coach.section.theoryNote": [
+  "The idea behind the theory",
+  "Идея теории"
+ ],
  "coach.section.why": [
   "Why",
   "Почему"
@@ -3367,6 +3383,10 @@
   "Theme of the position",
   "Тема позиции"
  ],
+ "coach.theoryMove": [
+  "Theory",
+  "Теория"
+ ],
  "coach.think.backup": [
   "The strong engine is not ready yet: for now the backup engine scores, and it looks less deeply.",
   "Сильный движок ещё не готов: пока ходы оценивает запасной, он считает не так глубоко."
@@ -3386,6 +3406,10 @@
  "coach.think.eyebrow.daily": [
   "Daily challenge",
   "Задача дня"
+ ],
+ "coach.think.eyebrow.openings": [
+  "Opening",
+  "Дебют"
  ],
  "coach.think.eyebrow.own": [
   "Your game",
@@ -3422,6 +3446,14 @@
  "coach.think.scoring": [
   "The closer your move is to the engine's choice, the more points you earn.",
   "Чем ближе ваш ход к выбору движка, тем больше очков."
+ ],
+ "coach.think.theoryGoal": [
+  "Find the theory move.",
+  "Найдите теоретический ход."
+ ],
+ "coach.think.theoryScoring": [
+  "The theory move earns full points. Any other move, even a good one, earns half.",
+  "Теоретический ход приносит все очки. Любой другой, даже хороший, — половину."
  ],
  "coach.time.hours": [
   "{h} h {m} min",
@@ -3531,6 +3563,10 @@
   "You did not choose a move. The best move was {best}.",
   "Вы не выбрали ход. Лучшим ходом был {best}."
  ],
+ "coach.verdict.offTheory": [
+  "This is not the theory move: it earns half the points.",
+  "Это не теоретический ход: он приносит половину очков."
+ ],
  "coach.verdict.perfect": [
   "You found the best move.",
   "Вы нашли лучший ход."
@@ -3554,6 +3590,10 @@
  "coach.verdict.stalemate": [
   "That is stalemate, and the game ends in a draw. {best} was better.",
   "Это пат, и партия заканчивается вничью. Лучше было {best}."
+ ],
+ "coach.verdict.theory": [
+  "This is the theory move.",
+  "Это теоретический ход."
  ],
  "coach.verdict.timeout": [
   "Time ran out before you moved. The best move was {best}.",
@@ -4027,6 +4067,10 @@
   "Daily challenge",
   "Задача дня"
  ],
+ "core.session.default.openings": [
+  "Openings",
+  "Дебюты"
+ ],
  "core.session.default.own": [
   "Your games",
   "Ваши партии"
@@ -4203,6 +4247,10 @@
   "We could not load the classic games. Check your connection and try again.",
   "Не удалось загрузить классические партии. Проверьте подключение и попробуйте ещё раз."
  ],
+ "duel.error.openings": [
+  "We could not load the openings. Check your connection and try again.",
+  "Не удалось загрузить дебюты. Проверьте подключение и попробуйте ещё раз."
+ ],
  "duel.error.same": [
   "Pick two different players.",
   "Выберите двух разных игроков."
@@ -4251,6 +4299,14 @@
   "Random positions from several games in history.",
   "Случайные позиции из разных исторических партий."
  ],
+ "duel.source.openings": [
+  "Openings",
+  "Дебюты"
+ ],
+ "duel.source.openings.hint": [
+  "Find the next move of the theory.",
+  "Найдите следующий ход по теории."
+ ],
  "duel.source.own": [
   "Your games",
   "Ваши партии"
@@ -4283,6 +4339,10 @@
   "Duel: classic mix",
   "Дуэль: классика вперемешку"
  ],
+ "duel.title.openings": [
+  "Duel: openings",
+  "Дуэль: дебюты"
+ ],
  "duel.who": [
   "Player {n}",
   "Игрок {n}"
@@ -4298,6 +4358,10 @@
  "evaluation.noMoveMadeZeroPts": [
   "You did not play a move: 0 pts.",
   "Вы не сделали ход: 0 очк."
+ ],
+ "evaluation.theoryPrefix": [
+  "Theory: {san}",
+  "Теория: {san}"
  ],
  "evaluation.timeoutZeroPts": [
   "Time ran out: 0 pts.",
@@ -6783,6 +6847,10 @@
   "Notebook",
   "Тетрадь"
  ],
+ "notebook.origin.opening": [
+  "Openings duel",
+  "Дуэль по дебютам"
+ ],
  "notebook.origin.own": [
   "Your game",
   "Ваша партия"
@@ -6914,6 +6982,10 @@
  "notebook.source.notebook": [
   "Notebook",
   "Тетрадь"
+ ],
+ "notebook.source.opening": [
+  "Openings",
+  "Дебюты"
  ],
  "notebook.source.own": [
   "Your games",
@@ -7050,6 +7122,14 @@
  "openings.book.title": [
   "Where I left the book",
   "Где я выхожу из теории"
+ ],
+ "openings.duel.body": [
+  "Two people, one device: whoever knows more theory wins.",
+  "Двое на одном устройстве: побеждает тот, кто лучше знает теорию."
+ ],
+ "openings.duel.title": [
+  "Openings duel",
+  "Дуэль по дебютам"
  ],
  "openings.theory.body": [
   "Pick an opening and learn its moves by heart, with the ideas behind them.",
@@ -7250,6 +7330,10 @@
  "play.key.next": [
   "Next",
   "Далее"
+ ],
+ "play.key.theory": [
+  "Theory",
+  "Теория"
  ],
  "play.panel.aria": [
   "Coach",
@@ -7767,6 +7851,10 @@
   "Duel",
   "Дуэль"
  ],
+ "progress.sessions.kind.openings": [
+  "Openings",
+  "Дебюты"
+ ],
  "progress.sessions.kind.own": [
   "Your games",
   "Ваши партии"
@@ -7814,6 +7902,10 @@
  "progress.source.notebook": [
   "Notebook review",
   "Повторение по тетради"
+ ],
+ "progress.source.opening": [
+  "Openings duels",
+  "Дуэли по дебютам"
  ],
  "progress.source.own": [
   "Your games",

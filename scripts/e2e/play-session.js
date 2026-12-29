@@ -17,7 +17,7 @@
 // Scenario "classic": first visit shows the landing page, its start button goes
 // home; a session of classic positions is started with Ludus.game.startSession
 // after `await Ludus.Classics.load()`; the best move is played by clicking
-// squares and must score "You earned 10 / 10"; a hint costs 15%; a move outside
+// squares and must score "You earned 10 / 10"; a hint costs 30%; a move outside
 // the reference lines is searched and scored by its distance; the session ends
 // with a summary and a "session:completed" record; an untimed session shows the
 // infinity clock; a 5 second clock really times out; a duel is played on one
@@ -191,27 +191,27 @@ async function classicScenario(browser) {
     assert.match(await page.locator("#solo-clock-value").textContent(), /^\d\d:\d\d$/);
     await shot(page, "02-classic-round");
 
-    step("position 1: a hint marks the piece and costs 15%");
+    step("position 1: a hint marks the piece and costs 30%");
     const best1 = positions[0].reference.lines[0].uci;
     assert.strictEqual(await page.locator("#hint-btn").isDisabled(), false);
     // The words of the button are its label; the icon and the cost chip around it are decoration.
     const hintLabel = () => page.locator("#hint-btn-label").textContent();
-    assert.match(await hintLabel(), /15%/);
+    assert.match(await hintLabel(), /30%/);
     await page.locator("#hint-btn").click();
     assert.strictEqual(await page.locator("#board .square.hint-from").count(), 1, "the piece to move is highlighted");
     assert.strictEqual(await page.locator("#board .square.hint-from").getAttribute("data-square"), best1.slice(0, 2));
     // The live region is emptied and refilled a moment later so that a repeated text is read again.
     await page.waitForFunction((from) => document.querySelector("#hint-announce").textContent.includes(from), best1.slice(0, 2), { timeout: 2000 });
-    assert.match(await hintLabel(), /35%/, "the button now says what the next level costs");
+    assert.match(await hintLabel(), /50%/, "the button now says what the next level costs");
     await shot(page, "03-hint");
     await playUci(page, best1);
     await waitForResult(page);
     let context1 = await resultContext(page);
-    assert.strictEqual(context1.assessment.points, 8.5, "the engine's best move after one hint");
+    assert.strictEqual(context1.assessment.points, 7, "the engine's best move after one hint");
     assert.strictEqual(context1.assessment.accuracy, 100);
     assert.strictEqual(context1.hintsUsed, 1);
     assert.strictEqual(context1.engine.source, "stockfish", "scored by the real engine, not the fallback");
-    assert.match(await page.locator("#result-overlay-points").textContent(), /^You earned 8\.5 \/ 10$/);
+    assert.match(await page.locator("#result-overlay-points").textContent(), /^You earned 7 \/ 10$/);
 
     step("position 2: the best move without help is worth 10 points");
     await clickNext(page);

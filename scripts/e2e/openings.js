@@ -158,7 +158,7 @@ async function main() {
     await shot(page, "es-01-inicio");
     await card.click();
     await at("openings");
-    assert.deepStrictEqual(await page.locator("#screen-openings .openings-option-title").allInnerTexts(), ["Aprender teoría", "Donde me fui del libro"]);
+    assert.deepStrictEqual(await page.locator("#screen-openings .openings-option-title").allInnerTexts(), ["Aprender teoría", "Donde me fui del libro", "Duelo de aperturas"]);
     await fits(page, "the two options", "#screen-openings");
     await shot(page, "es-02-aperturas");
 

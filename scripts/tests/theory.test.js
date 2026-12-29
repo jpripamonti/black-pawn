@@ -291,6 +291,28 @@ test("the screen: the same texts in both languages, and calendar days until a li
   assert.strictEqual(helpers.daysUntil(evening - 1, evening), 0);
 });
 
+test("duel: playable positions, from different openings, with every theory move of the position accepted", () => {
+  const all = Theory.duelPositions(10000);
+  assert.ok(all.length > 300, String(all.length));
+  assert.strictEqual(new Set(all.map((position) => position.id)).size, all.length);
+  all.forEach((position) => {
+    const chess = new Chess(position.fen);
+    const legal = chess.generateMoves().map((move) => Chess.indexToSquare(move.from) + Chess.indexToSquare(move.to));
+    assert.ok(position.theory.ucis.includes(position.gameMoveUci) && position.theory.ucis.every((uci) => legal.includes(uci.slice(0, 4))), position.fen);
+    assert.strictEqual(chess.turn, position.theory.color);
+    assert.ok(Theory.why(position.theory.sans, position.theory.color, "es", position.theory.family), "the idea is written");
+    assert.ok(position.meta.moveNumber >= 3 && position.source === "opening");
+    assert.strictEqual(position.theory.sans[position.theory.sans.length - 1], position.gameMoveSan);
+  });
+  // After 1.e4 e5 2.Nf3 Nc6 the Italian, the Spanish, the Scotch and the Four Knights are all theory.
+  const four = all.find((position) => position.theory.sans.slice(0, -1).join(" ") === "e4 e5 Nf3 Nc6");
+  ["f1c4", "f1b5", "d2d4", "b1c3"].forEach((uci) => assert.ok(four.theory.ucis.includes(uci), uci));
+  const ten = Theory.duelPositions(10);
+  assert.strictEqual(new Set(ten.map((position) => `${position.theory.color}${position.theory.family}`)).size, 10);
+  const next = Theory.duelPositions(10, { exclude: ten.map((position) => position.id) });
+  assert.ok(next.length === 10 && next.every((position) => !ten.some((other) => other.id === position.id)));
+});
+
 test("a translated language: the ideas with its letters, and the search by its names", () => {
   const { i18n } = Ludus;
   const [key, ideas] = Object.entries(Ludus.IdeasData.openings)[0];

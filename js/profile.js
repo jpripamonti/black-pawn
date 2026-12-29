@@ -116,8 +116,8 @@
 
   const QUALITY_CODES = Object.freeze(["brilliant", "great", "perfect", "very_good", "good", "interesting", "dubious", "bad", "blunder", "no_move"]);
   const PERFECT_QUALITIES = Object.freeze(["brilliant", "great", "perfect"]);
-  const SOURCES = Object.freeze(["own", "classic", "notebook", "daily"]);
-  const SESSION_KINDS = Object.freeze(["own", "classic", "review", "daily"]);
+  const SOURCES = Object.freeze(["own", "classic", "notebook", "daily", "opening"]);
+  const SESSION_KINDS = Object.freeze(["own", "classic", "review", "daily", "openings"]);
   const PHASES = Object.freeze(["opening", "middlegame", "endgame"]);
   const PALETTE = Object.freeze(["#2f6f4f", "#8a4b2a", "#2b5f8a", "#7a3b8f", "#b3541e", "#1f7a7a", "#8a2f45", "#5a6b1f"]);
 

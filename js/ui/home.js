@@ -18,7 +18,7 @@
 //                                     "#/daily" hash and the PWA shortcut call).
 //   Ludus.Screens.home.startHero()    starts what the red button offers (first position,
 //                                     daily challenge, review or the classics screen).
-//   Ludus.Screens.home.openDuelSetup() opens the duel setup dialog.
+//   Ludus.Screens.home.openDuelSetup({ source }) opens the duel setup dialog ("openings" chosen beforehand, or the mix).
 //
 // Everything is built with Ludus.util.h (text is never parsed as HTML). Data
 // comes from Ludus.Profile, Ludus.Classics and Ludus.Facts; sessions are started
@@ -226,6 +226,8 @@
       "duel.source.mix.hint": "Posiciones al azar de varias partidas de la historia.",
       "duel.source.game": "Una partida clásica",
       "duel.source.game.hint": "Las posiciones clave de una sola partida, en orden.",
+      "duel.source.openings": "Aperturas",
+      "duel.source.openings.hint": "Encontrá la próxima jugada de la teoría.",
       "duel.source.own": "Tus partidas",
       "duel.source.own.hint": "Descargamos partidas de Lichess o Chess.com, solo con tu permiso.",
       "duel.game": "Partida",
@@ -236,10 +238,12 @@
       "duel.start.count.one": "Empezar duelo de 1 posición",
       "duel.preparing": "Preparando posiciones…",
       "duel.error.same": "Elegí dos participantes diferentes.",
+      "duel.error.openings": "No pudimos cargar las aperturas. Revisá tu conexión e intentá de nuevo.",
       "duel.error.load": "No pudimos cargar las partidas clásicas. Revisá tu conexión e intentá de nuevo.",
       "duel.error.empty": "No encontramos posiciones para armar el duelo.",
       "duel.error.game": "Elegí una partida.",
       "duel.title.mix": "Duelo: mezcla de clásicos",
+      "duel.title.openings": "Duelo: aperturas",
       "duel.title.game": "Duelo: {game}",
       "ld.eyebrow": "Entrenador de ajedrez",
       "ld.title": "Encontrá la mejor jugada",
@@ -413,6 +417,8 @@
       "duel.source.mix.hint": "Random positions from several games in history.",
       "duel.source.game": "One classic game",
       "duel.source.game.hint": "The key positions of a single game, in order.",
+      "duel.source.openings": "Openings",
+      "duel.source.openings.hint": "Find the next move of the theory.",
       "duel.source.own": "Your games",
       "duel.source.own.hint": "We download games from Lichess or Chess.com, only with your permission.",
       "duel.game": "Game",
@@ -423,10 +429,12 @@
       "duel.start.count.one": "Start duel of 1 position",
       "duel.preparing": "Preparing positions…",
       "duel.error.same": "Pick two different players.",
+      "duel.error.openings": "We could not load the openings. Check your connection and try again.",
       "duel.error.load": "We could not load the classic games. Check your connection and try again.",
       "duel.error.empty": "We could not find positions for the duel.",
       "duel.error.game": "Pick a game.",
       "duel.title.mix": "Duel: classic mix",
+      "duel.title.openings": "Duel: openings",
       "duel.title.game": "Duel: {game}",
       "ld.eyebrow": "Chess trainer",
       "ld.title": "Find the best move",
@@ -559,9 +567,10 @@
 
   // Positions for a duel from the classics library (must be loaded).
   function buildDuelPositions(source, count, gameId) {
+    const wanted = normalizeCount(count);
+    if (source === "openings") return L().Theory.duelPositions(wanted);
     const Classics = L().Classics;
     if (!Classics) return [];
-    const wanted = normalizeCount(count);
     if (source === "game") return gameId ? Classics.positions(gameId, { count: wanted }) : [];
     return Classics.random(wanted);
   }
@@ -1696,7 +1705,7 @@
       h("span", { class: "check-text" }, h("span", { class: "duel-source-title" }, label), hint ? h("span", { class: "duel-source-hint" }, hint) : null));
   }
 
-  function openDuelSetup() {
+  function openDuelSetup(options) {
     const ui = L().ui;
     const Profile = L().Profile;
     const Classics = L().Classics;
@@ -1713,7 +1722,7 @@
     const active = profiles.find((profile) => profile.active) || profiles[0] || null;
     const second = profiles.find((profile) => active && profile.id !== active.id) || null;
     const refs = { rows: [] };
-    const form = { source: "mix", count: 10, gameId: "" };
+    const form = { source: options && options.source === "openings" ? "openings" : "mix", count: 10, gameId: "" };
     const uid = `duel-${Math.floor(Math.random() * 1e6)}`;
 
     const rows = [
@@ -1792,7 +1801,8 @@
     const sourceGroup = h("fieldset", { class: "duel-fieldset" },
       h("legend", { class: "duel-legend" }, t("duel.source")),
       h("div", { class: "duel-sources" },
-        radioOption(sourceName, "mix", t("duel.source.mix"), t("duel.source.mix.hint"), true, setSource),
+        radioOption(sourceName, "mix", t("duel.source.mix"), t("duel.source.mix.hint"), form.source === "mix", setSource),
+        radioOption(sourceName, "openings", t("duel.source.openings"), t("duel.source.openings.hint"), form.source === "openings", setSource),
         radioOption(sourceName, "game", t("duel.source.game"), t("duel.source.game.hint"), false, setSource),
         radioOption(sourceName, "own", t("duel.source.own"), t("duel.source.own.hint"), false, setSource)),
       gameField);
@@ -1845,10 +1855,10 @@
       starting = true;
       setBusy(true);
       try {
-        await Classics.load();
+        await (source === "openings" ? L().Theory : Classics).load();
       } catch (loadError) {
-        logError("[Ludus.home] classics could not be loaded", loadError);
-        showError(t("duel.error.load"));
+        logError("[Ludus.home] the positions of the duel could not be loaded", loadError);
+        showError(t(source === "openings" ? "duel.error.openings" : "duel.error.load"));
         starting = false;
         setBusy(false);
         return;
@@ -1860,13 +1870,13 @@
         setBusy(false);
         return;
       }
-      let title = t("duel.title.mix");
+      let title = t(source === "openings" ? "duel.title.openings" : "duel.title.mix");
       if (source === "game") {
         const meta = Classics.get(form.gameId);
         title = t("duel.title.game", { game: meta && meta.title ? meta.title : form.gameId });
       }
       if (handle) handle.close("start");
-      await startSession({ kind: "classic", mode: "duel", title, names: plan.names, profileIds: plan.profileIds, positions });
+      await startSession({ kind: source === "openings" ? "openings" : "classic", mode: "duel", title, names: plan.names, profileIds: plan.profileIds, positions });
     }
 
     let startButtonEl = null;

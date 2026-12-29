@@ -1175,7 +1175,7 @@
         return noteNode((values) => {
           if (values["hints.enabled"] === false) return t("settings.ui.hints.off");
           const scoring = L().Scoring;
-          const cost = (scoring && scoring.DEFAULTS && scoring.DEFAULTS.hintCost) || { level1: 0.15, level2: 0.35 };
+          const cost = (scoring && scoring.DEFAULTS && scoring.DEFAULTS.hintCost) || { level1: 0.3, level2: 0.5 };
           return t("settings.ui.hints.costs", {
             l1: `${Math.round(cost.level1 * 100)}%`,
             l2: `${Math.round(cost.level2 * 100)}%`,

@@ -20,6 +20,10 @@
 //   Ludus.Theory.movesText(sans, lang)     "1.e4 e5 2.Cf3" with the piece letters the person reads
 //   Ludus.Theory.bookMove(sans, fen)       the move that ends `sans` and reaches `fen` -> null (not in the book) |
 //                                          { name ("" without one), lines (how many lines go through it) }
+//   Ludus.Theory.duelPositions(count, { exclude, random })   positions of the short list for a duel (Position of docs/ARCHITECTURE.md
+//                                          section 9, source "opening"), each from another opening while there are any left, in no
+//                                          fixed order; `exclude`: ids not to repeat. position.theory = { sans, color, family,
+//                                          ucis }: `ucis` are all the moves the short list plays there, each worth full points
 //   Ludus.Theory.createRun({ line, color, mode })   one pass over a line, no DOM (see below)
 //
 // A run: mode "learn" shows every move of the person's side before it is played; "recall" asks for it.
@@ -44,6 +48,7 @@
   const DATA_PATH = "js/data/theory.data.js";
   const IDEAS_PATH = "js/data/ideas.data.js";
   const DATA_VERSION = 1;
+  const DUEL_FROM_PLY = 4; // a duel asks from the third move on
   const SHOW_AFTER = 2; // mistakes on one move before the line's move is shown
 
   let prepared = null;
@@ -186,6 +191,71 @@
     return { name: here.named ? here.name : shortest ? shortest.name : "", lines: through.length };
   }
 
+  // ---------- Duel ----------
+
+  // Every moment of the short list where the learner's side moves and there is something to know: from the third move on
+  // (before that, any opening is a right answer), once per position. Built once.
+  function duelPool() {
+    const data = prepare();
+    if (!data) return [];
+    if (data.duel) return data.duel;
+    const { Chess, sanToMove } = L().chess;
+    const pool = new Map();
+    featured().forEach((entry) => entry.lines.forEach((item) => {
+      const chess = new Chess();
+      item.sans.forEach((san, ply) => {
+        const move = sanToMove(san, chess);
+        if (ply >= DUEL_FROM_PLY && chess.turn === entry.color) {
+          const fen = chess.fen();
+          const key = fen.split(" ").slice(0, 4).join(" ");
+          const uci = Chess.indexToSquare(move.from) + Chess.indexToSquare(move.to) + (move.promotion ? move.promotion.toLowerCase() : "");
+          const sans = item.sans.slice(0, ply + 1);
+          const found = pool.get(key) || { id: `opening:${L().util.hashString(key)}`, fen, ply, color: entry.color, family: "", ucis: [] };
+          pool.set(key, found);
+          if (!found.ucis.includes(uci)) found.ucis.push(uci);
+          // The move that is told is one whose idea is written.
+          if (!found.family && (!L().IdeasData || why(sans, entry.color, "en", entry.family))) Object.assign(found, { eco: item.eco, uci, san, sans, family: entry.family });
+        }
+        chess.makeMove(move);
+      });
+    }));
+    data.duel = Array.from(pool.values()).filter((item) => item.family);
+    return data.duel;
+  }
+
+  function duelPositions(count, options) {
+    const { exclude = [], random = Math.random } = options || {};
+    const lang = L().i18n && typeof L().i18n.lang === "function" ? L().i18n.lang() : "es";
+    const left = duelPool().filter((item) => !exclude.includes(item.id));
+    for (let i = left.length - 1; i > 0; i -= 1) {
+      const j = Math.floor(random() * (i + 1));
+      [left[i], left[j]] = [left[j], left[i]];
+    }
+    const picked = [];
+    while (picked.length < count && left.length) {
+      const seen = new Set(); // one round over the openings before any of them comes back
+      for (let i = 0; i < left.length && picked.length < count;) {
+        const opening = `${left[i].color}:${left[i].family}`;
+        if (seen.has(opening)) {
+          i += 1;
+        } else {
+          seen.add(opening);
+          picked.push(left.splice(i, 1)[0]);
+        }
+      }
+    }
+    return picked.map((item) => ({
+      id: item.id,
+      fen: item.fen,
+      source: "opening",
+      phase: "opening",
+      meta: { event: L().Openings.displayName(item.family, lang), eco: item.eco, moveNumber: Math.floor(item.ply / 2) + 1, sideToMove: item.color },
+      gameMoveUci: item.uci,
+      gameMoveSan: item.san,
+      theory: { sans: item.sans.slice(), color: item.color, family: item.family, ucis: item.ucis.slice() },
+    }));
+  }
+
   function createRun(options) {
     const { Chess, sanToMove, moveToSan } = L().chess;
     const { line: item, color, mode } = options;
@@ -266,6 +336,7 @@
     search,
     movesText,
     bookMove,
+    duelPositions,
     createRun,
   };
 });
