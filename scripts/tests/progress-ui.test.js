@@ -129,10 +129,18 @@ const FENS = [
   "r1bq1rk1/pp2bppp/2n1pn2/2pp4/3P4/2PBPN2/PP1N1PPP/R1BQ1RK1 w - - 0 9",
 ];
 
+// 128 different positions: a position played twice counts once in the improvement.
+function endgameFen(n) {
+  const king = n % 32;
+  const row = (col, piece) => `${col || ""}${piece}${7 - col || ""}`;
+  const white = [0, 1, 2, 3].map((rank) => (rank === Math.floor(king / 8) ? row(king % 8, "K") : "8")).join("/");
+  return `${row(4 + (Math.floor(n / 32) % 4), "k")}/p6p/8/8/${white} w - - 0 40`;
+}
+
 let roundSeq = 0;
 function makeRound(env, overrides = {}) {
   roundSeq += 1;
-  const fen = FENS[roundSeq % FENS.length];
+  const fen = overrides.fen || FENS[roundSeq % FENS.length];
   const { Chess, moveToUci, moveToSan } = env.Ludus.chess;
   const chess = new Chess(fen);
   const moves = chess.generateMoves();
@@ -208,6 +216,7 @@ function fullLearner(env, { days = 30, perDay = 4, tags = true } = {}) {
       n += 1;
       const accuracy = qualityBands[(n * 7) % qualityBands.length] + (d < 10 ? 5 : 0);
       rounds.push(makeRound(env, {
+        fen: endgameFen(n),
         ts: NOW - d * DAY - i * 60000,
         accuracy,
         phase: phases[n % 3],

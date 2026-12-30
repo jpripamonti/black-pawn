@@ -181,19 +181,21 @@
   const NAV_ITEMS = [
     { id: "home", icon: "home", key: "shell.nav.home" },
     { id: "classics", icon: "columns", key: "shell.nav.classics" },
+    { id: "openings", icon: "flag", key: "shell.title.openings" },
     { id: "notebook", icon: "book", key: "shell.nav.notebook", badge: true },
     { id: "progress", icon: "chart", key: "shell.nav.progress" },
     { id: "museum", icon: "history", key: "shell.nav.history" },
   ];
-  const TAB_ITEMS = NAV_ITEMS.filter((item) => item.id !== "museum");
+  const TAB_ITEMS = NAV_ITEMS.filter((item) => !["openings", "museum"].includes(item.id));
   const MORE_ITEMS = [
+    { id: "openings", icon: "flag", key: "shell.title.openings" },
     { id: "museum", params: { tab: "school" }, icon: "lightbulb", key: "shell.nav.school" },
     { id: "museum", icon: "history", key: "shell.nav.history" },
     { id: "settings", icon: "settings", key: "shell.nav.settings" },
     { id: "account", icon: "user", key: "shell.nav.account" },
   ];
   const HASH_ROUTES = ["home", "classics", "notebook", "progress", "museum", "settings", "account", "daily", "openings", "theory", "book"];
-  const MORE_IDS = MORE_ITEMS.map((item) => item.id).concat("openings", "theory", "book");
+  const MORE_IDS = MORE_ITEMS.map((item) => item.id).concat("theory", "book");
   // The phone's header has room for one word: these screens have a shorter name there, or no tab to take it from.
   const TITLE_KEYS = { account: "shell.title.account", openings: "shell.title.openings", theory: "shell.title.theory", book: "shell.title.book" };
   const HIDDEN_ON = ["game"];

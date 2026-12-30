@@ -4272,8 +4272,8 @@
   "Nome del giocatore {n}"
  ],
  "duel.intro": [
-  "You take turns on this device. Whoever plays closer to the best move wins.",
-  "Giocate a turno su questo dispositivo. Vince chi si avvicina di più alla mossa migliore."
+  "You take turns on this device.",
+  "Giocate a turno su questo dispositivo."
  ],
  "duel.preparing": [
   "Preparing positions…",

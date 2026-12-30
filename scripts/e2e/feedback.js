@@ -54,6 +54,23 @@ const BASE_URL = process.env.LUDUS_URL || "http://127.0.0.1:5010/";
     assert.strictEqual(await board(), "visible");
     await page.waitForFunction((was) => document.getElementById("solo-clock-value").textContent !== was, stopped);
     assert.deepStrictEqual(errors, []);
+
+    // On the website the email link opens over the page: no "leave site?" in the middle of a session.
+    const web = await (await browser.newContext({ locale: "es-AR", serviceWorkers: "block" })).newPage();
+    const dialogs = [];
+    web.on("dialog", (dialog) => { dialogs.push(dialog.type()); void dialog.accept(); });
+    await web.goto(`${BASE_URL}#/home`);
+    await web.waitForFunction(() => window.Ludus && Ludus.router.current() === "home");
+    await web.evaluate(() => { Ludus.game.startSession({ kind: "classic", title: "Web", positions: Ludus.Classics.positions(Ludus.Classics.list()[0].id, { count: 2 }), options: { clock: { mode: "untimed" } } }); });
+    await web.waitForFunction(() => document.querySelector(".co-play").dataset.phase === "thinking" && !document.getElementById("skip-btn").disabled);
+    await web.click("#skip-btn");
+    await web.click("#skip-btn", { timeout: 2000 }).catch(() => {}); // it asks once more
+    await web.waitForFunction(() => document.querySelector(".co-play").dataset.phase === "result", null, { timeout: 60000 });
+    await web.click("#play-header [data-feedback-open]");
+    await web.fill("#fb-text", "Hola");
+    await web.click(".fb-send");
+    await web.waitForTimeout(700);
+    assert.deepStrictEqual(dialogs, []);
     console.log("feedback.js: ok");
   } finally {
     await browser.close();

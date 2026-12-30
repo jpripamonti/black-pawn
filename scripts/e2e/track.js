@@ -778,7 +778,7 @@ async function progressScenario(browser) {
 
   step("phases, origins and the quality of the moves");
   const bars = await page.locator(".progress-bar-row").evaluateAll((els) => els.map((el) => ({ aria: el.querySelector("[role=img]").getAttribute("aria-label"), text: el.textContent.replace(/\s+/g, " ").trim() })));
-  assert.strictEqual(bars.length, 7);
+  assert.strictEqual(bars.length, 3 + 5); // three phases, five origins
   ["opening", "middlegame", "endgame"].forEach((phase, i) => {
     const bucket = stats.byPhase[phase];
     if (!bucket.count) {

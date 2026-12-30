@@ -348,6 +348,14 @@ test("Classics.random mixes games, honours exclude and maxDifficulty, and is rep
   assert.deepStrictEqual(Classics.random(n, { random: seededRandom(11) }).map((p) => p.id), mix.map((p) => p.id));
   assert.notDeepStrictEqual(Classics.random(n, { random: seededRandom(12) }).map((p) => p.id), mix.map((p) => p.id));
 
+  const gameIds = data.games.slice(0, 3).map((game) => game.id);
+  const pool = Classics.random(200, { gameIds, random: seededRandom(2) }); // a call gives 200 at most
+  const everything = pool.length;
+  const known = pool.slice(0, 5).map((p) => p.fen);
+  const unknown = Classics.random(everything - known.length, { gameIds, later: known, random: seededRandom(3) });
+  assert.ok(unknown.length === everything - known.length && !unknown.some((p) => known.includes(p.fen)), "what is already solved waits");
+  const all = Classics.random(everything, { gameIds, later: known, random: seededRandom(3) });
+  assert.ok(new Set(all.map((p) => p.id)).size === everything && all.slice(-known.length).every((p) => known.includes(p.fen)), "and fills the end when there is nothing else");
   const ten = Classics.random(10, { random: seededRandom(1) });
   assert.strictEqual(ten.length, 10);
   const excludeIds = ten.slice(0, 4).map((p) => p.id);

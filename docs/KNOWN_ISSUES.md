@@ -48,6 +48,8 @@ finished app (regression, visual, copy). Ids (V03, C-12, ...) are the reviewers'
   those dates pass.
 
 * About 4 in 10 opening lines mix Spanish and English in Spanish (`data/openings/es.json`): names without a Spanish form we were sure of stay in English.
+* A new round `source` or session `kind` (`SOURCES`, `SESSION_KINDS` in `js/profile.js`) is read as `own` by app versions that do not know it: an old tab, or
+  the iPhone app until it updates, relabels the opening duels of a progress file it imports or syncs. No points are lost. Think of it before adding another.
 * When every move already loses to mate, one that allows mate in one still scores about 8 ("Buena"): see docs/SCORING.md.
 
 ## Copy backlog (the reviewer's low-severity list, C-14 to C-43)

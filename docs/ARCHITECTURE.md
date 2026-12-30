@@ -507,7 +507,7 @@ selected positions with the vendored Stockfish in Node (depth ≥ 18, MultiPV 5)
 and writes `js/data/classics.data.js` (`Ludus.ClassicsData = { v, engine, games:[...] }`).
 `Ludus.Classics`: `load()` (lazy `loadScript`), `list()`, `get(id)`,
 `positions(gameId, {count, side, maxDifficulty})` → `Position[]` (each with
-`reference.lines`), `daily(dateKey)` → deterministic Position, `random(count, {exclude})`.
+`reference.lines`), `daily(dateKey)` → deterministic Position, `random(count, {exclude, later})` (`later`: FENs taken only when nothing else is left, `Profile.solvedFens()`).
 
 Addendum (QA pass, backward compatible; details in `docs/CLASSICS_DATA.md`, "Display names, events and
 quoted moves"): the data also carries `names` and `events`, tables keyed by the raw PGN tag with the
@@ -537,7 +537,7 @@ each screen has `css/<screen>.css` with a class prefix unique to it.
 file under `js/`, `css/`, `assets/` and `vendor/` (documentation in them, `*.md` / `*.txt` / `SHA256SUMS`, does not count), `index.html` with its own stamps
 blanked (so the CSP meta tag, the markup and the preload hints are part of the version) and `sw.js` with its generated constants blanked, plus the precache
 list. The 12-digit hash is stamped into every local `<script>` / `<link>` `?v=` and `<meta name="ludus-version">` of `index.html` and into `sw.js`
-(`CACHE_NAME`, `CORE_ASSETS`, `ENGINE_CACHE`, `ENGINE_FILES`). It is idempotent (running it twice changes nothing; stamps never feed back into the hash) and
+(`CACHE_NAME`, `CORE_ASSETS`, `FILE_HASHES`, `ENGINE_CACHE`, `ENGINE_FILES`). It is idempotent (running it twice changes nothing; stamps never feed back into the hash) and
 independent of modification times. Lazily loaded files (`js/data/*.js`) are fetched with `?v=` (see `Ludus.util.loadScript`). GitHub Pages ignores
 `?v=` (an old URL returns the new bytes), which is why the service worker, not the URL, is what keeps builds apart.
 
@@ -548,7 +548,7 @@ independent of modification times. Lazily loaded files (`js/data/*.js`) are fetc
    build by construction (one versioned cache), a dead or hanging network costs nothing (measured: the page commits in ~40 ms with a network that accepts
    connections and never answers; it used to hang for 75 s and more), and nothing is ever mixed. Freshness comes from the worker update, not from the page
    request: each navigation asks `registration.update()` (at most once per 15 min), a new build installs in the background and WAITS (there is no automatic
-   `skipWaiting`). The precache is all-or-nothing, fetched past the HTTP cache (`cache: "reload"`: Pages sends `max-age=600`), and the installed `index.html`
+   `skipWaiting`). The precache is all-or-nothing and every file is checked against its SHA-256 (`FILE_HASHES`): taken from the previous build's cache when it did not change, else from the HTTP cache, else from the network, so an update downloads only what changed. The page itself is fetched past the HTTP cache (`cache: "reload"`: Pages sends `max-age=600`), and the installed `index.html`
    must carry this worker's own version or the install fails and is retried at the next check (a deploy half way).
 2. *The engine* (`vendor/*.js`, `*.wasm`, unversioned file names, 7.3 MB): its own cache `ENGINE_CACHE`, named after the SHA-256 of the engine files. A deploy
    that does not touch `vendor/` keeps the same cache name, so the engine survives it and plays offline right after (measured: no request to the server at all);
@@ -1007,7 +1007,7 @@ on `Ludus.PracticeBoard` (`js/ui/practice-board.js`, `css/practice.css`): it dra
 what a move means.
 
 The duel opens the duel dialog of the home screen with "Openings" chosen (it is also one of its sources) and is an ordinary duel session of
-kind `openings` with the positions of `Ludus.Theory.duelPositions()`: every move of the short list in that position is worth full points
+kind `openings` with the positions of `Ludus.Theory.duelPositions()`: every move of the short list in that position, in the lines of either colour, is worth full points (but the replies those lines punish, `PUNISHED` in `js/theory.js`)
 (`accepted` of `Scoring.assess`), any other earns half of what the engine's score is worth, or a quiet nothing-move would tie with it. Browser: `scripts/e2e/openings-duel.js`.
 
 ### The book (`js/openings.js` = `Ludus.Openings`)
@@ -1301,7 +1301,7 @@ players and the event in both spellings, so "Cf3" and "Nf3" find the same card; 
 names its cards ("Box 1: 3 cards, comes back every 3 days").
 
 **progress** (`titleKey "progress.title"`; order: level and streak, improvement, weak themes with a training button, then the activity, the breakdowns and the achievements folded; reviews from the
-notebook do not count for the improvement, here nor in `Profile`): level and XP bar, streak (with the "at risk" warning) and daily streak, the four numbers, a 12 week heatmap
+notebook and positions played again do not count for the improvement, here nor in `Profile`): level and XP bar, streak (with the "at risk" warning) and daily streak, the four numbers, a 12 week heatmap
 (a grid computed by calendar arithmetic on local Y-M-D, so DST changes and New Year cannot shift a day; a list of the active days as its alternative),
 the accuracy trend of the last 20 non-duel sessions (drawn at the width it is shown at, one tab stop with arrow keys, a tooltip on focus and on the
 nearest session to the pointer, a table for screen readers) with the improvement between the first and the last positions, accuracy by phase and by

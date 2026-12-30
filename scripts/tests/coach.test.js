@@ -720,6 +720,9 @@ test("renderRound: a weak move says what it gave up; no move, hints, the backup 
     assert.ok(text(first(el, "co-hero-verdict")).includes("e4"), `${reason} names the best move`);
     assert.ok(first(el, "co-compare"), `${reason} still compares`);
   });
+  const late = makeContext(env, [makeAnswer(env, { uci: null, noMoveReason: "timeout", hintsUsed: 2 })]);
+  Coach.renderRound(el, late, { lang: "en" });
+  assert.ok(!/0%/.test(text(first(el, "co-chips"))), "nothing was taken for the hint");
   // The engine is still refining: a status, not an alarm.
   const refining = makeContext(env, [makeAnswer(env, { uci: "e2e4", san: "e4" })], { refining: true });
   Coach.renderRound(el, refining, { lang: "en" });
@@ -864,6 +867,14 @@ test("renderDuel: who won, both players, one shared analysis", () => {
   const silent = makeContext(env, [makeAnswer(env, { uci: "e2e4", san: "e4", name: "Ana" }), Object.assign(makeAnswer(env, { uci: null, noMoveReason: "timeout", name: "Beto" }), { playerIndex: 1 })]);
   Coach.renderDuel(el, silent, { lang: "en" });
   assert.ok(text(all(el, "co-player")[1]).length > 0);
+  // A duel of openings: a good move outside the theory is not called perfect next to half the points.
+  const theory = makeContext(env, [ana, beto], { theory: { ucis: ["d2d4"] } });
+  theory.answers[0].assessment = Object.assign({}, theory.answers[0].assessment, { accepted: false });
+  theory.answers[1].assessment = Object.assign({}, theory.answers[1].assessment, { accepted: true });
+  Coach.renderDuel(el, theory, { lang: "en" });
+  assert.strictEqual(all(all(el, "co-player")[0], "co-player-q").length, 0);
+  assert.ok(/not the theory move/.test(text(all(el, "co-player")[0])));
+  assert.strictEqual(all(all(el, "co-player")[1], "co-player-q").length, 1);
   // A context without two answers draws nothing and does not throw.
   el.textContent = "keep";
   assert.doesNotThrow(() => Coach.renderDuel(el, makeContext(env, [ana]), {}));
@@ -1005,6 +1016,10 @@ test("why card of a right move: the note or how the line goes on, never 'nothing
   const quiet = () => Object.assign(makeAnswer(env, { uci: "e2e4", san: "e4" }), { insights: { tags: [], messages: [], conceptIds: [], phase: null, verdict: "best", texts: [] } });
   Coach.renderRound(el, makeContext(env, [quiet()], { masterNote: null }), { lang: "en" });
   assert.ok(text(first(el, "co-why")).includes("1. e4 e5 2. Nf3 Nc6"), text(first(el, "co-why")));
+  // The move of the person's own game is explained too, once they have found the right one.
+  const master = { uci: "a2a3", san: "a3", score: -200, rank: null, messages: [{ key: "insight.loses_material", tag: "loses_material", raw: { san: "a3", n: 3 }, params: { san: "a3", n: 3 } }] };
+  Coach.renderRound(el, makeContext(env, [quiet()], { masterNote: null, masterName: "", master }), { lang: "en" });
+  assert.ok(/a3/.test(text(first(el, "co-why"))) && /Your game/.test(text(first(el, "co-why"))) && text(first(el, "co-why")).includes("Nf3"), text(first(el, "co-why")));
   // Even two moves are not known: no card at all.
   const bare = makeContext(env, [quiet()], { masterNote: null, lines: [{ uci: "e2e4", san: "e4", score: 30, rank: 1, isBest: true, isUser: true, pvSan: ["e4"] }] });
   Coach.renderRound(el, bare, { lang: "en" });

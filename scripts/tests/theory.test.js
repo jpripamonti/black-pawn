@@ -299,6 +299,7 @@ test("duel: playable positions, from different openings, with every theory move 
     const chess = new Chess(position.fen);
     const legal = chess.generateMoves().map((move) => Chess.indexToSquare(move.from) + Chess.indexToSquare(move.to));
     assert.ok(position.theory.ucis.includes(position.gameMoveUci) && position.theory.ucis.every((uci) => legal.includes(uci.slice(0, 4))), position.fen);
+    assert.ok(legal.length >= 2, `a forced move is no question: ${position.fen}`);
     assert.strictEqual(chess.turn, position.theory.color);
     assert.ok(Theory.why(position.theory.sans, position.theory.color, "es", position.theory.family), "the idea is written");
     assert.ok(position.meta.moveNumber >= 3 && position.source === "opening");
@@ -307,6 +308,11 @@ test("duel: playable positions, from different openings, with every theory move 
   // After 1.e4 e5 2.Nf3 Nc6 the Italian, the Spanish, the Scotch and the Four Knights are all theory.
   const four = all.find((position) => position.theory.sans.slice(0, -1).join(" ") === "e4 e5 Nf3 Nc6");
   ["f1c4", "f1b5", "d2d4", "b1c3"].forEach((uci) => assert.ok(four.theory.ucis.includes(uci), uci));
+  // Also the moves that only the lines for the other colour play, but not the replies those lines punish.
+  const after = (moves) => all.find((position) => position.theory.sans.slice(0, -1).join(" ") === moves).theory.ucis;
+  assert.ok(after("d4 Nf6 c4 e6 g3").includes("d7d5"), "the Catalan");
+  assert.ok(after("e4 e6 d4 d5").includes("b1d2"), "the Tarrasch");
+  assert.ok(!after("e4 e5 Nf3 Nc6 Bc4").includes("h7h6"));
   const ten = Theory.duelPositions(10);
   assert.strictEqual(new Set(ten.map((position) => `${position.theory.color}${position.theory.family}`)).size, 10);
   const next = Theory.duelPositions(10, { exclude: ten.map((position) => position.id) });

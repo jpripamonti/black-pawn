@@ -169,6 +169,8 @@ const summaryMenuBtn = document.getElementById("summary-menu-btn");
 const languageSelectEl = document.getElementById("language-select");
 const languageCodeEl = document.getElementById("language-code");
 
+// What an insight can say against a move itself (not about the best one).
+const OWN_MOVE_TAGS = ["allows_mate", "hangs_piece", "loses_material", "stalemate", "king_safety", "development"];
 const INTERNAL_ANALYSIS_DEPTH = 3;
 const DEFAULT_SCORING_SYSTEM = "simple_labels_v1";
 const DEFAULT_CITIZEN_THRESHOLD = 80;
@@ -5566,10 +5568,12 @@ async function evaluateRoundAnswers(base, position, answers, plan, hooks = {}) {
   if (masterUci) {
     const rank = lines.findIndex((line) => line.uci === masterUci);
     let score = rank >= 0 ? lineMoverScore(lines[rank]) : NaN;
+    let masterPv;
     if (rank < 0) {
       const outside = await scoreOutsideLines(masterUci);
       if (outside.aborted) return null;
       score = outside.score;
+      if (outside.line && Array.isArray(outside.line.pv)) masterPv = outside.line.pv;
     }
     const masterMove = uciToMove(masterUci, base);
     master = {
@@ -5578,7 +5582,18 @@ async function evaluateRoundAnswers(base, position, answers, plan, hooks = {}) {
       score,
       evalText: Number.isFinite(score) ? formatScoreText(score) : (position.gameEvalText || t("common.notAvailable")),
       rank: rank >= 0 ? rank + 1 : null,
+      messages: [],
     };
+    // What was wrong with the move of the person's own game: whoever finds the right one now is told it too.
+    if (position.source === "own" && insightsApi && Number.isFinite(score) && masterUci !== lineFirstUci(lines[0])) {
+      try {
+        const assessment = scoring.assess({ lines, userUci: masterUci, userScore: score, settings });
+        const found = insightsApi.analyzeChoice({ fen, userUci: masterUci, bestUci: assessment.bestUci, assessment, lines, userPv: masterPv });
+        if (found && !found.error && found.verdict === "worse") master.messages = (found.messages || []).filter((message) => message.raw && message.raw.san && OWN_MOVE_TAGS.includes(message.tag)).slice(0, 2);
+      } catch (error) {
+        // Insights are decoration: never allowed to break a round.
+      }
+    }
   }
   report(1);
 
@@ -8045,7 +8060,11 @@ function buildRoundRecord(position, base, evaluation, answer) {
     timeSpentMs: answer.timeSpentMs,
     hintsUsed: answer.hintsUsed,
     timedOut: answer.reason === "timeout",
-    tags: answer.insights && Array.isArray(answer.insights.tags) ? answer.insights.tags.slice(0, 12) : [],
+    // A review answers for the themes of its card too: passing it is what makes a weak theme improve.
+    tags: Array.from(new Set([
+      ...(answer.insights && Array.isArray(answer.insights.tags) ? answer.insights.tags : []),
+      ...(source === "notebook" && Array.isArray(position.tags) ? position.tags : []),
+    ])).slice(0, 12),
     lines: trusted ? compactLines(position.fen, evaluation.lines) : [],
     meta: {
       players: meta.players,
@@ -8154,7 +8173,7 @@ function flushCelebration() {
 function newSessionRewards() {
   // `players`: a duel is nobody's combined progress, but each profile player earns their own XP and achievements (the summary
   // shows them card by card, never added together).
-  return { xp: 0, cards: 0, nextDue: null, unlocked: [], level: null, levelUp: false, players: [{ xp: 0, unlocked: [] }, { xp: 0, unlocked: [] }] };
+  return { xp: 0, cards: 0, cardIds: [], nextDue: null, unlocked: [], level: null, levelUp: false, players: [{ xp: 0, unlocked: [] }, { xp: 0, unlocked: [] }] };
 }
 
 function noteDuelRewards(playerIndex, outcome) {
@@ -8171,6 +8190,7 @@ function noteRoundRewards(outcome) {
   const card = outcome.card;
   if (card && (card.created || (card.updated && !card.passed))) {
     rewards.cards += 1;
+    rewards.cardIds.push(card.id);
     if (Number.isFinite(card.due)) rewards.nextDue = rewards.nextDue === null ? card.due : Math.min(rewards.nextDue, card.due);
   }
   if (outcome.level) rewards.level = outcome.level;
@@ -8630,7 +8650,9 @@ async function drawFreshPositions(played) {
     const exclude = [...playedIds, ...fresh.map((position) => position.id)];
     // No harder than what was just played: "more" after an easy mix stays easy.
     const maxDifficulty = Math.max(...played.map((position) => (position.classic && position.classic.difficulty) || 3));
-    fresh = fresh.concat(classics.random(wanted - fresh.length, { exclude, maxDifficulty }) || []);
+    const profile = ludusModule("Profile");
+    const later = !isDuelMode() && profile && typeof profile.solvedFens === "function" ? profile.solvedFens() : [];
+    fresh = fresh.concat(classics.random(wanted - fresh.length, { exclude, maxDifficulty, later }) || []);
   }
   return fresh;
 }
@@ -8661,9 +8683,14 @@ async function replaySession(options) {
   }
 }
 
-// "Review my mistakes now": the notebook has the cards this session just added.
+// "Review my mistakes now": the cards of this session that are due, whatever else waits in the notebook; without them, the notebook.
 // In a duel the button names a player: that profile becomes the active one first (the notebook shows the active profile's cards).
-function reviewMistakes(profileId) {
+async function reviewMistakes(profileId) {
+  const rewards = STATE.session && STATE.session.rewards;
+  const notebook = window.Ludus && window.Ludus.Screens && window.Ludus.Screens.notebook;
+  if (!isDuelMode() && rewards && rewards.cardIds.length && notebook && typeof notebook.reviewCards === "function") {
+    if (await notebook.reviewCards(rewards.cardIds)) return;
+  }
   if (typeof profileId === "string" && profileId) {
     const profile = ludusModule("Profile");
     try {
@@ -9037,6 +9064,8 @@ async function confirmRestartToSetup() {
 // with answers is running.
 
 function sessionNeedsLeaveWarning() {
+  const feedback = window.Ludus && window.Ludus.Feedback;
+  if (feedback && feedback.isMailing()) return false; // the email program opens over the page: nobody leaves it
   const session = STATE.session;
   return Boolean(session && !session.completed && (STATE.sessionPlayed > 0 || STATE.isResolvingRound));
 }
@@ -11775,3 +11804,11 @@ bootCore();
 refreshLocalizedUi();
 registerServiceWorker();
 void purgeExpiredRemotePgnCache();
+// A press on "start" that came before this file had run (js/boot.js kept it).
+window.LudusAppReady = true;
+if (window.LudusEarlyStart) {
+  window.LudusEarlyStart = false;
+  const early = document.getElementById("landing-start-btn");
+  if (early) early.removeAttribute("aria-busy");
+  if (shouldShowLanding()) startFromLanding();
+}

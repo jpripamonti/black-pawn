@@ -243,7 +243,7 @@ async function goTo(journey, id) {
     await page.locator(".sh-pop-account:visible").click();
   } else {
     await page.locator("button.sh-more:visible").click();
-    await page.locator(".modal .sh-more-item").nth(["school", "museum", "settings", "account"].indexOf(id)).click();
+    await page.locator(".modal .sh-more-item").nth(["openings", "school", "museum", "settings", "account"].indexOf(id)).click();
   }
   await waitForScreen(page, id);
 }

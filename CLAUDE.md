@@ -7,7 +7,7 @@ README.md covers features and layout; this file only holds what the code does no
 ## Commands
 
 - `npm start`: serves the deploy files on http://127.0.0.1:5010.
-- `npm test`: smoke checks plus every unit/integration test; takes about 80 s.
+- `npm test`: smoke checks plus every unit/integration test; takes about 25 s (one process per processor).
 - Browser checks: `NODE_PATH=$(npm root -g) node scripts/e2e/<script>.js` (Playwright is installed globally,
   not a dependency). Not part of `npm test`.
 - After editing any deployed file (`js/`, `css/`, `assets/`, `vendor/`, `app.js`, `styles.css`, `config.js`,

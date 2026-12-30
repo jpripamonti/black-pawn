@@ -562,9 +562,17 @@
   }
 
   // A mix across games: round-robin over a shuffled list of games so no game
-  // dominates. exclude: position ids and/or game ids to skip.
+  // dominates. exclude: position ids and/or game ids to skip. later: FENs taken only when nothing else is left
+  // (Profile.solvedFens(): what the person already knows how to solve).
   function random(count, options) {
     const opts = options || {};
+    if (Array.isArray(opts.later) && opts.later.length) {
+      const base = Object.assign({}, opts, { later: null });
+      const exclude = [...excludedSet(opts.exclude)];
+      const fresh = random(count, Object.assign({}, base, { exclude: exclude.concat(opts.later.map((fen) => `classic:${root.Ludus.util.hashString(fen)}`)) }));
+      const missing = cleanCount(count, 10) - fresh.length;
+      return missing > 0 ? fresh.concat(random(missing, Object.assign({}, base, { exclude: exclude.concat(fresh.map((position) => position.id)) }))) : fresh;
+    }
     const p = prepare();
     if (!p) return [];
     const rnd = makeRandom(opts);

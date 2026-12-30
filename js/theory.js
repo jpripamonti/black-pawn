@@ -193,26 +193,42 @@
 
   // ---------- Duel ----------
 
+  // Club replies that a line teaches how to punish: they are in the list to be answered, not to be played.
+  const PUNISHED = new Set([
+    "e4 e5 Nf3 Nc6 Bc4 h6",
+    "e4 e5 Nf3 Nc6 Bb5 d6",
+    "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nxd4",
+    "e4 d5 exd5 Qxd5 Nc3 Qd8",
+  ]);
+
   // Every moment of the short list where the learner's side moves and there is something to know: from the third move on
-  // (before that, any opening is a right answer), once per position. Built once.
+  // (before that, any opening is a right answer), once per position. Every move the list plays there counts, also the ones that
+  // only the lines of the other colour play. A forced move is no question. Built once.
   function duelPool() {
     const data = prepare();
     if (!data) return [];
     if (data.duel) return data.duel;
     const { Chess, sanToMove } = L().chess;
     const pool = new Map();
+    const answers = new Map(); // position -> the moves of both colours' lines
     featured().forEach((entry) => entry.lines.forEach((item) => {
       const chess = new Chess();
       item.sans.forEach((san, ply) => {
         const move = sanToMove(san, chess);
-        if (ply >= DUEL_FROM_PLY && chess.turn === entry.color) {
+        const sans = item.sans.slice(0, ply + 1);
+        if (ply >= DUEL_FROM_PLY && !PUNISHED.has(sans.join(" "))) {
           const fen = chess.fen();
           const key = fen.split(" ").slice(0, 4).join(" ");
           const uci = Chess.indexToSquare(move.from) + Chess.indexToSquare(move.to) + (move.promotion ? move.promotion.toLowerCase() : "");
-          const sans = item.sans.slice(0, ply + 1);
-          const found = pool.get(key) || { id: `opening:${L().util.hashString(key)}`, fen, ply, color: entry.color, family: "", ucis: [] };
+          const ucis = answers.get(key) || [];
+          answers.set(key, ucis);
+          if (!ucis.includes(uci)) ucis.push(uci);
+          if (chess.turn !== entry.color || chess.generateMoves().length < 2) {
+            chess.makeMove(move);
+            return;
+          }
+          const found = pool.get(key) || { id: `opening:${L().util.hashString(key)}`, fen, ply, color: entry.color, family: "", ucis };
           pool.set(key, found);
-          if (!found.ucis.includes(uci)) found.ucis.push(uci);
           // The move that is told is one whose idea is written.
           if (!found.family && (!L().IdeasData || why(sans, entry.color, "en", entry.family))) Object.assign(found, { eco: item.eco, uci, san, sans, family: entry.family });
         }

@@ -11,7 +11,8 @@
 //     - index.html: the ?v= query of every local <script src> and stylesheet
 //       <link>, and <meta name="ludus-version"> (read at runtime as Ludus.version,
 //       which js/ludus.js appends to lazily loaded scripts);
-//     - sw.js: CACHE_NAME, CORE_ASSETS and the engine block (ENGINE_CACHE,
+//     - sw.js: CACHE_NAME, CORE_ASSETS, FILE_HASHES (an update downloads only
+//       the files whose SHA-256 changed) and the engine block (ENGINE_CACHE,
 //       ENGINE_FILES).
 //
 // This replaces the hand-bumped "?v=maestroNNN" scheme: a content change now
@@ -117,6 +118,16 @@ function engineFiles() {
     .forEach((rel) => {
       out[rel] = crypto.createHash("sha256").update(readFile(rel)).digest("hex");
     });
+  return out;
+}
+
+// The SHA-256 of every precached file and of the translations, by path. The page itself is left out: it carries the build's own id.
+function fileHashes(assets) {
+  const paths = assets.map((asset) => asset.replace(/^\.\//, "")).filter((rel) => rel && rel !== "index.html");
+  const out = {};
+  [...new Set([...paths, ...listFilesUnder("js/lang").filter((rel) => rel.endsWith(".js"))])].sort().forEach((rel) => {
+    out[rel] = crypto.createHash("sha256").update(readFile(rel)).digest("hex");
+  });
   return out;
 }
 
@@ -229,6 +240,7 @@ function normalizedServiceWorker(swSource) {
     .replace(/const CACHE_NAME = "[^"]*";/, 'const CACHE_NAME = "";')
     .replace(/const ENGINE_CACHE = "[^"]*";/, 'const ENGINE_CACHE = "";')
     .replace(/const ENGINE_FILES = \{[\s\S]*?\};/, "const ENGINE_FILES = {};")
+    .replace(/const FILE_HASHES = \{[\s\S]*?\};/, "const FILE_HASHES = {};")
     .replace(/const CORE_ASSETS = \[[\s\S]*?\];/, "const CORE_ASSETS = [];");
 }
 
@@ -265,6 +277,7 @@ function computeVersionInfo() {
     cacheName: `${CACHE_PREFIX}${versionHash}`,
     engineCacheName,
     engineFiles: engine,
+    fileHashes: fileHashes(canonicalAssets),
     hashedFiles: files,
     canonicalAssets,
     rawAssets,
@@ -274,9 +287,9 @@ function computeVersionInfo() {
   };
 }
 
-function engineBlock(files) {
+function hashBlock(name, files) {
   const lines = Object.keys(files).sort().map((rel) => `  "${rel}": "${files[rel]}",`).join("\n");
-  return `const ENGINE_FILES = {\n${lines}\n};`;
+  return `const ${name} = {\n${lines}\n};`;
 }
 
 function stampServiceWorker(swSource, info) {
@@ -285,7 +298,8 @@ function stampServiceWorker(swSource, info) {
   return swSource
     .replace(/const CACHE_NAME = "[^"]*";/, () => `const CACHE_NAME = "${info.cacheName}";`)
     .replace(/const ENGINE_CACHE = "[^"]*";/, () => `const ENGINE_CACHE = "${info.engineCacheName}";`)
-    .replace(/const ENGINE_FILES = \{[\s\S]*?\};/, () => engineBlock(info.engineFiles))
+    .replace(/const ENGINE_FILES = \{[\s\S]*?\};/, () => hashBlock("ENGINE_FILES", info.engineFiles))
+    .replace(/const FILE_HASHES = \{[\s\S]*?\};/, () => hashBlock("FILE_HASHES", info.fileHashes || {}))
     .replace(/const CORE_ASSETS = \[[\s\S]*?\];/, () => `const CORE_ASSETS = [\n${assetsBlock}\n];`);
 }
 
@@ -310,6 +324,7 @@ module.exports = {
   hashedFiles,
   engineFiles,
   engineId,
+  fileHashes,
   lazyDataAssets,
   normalizedIndexHtml,
   normalizedServiceWorker,

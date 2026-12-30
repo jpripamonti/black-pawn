@@ -168,7 +168,7 @@
   // ---------- State ----------
 
   // view: message | recording | denied. context: where the person was when the message began (contextNow), or null.
-  const state = { handle: null, body: null, foot: null, view: "message", busy: false, seconds: 0, atLimit: false, playing: false, text: "", picture: "", large: false, context: null, mail: true, version: "", model: "", error: "", startedAt: 0, ticker: null, typedAt: 0, scrolled: 0 };
+  const state = { mailing: false, handle: null, body: null, foot: null, view: "message", busy: false, seconds: 0, atLimit: false, playing: false, text: "", picture: "", large: false, context: null, mail: true, version: "", model: "", error: "", startedAt: 0, ticker: null, typedAt: 0, scrolled: 0 };
   const screens = []; // the last ones opened, by id
   const problems = []; // { at, text }: the last ones since the app started
 
@@ -570,6 +570,8 @@
     const app = native();
     if (!app) {
       // Nothing says whether an email program opened: the text stays and the address is in sight.
+      state.mailing = true;
+      setTimeout(() => { state.mailing = false; }, 2000);
       root.location.href = mailto(mail);
       return;
     }
@@ -691,5 +693,8 @@
     });
   }
 
-  return { mount, open, isOpen, TEXT, MAX_SECONDS, _state: state, _mailto: mailto, _noteError: noteError };
+  // The browser treats the email link as leaving the page, and app.js must not ask about the session then.
+  const isMailing = () => state.mailing;
+
+  return { mount, open, isOpen, isMailing, TEXT, MAX_SECONDS, _state: state, _mailto: mailto, _noteError: noteError };
 });

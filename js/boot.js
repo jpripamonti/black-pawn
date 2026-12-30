@@ -201,6 +201,19 @@
     } catch (error) { /* the app asks for it when it starts */ }
   }
 
+  // ---- A press before the app is ready --------------------------------------
+  // The landing's button is in the page before the scripts are: on a slow connection the press would be lost. It is kept,
+  // the button shows that it is working, and app.js starts as soon as it can.
+  if (!returning && document.addEventListener) {
+    document.addEventListener("click", function (event) {
+      if (window.LudusAppReady) return;
+      var button = document.getElementById("landing-start-btn");
+      if (!button || !event.target || !button.contains(event.target)) return;
+      button.setAttribute("aria-busy", "true");
+      window.LudusEarlyStart = true;
+    }, true);
+  }
+
   // ---- Browser baseline ---------------------------------------------------
   var supported = false;
   try {

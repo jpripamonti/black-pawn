@@ -719,9 +719,14 @@
   }
 
   // The first positions against the last ones, oldest first, without the notebook reviews: those repeat positions whose answer the person
-  // already saw, so they would move the figure on their own. `window` is 0 while there are not enough.
+  // already saw, so they would move the figure on their own. A position played again counts only the first time, as in Profile. `window` is 0 while there are not enough.
   function improvementOf(rounds) {
-    const fresh = (Array.isArray(rounds) ? rounds : []).filter((round) => round && round.source !== "notebook" && finite(round.accuracy)).sort((a, b) => a.ts - b.ts);
+    const seen = new Set();
+    const fresh = (Array.isArray(rounds) ? rounds : []).filter((round) => round && round.source !== "notebook" && finite(round.accuracy)).sort((a, b) => a.ts - b.ts)
+      .filter((round) => {
+        const key = round.fen ? String(round.fen).split(" ").slice(0, 4).join(" ") : "";
+        return !key || (!seen.has(key) && Boolean(seen.add(key)));
+      });
     const window = fresh.length < IMPROVE_MIN_ROUNDS ? 0 : Math.min(IMPROVE_WINDOW, Math.floor(fresh.length / 2));
     if (!window) return { have: fresh.length, window: 0, first: null, last: null, delta: null };
     const mean = (list) => list.reduce((sum, round) => sum + round.accuracy, 0) / list.length;

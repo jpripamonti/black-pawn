@@ -1,19 +1,20 @@
 // The whole test suite, in one command (`npm test`).
 //
-// Runs, in this order and each in its own child process:
-//   1. scripts/smoke-check.js            files, syntax, versions, CSP, deploy list
+// Runs, each in its own child process:
+//   1. scripts/smoke-check.js            files, syntax, versions, CSP, deploy list (alone, first: it is quick and says most)
 //   2. scripts/chess-regression-check.js the original chess/app regression check
-//   3. every scripts/tests/*.test.js     alphabetical; files starting with "_" are helpers
+//   3. every scripts/tests/*.test.js     files starting with "_" are helpers
 //
-// It stops at the first failure (fail-fast) and exits non-zero, so the output
-// ends with the test that broke. Browser-level checks (scripts/e2e/*.js) need
-// Playwright and are not part of this run.
+// Steps 2 and 3 run side by side, one per processor: none writes in the repository or shares a port. The output of each
+// is printed whole when it ends. After the first failure no other step starts, and the failure is printed last.
+// Browser-level checks (scripts/e2e/*.js) need Playwright and are not part of this run.
 
 "use strict";
 
 const fs = require("fs");
+const os = require("os");
 const path = require("path");
-const { spawnSync } = require("child_process");
+const { spawn } = require("child_process");
 
 const root = path.resolve(__dirname, "..");
 const TEST_TIMEOUT_MS = 5 * 60 * 1000;
@@ -27,37 +28,52 @@ function testFiles() {
     .map((name) => path.join("scripts", "tests", name));
 }
 
-const steps = [
-  path.join("scripts", "smoke-check.js"),
-  path.join("scripts", "chess-regression-check.js"),
-  ...testFiles(),
-];
-
+const first = path.join("scripts", "smoke-check.js");
+const rest = [path.join("scripts", "chess-regression-check.js"), ...testFiles()];
+const total = rest.length + 1;
 const startedAt = Date.now();
-let index = 0;
-for (const step of steps) {
-  index += 1;
-  console.log(`\n[${index}/${steps.length}] node ${step}`);
-  const stepStart = Date.now();
-  const result = spawnSync(process.execPath, [step], {
-    cwd: root,
-    stdio: "inherit",
-    timeout: TEST_TIMEOUT_MS,
-  });
-  const seconds = ((Date.now() - stepStart) / 1000).toFixed(1);
+const failures = [];
+let done = 0;
 
-  if (result.error) {
-    console.error(`\nFAILED [${index}/${steps.length}] ${step}: ${result.error.message}`);
-    process.exit(1);
-  }
-  if (result.status !== 0) {
-    const reason = result.signal ? `killed by ${result.signal}` : `exit code ${result.status}`;
-    console.error(`\nFAILED [${index}/${steps.length}] ${step} (${reason}, ${seconds}s)`);
-    console.error(`Stopped after the first failure. Re-run just this one with: node ${step}`);
-    process.exit(result.status || 1);
-  }
-  console.log(`ok [${index}/${steps.length}] ${step} (${seconds}s)`);
+const secondsSince = (start) => ((Date.now() - start) / 1000).toFixed(1);
+
+function run(step) {
+  return new Promise((resolve) => {
+    const start = Date.now();
+    const output = [];
+    const child = spawn(process.execPath, [step], { cwd: root, stdio: ["ignore", "pipe", "pipe"], timeout: TEST_TIMEOUT_MS });
+    child.stdout.on("data", (chunk) => output.push(chunk));
+    child.stderr.on("data", (chunk) => output.push(chunk));
+    let settled = false;
+    const end = (reason) => {
+      if (settled) return;
+      settled = true;
+      const text = Buffer.concat(output).toString("utf8").trimEnd();
+      if (reason) {
+        failures.push({ step, reason: `${reason}, ${secondsSince(start)}s`, text });
+      } else {
+        done += 1;
+        console.log(`${text ? `\n${text}\n` : ""}ok [${done}/${total}] ${step} (${secondsSince(start)}s)`);
+      }
+      resolve();
+    };
+    child.on("error", (error) => end(error.message));
+    child.on("close", (code, signal) => end(code === 0 ? "" : signal ? `killed by ${signal}` : `exit code ${code}`));
+  });
 }
 
-const total = ((Date.now() - startedAt) / 1000).toFixed(1);
-console.log(`\nAll ${steps.length} test steps passed in ${total}s.`);
+(async () => {
+  await run(first);
+  const queue = rest.slice();
+  const worker = async () => {
+    while (queue.length && !failures.length) await run(queue.shift());
+  };
+  if (!failures.length) await Promise.all(Array.from({ length: Math.min(queue.length, os.availableParallelism()) }, worker));
+  if (failures.length) {
+    failures.forEach(({ step, reason, text }) => {
+      console.error(`\n${text}\nFAILED ${step} (${reason})\nRe-run just this one with: node ${step}`);
+    });
+    process.exit(1);
+  }
+  console.log(`\nAll ${total} test steps passed in ${secondsSince(startedAt)}s.`);
+})();

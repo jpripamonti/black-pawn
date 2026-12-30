@@ -103,6 +103,7 @@ function makeWorker(options = {}) {
     engineCacheName: `ludus-scaccorum-engine-${engineId}`,
     engineFiles: Object.fromEntries(Object.keys(engine).map((rel) => [rel, sha256(engine[rel])])),
     versionedAssets: assets,
+    fileHashes: options.fileHashes,
   });
 
   async function fakeFetch(input, init = {}) {
@@ -261,6 +262,41 @@ test("install: precaches every file past the HTTP cache, in one cache, all or no
   const dead = makeWorker();
   dead.net.down = true;
   await assert.rejects(dead.install());
+  assertions += 1;
+});
+
+test("install: an update downloads only the files that changed, and never stores bytes of another build", async () => {
+  const NEXT = "cccccccccccc";
+  const hashesOf = (site, version) => Object.fromEntries(["styles.css", "js/app.js", "js/data/lib.data.js", "assets/icon.png"]
+    .map((rel) => [rel, sha256((site[`/app/${rel}?v=${version}`] || site[`/app/${rel}`]).body)]));
+  const state = { stores: new Map() };
+  const site = defaultSite(VERSION);
+  const old = makeWorker({ state, site, fileHashes: hashesOf(site, VERSION) });
+  await old.install();
+  eq(old.net.calls.filter((call) => call.cache === "default").length, 4, "what the page has just downloaded comes from the HTTP cache");
+  same(old.net.calls.filter((call) => call.cache === "reload").map((call) => call.url.slice(SCOPE.length - 1)).sort(), ["/", "/index.html"], "the page itself does not");
+
+  const nextSite = defaultSite(NEXT);
+  nextSite[`/app/js/app.js?v=${NEXT}`].body = "/*new app*/";
+  const next = makeWorker({ state, version: NEXT, site: nextSite, fileHashes: hashesOf(nextSite, NEXT) });
+  await next.install();
+  same(next.net.calls.map((call) => call.url.slice(SCOPE.length - 1)).sort(), ["/", "/index.html", `/js/app.js?v=${NEXT}`]);
+  await next.activate();
+  next.net.down = true;
+  eq(await text(next.fetch(`${SCOPE}js/app.js?v=${NEXT}`).response), "/*new app*/");
+  const css = await next.fetch(`${SCOPE}styles.css?v=${NEXT}`).response;
+  eq(css.headers.get("content-type"), "text/css");
+  eq(await css.text(), "body{}");
+
+  // A stale copy in the HTTP cache is asked for again; a file that is still the old one stops the install.
+  const LAST = "dddddddddddd";
+  const lastSite = defaultSite(LAST);
+  const wanted = hashesOf(lastSite, LAST);
+  const app = `/app/js/app.js?v=${LAST}`;
+  lastSite[app] = (call) => netResponse(call.cache === "reload" ? "/*app*/" : "stale", { headers: { "content-type": "text/javascript" } });
+  await makeWorker({ version: LAST, site: lastSite, fileHashes: wanted }).install();
+  lastSite[app] = { body: "half a deploy" };
+  await assert.rejects(makeWorker({ version: LAST, site: lastSite, fileHashes: wanted }).install(), /is not the file of this build/);
   assertions += 1;
 });
 

@@ -98,6 +98,24 @@ function run(options = {}) {
   assert.strictEqual(head.children.length, 0, "the boot script requests nothing by itself");
 }
 
+// ---------- "start" pressed before app.js has run ----------
+
+{
+  const { win, body, listeners } = run();
+  const button = makeElement("button");
+  button.id = "landing-start-btn";
+  button.contains = (node) => node === button;
+  body.appendChild(button);
+  listeners.click({ target: body });
+  assert.ok(!win.LudusEarlyStart, "another press is nothing");
+  listeners.click({ target: button });
+  assert.ok(win.LudusEarlyStart && button.getAttribute("aria-busy") === "true", "kept, and the button shows it");
+  win.LudusEarlyStart = false;
+  win.LudusAppReady = true;
+  listeners.click({ target: button });
+  assert.ok(!win.LudusEarlyStart, "app.js answers from then on");
+}
+
 // ---------- a returning visitor ----------
 
 {

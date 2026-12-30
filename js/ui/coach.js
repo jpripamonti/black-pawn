@@ -1399,7 +1399,7 @@
     const assessment = answer.assessment || {};
     if (answer.hintsUsed >= 3) {
       chips.push(plainChip(t("coach.chip.revealed", {}, lang), "warn", "lightbulb"));
-    } else if (answer.hintsUsed >= 1) {
+    } else if (answer.hintsUsed >= 1 && !(answer.noMoveReason && !assessment.hintCost)) { // without a move there was nothing to take from
       chips.push(plainChip(t("coach.chip.hint", { pct: Math.round((assessment.hintCost || 0) * 100) }, lang), "warn", "lightbulb"));
     }
     if (answer.noMoveReason === "timeout") chips.push(plainChip(t("coach.chip.timeOut", {}, lang), "danger", "clock"));
@@ -1607,17 +1607,20 @@
     const quote = noteQuote(context, lang);
     const right = answer.uci && (playedBest(context, answer) || Boolean(answer.assessment && (answer.assessment.qualityCode === "perfect" || answer.assessment.isBest)));
     const line = right && !quote && !list.length ? bestLineText(context, lang) : "";
+    // The move of the person's own game, when it is not the one they have just played.
+    const gameMove = context.master && Array.isArray(context.master.messages) && context.master.uci !== answer.uci ? insightTexts({ insights: context.master }, lang).filter((entry) => !list.some((other) => other.text === entry.text)) : [];
     const item = (node, words, label) => h("li", { class: "co-insight" },
       h("span", { class: "co-insight-icon", "aria-hidden": "true" }, node),
       h("div", { class: "co-insight-body" },
         h("p", { class: "co-insight-text" }, words),
         label ? h("span", { class: "co-insight-tag" }, label) : null));
     let body = null;
-    if (lesson || list.length) {
+    if (lesson || list.length || gameMove.length) {
       body = h("ul", { class: "co-insights" }, [
         lesson ? item(icon("book", 18), lesson.idea, lesson.title) : null,
         ...list.map((entry) => item(insightIcon(entry.tag, 18), entry.text, tagLabel(entry.tag, lang))),
-        lesson && line ? item(insightIcon("other", 18), line, "") : null,
+        (lesson || gameMove.length) && line ? item(insightIcon("other", 18), line, "") : null,
+        ...gameMove.map((entry) => item(insightIcon(entry.tag, 18), entry.text, t("coach.gameMove", {}, lang))),
       ].filter(Boolean));
     } else if (line) {
       body = h("p", { class: "co-insight-text" }, line);
@@ -1975,16 +1978,18 @@
     const points = Number.isFinite(assessment.points) ? assessment.points : 0;
     const max = Number.isFinite(assessment.maxPoints) ? assessment.maxPoints : 10;
     const isWinner = winner === index;
+    // "Perfect" next to half the points would contradict itself: the sentence about the theory says it all.
+    const outside = Boolean(context.theory && answer.uci && !assessment.accepted);
     const insight = insightTexts(answer, lang)[0];
     const reward = rewardModel(context.rewards && context.rewards[index], Date.now(), lang);
     const initials = (ui().initialsOf ? ui().initialsOf(answer.name) : String(answer.name || "?").slice(0, 2)).toUpperCase();
-    return h("li", { class: cls("co-player", isWinner && "is-winner"), "data-player": String(index + 1), "data-q": info.code },
+    return h("li", { class: cls("co-player", isWinner && "is-winner"), "data-player": String(index + 1), "data-q": outside ? null : info.code },
       isWinner ? h("span", { class: "co-player-crown" }, icon("trophy", 13), t("coach.duel.winnerTag", {}, lang)) : null,
       h("div", { class: "co-player-head" },
         h("span", { class: "co-player-avatar", "aria-hidden": "true" }, initials),
         h("h3", { class: "co-player-name", title: answer.name }, answer.name)),
-      h("div", { class: "co-player-gauge" }, gaugeNode(points, max, 84, info.tone, "", lang)),
-      h("p", { class: "co-player-q" }, h("span", { class: "co-glyph", "aria-hidden": "true" }, info.glyph), h("span", null, info.label)),
+      h("div", { class: "co-player-gauge" }, gaugeNode(points, max, 84, outside ? "neutral" : info.tone, "", lang)),
+      outside ? null : h("p", { class: "co-player-q" }, h("span", { class: "co-glyph", "aria-hidden": "true" }, info.glyph), h("span", null, info.label)),
       h("p", { class: "co-player-move" }, answer.uci ? showSan(answer.san, lang) : t("coach.duel.noMove", {}, lang)),
       // In a duel of openings, why a good move may be worth only half.
       context.theory && answer.uci ? h("p", { class: "co-player-why" }, verdictText(context, answer, lang)) : null,

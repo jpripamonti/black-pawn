@@ -1060,6 +1060,7 @@ textarea.input { min-height: 96px; resize: vertical; }
   font-size: var(--text-sm);
   font-weight: 650;
 }
+.gauge-neutral { --gauge-color: var(--color-text-muted); }
 .gauge-brilliant { --gauge-color: var(--color-brilliant); }
 .gauge-great { --gauge-color: var(--color-great); }
 .gauge-perfect { --gauge-color: var(--color-perfect); }

@@ -873,6 +873,14 @@ test("lines: engine lines, compact reference lines, garbage entries and duplicat
   assert.doesNotThrow(() => assess({ lines: many, userUci: many[150].uci }));
 });
 
+test("a theory move that the engine likes much less is right, but neither great nor brilliant", () => {
+  const lines = [{ uci: "e2e4", score: 771 }, { uci: "d2d4", score: -72 }];
+  const theory = Scoring.assess({ lines, userUci: "d2d4", accepted: true }, { isSacrifice: true });
+  assert.strictEqual(theory.qualityCode, "perfect");
+  assert.strictEqual(theory.points, 10);
+  assert.strictEqual(Scoring.assess({ lines, userUci: "e2e4", accepted: true }).qualityCode, "great");
+});
+
 test("assess is pure: inputs may be frozen, results are stable", () => {
   const settings = Object.freeze({ model: "precision", strictness: "strict", bestMode: "band", tolerancePct: 2, hintCost: Object.freeze({ level1: 0.2 }) });
   const lines = Object.freeze([

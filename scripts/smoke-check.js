@@ -341,6 +341,10 @@ function checkVersionCoherence() {
   if (JSON.stringify(listed) !== JSON.stringify(info.engineFiles)) {
     fail(`sw.js ENGINE_FILES does not list exactly the SHA-256 of the engine files in vendor/; ${rerun}`);
   }
+  const hashBlock = sw.match(/const FILE_HASHES = \{([\s\S]*?)\};/);
+  const hashes = {};
+  if (hashBlock) for (const m of hashBlock[1].matchAll(/"([^"]+)":\s*"([a-f0-9]{64})"/g)) hashes[m[1]] = m[2];
+  if (JSON.stringify(hashes) !== JSON.stringify(info.fileHashes)) fail(`sw.js FILE_HASHES does not list exactly the SHA-256 of the precached files and the translations; ${rerun}`);
   // Budget: the precache is downloaded by every first visit, in the background. Raw bytes (about a
   // quarter of that goes over the wire, gzipped); growing past this should be a decision, not an accident.
   const PRECACHE_BUDGET_BYTES = 4 * 1024 * 1024;

@@ -925,6 +925,23 @@ const CTRL = String.fromCharCode(0, 7, 27);
   const declining = make();
   seed(declining.storage, "p1", { rounds: build(100, 80, 60, 50) });
   eq(declining.p.stats().improvement.delta, -20, "a decline is a negative delta");
+  // The same positions again, now solved, are no improvement.
+  const replay = make();
+  const once = build(40, 50, 50, 20).map((round) => Object.assign(round, { accuracy: 50, points: 5 }));
+  const twice = once.map((round, i) => Object.assign({}, round, { id: `again${i}`, ts: T0 - 1000 + i, accuracy: 100, points: 10 }));
+  seed(replay.storage, "p1", { rounds: once.concat(twice) });
+  same(replay.p.stats().improvement, { window: 20, first: 50, last: 50, delta: 0 }, "only the first answer to a position counts");
+}
+
+{
+  // What is solved goes to the end of the next mix; praise is not a weak theme; passed reviews lift theirs.
+  const { p, clock } = make();
+  for (let i = 0; i < 6; i += 1) p.recordRound(rr(i, { ts: clock.now() + i, accuracy: 95, points: 9.5, tags: ["solid"] }));
+  p.recordRound(rr(7, { ts: clock.now() + 10, accuracy: 20, points: 2, qualityCode: "blunder", isBest: false, tags: ["fork_available"] }));
+  same(p.stats(undefined, { minTagSample: 1 }).weakestTags.map((row) => row.tag), ["fork_available"]);
+  eq(p.solvedFens().length, 6);
+  p.recordRound(rr(8, { ts: clock.now() + 11, fen: rr(0).fen, accuracy: 20, points: 2, qualityCode: "blunder", isBest: false }));
+  eq(p.solvedFens().includes(rr(0).fen), false, "the last answer decides");
 }
 
 {

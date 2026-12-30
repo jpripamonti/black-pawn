@@ -3,9 +3,10 @@ name: Browser checks
 # Real-browser checks that `npm test` (plain Node, fake DOM) cannot do: the service
 # worker against a deploy-shaped copy of the site (first visit, warm cache, offline, a
 # dead network, a new deploy, the engine cache surviving it), the Content-Security-
-# Policy across every screen, and real play with the real engine (gate.js,
-# play-session.js, navigation.js). sw.js and csp.js serve what they need themselves; the
-# others test the site served by scripts/dev/serve.js.
+# Policy across every screen, real play with the real engine (gate.js, play-session.js,
+# navigation.js) and the quick checks of single features. sw.js and csp.js serve what they
+# need themselves; the others test the site served by scripts/dev/serve.js. They run in
+# groups, side by side: the deploy waits for the slowest one.
 #
 # The deploy (deploy-pages.yml) calls this file and waits for it, so a push to main that
 # breaks real play is not published. Playwright and Chromium are installed on the runner
@@ -39,7 +40,34 @@ permissions:
   contents: read
 
 jobs:
-  browser:
+  csp:
+    # Fixed on purpose: Playwright 1.56.1 has no Chromium for newer Ubuntu images.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+
+      - name: Setup Node
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+
+      # The version matches the Chromium the scripts were written against; nothing is
+      # added to package.json (the app has no dependencies).
+      - name: Install Playwright and Chromium
+        run: |
+          npm install --no-save --no-audit --no-fund playwright@1.56.1
+          npx playwright install --with-deps chromium
+
+      # As in the deploy: a forgotten stamp is fixed here, not a reason to stop.
+      - name: Generate content-hashed versions
+        run: node scripts/generate-version.js
+
+      - name: Content-Security-Policy across every screen
+        run: node scripts/e2e/csp.js
+
+  worker:
     # Fixed on purpose: Playwright 1.56.1 has no Chromium for newer Ubuntu images.
     runs-on: ubuntu-24.04
     timeout-minutes: 20
@@ -66,9 +94,6 @@ jobs:
       - name: Service worker lifecycle (offline, dead network, deploys, engine cache)
         run: node scripts/e2e/sw.js
 
-      - name: Content-Security-Policy across every screen
-        run: node scripts/e2e/csp.js
-
       # The server ends with the job.
       - name: Serve the site
         run: |
@@ -80,6 +105,36 @@ jobs:
         env:
           LUDUS_URL: http://127.0.0.1:5010/
 
+  play:
+    # Fixed on purpose: Playwright 1.56.1 has no Chromium for newer Ubuntu images.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+
+      - name: Setup Node
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+
+      # The version matches the Chromium the scripts were written against; nothing is
+      # added to package.json (the app has no dependencies).
+      - name: Install Playwright and Chromium
+        run: |
+          npm install --no-save --no-audit --no-fund playwright@1.56.1
+          npx playwright install --with-deps chromium
+
+      # As in the deploy: a forgotten stamp is fixed here, not a reason to stop.
+      - name: Generate content-hashed versions
+        run: node scripts/generate-version.js
+
+      # The server ends with the job.
+      - name: Serve the site
+        run: |
+          node scripts/dev/serve.js 5010 &
+          curl --silent --fail --output /dev/null --retry 20 --retry-delay 1 --retry-connrefused http://127.0.0.1:5010/
+
       - name: Playing sessions with the real engine
         run: node scripts/e2e/play-session.js
         env:
@@ -88,4 +143,56 @@ jobs:
       - name: Back, leaving, resuming and the clock
         run: node scripts/e2e/navigation.js
         env:
+          LUDUS_URL: http://127.0.0.1:5010/
+
+  features:
+    # Fixed on purpose: Playwright 1.56.1 has no Chromium for newer Ubuntu images.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+
+      - name: Setup Node
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+
+      # The version matches the Chromium the scripts were written against; nothing is
+      # added to package.json (the app has no dependencies).
+      - name: Install Playwright and Chromium
+        run: |
+          npm install --no-save --no-audit --no-fund playwright@1.56.1
+          npx playwright install --with-deps chromium
+
+      # As in the deploy: a forgotten stamp is fixed here, not a reason to stop.
+      - name: Generate content-hashed versions
+        run: node scripts/generate-version.js
+
+      # The server ends with the job.
+      - name: Serve the site
+        run: |
+          node scripts/dev/serve.js 5010 &
+          curl --silent --fail --output /dev/null --retry 20 --retry-delay 1 --retry-connrefused http://127.0.0.1:5010/
+
+      - name: The feedback sheet
+        run: node scripts/e2e/feedback.js
+        env:
+          LUDUS_URL: http://127.0.0.1:5010/
+
+      - name: Duel of openings
+        run: node scripts/e2e/openings-duel.js
+        env:
+          LUDUS_URL: http://127.0.0.1:5010/
+
+      - name: Opening theory
+        run: node scripts/e2e/theory.js
+        env:
+          LUDUS_URL: http://127.0.0.1:5010/
+
+      # Only its main scenario: the whole script takes minutes and the deploy waits.
+      - name: The result panel
+        run: node scripts/e2e/coach.js
+        env:
+          LUDUS_E2E_ONLY: classic
           LUDUS_URL: http://127.0.0.1:5010/

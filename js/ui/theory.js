@@ -497,8 +497,8 @@
     if (mode === "learn") {
       const entry = savedLine(line, color);
       return [heading(t("theory.done.learn")), h("p", null, [t("theory.done.learnBody"), entry && entry.due <= Date.now() ? t("theory.done.learnPoints", { n: MOVE_POINTS }) : ""].filter(Boolean).join(" ")),
-        planNode,
-        h("div", { class: "practice-actions" }, button("primary", t("theory.now"), "play", () => openRun(line, color, "recall")), back)];
+        h("div", { class: "practice-actions" }, button("primary", t("theory.now"), "play", () => openRun(line, color, "recall")), back),
+        planNode];
     }
     const next = dueLines().find((item) => item.line !== line || item.entry.color !== color);
     const points = saved ? [saved.xpGained ? t("theory.points", { n: saved.xpGained }) : "", saved.bonusXp ? t("theory.streak", { n: saved.bonusXp }) : ""].filter(Boolean).join(" · ") : "";
@@ -506,12 +506,12 @@
       heading(result.clean ? t("theory.done.clean") : t("theory.done.partial", { n: result.remembered, own: result.own })),
       points ? h("p", { class: "practice-points" }, points) : null,
       saved ? h("p", null, t(saved.wasDue || !result.clean ? "theory.done.next" : "theory.done.early", { when: whenText(saved.due, Date.now()) })) : null,
-      planNode,
       h("div", { class: "practice-actions" },
         next ? button("primary", t("theory.next"), "arrow-right", () => openRun(next.line, next.entry.color, "recall")) : null,
         result.clean ? null : button(next ? "secondary" : "primary", t("theory.again"), "eye", () => openRun(line, color, "learn")),
         button("secondary", t("theory.repeat"), "refresh", () => openRun(line, color, "recall")),
         back),
+      planNode, // after the buttons: on a phone it would push them under the tab bar
     ];
   }
 

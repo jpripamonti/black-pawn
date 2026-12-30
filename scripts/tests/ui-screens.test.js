@@ -601,9 +601,9 @@ test("shell: nav, aria-current, notebook badge, streak, language labels, hidden 
   findAll(els.header, (el) => el.getAttribute("id") === "shell-brand")[0].insertAdjacentElement = (where, el) => els.header.appendChild(el);
   Ludus.shell.mount(els.app);
   const links = findAll(els.nav, (el) => el.tagName === "A");
-  assert.deepStrictEqual(links.map((a) => a.getAttribute("data-nav")), ["home", "classics", "notebook", "progress", "museum"]);
+  assert.deepStrictEqual(links.map((a) => a.getAttribute("data-nav")), ["home", "classics", "openings", "notebook", "progress", "museum"]);
   const labelsOf = () => findAll(els.nav, (el) => el.tagName === "A").map((a) => findAll(a, byClass("sh-nav-label"))[0].textContent);
-  assert.deepStrictEqual(labelsOf(), ["Inicio", "Clásicos", "Cuaderno", "Progreso", "Historia"]);
+  assert.deepStrictEqual(labelsOf(), ["Inicio", "Clásicos", "Aperturas", "Cuaderno", "Progreso", "Historia"]);
   assert.strictEqual(els.nav.getAttribute("aria-label"), "Principal");
   assert.ok(findAll(doc.body, (el) => el.getAttribute("id") === "shell-tabbar").length === 1, "the phone tab bar exists");
   Ludus.router.show("classics");
@@ -636,7 +636,7 @@ test("shell: nav, aria-current, notebook badge, streak, language labels, hidden 
   });
   // Language: labels follow.
   Ludus.i18n.setLanguage("en", { persist: false });
-  assert.deepStrictEqual(labelsOf(), ["Home", "Classics", "Notebook", "Progress", "History"]);
+  assert.deepStrictEqual(labelsOf(), ["Home", "Classics", "Openings", "Notebook", "Progress", "History"]);
   // Streak is a link to Progress with a text alternative.
   const streak = findAll(els.status, byClass("sh-streak"))[0];
   assert.ok(streak.getAttribute("aria-label"));
@@ -973,13 +973,13 @@ test("shell: nav clicks call the router, modified clicks are left to the browser
   assert.strictEqual(Ludus.router.current(), "progress");
   doc.getElementById("shell-brand").click();
   assert.strictEqual(Ludus.router.current(), "home");
-  // The "More" sheet on phones lists the chess school, History, Settings and Profiles and data.
+  // The "More" sheet on phones lists the openings, the chess school, History, Settings and Profiles and data.
   const more = findAll(doc.body, byClass("sh-more"))[0];
   more.click();
   const sheet = findAll(doc.body, byClass("sheet")).pop();
   const items = findAll(sheet, byClass("sh-more-item"));
-  assert.deepStrictEqual(items.map((el) => text(el)), ["Escuela", "Historia", "Ajustes", "Perfiles y datos"]);
-  items[2].click();
+  assert.deepStrictEqual(items.map((el) => text(el)), ["Aperturas", "Escuela", "Historia", "Ajustes", "Perfiles y datos"]);
+  items[3].click();
   assert.strictEqual(Ludus.router.current(), "settings");
 });
 

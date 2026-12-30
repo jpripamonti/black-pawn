@@ -462,14 +462,14 @@ test("origin: your game names the opponent when the profile is one of the player
   const tr = (key, params) => (params && params.name ? `${key}:${params.name}` : params && params.n ? `${key}:${params.n}` : key);
   const own = h.originOf({ source: "own", meta: { players: "Lucía vs Marta_92", event: "Lichess blitz", year: 2026, moveNumber: 14 } }, { t: tr, profileName: "lucía" });
   deepEq(own, { kind: "own", title: "notebook.origin.own.vs:Marta_92", detail: ["Lichess blitz", "2026", "notebook.origin.move:14"] });
-  assert.strictEqual(h.originOf({ source: "own", meta: { players: "Ana vs Marta_92" } }, { t: tr, profileName: "Lucía" }).title, "Ana vs Marta_92");
+  assert.strictEqual(h.originOf({ source: "own", meta: { players: "Ana vs Marta_92" } }, { t: tr, profileName: "Lucía" }).title, "Ana – Marta_92");
   assert.strictEqual(h.originOf({ source: "own", meta: { players: "Marta_92 vs Lucía" } }, { t: tr, profileName: "Lucía" }).title, "notebook.origin.own.vs:Marta_92");
   const classic = h.originOf({ source: "classic", meta: { players: "Morphy vs Duke Karl", event: "Paris Opera", year: 1858 } }, { t: tr });
-  deepEq(classic, { kind: "classic", title: "Morphy vs Duke Karl", detail: ["Paris Opera", "1858"] });
+  deepEq(classic, { kind: "classic", title: "Morphy – Duke Karl", detail: ["Paris Opera", "1858"] });
   // The stored text of a classic is English: the page shows it through options.localize.
   const localize = (meta) => Object.assign({}, meta, { players: "Morphy contra el duque", event: "Partida amistosa" });
   deepEq(h.originOf({ source: "classic", meta: { players: "Morphy vs Duke", event: "Casual game", year: 1858 } }, { t: tr, localize }), { kind: "classic", title: "Morphy contra el duque", detail: ["Partida amistosa", "1858"] });
-  assert.strictEqual(h.originOf({ source: "classic", meta: { players: "A vs B" } }, { t: tr, localize: () => null }).title, "A vs B", "a helper that answers nothing keeps the stored text");
+  assert.strictEqual(h.originOf({ source: "classic", meta: { players: "A vs B" } }, { t: tr, localize: () => null }).title, "A – B", "a helper that answers nothing keeps the stored text");
   assert.strictEqual(h.originOf({ source: "daily", meta: { event: "Hastings" } }, { t: tr }).title, "Hastings");
   assert.strictEqual(h.originOf({ source: "own", meta: {} }, { t: tr }).title, "", "nothing known: the caller numbers the card");
   assert.strictEqual(h.originOf({ source: "weird", meta: {} }, { t: tr }).kind, "own");
@@ -748,10 +748,10 @@ test("cards: board oriented to the side to move, origin, your move, pips, next r
     assert.strictEqual(q(card, "h3").hasAttribute("id"), true);
     assert.strictEqual(card.getAttribute("aria-labelledby"), q(card, "h3").getAttribute("id"));
   });
-  const classic = cards.find((c) => text(c).includes("Morphy vs Duke"));
+  const classic = cards.find((c) => text(c).includes("Morphy – Duke"));
   assert.ok(classic && text(classic).includes("Paris · 1858"));
   assert.ok(text(classic).includes("PARTIDA CLÁSICA") || text(classic).includes("Partida clásica"));
-  const own = cards.find((c) => text(c).includes("Tu partida contra Marta") || text(c).includes("Lucía vs Marta"));
+  const own = cards.find((c) => text(c).includes("Tu partida contra Marta") || text(c).includes("Lucía – Marta"));
   assert.ok(own, "your own game");
   const sideBlack = all(env.el, ".mini-board").filter((b) => b.getAttribute("data-orientation") === "b");
   const black = env.Ludus.Profile.notebook.list({}).filter((c) => c.sideToMove === "b").length;
@@ -808,7 +808,7 @@ test("filters and sort: status pills, text, theme, sort; the count reads 'x of y
   assert.strictEqual(cardEls(el).length, 8, "the search waits a moment (debounce)");
   env.advance(200);
   assert.strictEqual(cardEls(el).length, 1);
-  assert.ok(text(cardEls(el)[0]).includes("Kasparov vs Topalov"));
+  assert.ok(text(cardEls(el)[0]).includes("Kasparov – Topalov"));
   assert.ok(!q(el, ".notebook-clear").hasAttribute("hidden"), "clear appears with a filter on");
   search.value = "";
   search.dispatch("input");
@@ -1135,6 +1135,14 @@ test("once today's session is done, the rest is a choice, not a debt", () => {
   open(env);
   assert.strictEqual(helpers(env).reviewedToday(env.Ludus.Profile.notebook.list({}), NOW), 5);
   assert.strictEqual(text(q(env.el, ".notebook-due-figure")), "3 más, si querés seguir");
+});
+
+test("reviewCards: the due cards of a session, whatever else waits", async () => {
+  const env = createEnv();
+  const [first, second] = seedCards(env, 5).slice(-2);
+  assert.strictEqual(await nb(env).reviewCards([first.id, second.id]), true);
+  assert.deepStrictEqual(env.calls[0].positions.map((position) => position.cardId).sort(), [first.id, second.id].sort());
+  assert.strictEqual(nb(env).reviewCards(["c_nothing"]), false, "none due: the caller opens the notebook");
 });
 
 test("trainTag works from another screen: it reads the cards itself", () => {

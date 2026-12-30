@@ -578,7 +578,7 @@ async function regimeFlow(browser, vp, lang, axeMode) {
     const position = await textOf(page, "#round-status");
     assert.match(position, lang === "es" ? /Posición 1 de 2/ : /Position 1 of 2/, position);
     assert.strictEqual(await page.locator("#session-dots li").count(), 2, "one dot per position");
-    assert.ok((await textOf(page, "#hint-btn-label")).includes("15"), "the hint button says what it costs");
+    assert.ok((await textOf(page, "#hint-btn-label")).includes("30"), "the hint button says what it costs");
 
     // A hint: the piece is marked, the words follow, the layout does not move.
     await page.locator("#hint-btn").click();
@@ -719,7 +719,7 @@ async function classicScenario(browser) {
     await page.evaluate(() => document.activeElement && document.activeElement.blur());
     await page.keyboard.press("h");
     assert.strictEqual(await page.locator("#board .square.hint-from").count(), 1, "the H key gave the first hint");
-    assert.ok((await textOf(page, "#hint-btn-label")).includes("35"), await textOf(page, "#hint-btn-label"));
+    assert.ok((await textOf(page, "#hint-btn-label")).includes("50"), await textOf(page, "#hint-btn-label"));
     // The announcement is written a beat after the key (the region is cleared first, so a repeated sentence is read again).
     await page.waitForFunction(() => document.querySelector("#hint-announce").textContent.trim().length > 0, null, { timeout: 3000 });
     assert.ok((await textOf(page, "#hint-announce")).includes(positions[0].reference.lines[0].uci.slice(0, 2)), "announced in words (the hint has a live region of its own)");
@@ -1511,8 +1511,9 @@ async function contrastMeasure(ctx, label) {
     boxes.forEach((box) => {
       const x0 = Math.max(0, Math.floor(box.left));
       const x1 = Math.min(image.width, Math.ceil(box.right));
-      const y0 = Math.max(0, Math.floor(box.top));
-      const y1 = Math.min(image.height, Math.ceil(box.bottom));
+      // The outermost rows of a line box hold no letters, and in a pill they can be the blurred edge of its border.
+      const y0 = Math.max(0, Math.floor(box.top) + 1);
+      const y1 = Math.min(image.height, Math.ceil(box.bottom) - 1);
       let worst = Infinity;
       let worstBg = null;
       const stepX = Math.max(1, Math.floor((x1 - x0) / 24));

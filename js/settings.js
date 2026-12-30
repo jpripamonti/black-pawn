@@ -600,7 +600,7 @@
         const scale = textScale();
         if (el.style && typeof el.style.setProperty === "function") el.style.setProperty("--text-scale", String(scale));
         else if (el.style) el.style["--text-scale"] = String(scale);
-        el.setAttribute("data-text", scale >= LARGE_TEXT ? "large" : "normal"); // css/large-text.css
+        el.setAttribute("data-text", scale >= LARGE_TEXT ? "large" : scale >= 1.1 ? "larger" : "normal"); // css/large-text.css
         return true;
       } catch (error) {
         return false;

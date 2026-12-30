@@ -361,18 +361,23 @@ body[data-screen="game"] .sh-banner-region { display: none; }
 
 /* ── Width steps: what the header shows as room grows ──
    (rem = 16px at the default text size)
-   45rem+    labels only, avatar-only chip
-   60rem+    chip with the player's name and the streak pill
-   68rem+    the wordmark next to the brand mark
+   45rem+    labels only, avatar-only chip, no "Openings" (Home leads there)
+   56rem+    the six links
+   68rem+    chip with the player's name and the streak pill
    74rem+    the chip also shows level title and XP bar
-   80rem+    icons in front of the nav labels */
-@container sh (min-width: 60rem) {
+   82rem+    the wordmark next to the brand mark, wider nav links
+   (six links, checked in the seven languages) */
+@container sh (max-width: 55.99rem) {
+  .sh-nav [data-nav="openings"] { display: none; }
+  .sh-nav-link { padding: 0 7px; }
+}
+@container sh (min-width: 68.75rem) {
   .sh-streak { display: inline-flex; }
   .sh-profile-text { display: grid; }
   .sh-profile-caret { display: inline-grid; }
   .sh-profile-chip { padding-right: 8px; }
 }
-@container sh (min-width: 68.75rem) {
+@container sh (min-width: 82rem) {
   .sh-brand-word { display: inline; }
   .sh-nav-link { padding: 0 var(--space-3); }
   .sh-nav-link::after { inset-inline: var(--space-3); }
@@ -381,8 +386,7 @@ body[data-screen="game"] .sh-banner-region { display: none; }
   .sh-profile-level { display: block; }
   .sh-xp { display: block; }
 }
-@container sh (min-width: 80rem) {
-  .sh-nav .sh-nav-icon { display: inline-grid; }
+@container sh (min-width: 82rem) {
   .sh-inner { gap: var(--space-4); }
 }
 /* Last resort at extreme text sizes: the nav scrolls instead of overlapping. */

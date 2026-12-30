@@ -27,7 +27,7 @@
 @media (min-width: 720px) {
   .sh-header .fb-open-label { display: none; }
   @container sh (min-width: 62rem) and (max-width: 68.74rem) { .sh-header .fb-open-label { display: inline; } }
-  @container sh (min-width: 77rem) { .sh-header .fb-open-label { display: inline; } }
+  @container sh (min-width: 82rem) { .sh-header .fb-open-label { display: inline; } }
 }
 @media (max-width: 719px) {
   body[data-shell="on"]:is([data-screen="settings"], [data-screen="account"]) .sh-header .fb-open { padding: 0; }

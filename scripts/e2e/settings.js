@@ -314,7 +314,7 @@ async function previewFlow(browser) {
   await clickSwitch(page, "hints.enabled");
   assert.strictEqual(await page.locator("tr[data-case=\"hint\"]").count(), 0);
   await clickSwitch(page, "hints.enabled");
-  assert.ok(Math.abs((await previewPoints(page, "hint")) - 8.5) < 0.05);
+  assert.ok(Math.abs((await previewPoints(page, "hint")) - 7) < 0.05);
   step("lines and hints move the table");
 
   // the table always says what Scoring.assess says (model = the screen's own helper, checked against Scoring)

@@ -16,6 +16,7 @@
 //   Ludus.Screens.notebook.hide()       stops the search debounce; nothing else runs in the background.
 //   Ludus.Screens.notebook.render()     repaints from the current state (also on language:changed).
 //   Ludus.Screens.notebook.openConcept(tag)  the lesson of a theme in a dialog (also used by the progress screen).
+//   Ludus.Screens.notebook.reviewCards(ids)  a review of those cards, the ones that are due (the summary of a session).
 //   Ludus.Screens.notebook.trainTag(tag, button)  a review of the active profile's cards of one theme (also used by the progress screen).
 //   Ludus.Screens.notebook.titleKey     "notebook.title", the i18n key of document.title.
 //
@@ -827,7 +828,7 @@
     const meta = typeof opts.localize === "function" ? opts.localize(stored) || stored : stored;
     const source = SOURCES.includes(card && card.source) ? card.source : "own";
     const players = typeof meta.players === "string" ? meta.players.trim() : "";
-    let title = players;
+    let title = players.replace(/\s+vs\.?\s+/i, " – "); // as Home writes a game
     if (source === "own" && players) {
       const parts = players.split(/\s+vs\.?\s+/i).map((part) => part.trim()).filter(Boolean);
       const me = opts.profileName;
@@ -1201,6 +1202,14 @@
 
   function reviewOne(card, button) {
     return startReview([card], t("notebook.session.one"), button);
+  }
+
+  // The cards of a session that just ended (their ids), those that are due: false when there is none.
+  function reviewCards(ids) {
+    const Profile = L().Profile;
+    if (!Profile || !Profile.notebook || typeof Profile.notebook.list !== "function") return false;
+    const cards = Profile.notebook.list().filter((card) => ids.includes(card.id) && card.due <= Date.now());
+    return cards.length ? startReview(cards, t("notebook.session.review")) : false;
   }
 
   function trainTag(tag, button) {
@@ -2110,6 +2119,7 @@
       load();
       return trainTag(tag, button);
     },
+    reviewCards,
     destroy() {
       screen.hide();
       state.offs.splice(0).forEach((off) => off());

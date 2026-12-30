@@ -531,7 +531,8 @@
 
     // Label.
     let quality = allowsMate ? "blunder" : labelForEffectiveLoss(effective);
-    if (result.isBest && effective <= EPS && hintsUsed === 0) {
+    // A theory move the engine likes less is a right answer, but not "the only good move" nor a brilliancy.
+    if (result.isBest && effective <= EPS && hintsUsed === 0 && loss <= bandFor(settings, result.isMasterMove) + EPS) {
       if (isSacrifice) quality = "brilliant";
       else if (result.onlyMove) quality = "great";
     }

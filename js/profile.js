@@ -1524,9 +1524,18 @@
     return total - (counts.no_move || 0) > 0;
   }
 
-  // Reviews repeat positions already seen, so only new positions tell whether someone plays better.
+  // Reviews and replays repeat positions already seen, so only the first answer to each one tells whether someone plays better.
+  function firstAnswers(allRounds) {
+    const seen = new Set();
+    return allRounds.filter((round) => {
+      if (round.source === "notebook") return false;
+      const key = fenKey(round.fen);
+      return !seen.has(key) && Boolean(seen.add(key));
+    });
+  }
+
   function improvementOf(allRounds) {
-    const rounds = allRounds.filter((round) => round.source !== "notebook");
+    const rounds = firstAnswers(allRounds);
     const window = Math.min(IMPROVEMENT_WINDOW, Math.floor(rounds.length / 2));
     if (window < 10) return null;
     const first = mean(rounds, 0, window);
@@ -1572,7 +1581,7 @@
     const tagRows = Array.from(tags.entries()).map(([tag, entry]) => Object.assign({ tag }, bucketOut(entry)));
     tagRows.sort((a, b) => (b.count - a.count) || (a.tag < b.tag ? -1 : 1));
     const weakest = tagRows
-      .filter((row) => row.count >= minTag)
+      .filter((row) => row.count >= minTag && row.tag !== "solid") // "a solid alternative" is praise, not a theme to work on
       .sort((a, b) => (a.accuracy - b.accuracy) || (b.count - a.count) || (a.tag < b.tag ? -1 : 1))
       .slice(0, WEAKEST_TAGS);
 
@@ -2512,6 +2521,14 @@
       return clone(out);
     }
 
+    // The positions whose last answer was right: a new mix leaves them for the end.
+    function solvedFens(id) {
+      const target = resolveRead(id);
+      const last = new Map();
+      if (target) readData(target).rounds.forEach((round) => last.set(fenKey(round.fen), round));
+      return Array.from(last.values()).filter((round) => !isMistake(round)).map((round) => round.fen);
+    }
+
     function sessions(id, opts) {
       const target = resolveRead(id);
       if (!target) return [];
@@ -3330,6 +3347,7 @@
       recordRound,
       recordSession,
       rounds,
+      solvedFens,
       sessions,
       stats,
       levelFor,

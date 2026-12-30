@@ -4272,8 +4272,8 @@
   "Имя игрока {n}"
  ],
  "duel.intro": [
-  "You take turns on this device. Whoever plays closer to the best move wins.",
-  "Вы играете по очереди на этом устройстве. Побеждает тот, чьи ходы ближе к лучшим."
+  "You take turns on this device.",
+  "Вы играете по очереди на этом устройстве."
  ],
  "duel.preparing": [
   "Preparing positions…",

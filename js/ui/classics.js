@@ -1611,8 +1611,9 @@
 
   async function startMix() {
     const Classics = classicsApi();
+    const Profile = L().Profile;
     if (!Classics) return false;
-    const positions = Classics.random(state.mix.count, { maxDifficulty: state.mix.difficulty });
+    const positions = Classics.random(state.mix.count, { maxDifficulty: state.mix.difficulty, later: Profile && typeof Profile.solvedFens === "function" ? Profile.solvedFens() : [] });
     if (!positions.length) {
       toast(t("classics.mix.empty"), "warn");
       return false;

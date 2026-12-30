@@ -224,7 +224,8 @@ See Table 4 for concrete numbers.
   at +3.00 or better.
 * `great` = best and `onlyMove`; `brilliant` = best and
   `options.isSacrifice === true` (the caller decides what a sacrifice is; the
-  scorer does not look at the board). Neither is granted after using a hint.
+  scorer does not look at the board). Neither is granted after using a hint, nor to an
+  accepted theory move that loses more than the usual margin.
 
 ## 8. Hints
 
