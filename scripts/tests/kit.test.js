@@ -570,6 +570,13 @@ test("toast: invalid options fall back to safe defaults", () => {
   ui.clearToasts();
 });
 
+test("modal: a dialog that starts with a select takes the focus itself, or the iPhone would open the list", () => {
+  const { ui, doc, advance } = createEnv();
+  const handle = ui.modal({ title: "Duelo", body: [doc.createElement("select")], actions: [{ label: "Empezar", kind: "primary" }] });
+  advance(0);
+  assert.strictEqual(doc.activeElement, handle.el);
+});
+
 test("modal: ARIA, scroll lock, inert background, Escape, focus restore, promise", async () => {
   const { ui, doc, advance } = createEnv();
   const app = doc.createElement("div");

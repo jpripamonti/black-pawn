@@ -1308,7 +1308,7 @@
     }
 
     // Initial focus: the requested element, an [data-autofocus] action, the
-    // first field/control of the body, else the dialog itself.
+    // first field/control of the body (never a select), else the dialog itself.
     timers.raf(() => {
       if (closed) return;
       let target = opts.initialFocus || null;
@@ -1323,6 +1323,7 @@
         const inBody = focusablesIn(bodyEl);
         const inActions = focusablesIn(footer);
         target = inBody[0] || inActions[0] || focusablesIn(dialog)[0] || dialog;
+        if (target.tagName === "SELECT") target = dialog; // the iPhone opens the list of a select as soon as it has the focus
       }
       try {
         if (target && typeof target.focus === "function") target.focus();
