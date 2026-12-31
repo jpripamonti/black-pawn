@@ -39,6 +39,34 @@ What to paste in App Store Connect. The app is free, with no purchases and no ad
   6.3": make copies with `sips -z 2622 1206 <picture> --out <copy>`. Made on 2026-12-25 with demo data
   from the real app in the simulator; take them again if the screens change much.
 
+## What's new in version 1.1
+
+Build 12, prepared on 2026-12-30. Waiting for the owner's approval, like the languages of the listing itself (`PENDING.md`).
+
+Spanish:
+
+```text
+- Siete idiomas: ahora también portugués, francés, alemán, italiano y ruso.
+- Duelo de aperturas: vos y otra persona, a ver quién conoce mejor la teoría.
+- En tus partidas, además de la mejor jugada, te contamos qué tenía de malo la que hiciste.
+- Al terminar una sesión podés repasar enseguida solo los errores de esa sesión.
+- Aperturas, más a mano: ahora está en «Más».
+- Las pistas cuestan más puntos: 30% la pieza, 50% la idea.
+- Arreglos en los puntajes, el progreso y los textos grandes.
+```
+
+English:
+
+```text
+- Seven languages: now also Portuguese, French, German, Italian and Russian.
+- Openings duel: you and another person, to see who knows the theory better.
+- In your own games, besides the best move, we tell you what was wrong with the one you played.
+- When a session ends you can go straight over the mistakes of that session alone.
+- Openings are easier to reach: they are now under "More".
+- Hints cost more points: 30% for the piece, 50% for the idea.
+- Fixes to scores, progress and large text.
+```
+
 ## Description (Spanish)
 
 Approved by the owner on 2026-12-27.
@@ -128,7 +156,7 @@ To try it without a connection: on the home screen, under "Play without a connec
 Only downloading games needs the internet. Everything else works offline: the chess engine, "Classic games",
 "Notebook", "Progress", "Duel" and "History and curiosities".
 
-External services: the public game downloads of Lichess and Chess.com, used only when the person asks for their own games, and the person's own iCloud, if they choose it. The "Feedback" button at the top of every screen records a voice message or takes a written one, can add a picture of the screen if the person asks for it, and opens an email to us that the person sends from their own Mail app; the microphone is used for nothing else. There is no server of ours, no analytics, no ads and no AI service. There are no purchases. The app works the same in every region, in Spanish and English.
+External services: the public game downloads of Lichess and Chess.com, used only when the person asks for their own games, and the person's own iCloud, if they choose it. The "Feedback" button at the top of every screen records a voice message or takes a written one, can add a picture of the screen if the person asks for it, and opens an email to us that the person sends from their own Mail app; the microphone is used for nothing else. There is no server of ours, no analytics, no ads and no AI service. There are no purchases. The app works the same in every region, in seven languages.
 
 The engine is Stockfish 18 (GPL-3.0). The full source code of the app is at https://github.com/jpripamonti/black-pawn
 
@@ -198,7 +226,7 @@ gives 9+ (what was loaded on 2026-12-25).
   automated access and does not mention the API; for doubtful cases the API page points to legal@chess.com.
 - Lichess: its [API documentation](https://github.com/lichess-org/api/blob/master/doc/specs/lichess-api.yaml) is open to
   third-party apps and asks for three things: one request at a time, a pause of a minute after a "too many requests" answer,
-  and a `User-Agent` that names the application (the iPhone app adds `BlackPawnChess/1.0`, set in
+  and a `User-Agent` that names the application (the iPhone app adds `BlackPawnChess/1.1`, set in
   `ios/App/App/capacitor.config.json`; a website cannot change the browser's). Its [terms of service](https://lichess.org/terms-of-service)
   (version of 2026-08-01, text supplied by the owner and read on 2026-12-25) allow personal and commercial use of its services,
   API included, in one's own applications. Lichess may limit or withdraw that access at any time and forbids abuse of the API.

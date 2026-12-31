@@ -4,6 +4,6 @@
 	"webDir": "public",
 	"backgroundColor": "#f4f5f3",
 	"zoomEnabled": true,
-	"appendUserAgent": "BlackPawnChess/1.0",
+	"appendUserAgent": "BlackPawnChess/1.1",
 	"packageClassList": []
 }
