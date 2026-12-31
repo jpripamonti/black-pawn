@@ -20,7 +20,7 @@
 //   Ludus.Theory.movesText(sans, lang)     "1.e4 e5 2.Cf3" with the piece letters the person reads
 //   Ludus.Theory.bookMove(sans, fen)       the move that ends `sans` and reaches `fen` -> null (not in the book) |
 //                                          { name ("" without one), lines (how many lines go through it) }
-//   Ludus.Theory.duelPositions(count, { exclude, random })   positions of the short list for a duel (Position of docs/ARCHITECTURE.md
+//   Ludus.Theory.duelPositions(count, { exclude, later, random })   positions of the short list for a duel (Position of docs/ARCHITECTURE.md
 //                                          section 9, source "opening"), each from another opening while there are any left, in no
 //                                          fixed order; `exclude`: ids not to repeat. position.theory = { sans, color, family,
 //                                          ucis }: `ucis` are all the moves the short list plays there, each worth full points
@@ -240,9 +240,12 @@
   }
 
   function duelPositions(count, options) {
-    const { exclude = [], random = Math.random } = options || {};
+    const { exclude = [], later = [], random = Math.random } = options || {};
     const lang = L().i18n && typeof L().i18n.lang === "function" ? L().i18n.lang() : "es";
-    const left = duelPool().filter((item) => !exclude.includes(item.id));
+    // later: FENs already seen, oldest first (Profile.seenFens()): taken in that order, only when nothing else is left.
+    const rank = new Map(later.map((fen, index) => [`opening:${L().util.hashString(fen.split(" ").slice(0, 4).join(" "))}`, index]));
+    const pool = duelPool().filter((item) => !exclude.includes(item.id));
+    const left = pool.filter((item) => !rank.has(item.id));
     for (let i = left.length - 1; i > 0; i -= 1) {
       const j = Math.floor(random() * (i + 1));
       [left[i], left[j]] = [left[j], left[i]];
@@ -259,6 +262,10 @@
           picked.push(left.splice(i, 1)[0]);
         }
       }
+    }
+    if (picked.length < count) {
+      const seenBefore = pool.filter((item) => rank.has(item.id)).sort((a, b) => rank.get(a.id) - rank.get(b.id));
+      picked.push(...seenBefore.slice(0, count - picked.length));
     }
     return picked.map((item) => ({
       id: item.id,

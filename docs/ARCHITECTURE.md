@@ -389,6 +389,10 @@ API (all sync): `list()`, `active()`, `create({name,color})`, `rename(id,name)`,
 `exportJSON(id?|"all") -> string`, `importJSON(text, {mode}) -> {ok, error?, profiles, rounds, cards}`,
 `merge(a, b)` (pure, used by sync), `wipe(id?|"all")`.
 
+A duel leaves for the end what its players have seen: `seenFens(ids)` -> FENs, longest ago first, from their rounds and notebooks plus
+`ludus.shown.v1` (`[[fen, ts], ...]`, newest 300; `markShown(fen)` at the start of every round, whoever plays; of this device only: never synced nor
+exported). `Classics.random` and `Theory.duelPositions` take it as `later`, the own-games search through `playedPositionTest(profileIds)`.
+
 What a merge needs beyond the records, also stored (missing in profiles of older versions, which load the same):
 `removed: {cardId: ts}` (cards taken out of the notebook, newest 1000: a copy of the card not touched since is dropped, a later mistake makes it anew);
 `xpLog` (the newest 4000 XP events) with `xpFloor` (total of the older ones) and `xpFold` (which ones those are, newest 8000, so a device with older

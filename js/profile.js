@@ -48,6 +48,9 @@
 
   const INDEX_KEY = "ludus.profiles.v1";
   const DATA_PREFIX = "ludus.p.";
+  // What was on this device's screen lately, whoever played it: [[fen, ts], ...], oldest first. Never synced nor exported.
+  const SHOWN_KEY = "ludus.shown.v1";
+  const SHOWN_MAX = 300;
   const DATA_SUFFIX = ".v1";
   const INDEX_VERSION = 1;
   const DATA_VERSION = 1;
@@ -2529,6 +2532,38 @@
       return Array.from(last.values()).filter((round) => !isMistake(round)).map((round) => round.fen);
     }
 
+    function shownList() {
+      const list = safeGet(SHOWN_KEY, []);
+      return Array.isArray(list) ? list.filter((entry) => Array.isArray(entry) && typeof entry[0] === "string" && finite(entry[1])) : [];
+    }
+
+    function markShown(fen) {
+      if (typeof fen !== "string" || !fen) return;
+      const list = shownList().filter((entry) => entry[0] !== fen).concat([[fen, nowMs()]]).slice(-SHOWN_MAX);
+      try {
+        const storage = getStorage(); // not safeSet: this list says nothing about whether the progress is being saved
+        if (storage) storage.set(SHOWN_KEY, list);
+      } catch (error) {
+        // Without it a duel only knows the rounds of its players.
+      }
+    }
+
+    // The positions a duel leaves for the end: those any of these profiles played or keeps in the notebook, and those shown
+    // lately on this device (guests, or whoever was watching). FENs, the one seen longest ago first.
+    function seenFens(ids) {
+      const last = new Map();
+      const add = (fen, ts) => last.set(fen, Math.max(last.get(fen) || 0, ts || 0));
+      (Array.isArray(ids) ? ids : []).forEach((id) => {
+        const target = typeof id === "string" && id ? resolveRead(id) : null;
+        if (!target) return;
+        const data = readData(target);
+        data.notebook.forEach((card) => add(card.fen, card.createdAt));
+        data.rounds.forEach((round) => add(round.fen, round.ts));
+      });
+      shownList().forEach(([fen, ts]) => add(fen, ts));
+      return Array.from(last).sort((a, b) => a[1] - b[1]).map(([fen]) => fen);
+    }
+
     function sessions(id, opts) {
       const target = resolveRead(id);
       if (!target) return [];
@@ -3242,6 +3277,7 @@
         }
         keys.forEach((key) => safeRemove(key));
         if (!safeRemove(INDEX_KEY)) return fail("storage");
+        safeRemove(SHOWN_KEY);
         indexCache = null;
         dataCache.clear();
         readOnlyIds.clear();
@@ -3348,6 +3384,8 @@
       recordSession,
       rounds,
       solvedFens,
+      markShown,
+      seenFens,
       sessions,
       stats,
       levelFor,

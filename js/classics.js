@@ -6,7 +6,7 @@
 //   Ludus.Classics.list()                 metadata of every game (no moves, no lines)
 //   Ludus.Classics.get(id)                the full (frozen) game record
 //   Ludus.Classics.positions(gameId, { count, side, maxDifficulty, shuffle, random })
-//   Ludus.Classics.random(count, { exclude, maxDifficulty, gameIds, random, includeTrivial })
+//   Ludus.Classics.random(count, { exclude, later, oldestFirst, maxDifficulty, gameIds, random, includeTrivial })
 //   Ludus.Classics.daily(dateKey, { maxDifficulty, includeTrivial })   same position for the same "YYYY-MM-DD"
 //   Ludus.Classics.story(gameId)          the whole game as a playable list of plies
 //   Ludus.Classics.displayName(raw, lang) / displayEvent(raw, lang)   the reader's form of a raw PGN White/Black/Event tag
@@ -563,7 +563,8 @@
 
   // A mix across games: round-robin over a shuffled list of games so no game
   // dominates. exclude: position ids and/or game ids to skip. later: FENs taken only when nothing else is left
-  // (Profile.solvedFens(): what the person already knows how to solve).
+  // (Profile.solvedFens(): what the person already knows how to solve); with oldestFirst, in the order of that list
+  // (Profile.seenFens(), for a duel).
   function random(count, options) {
     const opts = options || {};
     if (Array.isArray(opts.later) && opts.later.length) {
@@ -571,24 +572,15 @@
       const exclude = [...excludedSet(opts.exclude)];
       const fresh = random(count, Object.assign({}, base, { exclude: exclude.concat(opts.later.map((fen) => `classic:${root.Ludus.util.hashString(fen)}`)) }));
       const missing = cleanCount(count, 10) - fresh.length;
+      if (missing > 0 && opts.oldestFirst) {
+        const known = new Map(mixBuckets(base).flat().map((item) => [item.pos.fen, item]));
+        const again = [...new Set(opts.later)].map((fen) => known.get(fen)).filter(Boolean).slice(0, missing);
+        return fresh.concat(again.map((item) => toPosition(item.game, item.pos)));
+      }
       return missing > 0 ? fresh.concat(random(missing, Object.assign({}, base, { exclude: exclude.concat(fresh.map((position) => position.id)) }))) : fresh;
     }
-    const p = prepare();
-    if (!p) return [];
     const rnd = makeRandom(opts);
-    const maxDifficulty = cleanMaxDifficulty(opts.maxDifficulty);
-    const skip = excludedSet(opts.exclude);
-    const onlyGames = Array.isArray(opts.gameIds) && opts.gameIds.length ? new Set(opts.gameIds) : null;
-    const buckets = [];
-    p.source.games.forEach((game) => {
-      if (p.byId.get(game.id) !== game || skip.has(game.id) || (onlyGames && !onlyGames.has(game.id))) return;
-      const items = game.positions
-        .filter((pos) => pos.difficulty <= maxDifficulty && pos.lines.length && (opts.includeTrivial || !isTrivial(pos)))
-        .map((pos) => ({ game, pos, id: `classic:${root.Ludus.util.hashString(pos.fen)}` }))
-        .filter((item) => !skip.has(item.id));
-      if (items.length) buckets.push(shuffled(items, rnd));
-    });
-    const order = shuffled(buckets, rnd);
+    const order = shuffled(mixBuckets(opts).map((items) => shuffled(items, rnd)), rnd);
     const wanted = cleanCount(count, 10);
     const picked = [];
     let round = 0;
@@ -605,6 +597,25 @@
       round += 1;
     }
     return picked.map((item) => toPosition(item.game, item.pos));
+  }
+
+  // The positions a mix can draw from, one list per game.
+  function mixBuckets(opts) {
+    const p = prepare();
+    if (!p) return [];
+    const maxDifficulty = cleanMaxDifficulty(opts.maxDifficulty);
+    const skip = excludedSet(opts.exclude);
+    const onlyGames = Array.isArray(opts.gameIds) && opts.gameIds.length ? new Set(opts.gameIds) : null;
+    const buckets = [];
+    p.source.games.forEach((game) => {
+      if (p.byId.get(game.id) !== game || skip.has(game.id) || (onlyGames && !onlyGames.has(game.id))) return;
+      const items = game.positions
+        .filter((pos) => pos.difficulty <= maxDifficulty && pos.lines.length && (opts.includeTrivial || !isTrivial(pos)))
+        .map((pos) => ({ game, pos, id: `classic:${root.Ludus.util.hashString(pos.fen)}` }))
+        .filter((item) => !skip.has(item.id));
+      if (items.length) buckets.push(items);
+    });
+    return buckets;
   }
 
   // 32-bit FNV-1a: only used to seed a shuffle, so it must be stable across platforms.

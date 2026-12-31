@@ -565,14 +565,17 @@
     return DUEL_COUNTS.includes(n) ? n : 10;
   }
 
-  // Positions for a duel from the classics library (must be loaded).
-  function buildDuelPositions(source, count, gameId) {
+  // Positions for a duel from the classics library (must be loaded). What either player has already seen comes last; a
+  // chosen game is played as it is.
+  function buildDuelPositions(source, count, gameId, profileIds) {
     const wanted = normalizeCount(count);
-    if (source === "openings") return L().Theory.duelPositions(wanted);
+    const Profile = L().Profile;
+    const later = source !== "game" && Profile && typeof Profile.seenFens === "function" ? Profile.seenFens(profileIds) : [];
+    if (source === "openings") return L().Theory.duelPositions(wanted, { later });
     const Classics = L().Classics;
     if (!Classics) return [];
     if (source === "game") return gameId ? Classics.positions(gameId, { count: wanted }) : [];
-    return Classics.random(wanted);
+    return Classics.random(wanted, { later, oldestFirst: true });
   }
 
   // ---------- Game / router bridges ----------
@@ -1863,7 +1866,7 @@
         setBusy(false);
         return;
       }
-      const positions = buildDuelPositions(source, count, form.gameId);
+      const positions = buildDuelPositions(source, count, form.gameId, plan.profileIds);
       if (!positions.length) {
         showError(t("duel.error.empty"));
         starting = false;

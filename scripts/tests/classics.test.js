@@ -356,6 +356,9 @@ test("Classics.random mixes games, honours exclude and maxDifficulty, and is rep
   assert.ok(unknown.length === everything - known.length && !unknown.some((p) => known.includes(p.fen)), "what is already solved waits");
   const all = Classics.random(everything, { gameIds, later: known, random: seededRandom(3) });
   assert.ok(new Set(all.map((p) => p.id)).size === everything && all.slice(-known.length).every((p) => known.includes(p.fen)), "and fills the end when there is nothing else");
+  const reversed = known.slice().reverse();
+  const inOrder = Classics.random(everything - 2, { gameIds, later: reversed, oldestFirst: true, random: seededRandom(3) });
+  assert.deepStrictEqual(inOrder.slice(-3).map((p) => p.fen), reversed.slice(0, 3), "a duel repeats the ones seen longest ago first");
   const ten = Classics.random(10, { random: seededRandom(1) });
   assert.strictEqual(ten.length, 10);
   const excludeIds = ten.slice(0, 4).map((p) => p.id);

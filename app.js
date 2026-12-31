@@ -4681,11 +4681,18 @@ async function loadMistakeVerdicts(signature) {
 // The positions the active profile has already played (its rounds) or keeps in its notebook, as a test on a FEN: by
 // the round's position id (`own:<hash of the FEN>`, what a round of these positions records) or by the board, side,
 // castling and en passant (the notebook's own key), so a move-counter difference does not hide one.
-function playedPositionTest() {
+// For a duel (duelProfileIds: the two players', null for a guest) it is what either of them has seen, or this device has
+// shown lately, and the answer is a number: the lower, the longer ago.
+function playedPositionTest(duelProfileIds) {
   const ids = new Set();
   const boards = new Set();
   const boardOf = (fen) => String(fen || "").trim().split(/\s+/).slice(0, 4).join(" ");
   const profile = ludusModule("Profile");
+  if (Array.isArray(duelProfileIds)) {
+    const seen = profile && typeof profile.seenFens === "function" ? profile.seenFens(duelProfileIds) : [];
+    const order = new Map(seen.map((fen, index) => [boardOf(fen), index + 1]));
+    return (fen) => order.get(boardOf(fen)) || 0;
+  }
   try {
     const id = activeProfileId();
     if (profile && id) {
@@ -6267,7 +6274,7 @@ function buildRandomCandidateQueue(games, targetName, options = {}) {
         stats.knownMistakes += 1;
         if (known.data && known.data.fen && alreadyPlayed(known.data.fen)) {
           stats.knownPlayed += 1;
-          plies[3].push({ gameIdx, playerColor, ply });
+          plies[3].push({ gameIdx, playerColor, ply, seenOrder: Number(alreadyPlayed(known.data.fen)) });
         } else {
           plies[0].push({ gameIdx, playerColor, ply });
         }
@@ -6294,6 +6301,7 @@ function buildRandomCandidateQueue(games, targetName, options = {}) {
   const queue = [];
   tiers.forEach((perGame, tier) => {
     const shuffledGames = shuffle(perGame.filter((list) => list.length));
+    const ordered = [];
     // Interleave candidates by game so sessions naturally mix different games.
     let remaining = true;
     while (remaining) {
@@ -6307,8 +6315,11 @@ function buildRandomCandidateQueue(games, targetName, options = {}) {
       });
       // Within a round of the eval tier, the bigger loss first.
       if (tier === 1) round.sort((a, b) => b.evalLossPct - a.evalLossPct);
-      queue.push(...round);
+      ordered.push(...round);
     }
+    // Already seen: in a duel, the one seen longest ago first (elsewhere they all weigh the same).
+    if (tier === 3) ordered.sort((a, b) => a.seenOrder - b.seenOrder);
+    queue.push(...ordered);
   });
   return queue;
 }
@@ -6548,6 +6559,7 @@ function mistakeAlreadyPlayed(ctx, mistake) {
 }
 
 function servePlayedMistake(ctx, isNextSearch) {
+  if (typeof ctx.alreadyPlayed === "function") ctx.playedMistakes.sort((a, b) => Number(ctx.alreadyPlayed(a.fen)) - Number(ctx.alreadyPlayed(b.fen)));
   const fallback = ctx.playedMistakes.shift();
   const usedGames = ctx.usedGameIndices instanceof Set ? ctx.usedGameIndices : null;
   if (usedGames && Number.isInteger(fallback.gameIdx)) usedGames.add(fallback.gameIdx);
@@ -6994,6 +7006,8 @@ function startRound(options = {}) {
   if (!position) return;
 
   const preserveDuelRoundResults = Boolean(options.preserveDuelRoundResults);
+  const profile = ludusModule("Profile");
+  if (profile && typeof profile.markShown === "function") profile.markShown(position.fen);
   if (isDuelMode() && !preserveDuelRoundResults) {
     STATE.duel.roundResults = [null, null];
     // The first turn of a position: whose it is alternates from position to position (PF-2).
@@ -8632,9 +8646,11 @@ function backToSummary() {
 // explicitly (options.samePositions, "same positions" button of the summary: equal ground for a
 // comparison of the players on purpose). The own games go back to the wizard.
 async function drawFreshPositions(played) {
+  const profile = ludusModule("Profile");
+  const seen = isDuelMode() && profile && typeof profile.seenFens === "function" ? profile.seenFens(STATE.session && STATE.session.profileIds) : [];
   if (played.every((position) => position.theory)) {
     await ludusModule("Theory").load();
-    return ludusModule("Theory").duelPositions(played.length, { exclude: played.map((position) => position.id) });
+    return ludusModule("Theory").duelPositions(played.length, { exclude: played.map((position) => position.id), later: seen });
   }
   const classics = ludusModule("Classics");
   if (!classics) return [];
@@ -8650,9 +8666,8 @@ async function drawFreshPositions(played) {
     const exclude = [...playedIds, ...fresh.map((position) => position.id)];
     // No harder than what was just played: "more" after an easy mix stays easy.
     const maxDifficulty = Math.max(...played.map((position) => (position.classic && position.classic.difficulty) || 3));
-    const profile = ludusModule("Profile");
-    const later = !isDuelMode() && profile && typeof profile.solvedFens === "function" ? profile.solvedFens() : [];
-    fresh = fresh.concat(classics.random(wanted - fresh.length, { exclude, maxDifficulty, later }) || []);
+    const later = isDuelMode() ? seen : profile && typeof profile.solvedFens === "function" ? profile.solvedFens() : [];
+    fresh = fresh.concat(classics.random(wanted - fresh.length, { exclude, maxDifficulty, later, oldestFirst: isDuelMode() }) || []);
   }
   return fresh;
 }
@@ -10766,7 +10781,7 @@ async function loadCandidateAnalysisContext(effectiveConfig) {
     game.verdictKey = mistakeVerdictGameKey(game);
   });
   const verdictCtx = { verdictSignature };
-  const alreadyPlayed = playedPositionTest();
+  const alreadyPlayed = playedPositionTest(isDuelMode() ? STATE.setupWizard.profileIds || [activeProfileId()] : null);
   const queueStats = {};
   const candidates = buildRandomCandidateQueue(allGames, playerName, {
     thresholdCp: threshold,

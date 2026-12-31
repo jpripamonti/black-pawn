@@ -945,6 +945,25 @@ const CTRL = String.fromCharCode(0, 7, 27);
 }
 
 {
+  // A duel: what either player has seen, or this device has shown, the longest ago first.
+  const { p, clock } = make();
+  const ana = p.create({ name: "Ana" }).id;
+  const beto = p.create({ name: "Beto" }).id;
+  const t0 = clock.now();
+  p.recordRound(rr(1, { ts: t0 - 1000, profileId: ana }));
+  p.recordRound(rr(2, { ts: t0 - 3000, profileId: beto }));
+  p.markShown(rr(3).fen);
+  same(p.seenFens([ana, beto]), [rr(2).fen, rr(1).fen, rr(3).fen]);
+  same(p.seenFens([ana, null]), [rr(1).fen, rr(3).fen], "a guest has no rounds, and is not taken for the active profile");
+  same(p.seenFens(null), [rr(3).fen]);
+  for (let i = 0; i < 400; i += 1) p.markShown(`fen ${i}`);
+  eq(p.seenFens([]).length, 300, "the list of this device is bounded");
+  eq(p.exportJSON("all").includes("fen 399"), false, "and does not travel");
+  p.wipe("all");
+  same(p.seenFens([ana]), []);
+}
+
+{
   // 600 rounds recompute in well under 20 ms.
   const { p, storage } = make();
   const rounds = [];

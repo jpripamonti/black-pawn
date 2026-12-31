@@ -317,6 +317,10 @@ test("duel: playable positions, from different openings, with every theory move 
   assert.strictEqual(new Set(ten.map((position) => `${position.theory.color}${position.theory.family}`)).size, 10);
   const next = Theory.duelPositions(10, { exclude: ten.map((position) => position.id) });
   assert.ok(next.length === 10 && next.every((position) => !ten.some((other) => other.id === position.id)));
+  const later = ten.map((position) => position.fen);
+  const fresh = Theory.duelPositions(all.length - 10, { later });
+  assert.ok(fresh.length === all.length - 10 && !fresh.some((position) => later.includes(position.fen)), "what was seen waits");
+  assert.deepStrictEqual(Theory.duelPositions(all.length - 7, { later }).slice(-3).map((position) => position.fen), later.slice(0, 3), "the oldest first");
 });
 
 test("a translated language: the ideas with its letters, and the search by its names", () => {

@@ -168,6 +168,28 @@ test("a known mistake the person already played waits at the end of the queue: a
   assert.strictEqual(three.ctx.candidates[three.ctx.candidates.length - 1].ply, 14);
 });
 
+test("a duel over own games: what the rival has seen waits too, the one seen longest ago first", async () => {
+  const idb = createFakeIndexedDB();
+  const storageMap = new Map();
+  const one = await runSession(freshApp(idb, storageMap), pgn());
+  const [ng5, nxf7] = ["Ng5", "Nxf7"].map((san) => one.found.find((m) => m.gameMoveSan === san));
+  const setup = freshApp(idb, storageMap);
+  const { Profile } = setup.context.Ludus;
+  const ana = Profile.create({ name: "Ana" }).id;
+  const beto = Profile.create({ name: "Beto" }).id;
+  Profile.setActive(ana);
+  const record = (m, profileId, ts) => assert.ok(Profile.recordRound({ fen: m.fen, positionId: m.id, source: "own", sessionKind: "own", points: 4, userUci: "d2d4", bestUci: m.bestMoveUci, profileId, ts }));
+  const duel = async () => {
+    const env = freshApp(idb, storageMap);
+    vm.runInContext(`applyGameFormat("duel"); STATE.setupWizard.profileIds = ${JSON.stringify([ana, beto])};`, env.context);
+    return Array.from((await runSession(env, pgn())).found, (m) => m.gameMoveSan);
+  };
+  record(ng5, beto, Date.now() - 5000);
+  for (let run = 0; run < 5; run += 1) assert.deepStrictEqual(await duel(), ["Nxf7", "Ng5"], "the rival's position is last");
+  record(nxf7, ana, Date.now() - 1000);
+  for (let run = 0; run < 5; run += 1) assert.deepStrictEqual(await duel(), ["Ng5", "Nxf7"], "both seen: the oldest first");
+});
+
 test("a mistake found afresh (no saved verdict) that the person already played is kept aside and served only when nothing new is left", async () => {
   // The positions, found once with another storage, to know their FENs.
   const probe = await runSession(freshApp(createFakeIndexedDB()), pgn());
