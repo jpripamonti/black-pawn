@@ -41,7 +41,7 @@ What to paste in App Store Connect. The app is free, with no purchases and no ad
 
 ## What's new in version 1.1
 
-Build 13, prepared on 2027-01-01. Waiting for the owner's approval, like the languages of the listing itself (`PENDING.md`).
+Build 13, prepared on 2027-01-01. Text approved by the owner on 2027-01-01; the languages of the listing itself still wait for approval (`PENDING.md`).
 
 Spanish:
 
