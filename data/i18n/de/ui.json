@@ -4919,18 +4919,6 @@
   "Play today's position",
   "Stellung des Tages spielen"
  ],
- "home.first.source": [
-  "{game}. Move {n}. Difficulty: {difficulty}.",
-  "{game}. Zug {n}. Schwierigkeit: {difficulty}."
- ],
- "home.first.start": [
-  "Play your first position",
-  "Erste Stellung spielen"
- ],
- "home.first.title": [
-  "Your first position",
-  "Deine erste Stellung"
- ],
  "home.greet.afternoon": [
   "Good afternoon, {name}",
   "Guten Tag, {name}"
@@ -6016,8 +6004,8 @@
   "Kostenlos, ohne Anmeldung. Dein Fortschritt bleibt auf deinem Gerät."
  ],
  "ld.board": [
-  "Paul Morphy, Paris 1858: he gave up his queen and mated on the next move.",
-  "Paul Morphy, Paris 1858: Er opferte seine Dame und setzte im nächsten Zug matt."
+  "ReyEnigma, 2026: a queen check on a square where the rook could take the queen.",
+  "ReyEnigma, 2026: ein Schach mit der Dame auf einem Feld, auf dem der Turm sie schlagen konnte."
  ],
  "ld.cta": [
   "Start training",
@@ -6076,8 +6064,8 @@
   "So funktioniert es"
  ],
  "ld.lead": [
-  "Learn chess from your own mistakes and from classic games. The closer to the best move, the more points.",
-  "Lerne Schach aus deinen eigenen Fehlern und aus klassischen Partien. Je näher am besten Zug, desto mehr Punkte."
+  "Learn chess from your own mistakes and from those of well-known streamers. The closer to the best move, the more points.",
+  "Lerne Schach aus deinen eigenen Fehlern und aus denen bekannter Streamer. Je näher am besten Zug, desto mehr Punkte."
  ],
  "ld.private.body": [
   "Your progress is saved in your browser: this app has no server and never receives your data. It only downloads games from Lichess or Chess.com when you ask it to.",
@@ -6096,8 +6084,8 @@
   "Dein Schach gehört dir"
  ],
  "ld.sources": [
-  "The positions come from classic games and, if you like, from your public Lichess or Chess.com games.",
-  "Die Stellungen stammen aus klassischen Partien und, wenn du magst, aus deinen öffentlichen Partien auf Lichess oder Chess.com."
+  "The positions come from fast games by streamers, from classic games and, if you like, from your public Lichess or Chess.com games.",
+  "Die Stellungen stammen aus schnellen Partien von Streamern, aus klassischen Partien und, wenn du magst, aus deinen öffentlichen Partien auf Lichess oder Chess.com."
  ],
  "ld.step": [
   "Step {n}",
@@ -6164,8 +6152,8 @@
   "Finde den besten Zug"
  ],
  "meta.description": [
-  "Free chess trainer, no sign-up: learn from your mistakes and from classic games, and earn more points the closer you play to the engine's best move.",
-  "Kostenloser Schachtrainer ohne Anmeldung: Lerne aus deinen Fehlern und aus klassischen Partien und sammle umso mehr Punkte, je näher du am besten Zug der Engine spielst."
+  "Free chess trainer, no sign-up: learn from your mistakes and from those of well-known streamers, and earn more points the closer you play to the engine's best move.",
+  "Kostenloser Schachtrainer ohne Anmeldung: Lerne aus deinen Fehlern und aus denen bekannter Streamer und sammle umso mehr Punkte, je näher du am besten Zug der Engine spielst."
  ],
  "meta.title": [
   "Black Pawn - Mistake training",

@@ -47,7 +47,7 @@ Operational requirement: keep these files in the third-party inventory, keep `NO
 ## Landing artwork
 
 - File shipped: `assets/landing/board.svg`, a chess diagram drawn by `scripts/build-landing-board.js` (this project, GPL-3.0-or-later).
-- It contains the Cburnett pieces described above (GPLv2+ option, same credit and notice). The position is from Morphy's "Opera Game" (Paris, 1858).
+- It contains the Cburnett pieces described above (GPLv2+ option, same credit and notice). The position is from a public Chess.com game of ReyEnigma (2026).
 
 If the artwork is ever replaced, record the new origin here before shipping it.
 

@@ -4,7 +4,7 @@
 //
 //   Ludus.Screens.landing.mount(el)   el = #landing-screen. index.html already holds
 //                                     the hero (with #landing-start-btn, which app.js
-//                                     binds to go home; the first position opens right
+//                                     binds to go home; today's challenge opens right
 //                                     after); mount localises it and renders the
 //                                     sections below it (steps, start, privacy,
 //                                     footer). Re-renders on language:changed.
@@ -16,8 +16,8 @@
 //                                     challenge; hide() is a no-op.
 //   Ludus.Screens.home.startDaily()   starts today's daily challenge (also what the
 //                                     "#/daily" hash and the PWA shortcut call).
-//   Ludus.Screens.home.startHero()    starts what the red button offers (first position,
-//                                     daily challenge, review or the classics screen).
+//   Ludus.Screens.home.startHero()    starts what the red button offers (today's
+//                                     challenge, review or the classics screen).
 //   Ludus.Screens.home.openDuelSetup({ source }) opens the duel setup dialog ("openings" chosen beforehand, or the mix).
 //
 // Everything is built with Ludus.util.h (text is never parsed as HTML). Data
@@ -185,15 +185,12 @@
       "home.daily.body.done": "Tu precisión fue {accuracy}%. Volvé mañana: te espera otra posición.",
       "home.daily.ask": "Juegan {side}. ¿Qué harías?",
       "home.daily.source": "{name} se equivocó en esta posición. Hay más de una jugada buena.",
-      "home.first.source": "{game}. Jugada {n}. Dificultad: {difficulty}.",
       "home.daily.streak": "Racha del desafío: {n} días",
       "home.daily.streak.one": "Racha del desafío: 1 día",
       "home.daily.risk": "Completalo hoy para no perder tu racha de {n} días.",
       "home.daily.risk.one": "Completalo hoy para no perder tu racha de 1 día.",
       "home.daily.more": "Seguir con clásicos",
       "home.first.play": "Jugar la posición de hoy",
-      "home.first.start": "Jugar tu primera posición",
-      "home.first.title": "Tu primera posición",
       "home.daily.already": "Ya hiciste el desafío de hoy. Mañana te espera otra posición; mientras tanto, practicá con las partidas clásicas.",
       "home.daily.line": "Desafío de hoy: {accuracy}% de precisión",
       "home.daily.line.noAccuracy": "Desafío de hoy completado",
@@ -248,11 +245,11 @@
       "duel.title.game": "Duelo: {game}",
       "ld.eyebrow": "Entrenador de ajedrez",
       "ld.title": "Encontrá la mejor jugada",
-      "ld.lead": "Aprendé ajedrez de tus errores y de partidas clásicas. Cuanto más cerca de la mejor jugada, más puntos.",
+      "ld.lead": "Aprendé ajedrez de tus errores y de los de streamers conocidos. Cuanto más cerca de la mejor jugada, más puntos.",
       "ld.cta": "Empezar a entrenar",
       "ld.how": "Cómo funciona",
       "ld.assure": "Gratis y sin registro. Tu progreso queda en tu dispositivo.",
-      "ld.board": "Paul Morphy, París 1858: entregó la dama y dio mate en la jugada siguiente.",
+      "ld.board": "ReyEnigma, 2026: dio jaque con la dama en una casilla donde la torre podía comérsela.",
       "ld.steps.title": "Tres pasos para aprender de cada posición",
       "ld.step": "Paso {n}",
       "ld.step1.title": "Mirá la posición",
@@ -268,7 +265,7 @@
       "ld.step3.days": "{n} d",
       "ld.step3.label": "Volvés a verla",
       "ld.step3.today": "Hoy",
-      "ld.sources": "Las posiciones salen de partidas clásicas y, si querés, de tus partidas públicas de Lichess o Chess.com.",
+      "ld.sources": "Las posiciones salen de partidas rápidas de streamers, de partidas clásicas y, si querés, de tus partidas públicas de Lichess o Chess.com.",
       "ld.private.title": "Tu ajedrez es tuyo",
       "ld.private.body": "Tu progreso se guarda en tu navegador: esta app no tiene servidor y no recibe tus datos. Solo descarga partidas de Lichess o Chess.com cuando se lo pedís.",
       "ld.private.sync": "Si querés, iniciá sesión con Google para llevarlo a otros dispositivos a través de tu propio Google Drive.",
@@ -377,15 +374,12 @@
       "home.daily.body.done": "Your accuracy was {accuracy}%. Come back tomorrow: another position is waiting.",
       "home.daily.ask": "{side} to move. What would you play?",
       "home.daily.source": "{name} went wrong in this position. There is more than one good move.",
-      "home.first.source": "{game}. Move {n}. Difficulty: {difficulty}.",
       "home.daily.streak": "Challenge streak: {n} days",
       "home.daily.streak.one": "Challenge streak: 1 day",
       "home.daily.risk": "Complete it today to keep your {n}-day streak.",
       "home.daily.risk.one": "Complete it today to keep your 1-day streak.",
       "home.daily.more": "Keep going with classics",
       "home.first.play": "Play today's position",
-      "home.first.start": "Play your first position",
-      "home.first.title": "Your first position",
       "home.daily.already": "You already played today's challenge. Another position is waiting tomorrow; meanwhile, practice with the classic games.",
       "home.daily.line": "Today's challenge: {accuracy}% accuracy",
       "home.daily.line.noAccuracy": "Today's challenge completed",
@@ -440,11 +434,11 @@
       "duel.title.game": "Duel: {game}",
       "ld.eyebrow": "Chess trainer",
       "ld.title": "Find the best move",
-      "ld.lead": "Learn chess from your own mistakes and from classic games. The closer to the best move, the more points.",
+      "ld.lead": "Learn chess from your own mistakes and from those of well-known streamers. The closer to the best move, the more points.",
       "ld.cta": "Start training",
       "ld.how": "How it works",
       "ld.assure": "Free, no sign-up. Your progress stays on your device.",
-      "ld.board": "Paul Morphy, Paris 1858: he gave up his queen and mated on the next move.",
+      "ld.board": "ReyEnigma, 2026: a queen check on a square where the rook could take the queen.",
       "ld.steps.title": "Three steps to learn from every position",
       "ld.step": "Step {n}",
       "ld.step1.title": "See the position",
@@ -460,7 +454,7 @@
       "ld.step3.days": "{n} d",
       "ld.step3.label": "You see it again",
       "ld.step3.today": "Today",
-      "ld.sources": "The positions come from classic games and, if you like, from your public Lichess or Chess.com games.",
+      "ld.sources": "The positions come from fast games by streamers, from classic games and, if you like, from your public Lichess or Chess.com games.",
       "ld.private.title": "Your chess is yours",
       "ld.private.body": "Your progress is saved in your browser: this app has no server and never receives your data. It only downloads games from Lichess or Chess.com when you ask it to.",
       "ld.private.sync": "If you like, sign in with Google to carry it to other devices through your own Google Drive.",
@@ -883,7 +877,7 @@
       landingState.body = body;
       const howLink = container.querySelector(".ld-how-link");
       if (howLink) howLink.addEventListener("click", scrollToHow);
-      // app.js marks the landing as seen and goes home on this same click; the first position opens right after. When it
+      // app.js marks the landing as seen and goes home on this same click; today's challenge opens right after. When it
       // cannot be loaded, home stays and says so.
       const startBtn = container.querySelector("#landing-start-btn");
       if (startBtn) startBtn.addEventListener("click", () => root.setTimeout(startFromLanding, 0));
@@ -998,10 +992,7 @@
         accuracy !== null ? ui.stat({ label: t("home.stat.accuracy"), value: `${accuracy}%`, hint: t("home.stat.accuracy.hint"), icon: "chart" }) : null));
   }
 
-  // ----- The main action: the first position, today's challenge, the review or the classics -----
-
-  // Easy positions with one clear idea (take the piece that was left there), for someone who has not played yet.
-  const FIRST_POSITIONS = [["kasparov-topalov-1999", 74], ["lasker-bauer-1889", 66], ["tal-larsen-1965", 50]];
+  // ----- The main action: today's challenge, the review or the classics -----
 
   // How many positions today's review has: the number the notebook opens with.
   function todayCount(due) {
@@ -1009,24 +1000,9 @@
     return notebook && typeof notebook.todayCount === "function" ? notebook.todayCount(due) : due;
   }
 
-  function firstPosition(dateKey) {
-    const [gameId, ply] = FIRST_POSITIONS[Number(dateKey.slice(-2)) % FIRST_POSITIONS.length];
-    return L().Classics.positions(gameId).find((position) => position.classic.ply === ply) || null;
-  }
-
   function heroKind(data) {
     if (data.dailyStatus && data.dailyStatus.done) return data.counts.due > 0 ? "review" : "done";
-    return data.stats && data.stats.totalPositions > 0 ? "daily" : "first";
-  }
-
-  async function startFirst() {
-    await loadDaily(false);
-    const position = homeState.daily.first;
-    if (!position) {
-      toast(t("home.daily.error"), "error");
-      return false;
-    }
-    return startSession({ kind: "classic", title: t("home.first.title"), positions: [position] });
+    return "daily";
   }
 
   // The most overdue positions first, as the notebook does. The notebook builds the positions; without it, its screen opens.
@@ -1044,7 +1020,7 @@
     const kind = heroKind(readProfileData());
     if (kind === "review") return startReview();
     if (kind === "done") return go("classics");
-    return kind === "first" ? startFirst() : startDaily();
+    return startDaily();
   }
 
   function dailyKeyNow() {
@@ -1052,9 +1028,9 @@
   }
 
   function loadDaily(force) {
-    const { Classics, Daily } = L();
+    const { Daily } = L();
     const state = homeState.daily;
-    if (!Classics || !Daily) {
+    if (!Daily) {
       state.status = "error";
       renderDailySlot();
       return Promise.resolve();
@@ -1068,19 +1044,15 @@
     renderDailySlot();
     state.promise = (async () => {
       try {
-        // The classics bring the first position of someone new and the names of the players.
-        await Promise.all([Daily.load(), Classics.load()]);
+        await Daily.load();
         const position = Daily.position(key);
         if (!position) throw new Error("no daily position");
         state.position = position;
-        state.first = firstPosition(key);
-        if (!state.first) throw new Error("no first position");
         state.status = "ready";
       } catch (error) {
         logError("[Ludus.home] the daily challenge could not be loaded", error);
         state.status = "error";
         state.position = null;
-        state.first = null;
       }
       state.promise = null;
       renderDailySlot();
@@ -1177,24 +1149,16 @@
           h("button", { type: "button", class: "btn btn-secondary", "data-fkey": "daily-retry", onclick: () => loadDaily(true) }, icon("refresh", { size: 18 }), h("span", { class: "btn-label" }, t("home.retry")))));
     }
 
-    const first = kind === "first";
-    const position = first ? state.first : state.position;
-    const meta = position.meta || {};
-    const Classics = L().Classics;
-    const players = String(meta.players || "").split(" vs ").map((name) => Classics.displayName(name.trim(), lang())).join(" – ");
+    const position = state.position;
     const notes = [];
     if (streakN > 0) notes.push(status.atRisk ? ["alert", tCount("home.daily.risk", streakN), "risk"] : ["flame", tCount("home.daily.streak", streakN)]);
     return heroSection({
       kind,
       title: t("home.daily.ask", { side: t(`ui.side.${sideOfFen(position.fen)}`) }),
-      board: heroBoard(position.fen, t(first ? "home.first.title" : "home.daily.board")),
-      body: first ? t("home.first.source", {
-        game: [players, meta.year].filter(Boolean).join(", "),
-        n: meta.moveNumber,
-        difficulty: Classics.difficultyLabel(position.classic.difficulty, lang()).toLowerCase(),
-      }) : t("home.daily.source", { name: position.mistake.name }),
+      board: heroBoard(position.fen, t("home.daily.board")),
+      body: t("home.daily.source", { name: position.mistake.name }),
       notes,
-      button: { key: "daily-play", icon: "play", label: t(first ? "home.first.start" : "home.first.play") },
+      button: { key: "daily-play", icon: "play", label: t("home.first.play") },
     });
   }
 
@@ -1994,7 +1958,6 @@
     normalizeCount,
     DUEL_COUNTS: DUEL_COUNTS.slice(),
     EXAMPLE,
-    FIRST_POSITIONS,
     exampleScore,
     TEXT,
     _state: { home: homeState, landing: landingState },

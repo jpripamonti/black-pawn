@@ -4919,18 +4919,6 @@
   "Play today's position",
   "Gioca la posizione di oggi"
  ],
- "home.first.source": [
-  "{game}. Move {n}. Difficulty: {difficulty}.",
-  "{game}. Mossa {n}. Difficoltà: {difficulty}."
- ],
- "home.first.start": [
-  "Play your first position",
-  "Gioca la tua prima posizione"
- ],
- "home.first.title": [
-  "Your first position",
-  "La tua prima posizione"
- ],
  "home.greet.afternoon": [
   "Good afternoon, {name}",
   "Buon pomeriggio, {name}"
@@ -6016,8 +6004,8 @@
   "Gratis, senza registrazione. I tuoi progressi restano sul tuo dispositivo."
  ],
  "ld.board": [
-  "Paul Morphy, Paris 1858: he gave up his queen and mated on the next move.",
-  "Paul Morphy, Parigi 1858: sacrificò la donna e diede matto alla mossa successiva."
+  "ReyEnigma, 2026: a queen check on a square where the rook could take the queen.",
+  "ReyEnigma, 2026: uno scacco di donna in una casa dove la torre poteva catturarla."
  ],
  "ld.cta": [
   "Start training",
@@ -6076,8 +6064,8 @@
   "Come funziona"
  ],
  "ld.lead": [
-  "Learn chess from your own mistakes and from classic games. The closer to the best move, the more points.",
-  "Impara gli scacchi dai tuoi errori e dalle partite classiche. Più ti avvicini alla mossa migliore, più punti ottieni."
+  "Learn chess from your own mistakes and from those of well-known streamers. The closer to the best move, the more points.",
+  "Impara gli scacchi dai tuoi errori e da quelli di streamer famosi. Più ti avvicini alla mossa migliore, più punti ottieni."
  ],
  "ld.private.body": [
   "Your progress is saved in your browser: this app has no server and never receives your data. It only downloads games from Lichess or Chess.com when you ask it to.",
@@ -6096,8 +6084,8 @@
   "I tuoi scacchi sono tuoi"
  ],
  "ld.sources": [
-  "The positions come from classic games and, if you like, from your public Lichess or Chess.com games.",
-  "Le posizioni vengono da partite classiche e, se vuoi, dalle tue partite pubbliche di Lichess o Chess.com."
+  "The positions come from fast games by streamers, from classic games and, if you like, from your public Lichess or Chess.com games.",
+  "Le posizioni vengono da partite veloci di streamer, da partite classiche e, se vuoi, dalle tue partite pubbliche di Lichess o Chess.com."
  ],
  "ld.step": [
   "Step {n}",
@@ -6164,8 +6152,8 @@
   "Trova la mossa migliore"
  ],
  "meta.description": [
-  "Free chess trainer, no sign-up: learn from your mistakes and from classic games, and earn more points the closer you play to the engine's best move.",
-  "Allenatore di scacchi gratuito, senza registrazione: impara dai tuoi errori e dalle partite classiche, e ottieni più punti quanto più ti avvicini alla mossa migliore del motore."
+  "Free chess trainer, no sign-up: learn from your mistakes and from those of well-known streamers, and earn more points the closer you play to the engine's best move.",
+  "Allenatore di scacchi gratuito, senza registrazione: impara dai tuoi errori e da quelli di streamer famosi, e ottieni più punti quanto più ti avvicini alla mossa migliore del motore."
  ],
  "meta.title": [
   "Black Pawn - Mistake training",

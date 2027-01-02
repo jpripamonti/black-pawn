@@ -287,7 +287,7 @@ const CHESSCOM_DOWNLOAD_BUDGET_MS = 75000;
 const TRANSLATIONS = {
   es: {
     "meta.title": "Black Pawn - Entrenamiento de errores",
-    "meta.description": "Entrenador de ajedrez gratuito y sin registro: aprendé de tus errores y de partidas clásicas, y ganá más puntos cuanto más cerca juegues de la mejor jugada del motor.",
+    "meta.description": "Entrenador de ajedrez gratuito y sin registro: aprendé de tus errores y de los de streamers conocidos, y ganá más puntos cuanto más cerca juegues de la mejor jugada del motor.",
     "buttons.start": "Empezar",
     "buttons.backHome": "Volver al inicio",
     "buttons.previous": "Anterior",
@@ -591,7 +591,7 @@ const TRANSLATIONS = {
   },
   en: {
     "meta.title": "Black Pawn - Mistake training",
-    "meta.description": "Free chess trainer, no sign-up: learn from your mistakes and from classic games, and earn more points the closer you play to the engine's best move.",
+    "meta.description": "Free chess trainer, no sign-up: learn from your mistakes and from those of well-known streamers, and earn more points the closer you play to the engine's best move.",
     "buttons.start": "Start",
     "buttons.backHome": "Back to home",
     "buttons.previous": "Previous",
@@ -4173,7 +4173,7 @@ function openOwnGamesSetup(options = {}) {
 }
 
 // The landing page's start button: it marks the page as seen and goes home,
-// where js/ui/home.js opens the first position.
+// where js/ui/home.js opens today's challenge.
 // Only when home did not mount does it open the wizard, as it always did.
 function startFromLanding() {
   markLandingSeen();

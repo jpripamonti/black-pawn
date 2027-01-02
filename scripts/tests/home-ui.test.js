@@ -136,13 +136,13 @@ test("daily: the cycle of Ludus.Daily is measured and the copy only promises wha
 test("daily: home asks the question of the position and says which game it comes from, in both languages", async () => {
   const asks = { es: /^Juegan (blancas|negras)\. ¿Qué harías\?$/, en: /^(White|Black) to move\. What would you play\?$/ };
   const daily = { es: /^(Nemsko|GothamChess|ReyEnigma) se equivocó en esta posición\. Hay más de una jugada buena\.$/, en: /^(Nemsko|GothamChess|ReyEnigma) went wrong in this position\. There is more than one good move\.$/ };
-  const first = { es: /^.+ – .+, \d{4}\. Jugada \d+\. Dificultad: fácil\.$/, en: /^.+ – .+, \d{4}\. Move \d+\. Difficulty: easy\.$/ };
-  for (const [language, from] of [["es", daily], ["en", daily], ["es", first], ["en", first]]) {
+  // Someone new sees the same as someone who has played.
+  for (const [language, played] of [["es", true], ["en", true], ["es", false], ["en", false]]) {
     const env = createEnv({ language });
-    if (from === daily) stubProfile(env.Ludus, { streak: 1, total: 1 });
+    if (played) stubProfile(env.Ludus, { streak: 1, total: 1 });
     const root = await render(env);
     assert.ok(asks[language].test(text(findAll(root, byClass("home-daily-title"))[0])), text(findAll(root, byClass("home-daily-title"))[0]));
-    assert.ok(from[language].test(text(findAll(root, byClass("home-daily-body"))[0])), text(findAll(root, byClass("home-daily-body"))[0]));
+    assert.ok(daily[language].test(text(findAll(root, byClass("home-daily-body"))[0])), text(findAll(root, byClass("home-daily-body"))[0]));
   }
 });
 
@@ -297,39 +297,26 @@ function playable(env) {
   return sessions;
 }
 
-test("hub: someone new gets an easy hand-picked position, from the button and from the board, and the daily stays for later", async () => {
+test("hub: someone new gets today's challenge like everybody else, from the button and from the board", async () => {
   const env = createEnv();
   const sessions = playable(env);
   const root = await render(env);
   assert.strictEqual(primaries(root).length, 1);
-  assert.ok(text(primaries(root)[0]).includes("Jugar tu primera posición"));
-  assert.ok(text(root).includes("Dificultad: fácil"));
+  assert.ok(text(primaries(root)[0]).includes("Jugar la posición de hoy"));
+  assert.ok(text(root).includes("se equivocó en esta posición"));
   primaries(root)[0].click();
   await flush();
   findAll(root, byClass("home-daily-visual"))[0].click();
   await flush();
   assert.strictEqual(sessions.length, 2);
   sessions.forEach((spec) => {
-    assert.strictEqual(spec.kind, "classic", "the first position does not spend today's challenge");
+    assert.strictEqual(spec.kind, "daily");
     assert.strictEqual(spec.positions.length, 1);
-    assert.strictEqual(spec.positions[0].classic.difficulty, 1);
+    assert.ok(spec.positions[0].dailyKey);
   });
   // What needs nothing from the person goes first, the empty review last, and there is no row for empty numbers.
   assert.deepStrictEqual(findAll(root, dataMode).map(dataMode), ["classics", "own", "openings", "duel", "review"]);
   assert.strictEqual(findAll(root, (el) => el.getAttribute("data-fkey") === "tile-progress").length, 0);
-});
-
-test("hub: every hand-picked first position exists, is easy and has one move clearly better than the rest", async () => {
-  const { Ludus } = createEnv();
-  await Ludus.Classics.load();
-  const { FIRST_POSITIONS } = require("../../js/ui/home.js");
-  FIRST_POSITIONS.forEach(([gameId, ply]) => {
-    const position = Ludus.Classics.positions(gameId).find((item) => item.classic.ply === ply);
-    assert.ok(position, `${gameId} ${ply}`);
-    assert.strictEqual(position.classic.difficulty, 1);
-    const [best, second] = position.reference.lines;
-    assert.ok(best.score - second.score >= 200, `${gameId} ${ply}`);
-  });
 });
 
 test("hub: once someone has played, the red button is today's challenge", async () => {
@@ -409,7 +396,14 @@ test("landing: the static Spanish hero of index.html says what the app renders",
   assert.ok(!/obligatori|required/i.test(Object.values(es).join(" ")), "nothing hints at an account asked for later");
 });
 
-test("landing: the start button opens the first position once app.js has gone home", async () => {
+test("landing: the board is a real mistake of the daily list", () => {
+  const [, fen] = /const FEN = "([^"]+)"/.exec(fs.readFileSync(path.join(repoRoot, "scripts/build-landing-board.js"), "utf8"));
+  const entry = JSON.parse(fs.readFileSync(path.join(repoRoot, "data/daily/positions.json"), "utf8")).find((item) => item.fen.startsWith(`${fen} `));
+  const { es } = createEnv().Ludus.Screens.home.TEXT;
+  assert.ok(entry && entry.uci === "d5e4" && es["ld.board"].toLowerCase().startsWith(`${entry.player}, ${entry.year}`));
+});
+
+test("landing: the start button opens today's challenge once app.js has gone home", async () => {
   const env = createEnv();
   const { Ludus, doc } = env;
   const sessions = playable(env);
@@ -424,7 +418,7 @@ test("landing: the start button opens the first position once app.js has gone ho
   Ludus.router.show("home"); // what app.js does on the same click
   await flush();
   assert.strictEqual(sessions.length, 1);
-  assert.strictEqual(sessions[0].positions[0].classic.difficulty, 1);
+  assert.strictEqual(sessions[0].kind, "daily");
 });
 
 test("landing: the iPhone app opens with a short welcome, without the website's presentation", () => {

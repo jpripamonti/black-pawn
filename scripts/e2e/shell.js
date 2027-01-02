@@ -563,7 +563,7 @@ async function checkStorageBanner(browser) {
     await page.goto(BASE_URL, { waitUntil: "load" });
     await page.waitForFunction(() => window.Ludus && Ludus.router && Ludus.router.current());
     await page.locator("#landing-start-btn").click();
-    // The start button opens the first position; the warning belongs to the other screens, so leave it.
+    // The start button opens today's challenge; the warning belongs to the other screens, so leave it.
     await page.waitForFunction(() => Ludus.router.current() === "game");
     await page.evaluate(() => Ludus.game.abort());
     await page.waitForFunction(() => Ludus.router.current() === "home");

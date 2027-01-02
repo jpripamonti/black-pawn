@@ -235,12 +235,12 @@ test("home: the daily position is THE primary action, before everything else; th
   const primary = findAll(root, (el) => el.tagName === "BUTTON" && el.classList.contains("btn-primary"));
   assert.strictEqual(primary.length, 1, "one primary action on the whole screen");
   assert.strictEqual(primary[0], findAll(root, (el) => el.tagName === "BUTTON")[0], "and it is the first button of the page");
-  assert.ok(text(primary[0]).includes("Jugar tu primera posición"));
+  assert.ok(text(primary[0]).includes("Jugar la posición de hoy"));
   assert.ok(findAll(root, byClass("home-stats")).length === 0 && findAll(root, byClass("home-level")).length === 0, "no empty streak / XP block");
   primary[0].click();
   await flush();
   assert.strictEqual(calls.sessions.length, 1);
-  assert.strictEqual(calls.sessions[0].kind, "classic", "an easy first position, not today's challenge");
+  assert.strictEqual(calls.sessions[0].kind, "daily");
   seedRounds(Ludus, 1);
   await flush();
   assert.ok(findAll(root, byClass("home-stats")).length === 1 && findAll(root, byClass("home-level")).length === 1);
@@ -250,7 +250,7 @@ test("home: the daily position is THE primary action, before everything else; th
   en.Ludus.Screens.home.mount(en.els.homeEl);
   en.Ludus.router.show("home");
   await flush();
-  assert.ok(text(en.els.homeEl).includes("Play your first position") && text(en.els.homeEl).includes("What would you play?"));
+  assert.ok(text(en.els.homeEl).includes("Play today's position") && text(en.els.homeEl).includes("What would you play?"));
 });
 
 test("home: a long name wraps inside the greeting (a class the stylesheet can break), no markup from the name", async () => {
@@ -376,11 +376,11 @@ test("daily challenge: starts a one-position daily session with its date key; do
   Ludus.ui.clearToasts();
 });
 
-test("daily challenge: a failing classics load shows an error with a retry, never a blank card", async () => {
+test("daily challenge: a failing load shows an error with a retry, never a blank card", async () => {
   const { Ludus, els } = createEnv();
-  const realLoad = Ludus.Classics.load;
+  const realLoad = Ludus.Daily.load;
   let fail = true;
-  Ludus.Classics.load = () => (fail ? Promise.reject(new Error("offline")) : realLoad());
+  Ludus.Daily.load = () => (fail ? Promise.reject(new Error("offline")) : realLoad());
   const errors = [];
   const realError = console.error;
   console.error = (...args) => errors.push(args.join(" "));

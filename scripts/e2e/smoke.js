@@ -19,7 +19,7 @@
 // It asserts, for each viewport (1280x800 and 390x844): no console errors, no
 // uncaught page errors, no failed or 4xx/5xx requests (service worker requests
 // included); the landing screen is visible; Ludus.chess.Chess exists and every
-// script carries the build version; the start button opens the first position;
+// script carries the build version; the start button opens today's challenge;
 // the own-games wizard (opened through Ludus.game.openOwnGamesSetup) still
 // steps forward/back and toggles duel mode, and its back button goes home;
 // the language chooser switches language. On the desktop run it also waits for the service worker
@@ -156,11 +156,11 @@ async function runViewport(browser, viewport) {
   assert.ok(info.iconHrefs.includes("assets/icons/icon-192.png"), "the PNG icon is declared");
   assert.ok(info.iconHrefs.includes("assets/brand/favicon.svg"), "the SVG favicon is declared");
 
-  // ----- Start button opens the first position; home comes after it -----
-  step("start button opens an easy first position without a clock, and leaving it goes home");
+  // ----- Start button opens today's challenge; home comes after it -----
+  step("start button opens today's challenge without a clock, and leaving it goes home");
   await page.locator("#landing-start-btn").click();
   await page.waitForFunction(() => Ludus.router.current() === "game");
-  assert.deepStrictEqual(await page.evaluate(() => [Ludus.game.session().positions, STATE.positions[0].classic.difficulty, STATE.clockMode]), [1, 1, "untimed"]);
+  assert.deepStrictEqual(await page.evaluate(() => [Ludus.game.session().positions, STATE.positions[0].source, STATE.clockMode]), [1, "daily", "untimed"]);
   await page.evaluate(() => Ludus.game.abort());
   await page.locator("#screen-home").waitFor({ state: "visible" });
   assert.strictEqual(await page.evaluate(() => Ludus.router.current()), "home");

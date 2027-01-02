@@ -1,10 +1,10 @@
-// Draws assets/landing/board.svg, the diagram of the landing page: Morphy's "Opera Game" (Paris, 1858) before 16.Qb8+!!,
-// with the move and its mark. Usage: node scripts/build-landing-board.js (only when the pieces or the colours change).
+// Draws assets/landing/board.svg, the diagram of the landing page: a mistake by ReyEnigma (2026, in data/daily/positions.json): 32.Qe4+,
+// where the rook on h4 can take the queen, with the move and its mark. Usage: node scripts/build-landing-board.js (only when the pieces or the colours change).
 "use strict";
 const fs = require("fs");
 const path = require("path");
 const ROOT = path.resolve(__dirname, "..");
-const FEN = "4kb1r/p2n1ppp/4q3/4p1B1/4P3/1Q6/PPP2PPP/2KR4";
+const FEN = "8/1pqb2pk/p6p/3Q4/3N3r/2P2Pb1/PP2R1P1/R5K1";
 const S = 45; // the pieces are drawn on a 45 x 45 square
 let squares = "";
 let pieces = "";
@@ -20,9 +20,8 @@ FEN.split("/").forEach((row, y) => {
   }
 });
 for (let y = 0; y < 8; y += 1) for (let x = 0; x < 8; x += 1) if ((x + y) % 2) squares += `M${x * S} ${y * S}h${S}v${S}h-${S}z`;
-const cx = 1.5 * S;
 const out = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 360"><path fill="#fff" d="M0 0h360v360H0z"/><path fill="#b9c5ee" d="${squares}"/>`
-  + `<path d="M${cx} ${5 * S}V38" stroke="#1d3fd0" stroke-width="8" fill="none"/><path d="M${cx} 12l17 30h-34z" fill="#1d3fd0"/>${pieces}`
-  // The mark sits on the corner of b8, the square the queen goes to.
-  + `<g transform="translate(${2 * S - 4} 15) scale(.7)"><circle r="19" fill="#00706e" stroke="#fff" stroke-width="3"/><path d="M-10-11.500h6l-1 15h-4zM-9.500 6h5v5h-5zM3-11.500h6l-1 15h-4zM3.500 6h5v5h-5z" fill="#fff"/></g></svg>\n`;
+  + `<path d="M157.5 157.5L196 196" stroke="#c2301c" stroke-width="8" fill="none"/><path d="M212 212l-9-31-22 22z" fill="#c2301c"/>${pieces}`
+  // The mark ("??") sits on the corner of e4, the square the queen goes to.
+  + `<g transform="translate(${5 * S - 4} ${4 * S + 4}) scale(.7)"><circle r="19" fill="#c2301c" stroke="#fff" stroke-width="3"/>${[-7, 7].map((x) => `<path d="M${x - 4}-5a4 4 0 1 1 6 3.500q-2 1.200-2 4" stroke="#fff" stroke-width="3" fill="none"/><circle cx="${x}" cy="8" r="2" fill="#fff"/>`).join("")}</g></svg>\n`;
 fs.writeFileSync(path.join(ROOT, "assets/landing/board.svg"), out);

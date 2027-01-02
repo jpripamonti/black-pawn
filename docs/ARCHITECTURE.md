@@ -745,7 +745,7 @@ Achievements and level-ups show `Ludus.ui.toast(message, { kind })` and play a s
 
 **Routing.** `landing`, `setup` (the wizard) and `game` are router screens registered by `app.js`; the others are the
 screens' own. First visit (no `ludus.seen.v1`, no rounds) shows `landing`, everybody else `home`; the landing's start button
-marks the flag, goes home and opens the first position (an easy one, without a clock: `Ludus.Screens.home.startHero`); every "back to start" goes home (the landing page only stands in when `home` failed to mount).
+marks the flag, goes home and opens today's challenge (without a clock the first time: `Ludus.Screens.home.startHero`); every "back to start" goes home (the landing page only stands in when `home` failed to mount).
 Leaving `game` or `setup` by any router call abandons the session / stops the search. `document.body.dataset.screen` follows the router.
 
 **Scoring a round.** Reference = the position's `reference.lines`, else one MultiPV search at the root

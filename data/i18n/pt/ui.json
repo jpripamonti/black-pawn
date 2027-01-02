@@ -4919,18 +4919,6 @@
   "Play today's position",
   "Jogar a posição de hoje"
  ],
- "home.first.source": [
-  "{game}. Move {n}. Difficulty: {difficulty}.",
-  "{game}. Lance {n}. Dificuldade: {difficulty}."
- ],
- "home.first.start": [
-  "Play your first position",
-  "Jogar sua primeira posição"
- ],
- "home.first.title": [
-  "Your first position",
-  "Sua primeira posição"
- ],
  "home.greet.afternoon": [
   "Good afternoon, {name}",
   "Boa tarde, {name}"
@@ -6016,8 +6004,8 @@
   "Grátis e sem cadastro. Seu progresso fica no seu dispositivo."
  ],
  "ld.board": [
-  "Paul Morphy, Paris 1858: he gave up his queen and mated on the next move.",
-  "Paul Morphy, Paris 1858: ele entregou a dama e deu mate no lance seguinte."
+  "ReyEnigma, 2026: a queen check on a square where the rook could take the queen.",
+  "ReyEnigma, 2026: deu xeque com a dama em uma casa onde a torre podia capturá-la."
  ],
  "ld.cta": [
   "Start training",
@@ -6076,8 +6064,8 @@
   "Como funciona"
  ],
  "ld.lead": [
-  "Learn chess from your own mistakes and from classic games. The closer to the best move, the more points.",
-  "Aprenda xadrez com seus próprios erros e com partidas clássicas. Quanto mais perto do melhor lance, mais pontos."
+  "Learn chess from your own mistakes and from those of well-known streamers. The closer to the best move, the more points.",
+  "Aprenda xadrez com seus próprios erros e com os de streamers conhecidos. Quanto mais perto do melhor lance, mais pontos."
  ],
  "ld.private.body": [
   "Your progress is saved in your browser: this app has no server and never receives your data. It only downloads games from Lichess or Chess.com when you ask it to.",
@@ -6096,8 +6084,8 @@
   "Seu xadrez é seu"
  ],
  "ld.sources": [
-  "The positions come from classic games and, if you like, from your public Lichess or Chess.com games.",
-  "As posições vêm de partidas clássicas e, se você quiser, das suas partidas públicas do Lichess ou do Chess.com."
+  "The positions come from fast games by streamers, from classic games and, if you like, from your public Lichess or Chess.com games.",
+  "As posições vêm de partidas rápidas de streamers, de partidas clássicas e, se você quiser, das suas partidas públicas do Lichess ou do Chess.com."
  ],
  "ld.step": [
   "Step {n}",
@@ -6164,8 +6152,8 @@
   "Encontre o melhor lance"
  ],
  "meta.description": [
-  "Free chess trainer, no sign-up: learn from your mistakes and from classic games, and earn more points the closer you play to the engine's best move.",
-  "Treinador de xadrez grátis e sem cadastro: aprenda com seus erros e com partidas clássicas, e ganhe mais pontos quanto mais perto jogar do melhor lance do motor."
+  "Free chess trainer, no sign-up: learn from your mistakes and from those of well-known streamers, and earn more points the closer you play to the engine's best move.",
+  "Treinador de xadrez grátis e sem cadastro: aprenda com seus erros e com os de streamers conhecidos, e ganhe mais pontos quanto mais perto jogar do melhor lance do motor."
  ],
  "meta.title": [
   "Black Pawn - Mistake training",
