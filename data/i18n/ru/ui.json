@@ -5000,8 +5000,8 @@
   "Ваши партии"
  ],
  "home.mode.players.body": [
-  "Mistakes by Nemsko, GothamChess and ReyEnigma in fast games. Find a better move.",
-  "Ошибки Nemsko, GothamChess и ReyEnigma в быстрых партиях. Найдите ход получше."
+  "Mistakes by GothamChess, Nemsko, Hikaru and many more. Also from the games they played these days.",
+  "Ошибки GothamChess, Nemsko, Hikaru и многих других. В том числе из партий последних дней."
  ],
  "home.mode.players.title": [
   "Well-known players",
@@ -5211,9 +5211,69 @@
   "This can take several minutes. Leave this page open. If you start a session, what we have found so far stays saved.",
   "Это может занять несколько минут. Не закрывайте страницу. Если начнёте тренировку, всё уже найденное сохранится."
  ],
+ "home.players.all": [
+  "Everyone",
+  "Все"
+ ],
  "home.players.error": [
   "We could not load the games. Check your connection and try again.",
   "Не удалось загрузить партии. Проверьте подключение и попробуйте ещё раз."
+ ],
+ "home.players.found": [
+  "{n} of {total} positions found",
+  "Найдено позиций: {n} из {total}"
+ ],
+ "home.players.noEngine": [
+  "We could not load the engine that looks for the mistakes. Try again or play the saved ones.",
+  "Не удалось загрузить движок, который ищет ошибки. Попробуйте ещё раз или играйте с сохранёнными."
+ ],
+ "home.players.none": [
+  "We found no mistakes in their latest games. Try another player or the saved ones.",
+  "В последних партиях ошибок не нашлось. Попробуйте другого игрока или сохранённые партии."
+ ],
+ "home.players.offline": [
+  "Chess.com did not answer. Check your connection and try again in a while, or play the saved ones.",
+  "Chess.com не ответил. Проверьте подключение и попробуйте чуть позже или играйте с сохранёнными."
+ ],
+ "home.players.playFound": [
+  "Play what we found",
+  "Играть с найденными"
+ ],
+ "home.players.recent": [
+  "From these days",
+  "Последних дней"
+ ],
+ "home.players.recent.hint": [
+  "We download their latest games from Chess.com and look for the mistakes now. It can take a minute or more and uses battery.",
+  "Мы загрузим с Chess.com их последние партии и найдём ошибки прямо сейчас. Это может занять минуту или больше и расходует заряд."
+ ],
+ "home.players.saved": [
+  "Saved",
+  "Сохранённые"
+ ],
+ "home.players.saved.hint": [
+  "They start at once, even without a connection.",
+  "Начинаются сразу, даже без подключения."
+ ],
+ "home.players.search": [
+  "Search and play",
+  "Найти и играть"
+ ],
+ "home.players.searching": [
+  "Looking at the latest games of {name}…",
+  "Просматриваем последние партии: {name}…"
+ ],
+ "home.players.source": [
+  "Games",
+  "Партии"
+ ],
+ "home.players.start": [
+  "Play",
+  "Играть"
+ ],
+ "home.players.who": [
+  "Player",
+  "Игрок"
  ],
  "home.retry": [
   "Try again",

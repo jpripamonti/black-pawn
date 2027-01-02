@@ -11715,6 +11715,8 @@ function exposeGameApi() {
     session: () => publicSessionInfo(STATE.session),
     resultContext: () => STATE.resultView.context,
     analyzePosition,
+    // Resolves to whether the strong engine is ready.
+    loadEngine: ensureStockfishLoading,
     isUsingFallbackEngine,
     // Settings > Privacy (QA SEC-008, F5): the "keep the games I download" preference and the wizard's "Clear saved game data",
     // for the settings screen. keep() is true by default; setKeep(false) means downloads live only in this tab.

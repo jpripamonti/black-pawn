@@ -1,5 +1,5 @@
 // The daily challenge: Ludus.Daily (js/daily.js) over js/data/daily.data.js, which scripts/build-daily.js writes from
-// data/daily/positions.json: mistakes of chess streamers where several moves were good.
+// data/daily/positions.json: mistakes of well-known players where several moves were good.
 "use strict";
 
 const assert = require("assert");
@@ -7,9 +7,9 @@ const path = require("path");
 const { spawnSync } = require("child_process");
 
 const repoRoot = path.resolve(__dirname, "..", "..");
-["ludus", "chess", "scoring", "classics", "daily"].forEach((name) => require(path.join(repoRoot, "js", `${name}.js`)));
-const { PLAYERS, GOOD_MIN, readSource, spread } = require(path.join(repoRoot, "scripts", "build-daily.js"));
-const { Daily, Classics, Scoring } = globalThis.Ludus;
+["ludus", "chess", "scoring", "classics", "daily", "recent"].forEach((name) => require(path.join(repoRoot, "js", `${name}.js`)));
+const { PLAYERS, readSource, spread } = require(path.join(repoRoot, "scripts", "build-daily.js"));
+const { Daily, Classics, Scoring, Recent } = globalThis.Ludus;
 const { Chess, uciToMove } = globalThis.Ludus.chess;
 
 const DAY = 86400000;
@@ -56,7 +56,7 @@ test("every position: a real mistake, more than one good move, and the opponent 
     moves.concat(position.gameMoveUci).forEach((uci) => assert.ok(legal(position.fen, uci), `${position.fen} ${uci}`));
     assert.strictEqual(new Set(moves).size, moves.length);
     lines.forEach((line, i) => assert.ok(!i || line.score <= lines[i - 1].score, position.fen));
-    assert.ok(lines.filter((line) => win(lines[0].score) - win(line.score) <= 5.01).length >= GOOD_MIN, position.fen);
+    assert.ok(lines.filter((line) => win(lines[0].score) - win(line.score) <= 5.01).length >= Recent.GOOD_MIN, position.fen);
     assert.ok(win(lines[0].score) - win(position.bestMoveUci === position.gameMoveUci ? lines[0].score : lines[0].score - position.lossCp) >= 13.9, position.fen);
     const sides = position.meta.players.split(" vs ");
     assert.strictEqual(sides[position.meta.sideToMove === "w" ? 0 : 1], position.mistake.name);
@@ -82,6 +82,19 @@ test("practice: never today's challenge, the coming year's only when nothing els
   assert.deepStrictEqual(next.slice(-20).sort(), later.slice().sort());
   assert.strictEqual(Daily.practice(key, 10).length, 10);
   assert.deepStrictEqual(Daily.practice("hello", 10), []);
+});
+
+test("practice: one player only, or all of them taking turns", async () => {
+  await Daily.load();
+  const players = Daily.players();
+  assert.deepStrictEqual(players.map((player) => player.account).sort(), Object.keys(PLAYERS).sort());
+  players.forEach(({ account, name }) => {
+    const own = Daily.practice("2027-01-05", 10, { account });
+    assert.ok(own.length >= 5, `${name}: ${own.length}`);
+    assert.ok(own.every((position) => position.mistake.name === name));
+  });
+  const names = Daily.practice("2027-01-05", 10).map((position) => position.mistake.name);
+  assert.strictEqual(new Set(names).size, 10, "ten positions, ten players");
 });
 
 test("byFen brings the mistake back for a review", async () => {

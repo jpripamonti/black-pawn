@@ -103,7 +103,7 @@
     3: { es: "Difícil", en: "Hard" },
   };
 
-  // Whoever played against the streamer of a daily challenge (js/daily.js) is not named.
+  // Whoever played against the well-known player of a daily challenge (js/daily.js) is not named.
   const OPPONENT = "(rival)";
   const OPPONENT_TEXT = { es: "Rival", en: "Opponent" };
 

@@ -702,8 +702,9 @@ this section lists the differences that matter to integrators. Per-module detail
 * **Classics**: `ply` is the 0-based index of the master's move in `moves[]`; i18n prefix `cdata.`; only the protagonist's
   side is trained; `random()` skips mate-in-one positions by default; `story(id)` / `movesText(id, upToPly)`
   support a replay view; data file is lazy (`Classics.load()`).
-* **Daily** (`js/daily.js`, data in `docs/DAILY_DATA.md`): `load()`, `practice(dateKey, count, { later })` → positions to play at any time, `position(dateKey)` → the Position of that day (source "daily",
+* **Daily** (`js/daily.js`, data in `docs/DAILY_DATA.md`): `load()`, `players()`, `practice(dateKey, count, { account, later })` → positions to play at any time, `position(dateKey)` → the Position of that day (source "daily",
   `mistake: { name }`: who went wrong there; `gameMoveUci` is the mistake), `byFen(fen)`, `count()`.
+* **Recent** (`js/recent.js`): `find({ accounts, count, analyze, signal, onProgress })` → mistakes in the latest games of those players, found on the spot; `Daily.fromRecent(entry, lang)` makes the Position.
 * **Facts/Reader**: `Reader.createCarousel(container, opts)` needs the CSS listed in `docs/FACTS_SOURCES.md`
   ("Reader classes"); it does not advance before the reading time, and pauses on hover/focus-visible/touch/hidden tab.
   `js/facts.js` (~100 KB) is loaded eagerly; the old `ROUND_THINKING_FACTS` rotation in `app.js` is to be removed.

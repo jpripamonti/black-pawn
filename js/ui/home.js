@@ -16,7 +16,8 @@
 //                                     challenge; hide() is a no-op.
 //   Ludus.Screens.home.startDaily()   starts today's daily challenge (also what the
 //                                     "#/daily" hash and the PWA shortcut call).
-//   Ludus.Screens.home.startPlayers() starts a session of mistakes of well-known players (Ludus.Daily.practice).
+//   Ludus.Screens.home.startPlayers(account) starts a session of saved mistakes of well-known players (Ludus.Daily.practice).
+//   Ludus.Screens.home.openPlayersSetup() opens the dialog of that section: whose, and the saved ones or the latest games.
 //   Ludus.Screens.home.startHero()    starts what the red button offers (today's
 //                                     challenge, review or the classics screen).
 //   Ludus.Screens.home.openDuelSetup({ source }) opens the duel setup dialog ("openings" chosen beforehand, or the mix).
@@ -165,7 +166,22 @@
       "home.mode.classics.title": "Partidas clásicas",
       "home.mode.classics.body": "Posiciones clave de las grandes partidas de la historia, con la jugada del maestro.",
       "home.mode.players.title": "Jugadores conocidos",
-      "home.mode.players.body": "Errores de Nemsko, GothamChess y ReyEnigma en partidas rápidas. Encontrá una jugada mejor.",
+      "home.mode.players.body": "Errores de GothamChess, Nemsko, Hikaru y muchos más. También de las partidas que jugaron estos días.",
+      "home.players.who": "Jugador",
+      "home.players.all": "Todos",
+      "home.players.source": "Partidas",
+      "home.players.saved": "Guardadas",
+      "home.players.saved.hint": "Empiezan al instante, también sin conexión.",
+      "home.players.recent": "De estos días",
+      "home.players.recent.hint": "Bajamos de Chess.com lo último que jugaron y buscamos los errores ahora. Puede tardar un minuto o más y gasta batería.",
+      "home.players.start": "Jugar",
+      "home.players.search": "Buscar y jugar",
+      "home.players.searching": "Mirando las últimas partidas de {name}…",
+      "home.players.found": "{n} de {total} posiciones encontradas",
+      "home.players.playFound": "Jugar con lo encontrado",
+      "home.players.none": "No encontramos errores en sus últimas partidas. Probá con otro jugador o con las guardadas.",
+      "home.players.offline": "Chess.com no respondió. Revisá tu conexión y probá en un rato, o jugá con las guardadas.",
+      "home.players.noEngine": "No pudimos cargar el motor que encuentra los errores. Probá de nuevo o jugá con las guardadas.",
       "home.players.error": "No pudimos cargar las partidas. Revisá tu conexión e intentá de nuevo.",
       "home.mode.review.title": "Repasar tus errores",
       "home.mode.review.due.one": "1 posición te espera. Repasarla hoy es lo que más rinde.",
@@ -357,7 +373,22 @@
       "home.mode.classics.title": "Classic games",
       "home.mode.classics.body": "Key positions from the great games of history, with the master's move.",
       "home.mode.players.title": "Well-known players",
-      "home.mode.players.body": "Mistakes by Nemsko, GothamChess and ReyEnigma in fast games. Find a better move.",
+      "home.mode.players.body": "Mistakes by GothamChess, Nemsko, Hikaru and many more. Also from the games they played these days.",
+      "home.players.who": "Player",
+      "home.players.all": "Everyone",
+      "home.players.source": "Games",
+      "home.players.saved": "Saved",
+      "home.players.saved.hint": "They start at once, even without a connection.",
+      "home.players.recent": "From these days",
+      "home.players.recent.hint": "We download their latest games from Chess.com and look for the mistakes now. It can take a minute or more and uses battery.",
+      "home.players.start": "Play",
+      "home.players.search": "Search and play",
+      "home.players.searching": "Looking at the latest games of {name}…",
+      "home.players.found": "{n} of {total} positions found",
+      "home.players.playFound": "Play what we found",
+      "home.players.none": "We found no mistakes in their latest games. Try another player or the saved ones.",
+      "home.players.offline": "Chess.com did not answer. Check your connection and try again in a while, or play the saved ones.",
+      "home.players.noEngine": "We could not load the engine that looks for the mistakes. Try again or play the saved ones.",
       "home.players.error": "We could not load the games. Check your connection and try again.",
       "home.mode.review.title": "Review your mistakes",
       "home.mode.review.due.one": "1 position is waiting. Reviewing it today pays off the most.",
@@ -528,6 +559,7 @@
 
   const DUEL_COUNTS = [5, 10, 20];
   const PLAYERS_COUNT = 10;
+  const RECENT_COUNT = 5;
 
   // A duel player may have a name as long as a profile's (Profile.constants.NAME_MAX; 24 is the same number for a page without
   // the profile module), so the name of a profile that plays is never cut in silence (RC-2).
@@ -1095,18 +1127,154 @@
     return run();
   }
 
-  // The mistakes of well-known players at any time, as many sessions as the person wants; the daily challenge is apart.
-  async function startPlayers() {
-    const { Daily, Profile } = L();
+  const solvedFens = () => (L().Profile && typeof L().Profile.solvedFens === "function" ? L().Profile.solvedFens() : []);
+
+  async function loadPlayers() {
     try {
-      await Daily.load();
+      await L().Daily.load();
+      return true;
     } catch (error) {
       logError("[Ludus.home] the games of well-known players could not be loaded", error);
       toast(t("home.players.error"), "error");
       return false;
     }
-    const later = Profile && typeof Profile.solvedFens === "function" ? Profile.solvedFens() : [];
-    return startSession({ kind: "daily", title: t("home.mode.players.title"), mode: "solo", positions: Daily.practice(dailyKeyNow(), PLAYERS_COUNT, { later }) });
+  }
+
+  // The mistakes of well-known players at any time, as many sessions as the person wants; the daily challenge is apart.
+  async function startPlayers(account) {
+    if (!await loadPlayers()) return false;
+    const positions = L().Daily.practice(dailyKeyNow(), PLAYERS_COUNT, { account, later: solvedFens() });
+    return startSession({ kind: "daily", title: t("home.mode.players.title"), mode: "solo", positions });
+  }
+
+  // Mistakes of the games they have just played: downloaded and looked for now, on this device (Ludus.Recent).
+  async function findRecent(account, { signal, onProgress }) {
+    const { Recent, Daily } = L();
+    const game = gameApi();
+    if (!game || typeof game.loadEngine !== "function" || !await game.loadEngine()) throw Object.assign(new Error("no engine"), { code: "engine" });
+    const analyze = async (fen, depth, multiPv) => {
+      const result = await game.analyzePosition(fen, { depth, multiPv, signal, noCache: true });
+      // The backup engine sees one line only: it cannot tell whether several moves were good.
+      if (result.source !== "stockfish") throw Object.assign(new Error("no engine"), { code: "engine" });
+      return result.lines.map((line) => ({ type: line.score.type, value: line.score.value, pv: line.pv }));
+    };
+    const accounts = account ? [account] : Daily.players().map((player) => [Math.random(), player.account]).sort((a, b) => a[0] - b[0]).map((item) => item[1]);
+    return Recent.find({ accounts, count: RECENT_COUNT, analyze, signal, onProgress, known: solvedFens() });
+  }
+
+  async function openPlayersSetup() {
+    const ui = L().ui;
+    if (!ui || typeof ui.modal !== "function" || homeState.playersOpen) return null;
+    homeState.playersOpen = true;
+    if (!await loadPlayers()) {
+      homeState.playersOpen = false;
+      return null;
+    }
+    const players = L().Daily.players();
+    const nameOf = (account) => players.find((player) => player.account === account).name;
+    const uid = `players-${Math.floor(Math.random() * 1e6)}`;
+    const form = { recent: false };
+    let search = null; // { controller, found } while it looks for positions
+    let handle = null;
+    let button = null;
+    const who = h("select", { id: `${uid}-who`, class: "select" }, h("option", { value: "" }, t("home.players.all")), players.map((player) => h("option", { value: player.account }, player.name)));
+    const status = h("p", { class: "modal-text", role: "status" });
+    const counter = h("p", { class: "field-hint" });
+    const error = h("p", { class: "field-error", role: "alert" });
+    const choice = h("div", { class: "duel-form" },
+      h("div", { class: "field" }, h("label", { for: `${uid}-who` }, t("home.players.who")), who),
+      h("fieldset", { class: "duel-fieldset" },
+        h("legend", { class: "duel-legend" }, t("home.players.source")),
+        h("div", { class: "duel-sources" }, ["saved", "recent"].map((source) => radioOption(`${uid}-source`, source, t(`home.players.${source}`), t(`home.players.${source}.hint`), source === "saved", (value) => {
+          form.recent = value === "recent";
+          paint();
+        })))),
+      error);
+    const progress = h("div", { class: "duel-form" }, status, counter);
+
+    function show(el, visible) {
+      el.hidden = !visible;
+      if (visible) el.removeAttribute("hidden");
+      else el.setAttribute("hidden", "");
+    }
+
+    function paint() {
+      show(choice, !search);
+      show(progress, Boolean(search));
+      show(error, Boolean(error.textContent));
+      if (!button) return;
+      button.disabled = Boolean(search && !search.found.length);
+      button.querySelector(".btn-label").textContent = t(search ? "home.players.playFound" : form.recent ? "home.players.search" : "home.players.start");
+    }
+
+    function play(found) {
+      const positions = found.map((entry) => L().Daily.fromRecent(entry, lang()));
+      handle.close("start");
+      return startSession({ kind: "daily", title: `${t("home.mode.players.title")} · ${t("home.players.recent")}`, mode: "solo", positions });
+    }
+
+    async function start() {
+      if (search) {
+        // What there is so far is enough for the person.
+        if (search.found.length) play(search.found);
+        return;
+      }
+      const account = who.value;
+      if (!form.recent) {
+        handle.close("start");
+        startPlayers(account);
+        return;
+      }
+      error.textContent = "";
+      const mine = { controller: new AbortController(), found: [] };
+      search = mine;
+      status.textContent = t("home.players.searching", { name: account ? nameOf(account) : t("home.mode.players.title") });
+      counter.textContent = t("home.players.found", { n: 0, total: RECENT_COUNT });
+      paint();
+      let problem = "home.players.none";
+      try {
+        const found = await findRecent(account, {
+          signal: mine.controller.signal,
+          onProgress: (now) => {
+            if (search !== mine) return;
+            mine.found = now.found;
+            status.textContent = t("home.players.searching", { name: nameOf(now.account) });
+            counter.textContent = t("home.players.found", { n: now.found.length, total: RECENT_COUNT });
+            paint();
+          },
+        });
+        if (search === mine && found.length) {
+          play(found);
+          return;
+        }
+      } catch (reason) {
+        if (search === mine) logError("[Ludus.home] the latest games could not be searched", reason);
+        problem = reason.code === "engine" ? "home.players.noEngine" : "home.players.offline";
+      }
+      if (search !== mine) return;
+      search = null;
+      error.textContent = t(problem);
+      paint();
+    }
+
+    handle = ui.modal({
+      title: t("home.mode.players.title"),
+      size: "md",
+      body: h("div", null, choice, progress),
+      actions: [
+        { label: t("home.players.start"), kind: "primary", icon: "play", onClick: () => { start(); return false; } },
+        { label: L().i18n.t("ui.cancel"), kind: "ghost", value: "cancel" },
+      ],
+      onClose: () => {
+        homeState.playersOpen = false;
+        const running = search;
+        search = null;
+        if (running) running.controller.abort();
+      },
+    });
+    button = handle.el && typeof handle.el.querySelector === "function" ? handle.el.querySelector(".modal-actions .btn") : null;
+    paint();
+    return handle;
   }
 
   // Title, board, text and the one red button. The board starts the same thing as the button; it is a shortcut for the
@@ -1245,7 +1413,7 @@
         iconName: "users",
         title: t("home.mode.players.title"),
         body: t("home.mode.players.body"),
-        onClick: () => { startPlayers(); },
+        onClick: () => { openPlayersSetup(); },
       }),
       modeCard({
         key: "classics",
@@ -1966,6 +2134,7 @@
     render,
     startDaily,
     startPlayers,
+    openPlayersSetup,
     startHero,
     openDuelSetup,
     // Pure helpers (also used by the tests).

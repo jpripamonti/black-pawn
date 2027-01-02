@@ -2,7 +2,7 @@
 "use strict";
 
 // Builds js/data/daily.data.js (Ludus.DailyData), the positions of the daily challenge: mistakes of well-known chess
-// streamers in fast Chess.com games, where several moves were good. Notes: docs/DAILY_DATA.md.
+// players in fast Chess.com games, where several moves were good. Notes: docs/DAILY_DATA.md.
 //
 //   node scripts/build-daily.js --find DIR [--total N] [--seconds N] [--jobs N]
 //        looks for mistakes in the games of DIR (<account>-<year>-<month>.json, the monthly archives of the Chess.com
@@ -21,33 +21,41 @@ const SOURCE = path.join(ROOT, "data", "daily", "positions.json");
 const OUT = path.join(ROOT, "js", "data", "daily.data.js");
 
 require(path.join(ROOT, "js", "ludus.js"));
-const { Chess, uciToMove, moveToUci, sanToMove } = require(path.join(ROOT, "js", "chess.js"));
-const { UciEngine, winPct, encodeScore, isMate, seeGain } = require(path.join(ROOT, "scripts", "build-classics.js"));
+["chess", "scoring"].forEach((name) => require(path.join(ROOT, "js", `${name}.js`)));
+const Recent = require(path.join(ROOT, "js", "recent.js")); // what makes a mistake worth playing
+const { UciEngine } = require(path.join(ROOT, "scripts", "build-classics.js"));
 
 // account -> the name shown and the speeds whose games are used
+const FAST = ["blitz", "rapid"];
+// For those with few of them: bullet too, always with enough time on the clock.
+const ALL = ["blitz", "rapid", "bullet"];
 const PLAYERS = {
-  nemsko: { name: "Nemsko", speeds: ["blitz", "rapid"] },
-  gothamchess: { name: "GothamChess", speeds: ["blitz", "rapid"] },
-  // Few blitz games: bullet too, always with MIN_CLOCK on the clock.
-  reyenigma: { name: "ReyEnigma", speeds: ["blitz", "rapid", "bullet"] },
+  nemsko: { name: "Nemsko", speeds: FAST },
+  gothamchess: { name: "GothamChess", speeds: FAST },
+  reyenigma: { name: "ReyEnigma", speeds: ALL },
+  alexandrabotez: { name: "Alexandra Botez", speeds: ALL },
+  annacramling: { name: "Anna Cramling", speeds: FAST },
+  imrosen: { name: "Eric Rosen", speeds: FAST },
+  anna_chess: { name: "Anna Rudolf", speeds: ALL },
+  dinabelenkaya: { name: "Dina Belenkaya", speeds: FAST },
+  jenshahade: { name: "Jennifer Shahade", speeds: ALL },
+  lularobs: { name: "Lula Roberts", speeds: FAST },
+  witty_alien: { name: "Witty Alien", speeds: FAST },
+  chesswithakeem: { name: "Chess with Akeem", speeds: FAST },
+  thechessnerd: { name: "The Chess Nerd", speeds: FAST },
+  blitzstream: { name: "Blitzstream", speeds: FAST },
+  danielrensch: { name: "Danny Rensch", speeds: ALL },
+  agadmator: { name: "agadmator", speeds: ALL },
+  samayraina: { name: "Samay Raina", speeds: FAST },
+  sardoche: { name: "Sardoche", speeds: FAST },
+  hikaru: { name: "Hikaru Nakamura", speeds: FAST },
+  magnuscarlsen: { name: "Magnus Carlsen", speeds: FAST },
+  pepecuenca: { name: "Pepe Cuenca", speeds: FAST },
+  ginger_gm: { name: "GingerGM", speeds: FAST },
+  knvb: { name: "Aman Hambleton", speeds: FAST },
+  gmkrikor: { name: "Krikor", speeds: FAST },
 };
-const MAX_RATING_GAP = 400;
-const FIRST_PLY = 14;
-const LAST_PLY = 80;
-const MIN_CLOCK = 20; // seconds left after the move: a mistake, not a flag
-const WIN_MIN = 35; // win% of the best move: a game still to be decided
-const WIN_MAX = 82;
-const MIN_LOSS = 14; // win% points the move gave up
-const GOOD_WITHIN = 5; // win% points: a move this close to the best one is good too
-const GOOD_MIN = 2;
-const GOOD_MAX = 5;
-const MAX_HANG = 5; // pawns the reply may win outright: a queen or a rook left there teaches little
 const DEPTH = { scan: 9, check: 12, final: 18 };
-const LINES = 6;
-const PV_PLIES = 6;
-const VALUE = { P: 1, N: 3, B: 3, R: 5, Q: 9, K: 0 };
-
-const scoreOf = (line) => encodeScore(line.type, line.value);
 
 function readGames(dir) {
   const byPlayer = {};
@@ -61,10 +69,8 @@ function readGames(dir) {
         console.warn(`${name}: not readable, skipped`);
       }
       games.forEach((game) => {
-        if (game.rules !== "chess" || !game.rated || !game.pgn || !PLAYERS[account].speeds.includes(game.time_class)) return;
-        const side = game.white.username.toLowerCase() === account ? "w" : "b";
-        if (Math.abs(game.white.rating - game.black.rating) > MAX_RATING_GAP) return;
-        byPlayer[account].push({ account, side, url: game.url, speed: game.time_class, year: new Date(game.end_time * 1000).getUTCFullYear(), pgn: game.pgn });
+        const suits = Recent.gameOf(game, account, PLAYERS[account].speeds);
+        if (suits) byPlayer[account].push(suits);
       });
     });
     // A fixed shuffle (by the digits of the address), slower games first: every year gets its chance.
@@ -74,73 +80,8 @@ function readGames(dir) {
   return byPlayer;
 }
 
-function replay(pgn) {
-  const body = pgn.split("\n\n").slice(1).join(" ");
-  const chess = new Chess();
-  const plies = [];
-  for (const [, san, clock] of body.matchAll(/\d+\.+\s*(\S+)\s*\{\[%clk ([\d:.]+)\]\}/g)) {
-    const move = sanToMove(san, chess);
-    if (!move) return [];
-    plies.push({ fen: chess.fen(), uci: moveToUci(move), clock: clock.split(":").reduce((sum, part) => sum * 60 + Number(part), 0) });
-    chess.makeMove(move);
-  }
-  return plies;
-}
-
-function afterMove(fen, uci) {
-  const chess = new Chess(fen);
-  chess.makeMove(uciToMove(uci, chess));
-  return chess;
-}
-
-// Pawns the reply wins on the spot, less what the move itself had just taken.
-function hangs(fen, uci, replyUci) {
-  const before = new Chess(fen);
-  const taken = before.board[uciToMove(uci, before).to];
-  const after = afterMove(fen, uci);
-  const reply = uciToMove(replyUci, after);
-  const victim = after.board[reply.to];
-  if (!victim) return 0;
-  const end = after.clone();
-  end.makeMove(reply);
-  return VALUE[victim.toUpperCase()] - seeGain(end, reply.to) - (taken ? VALUE[taken.toUpperCase()] : 0);
-}
-
-// The position with its analysis, or null when the move was no mistake or the position does not suit.
-async function examine(engine, fen, uci, depth) {
-  const lines = await engine.analyze({ fen, depth, multipv: LINES });
-  const [reply] = await engine.analyze({ fen: afterMove(fen, uci).fen(), depth, multipv: 1 });
-  if (lines.length < GOOD_MIN + 1 || !reply) return null;
-  const best = scoreOf(lines[0]);
-  const played = -scoreOf(reply);
-  const win = winPct(best);
-  if (isMate(best) || win < WIN_MIN || win > WIN_MAX || win - winPct(played) < MIN_LOSS) return null;
-  if (reply.type === "mate" && Math.abs(reply.value) <= 1) return null;
-  const good = lines.filter((line) => win - winPct(scoreOf(line)) <= GOOD_WITHIN);
-  if (good.length < GOOD_MIN || good.length > GOOD_MAX || good.some((line) => line.pv[0] === uci)) return null;
-  if (hangs(fen, uci, reply.pv[0]) >= MAX_HANG) return null;
-  return { fen, uci, score: played, lines: lines.map((line) => [scoreOf(line), line.pv.slice(0, PV_PLIES).join(" ")]) };
-}
-
-// The first position of a game that suits, or null.
-async function searchGame(engine, game) {
-  const plies = replay(game.pgn);
-  let before = null;
-  for (let i = FIRST_PLY; i < Math.min(plies.length, LAST_PLY); i += 1) {
-    const [line] = await engine.analyze({ fen: plies[i].fen, depth: DEPTH.scan, multipv: 1 });
-    if (!line) return null;
-    const now = scoreOf(line);
-    const move = plies[i - 1];
-    const mover = i % 2 ? "w" : "b";
-    if (before !== null && mover === game.side && move.clock >= MIN_CLOCK && winPct(before) >= WIN_MIN && winPct(before) <= WIN_MAX + 3
-      && winPct(before) - winPct(-now) >= MIN_LOSS && await examine(engine, move.fen, move.uci, DEPTH.check)) {
-      const found = await examine(engine, move.fen, move.uci, DEPTH.final);
-      if (found) return { player: game.account, year: game.year, speed: game.speed, url: game.url, ...found };
-    }
-    before = now;
-  }
-  return null;
-}
+// The engine as Ludus.Recent asks for it.
+const analyzeWith = (engine) => (fen, depth, multipv) => engine.analyze({ fen, depth, multipv });
 
 // Nobody twice in a row while there is someone else: each time, whoever has the largest share still to come.
 function spread(found, previous) {
@@ -188,7 +129,7 @@ async function find(dir, { total, seconds, jobs }) {
     const engine = new UciEngine();
     await engine.init();
     for (let game = next(); game && found.length < total && Date.now() < end; game = next()) {
-      const entry = await searchGame(engine, game);
+      const entry = await Recent.searchGame(analyzeWith(engine), game, DEPTH);
       seen.add(game.url);
       const key = entry && entry.fen.split(" ").slice(0, 4).join(" ");
       if (entry && !fens.has(key)) {
@@ -236,7 +177,7 @@ async function main(argv) {
   console.log(`js/data/daily.data.js: ${readSource().length} positions, ${Math.round(fs.statSync(OUT).size / 1024)} KB`);
 }
 
-module.exports = { PLAYERS, GOOD_MIN, built, readSource, replay, spread };
+module.exports = { PLAYERS, built, readSource, spread };
 
 if (require.main === module) {
   main(process.argv.slice(2)).then(() => process.exit(0), (error) => {

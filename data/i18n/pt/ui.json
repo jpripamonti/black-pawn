@@ -5000,8 +5000,8 @@
   "Suas partidas"
  ],
  "home.mode.players.body": [
-  "Mistakes by Nemsko, GothamChess and ReyEnigma in fast games. Find a better move.",
-  "Erros de Nemsko, GothamChess e ReyEnigma em partidas rápidas. Encontre um lance melhor."
+  "Mistakes by GothamChess, Nemsko, Hikaru and many more. Also from the games they played these days.",
+  "Erros de GothamChess, Nemsko, Hikaru e muitos outros. Também das partidas que eles jogaram nestes dias."
  ],
  "home.mode.players.title": [
   "Well-known players",
@@ -5211,9 +5211,69 @@
   "This can take several minutes. Leave this page open. If you start a session, what we have found so far stays saved.",
   "Isso pode levar vários minutos. Deixe esta página aberta. Se você começar uma sessão, o que já encontramos fica salvo."
  ],
+ "home.players.all": [
+  "Everyone",
+  "Todos"
+ ],
  "home.players.error": [
   "We could not load the games. Check your connection and try again.",
   "Não conseguimos carregar as partidas. Confira sua conexão e tente de novo."
+ ],
+ "home.players.found": [
+  "{n} of {total} positions found",
+  "{n} de {total} posições encontradas"
+ ],
+ "home.players.noEngine": [
+  "We could not load the engine that looks for the mistakes. Try again or play the saved ones.",
+  "Não conseguimos carregar o motor que procura os erros. Tente de novo ou jogue as salvas."
+ ],
+ "home.players.none": [
+  "We found no mistakes in their latest games. Try another player or the saved ones.",
+  "Não encontramos erros nas últimas partidas. Tente outro jogador ou as partidas salvas."
+ ],
+ "home.players.offline": [
+  "Chess.com did not answer. Check your connection and try again in a while, or play the saved ones.",
+  "O Chess.com não respondeu. Confira sua conexão e tente daqui a pouco, ou jogue as salvas."
+ ],
+ "home.players.playFound": [
+  "Play what we found",
+  "Jogar com o que achamos"
+ ],
+ "home.players.recent": [
+  "From these days",
+  "Destes dias"
+ ],
+ "home.players.recent.hint": [
+  "We download their latest games from Chess.com and look for the mistakes now. It can take a minute or more and uses battery.",
+  "Baixamos do Chess.com as últimas partidas deles e procuramos os erros agora. Pode levar um minuto ou mais e gasta bateria."
+ ],
+ "home.players.saved": [
+  "Saved",
+  "Salvas"
+ ],
+ "home.players.saved.hint": [
+  "They start at once, even without a connection.",
+  "Começam na hora, mesmo sem conexão."
+ ],
+ "home.players.search": [
+  "Search and play",
+  "Procurar e jogar"
+ ],
+ "home.players.searching": [
+  "Looking at the latest games of {name}…",
+  "Olhando as últimas partidas de {name}…"
+ ],
+ "home.players.source": [
+  "Games",
+  "Partidas"
+ ],
+ "home.players.start": [
+  "Play",
+  "Jogar"
+ ],
+ "home.players.who": [
+  "Player",
+  "Jogador"
  ],
  "home.retry": [
   "Try again",

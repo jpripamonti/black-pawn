@@ -1613,7 +1613,7 @@
     const quote = noteQuote(context, lang);
     const right = answer.uci && (playedBest(context, answer) || Boolean(answer.assessment && (answer.assessment.qualityCode === "perfect" || answer.assessment.isBest)));
     const line = right && !quote && !list.length ? bestLineText(context, lang) : "";
-    // The move of the person's own game, or the streamer's of a daily challenge, when it is not the one they have just played.
+    // The move of the person's own game, or the well-known player's of a daily challenge, when it is not the one they have just played.
     const gameMove = context.master && Array.isArray(context.master.messages) && context.master.uci !== answer.uci ? insightTexts({ insights: context.master }, lang).filter((entry) => !list.some((other) => other.text === entry.text)) : [];
     const item = (node, words, label) => h("li", { class: "co-insight" },
       h("span", { class: "co-insight-icon", "aria-hidden": "true" }, node),

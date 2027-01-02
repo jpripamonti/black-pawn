@@ -22,7 +22,7 @@ const { createFakeLocalStorage } = require("./_fakedom.js");
 const repoRoot = path.resolve(__dirname, "..", "..");
 const SCRIPTS = [
   "js/ludus.js", "js/chess.js", "js/pgn.js", "js/scoring.js", "js/settings.js", "js/profile.js",
-  "js/facts.js", "js/classics.js", "js/data/classics.data.js", "js/daily.js", "js/data/daily.data.js", "js/ui/kit.js", "js/ui/shell.js", "js/ui/home.js",
+  "js/facts.js", "js/classics.js", "js/data/classics.data.js", "js/daily.js", "js/recent.js", "js/data/daily.data.js", "js/ui/kit.js", "js/ui/shell.js", "js/ui/home.js",
 ];
 
 function createEnv({ language = "es" } = {}) {
@@ -30,6 +30,7 @@ function createEnv({ language = "es" } = {}) {
   const storageMap = new Map();
   const location = { hash: "", pathname: "/", search: "" };
   const sandbox = {
+    AbortController,
     console, setTimeout, clearTimeout, Date, Math, JSON, Object, Array, String, Number, Promise, Map, Set, Intl, URL, structuredClone,
     document: doc,
     navigator: { languages: [language], language },
@@ -307,6 +308,34 @@ test("home: the well-known players card starts ten of their mistakes, and not th
     assert.ok(position.mistake.name);
     assert.strictEqual(position.dailyKey, undefined, "it does not complete today's challenge");
   });
+});
+
+test("home: the players dialog searches their latest games, plays what it finds and says when there is nothing", async () => {
+  const { Ludus, els, calls } = createEnv();
+  Ludus.Screens.home.mount(els.homeEl);
+  Ludus.router.show("home");
+  await flush();
+  Ludus.game.loadEngine = async () => true;
+  let answer = [];
+  const asked = [];
+  Ludus.Recent.find = async (options) => { asked.push(options); options.onProgress({ account: options.accounts[0], found: answer }); return answer; };
+  const handle = await Ludus.Screens.home.openPlayersSetup();
+  const button = handle.el.querySelector(".modal-actions .btn");
+  assert.strictEqual(text(button), "Jugar");
+  const radio = findAll(handle.el, (el) => el.tagName === "INPUT" && el.getAttribute("value") === "recent")[0];
+  radio.dispatch("change");
+  assert.strictEqual(text(button), "Buscar y jugar");
+  button.click();
+  await flush();
+  assert.ok(asked[0].accounts.length > 2, "everyone");
+  assert.ok(text(findAll(handle.el, byClass("field-error"))[0]).startsWith("No encontramos errores"));
+  const daily = Ludus.DailyData.positions[5];
+  answer = [{ player: daily[0], year: daily[1], speed: daily[2], fen: daily[3], uci: daily[4], score: daily[5], lines: daily[6], endTime: 1798800000 }];
+  button.click();
+  await flush();
+  const spec = calls.sessions[calls.sessions.length - 1];
+  assert.strictEqual(spec.title, "Jugadores conocidos · De estos días");
+  assert.strictEqual(spec.positions.length, 1);
 });
 
 test("home: a populated profile shows stats, due count and an enabled review card", async () => {
