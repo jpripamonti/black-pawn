@@ -316,7 +316,7 @@ test("hub: someone new gets today's challenge like everybody else, from the butt
   });
   assert.ok(env.Ludus.Classics.list().length > 0, "home leaves the classics loaded for the other screens");
   // What needs nothing from the person goes first, the empty review last, and there is no row for empty numbers.
-  assert.deepStrictEqual(findAll(root, dataMode).map(dataMode), ["classics", "own", "openings", "duel", "review"]);
+  assert.deepStrictEqual(findAll(root, dataMode).map(dataMode), ["players", "classics", "own", "openings", "duel", "review"]);
   assert.strictEqual(findAll(root, (el) => el.getAttribute("data-fkey") === "tile-progress").length, 0);
 });
 

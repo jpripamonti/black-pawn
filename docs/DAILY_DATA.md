@@ -8,7 +8,11 @@ solution: two to five moves were good, and the person has to find one of them.
 | `data/daily/positions.json` | The positions, one per line, with the address of the game. Append-only: entry 0 is the challenge of 2027-01-01, entry 1 the next day's. |
 | `scripts/build-daily.js` | Finds positions and writes the data file (`--check`: fails when it is out of date; part of `npm test`). |
 | `js/data/daily.data.js` | Generated, loaded when needed: `Ludus.DailyData`. |
-| `js/daily.js` | `Ludus.Daily`: the position of a day. |
+| `js/daily.js` | `Ludus.Daily`: the position of a day, and the ones of the "Jugadores conocidos" section. |
+
+The section "Jugadores conocidos" of the home screen plays the same list at any time, ten positions a session. It leaves the
+challenges of the coming year for the end, so that nobody meets one early. Its rounds keep the source and the kind "daily"
+(stored progress knows no other); only the challenge itself carries a `dailyKey`.
 
 ## Adding positions
 

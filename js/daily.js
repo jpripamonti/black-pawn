@@ -4,6 +4,9 @@
 //   Ludus.Daily.load()           lazy, idempotent -> Promise<void>; the rest gives null / 0 until then
 //   Ludus.Daily.count()          how many positions there are: that many days go by before one comes back
 //   Ludus.Daily.position(key)    the Position (docs/ARCHITECTURE.md section 9) of the day "YYYY-MM-DD", the same for everybody
+//   Ludus.Daily.practice(key, count, { later, random })   Position[] to play at any time on the day "YYYY-MM-DD": never the
+//                                challenge of that day, and none of the coming year's while there are others; the FENs in
+//                                `later` (the ones already solved) go last
 //   Ludus.Daily.byFen(fen)       that position, or null (a notebook card only keeps the FEN)
 //
 // The list is the calendar: entry 0 is the challenge of FIRST_DAY, entry 1 the one of the next day. New positions go at
@@ -19,6 +22,7 @@
   const DATA_PATH = "js/data/daily.data.js";
   const DATA_VERSION = 1;
   const DAY_MS = 86400000;
+  const RESERVED_DAYS = 365;
   const FIRST_DAY = Date.UTC(2027, 0, 1) / DAY_MS;
   // Whoever played against the streamer is not named.
   const OPPONENT = "(rival)";
@@ -82,11 +86,34 @@
     };
   }
 
-  function position(key) {
+  // The place in the list of the challenge of a day, -1 when there is none.
+  function indexOf(key) {
     const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(key));
-    if (!data() || !match) return null;
+    if (!data() || !match) return -1;
     const day = Date.UTC(Number(match[1]), Number(match[2]) - 1, Number(match[3])) / DAY_MS - FIRST_DAY;
-    return toPosition(data().positions[((day % count()) + count()) % count()]);
+    return ((day % count()) + count()) % count();
+  }
+
+  function position(key) {
+    const index = indexOf(key);
+    return index < 0 ? null : toPosition(data().positions[index]);
+  }
+
+  function practice(key, wanted, options) {
+    const today = indexOf(key);
+    if (today < 0) return [];
+    const opts = options || {};
+    const random = typeof opts.random === "function" ? opts.random : Math.random;
+    const later = new Set(opts.later || []);
+    return data().positions
+      .map((entry, index) => {
+        const days = (index - today + count()) % count(); // until it is the challenge
+        return { entry, days, rank: (later.has(entry[3]) ? 2 : 0) + (days <= RESERVED_DAYS ? 1 : 0), dice: random() };
+      })
+      .filter((item) => item.days > 0)
+      .sort((a, b) => a.rank - b.rank || a.dice - b.dice)
+      .slice(0, wanted)
+      .map((item) => toPosition(item.entry));
   }
 
   function byFen(fen) {
@@ -94,5 +121,5 @@
     return entry ? toPosition(entry) : null;
   }
 
-  return { DATA_PATH, load, count, position, byFen };
+  return { DATA_PATH, load, count, position, practice, byFen };
 });

@@ -184,7 +184,7 @@ async function runViewport(browser, viewport) {
     await waitForScreen(page, "home");
     await page.locator("#screen-home .home-mode").first().waitFor({ state: "visible" });
     const modes = await page.locator("#screen-home .home-mode").evaluateAll((cards) => cards.map((card) => card.getAttribute("data-mode")));
-    assert.deepStrictEqual(modes, ["classics", "own", "openings", "duel", "review"], "the five mode cards");
+    assert.deepStrictEqual(modes, ["players", "classics", "own", "openings", "duel", "review"], "the six mode cards");
     for (const mode of ["own", "classics", "duel"]) {
       assert.strictEqual(await page.locator(`#screen-home .home-mode[data-mode="${mode}"]`).isVisible(), true, `the ${mode} card is visible`);
     }

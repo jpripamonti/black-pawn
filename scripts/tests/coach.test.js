@@ -196,7 +196,7 @@ test("text: every key the coach asks for exists in es and en, and none is left u
   // Keys built from a template: the families and what fills them.
   const families = [];
   Coach.QUALITY_CODES.forEach((code2) => families.push(`coach.verdict.${code2}`));
-  ["classic", "own", "review", "daily", "openings"].forEach((kind) => families.push(`coach.think.eyebrow.${kind}`));
+  ["classic", "own", "review", "daily", "players", "openings"].forEach((kind) => families.push(`coach.think.eyebrow.${kind}`));
   ["great", "good", "ok", "low"].forEach((tone) => families.push(`coach.sum.tone.${tone}`));
   families.forEach((key) => asked.add(key));
   asked.forEach((key) => {
@@ -367,6 +367,9 @@ test("positionModel: a daily challenge says who went wrong there", () => {
   const position = { fen: "8/8/8/8/8/8/8/K1k5 w - - 0 1", source: "daily", mistake: { name: "Nemsko" }, meta: { players: "Nemsko vs (rival)", year: "2026", sideToMove: "w" } };
   assert.strictEqual(Coach.positionModel({ position, session: { kind: "daily" }, lang: "es" }).mistakeBy, "Nemsko");
   assert.strictEqual(Coach.positionModel({ position: { ...position, mistake: undefined }, session: { kind: "daily" }, lang: "es" }).mistakeBy, "");
+  const eyebrow = (extra) => Coach.positionModel({ position: { ...position, ...extra }, session: { kind: "daily" }, lang: "es" }).eyebrow;
+  assert.strictEqual(eyebrow({ dailyKey: "2027-01-02" }), "Desafío diario");
+  assert.strictEqual(eyebrow({ dailyKey: undefined }), "Jugadores conocidos");
 });
 
 test("positionModel: the card of a classic, an own game and a review; nothing missing breaks it", () => {

@@ -3419,6 +3419,10 @@
   "Your game",
   "Sua partida"
  ],
+ "coach.think.eyebrow.players": [
+  "Well-known players",
+  "Jogadores conhecidos"
+ ],
  "coach.think.eyebrow.review": [
   "Mistake review",
   "Revisão de erros"
@@ -4995,6 +4999,14 @@
   "Your games",
   "Suas partidas"
  ],
+ "home.mode.players.body": [
+  "Mistakes by Nemsko, GothamChess and ReyEnigma in fast games. Find a better move.",
+  "Erros de Nemsko, GothamChess e ReyEnigma em partidas rápidas. Encontre um lance melhor."
+ ],
+ "home.mode.players.title": [
+  "Well-known players",
+  "Jogadores conhecidos"
+ ],
  "home.mode.review.badge": [
   "To review",
   "Para revisar"
@@ -5198,6 +5210,10 @@
  "home.offline.wait": [
   "This can take several minutes. Leave this page open. If you start a session, what we have found so far stays saved.",
   "Isso pode levar vários minutos. Deixe esta página aberta. Se você começar uma sessão, o que já encontramos fica salvo."
+ ],
+ "home.players.error": [
+  "We could not load the games. Check your connection and try again.",
+  "Não conseguimos carregar as partidas. Confira sua conexão e tente de novo."
  ],
  "home.retry": [
   "Try again",
@@ -6836,8 +6852,8 @@
   "Partida clássica"
  ],
  "notebook.origin.daily": [
-  "Daily challenge",
-  "Desafio do dia"
+  "Well-known players",
+  "Jogadores conhecidos"
  ],
  "notebook.origin.move": [
   "Move {n}",
@@ -6976,8 +6992,8 @@
   "Clássicas"
  ],
  "notebook.source.daily": [
-  "Daily challenge",
-  "Desafio do dia"
+  "Well-known players",
+  "Jogadores conhecidos"
  ],
  "notebook.source.notebook": [
   "Notebook",
@@ -7844,8 +7860,8 @@
   "Clássicas"
  ],
  "progress.sessions.kind.daily": [
-  "Daily challenge",
-  "Desafio do dia"
+  "Well-known players",
+  "Jogadores conhecidos"
  ],
  "progress.sessions.kind.duel": [
   "Duel",
@@ -7896,8 +7912,8 @@
   "Clássicas"
  ],
  "progress.source.daily": [
-  "Daily challenge",
-  "Desafio do dia"
+  "Well-known players",
+  "Jogadores conhecidos"
  ],
  "progress.source.notebook": [
   "Notebook review",

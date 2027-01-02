@@ -16,6 +16,7 @@
 //                                     challenge; hide() is a no-op.
 //   Ludus.Screens.home.startDaily()   starts today's daily challenge (also what the
 //                                     "#/daily" hash and the PWA shortcut call).
+//   Ludus.Screens.home.startPlayers() starts a session of mistakes of well-known players (Ludus.Daily.practice).
 //   Ludus.Screens.home.startHero()    starts what the red button offers (today's
 //                                     challenge, review or the classics screen).
 //   Ludus.Screens.home.openDuelSetup({ source }) opens the duel setup dialog ("openings" chosen beforehand, or the mix).
@@ -163,6 +164,9 @@
       "home.mode.own.body": "Traemos tus partidas de Lichess o Chess.com y encontramos dónde te equivocaste.",
       "home.mode.classics.title": "Partidas clásicas",
       "home.mode.classics.body": "Posiciones clave de las grandes partidas de la historia, con la jugada del maestro.",
+      "home.mode.players.title": "Jugadores conocidos",
+      "home.mode.players.body": "Errores de Nemsko, GothamChess y ReyEnigma en partidas rápidas. Encontrá una jugada mejor.",
+      "home.players.error": "No pudimos cargar las partidas. Revisá tu conexión e intentá de nuevo.",
       "home.mode.review.title": "Repasar tus errores",
       "home.mode.review.due.one": "1 posición te espera. Repasarla hoy es lo que más rinde.",
       "home.mode.review.due": "{n} posiciones te esperan. Repasarlas hoy es lo que más rinde.",
@@ -352,6 +356,9 @@
       "home.mode.own.body": "We fetch your Lichess or Chess.com games and find where you went wrong.",
       "home.mode.classics.title": "Classic games",
       "home.mode.classics.body": "Key positions from the great games of history, with the master's move.",
+      "home.mode.players.title": "Well-known players",
+      "home.mode.players.body": "Mistakes by Nemsko, GothamChess and ReyEnigma in fast games. Find a better move.",
+      "home.players.error": "We could not load the games. Check your connection and try again.",
       "home.mode.review.title": "Review your mistakes",
       "home.mode.review.due.one": "1 position is waiting. Reviewing it today pays off the most.",
       "home.mode.review.due": "{n} positions are waiting. Reviewing them today pays off the most.",
@@ -520,6 +527,7 @@
   }
 
   const DUEL_COUNTS = [5, 10, 20];
+  const PLAYERS_COUNT = 10;
 
   // A duel player may have a name as long as a profile's (Profile.constants.NAME_MAX; 24 is the same number for a page without
   // the profile module), so the name of a profile that plays is never cut in silence (RC-2).
@@ -1087,6 +1095,20 @@
     return run();
   }
 
+  // The mistakes of well-known players at any time, as many sessions as the person wants; the daily challenge is apart.
+  async function startPlayers() {
+    const { Daily, Profile } = L();
+    try {
+      await Daily.load();
+    } catch (error) {
+      logError("[Ludus.home] the games of well-known players could not be loaded", error);
+      toast(t("home.players.error"), "error");
+      return false;
+    }
+    const later = Profile && typeof Profile.solvedFens === "function" ? Profile.solvedFens() : [];
+    return startSession({ kind: "daily", title: t("home.mode.players.title"), mode: "solo", positions: Daily.practice(dailyKeyNow(), PLAYERS_COUNT, { later }) });
+  }
+
   // Title, board, text and the one red button. The board starts the same thing as the button; it is a shortcut for the
   // finger and the mouse, so the keyboard and the screen reader meet the action once.
   function heroSection({ kind, title, board, body, notes, button }) {
@@ -1219,6 +1241,13 @@
         extra: theoryDue > 0 ? countBadge(theoryDue, t("home.mode.review.badge")) : null,
       }),
       modeCard({
+        key: "players",
+        iconName: "users",
+        title: t("home.mode.players.title"),
+        body: t("home.mode.players.body"),
+        onClick: () => { startPlayers(); },
+      }),
+      modeCard({
         key: "classics",
         iconName: "columns",
         title: t("home.mode.classics.title"),
@@ -1248,8 +1277,8 @@
     // What helps most goes first: the review while something is due; for someone new, what needs nothing from them.
     const played = data.stats && data.stats.totalPositions > 0;
     const order = due > 0
-      ? ["review", "own", "openings", "classics", "duel"]
-      : played ? ["own", "openings", "classics", "review", "duel"] : ["classics", "own", "openings", "duel", "review"];
+      ? ["review", "own", "players", "openings", "classics", "duel"]
+      : played ? ["own", "players", "openings", "classics", "review", "duel"] : ["players", "classics", "own", "openings", "duel", "review"];
     const place = (card) => (theoryDue > 0 && card.getAttribute("data-mode") === "openings" ? (due > 0 ? 0.5 : -1) : order.indexOf(card.getAttribute("data-mode")));
     cards.sort((a, b) => place(a) - place(b));
     return h("section", { class: "home-section", "aria-labelledby": "home-modes-title" },
@@ -1936,6 +1965,7 @@
     },
     render,
     startDaily,
+    startPlayers,
     startHero,
     openDuelSetup,
     // Pure helpers (also used by the tests).

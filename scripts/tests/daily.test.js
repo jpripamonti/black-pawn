@@ -66,6 +66,24 @@ test("every position: a real mistake, more than one good move, and the opponent 
   assert.strictEqual(Classics.displayName("(rival)", "en"), "Opponent");
 });
 
+test("practice: never today's challenge, the coming year's only when nothing else is left, the solved ones last", async () => {
+  await Daily.load();
+  const today = 40;
+  const key = keyOf(today);
+  const dayOf = new Map(readSource().map((entry, n) => [entry.fen, (n - today + Daily.count()) % Daily.count()]));
+  const all = Daily.practice(key, 5000);
+  assert.strictEqual(all.length, Daily.count() - 1);
+  assert.strictEqual(new Set(all.map((position) => position.fen)).size, all.length);
+  assert.ok(!all.some((position) => position.fen === Daily.position(key).fen));
+  const free = Daily.count() - 1 - 365;
+  assert.ok(all.slice(0, free).every((position) => dayOf.get(position.fen) > 365));
+  const later = all.slice(0, 20).map((position) => position.fen);
+  const next = Daily.practice(key, 5000, { later }).map((position) => position.fen);
+  assert.deepStrictEqual(next.slice(-20).sort(), later.slice().sort());
+  assert.strictEqual(Daily.practice(key, 10).length, 10);
+  assert.deepStrictEqual(Daily.practice("hello", 10), []);
+});
+
 test("byFen brings the mistake back for a review", async () => {
   await Daily.load();
   const position = Daily.position("2027-03-01");

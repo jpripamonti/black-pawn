@@ -3419,6 +3419,10 @@
   "Your game",
   "La tua partita"
  ],
+ "coach.think.eyebrow.players": [
+  "Well-known players",
+  "Giocatori famosi"
+ ],
  "coach.think.eyebrow.review": [
   "Mistake review",
   "Ripasso degli errori"
@@ -4995,6 +4999,14 @@
   "Your games",
   "Le tue partite"
  ],
+ "home.mode.players.body": [
+  "Mistakes by Nemsko, GothamChess and ReyEnigma in fast games. Find a better move.",
+  "Errori di Nemsko, GothamChess e ReyEnigma in partite veloci. Trova una mossa migliore."
+ ],
+ "home.mode.players.title": [
+  "Well-known players",
+  "Giocatori famosi"
+ ],
  "home.mode.review.badge": [
   "To review",
   "Da ripassare"
@@ -5198,6 +5210,10 @@
  "home.offline.wait": [
   "This can take several minutes. Leave this page open. If you start a session, what we have found so far stays saved.",
   "Può richiedere diversi minuti. Lascia aperta questa pagina. Se inizi una sessione, quello che abbiamo trovato finora resta salvato."
+ ],
+ "home.players.error": [
+  "We could not load the games. Check your connection and try again.",
+  "Non siamo riusciti a caricare le partite. Controlla la connessione e riprova."
  ],
  "home.retry": [
   "Try again",
@@ -6836,8 +6852,8 @@
   "Partita classica"
  ],
  "notebook.origin.daily": [
-  "Daily challenge",
-  "Sfida del giorno"
+  "Well-known players",
+  "Giocatori famosi"
  ],
  "notebook.origin.move": [
   "Move {n}",
@@ -6976,8 +6992,8 @@
   "Classiche"
  ],
  "notebook.source.daily": [
-  "Daily challenge",
-  "Sfida del giorno"
+  "Well-known players",
+  "Giocatori famosi"
  ],
  "notebook.source.notebook": [
   "Notebook",
@@ -7844,8 +7860,8 @@
   "Classiche"
  ],
  "progress.sessions.kind.daily": [
-  "Daily challenge",
-  "Sfida del giorno"
+  "Well-known players",
+  "Giocatori famosi"
  ],
  "progress.sessions.kind.duel": [
   "Duel",
@@ -7896,8 +7912,8 @@
   "Classiche"
  ],
  "progress.source.daily": [
-  "Daily challenge",
-  "Sfida del giorno"
+  "Well-known players",
+  "Giocatori famosi"
  ],
  "progress.source.notebook": [
   "Notebook review",

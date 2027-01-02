@@ -201,7 +201,7 @@ test("helpers: hash routes, date key, greeting part, duel players, counts", () =
   assert.strictEqual(helpers.resolveDuelPlayers([], profiles).ok, false);
 });
 
-test("home: first run is designed (greeting, five modes, disabled review, daily, fact), all through text nodes", async () => {
+test("home: first run is designed (greeting, six modes, disabled review, daily, fact), all through text nodes", async () => {
   const { Ludus, els, shown } = createEnv();
   Ludus.Screens.home.mount(els.homeEl);
   Ludus.router.show("home");
@@ -209,12 +209,12 @@ test("home: first run is designed (greeting, five modes, disabled review, daily,
   const root = els.homeEl;
   assert.strictEqual(text(findAll(root, byClass("home-greeting"))[0]), "¡Hola! ¿Empezamos?");
   const modes = findAll(root, (el) => el.hasAttribute("data-mode"));
-  assert.deepStrictEqual(modes.map((el) => el.getAttribute("data-mode")), ["classics", "own", "openings", "duel", "review"]);
+  assert.deepStrictEqual(modes.map((el) => el.getAttribute("data-mode")), ["players", "classics", "own", "openings", "duel", "review"]);
   const review = modes.find(byData("data-mode", "review"));
   assert.strictEqual(review.tagName, "DIV", "with nothing to review the card is not a button");
   assert.ok(review.classList.contains("is-disabled"));
   assert.ok(text(review).includes("Todavía no hay errores para repasar"));
-  assert.ok(modes.filter((m) => m.tagName === "BUTTON").length === 4);
+  assert.ok(modes.filter((m) => m.tagName === "BUTTON").length === 5);
   assert.ok(findAll(root, byClass("home-daily")).length === 1);
   assert.strictEqual(findAll(root, byClass("mini-board")).length, 1, "the daily position is drawn");
   assert.ok(findAll(root, byClass("home-fact-text"))[0].textContent.length > 20);
@@ -292,6 +292,21 @@ test("home: mode cards route to the right place", async () => {
   delete Ludus.game.openOwnGamesSetup;
   findAll(els.homeEl, byData("data-mode", "own"))[0].click();
   assert.strictEqual(Ludus.router.current(), "setup");
+});
+
+test("home: the well-known players card starts ten of their mistakes, and not the daily challenge", async () => {
+  const { Ludus, els, calls } = createEnv();
+  Ludus.Screens.home.mount(els.homeEl);
+  Ludus.router.show("home");
+  await flush();
+  await Ludus.Screens.home.startPlayers();
+  const spec = calls.sessions[calls.sessions.length - 1];
+  assert.strictEqual(spec.title, "Jugadores conocidos");
+  assert.strictEqual(spec.positions.length, 10);
+  spec.positions.forEach((position) => {
+    assert.ok(position.mistake.name);
+    assert.strictEqual(position.dailyKey, undefined, "it does not complete today's challenge");
+  });
 });
 
 test("home: a populated profile shows stats, due count and an enabled review card", async () => {

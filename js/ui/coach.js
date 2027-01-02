@@ -299,6 +299,7 @@
       "coach.think.eyebrow.review": "Repaso de errores",
       "coach.think.eyebrow.school": "Escuela de ajedrez",
       "coach.think.eyebrow.daily": "Desafío diario",
+      "coach.think.eyebrow.players": "Jugadores conocidos",
       "coach.think.master": "Te ponés en el lugar de {name}.",
       "coach.think.move": "Jugada {n}",
       "coach.think.hints": "Pistas: la pieza (-{p1}%), la idea (-{p2}%) o la jugada entera (0 puntos).",
@@ -519,6 +520,7 @@
       "coach.think.eyebrow.review": "Mistake review",
       "coach.think.eyebrow.school": "Chess school",
       "coach.think.eyebrow.daily": "Daily challenge",
+      "coach.think.eyebrow.players": "Well-known players",
       "coach.think.master": "You play as {name}.",
       "coach.think.move": "Move {n}",
       "coach.think.hints": "Hints: the piece (-{p1}%), the idea (-{p2}%) or the whole move (0 points).",
@@ -894,7 +896,7 @@
     const kindInfo = classic && classic.kind ? themeInfo(classic.kind, lang) : null;
     const side = meta.sideToMove === "b" ? "b" : "w";
     // An exercise of the chess school is played like a review, but nobody missed it before.
-    const eyebrowKind = position.lesson ? "school" : ["classic", "own", "review", "daily", "openings"].includes(kind) ? kind : "own";
+    const eyebrowKind = position.lesson ? "school" : kind === "daily" && !position.dailyKey ? "players" : ["classic", "own", "review", "daily", "openings"].includes(kind) ? kind : "own";
     const link = kind === "own" || position.source === "own" ? safeGameUrl(meta.site) : null;
     const note = classic && classic.note && typeof classic.note === "object" ? noteText(classic.note, lang) : "";
     return {

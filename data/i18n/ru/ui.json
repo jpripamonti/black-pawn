@@ -3419,6 +3419,10 @@
   "Your game",
   "Ваша партия"
  ],
+ "coach.think.eyebrow.players": [
+  "Well-known players",
+  "Известные шахматисты"
+ ],
  "coach.think.eyebrow.review": [
   "Mistake review",
   "Повторение ошибок"
@@ -4995,6 +4999,14 @@
   "Your games",
   "Ваши партии"
  ],
+ "home.mode.players.body": [
+  "Mistakes by Nemsko, GothamChess and ReyEnigma in fast games. Find a better move.",
+  "Ошибки Nemsko, GothamChess и ReyEnigma в быстрых партиях. Найдите ход получше."
+ ],
+ "home.mode.players.title": [
+  "Well-known players",
+  "Известные шахматисты"
+ ],
  "home.mode.review.badge": [
   "To review",
   "Пора повторить"
@@ -5198,6 +5210,10 @@
  "home.offline.wait": [
   "This can take several minutes. Leave this page open. If you start a session, what we have found so far stays saved.",
   "Это может занять несколько минут. Не закрывайте страницу. Если начнёте тренировку, всё уже найденное сохранится."
+ ],
+ "home.players.error": [
+  "We could not load the games. Check your connection and try again.",
+  "Не удалось загрузить партии. Проверьте подключение и попробуйте ещё раз."
  ],
  "home.retry": [
   "Try again",
@@ -6836,8 +6852,8 @@
   "Классическая партия"
  ],
  "notebook.origin.daily": [
-  "Daily challenge",
-  "Задача дня"
+  "Well-known players",
+  "Известные шахматисты"
  ],
  "notebook.origin.move": [
   "Move {n}",
@@ -6976,8 +6992,8 @@
   "Классика"
  ],
  "notebook.source.daily": [
-  "Daily challenge",
-  "Задача дня"
+  "Well-known players",
+  "Известные шахматисты"
  ],
  "notebook.source.notebook": [
   "Notebook",
@@ -7844,8 +7860,8 @@
   "Классика"
  ],
  "progress.sessions.kind.daily": [
-  "Daily challenge",
-  "Задача дня"
+  "Well-known players",
+  "Известные шахматисты"
  ],
  "progress.sessions.kind.duel": [
   "Duel",
@@ -7896,8 +7912,8 @@
   "Классика"
  ],
  "progress.source.daily": [
-  "Daily challenge",
-  "Задача дня"
+  "Well-known players",
+  "Известные шахматисты"
  ],
  "progress.source.notebook": [
   "Notebook review",

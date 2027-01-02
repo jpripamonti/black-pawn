@@ -3419,6 +3419,10 @@
   "Your game",
   "Ta partie"
  ],
+ "coach.think.eyebrow.players": [
+  "Well-known players",
+  "Joueurs connus"
+ ],
  "coach.think.eyebrow.review": [
   "Mistake review",
   "Révision des erreurs"
@@ -4995,6 +4999,14 @@
   "Your games",
   "Tes parties"
  ],
+ "home.mode.players.body": [
+  "Mistakes by Nemsko, GothamChess and ReyEnigma in fast games. Find a better move.",
+  "Des erreurs de Nemsko, GothamChess et ReyEnigma dans des parties rapides. Trouve un meilleur coup."
+ ],
+ "home.mode.players.title": [
+  "Well-known players",
+  "Joueurs connus"
+ ],
  "home.mode.review.badge": [
   "To review",
   "À réviser"
@@ -5198,6 +5210,10 @@
  "home.offline.wait": [
   "This can take several minutes. Leave this page open. If you start a session, what we have found so far stays saved.",
   "Cela peut prendre plusieurs minutes. Laisse cette page ouverte. Si tu lances une séance, ce que nous avons déjà trouvé reste enregistré."
+ ],
+ "home.players.error": [
+  "We could not load the games. Check your connection and try again.",
+  "Impossible de charger les parties. Vérifie ta connexion et réessaie."
  ],
  "home.retry": [
   "Try again",
@@ -6836,8 +6852,8 @@
   "Partie classique"
  ],
  "notebook.origin.daily": [
-  "Daily challenge",
-  "Défi du jour"
+  "Well-known players",
+  "Joueurs connus"
  ],
  "notebook.origin.move": [
   "Move {n}",
@@ -6976,8 +6992,8 @@
   "Classiques"
  ],
  "notebook.source.daily": [
-  "Daily challenge",
-  "Défi du jour"
+  "Well-known players",
+  "Joueurs connus"
  ],
  "notebook.source.notebook": [
   "Notebook",
@@ -7844,8 +7860,8 @@
   "Classiques"
  ],
  "progress.sessions.kind.daily": [
-  "Daily challenge",
-  "Défi du jour"
+  "Well-known players",
+  "Joueurs connus"
  ],
  "progress.sessions.kind.duel": [
   "Duel",
@@ -7896,8 +7912,8 @@
   "Classiques"
  ],
  "progress.source.daily": [
-  "Daily challenge",
-  "Défi du jour"
+  "Well-known players",
+  "Joueurs connus"
  ],
  "progress.source.notebook": [
   "Notebook review",

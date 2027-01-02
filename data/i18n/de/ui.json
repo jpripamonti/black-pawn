@@ -3419,6 +3419,10 @@
   "Your game",
   "Deine Partie"
  ],
+ "coach.think.eyebrow.players": [
+  "Well-known players",
+  "Bekannte Spieler"
+ ],
  "coach.think.eyebrow.review": [
   "Mistake review",
   "Fehler wiederholen"
@@ -4995,6 +4999,14 @@
   "Your games",
   "Deine Partien"
  ],
+ "home.mode.players.body": [
+  "Mistakes by Nemsko, GothamChess and ReyEnigma in fast games. Find a better move.",
+  "Fehler von Nemsko, GothamChess und ReyEnigma in schnellen Partien. Finde einen besseren Zug."
+ ],
+ "home.mode.players.title": [
+  "Well-known players",
+  "Bekannte Spieler"
+ ],
  "home.mode.review.badge": [
   "To review",
   "Zu wiederholen"
@@ -5198,6 +5210,10 @@
  "home.offline.wait": [
   "This can take several minutes. Leave this page open. If you start a session, what we have found so far stays saved.",
   "Das kann einige Minuten dauern. Lass diese Seite geöffnet. Wenn du eine Sitzung startest, bleibt gespeichert, was wir bisher gefunden haben."
+ ],
+ "home.players.error": [
+  "We could not load the games. Check your connection and try again.",
+  "Die Partien konnten nicht geladen werden. Prüfe deine Verbindung und versuche es noch einmal."
  ],
  "home.retry": [
   "Try again",
@@ -6836,8 +6852,8 @@
   "Klassische Partie"
  ],
  "notebook.origin.daily": [
-  "Daily challenge",
-  "Tagesaufgabe"
+  "Well-known players",
+  "Bekannte Spieler"
  ],
  "notebook.origin.move": [
   "Move {n}",
@@ -6976,8 +6992,8 @@
   "Klassiker"
  ],
  "notebook.source.daily": [
-  "Daily challenge",
-  "Tagesaufgabe"
+  "Well-known players",
+  "Bekannte Spieler"
  ],
  "notebook.source.notebook": [
   "Notebook",
@@ -7844,8 +7860,8 @@
   "Klassiker"
  ],
  "progress.sessions.kind.daily": [
-  "Daily challenge",
-  "Tagesaufgabe"
+  "Well-known players",
+  "Bekannte Spieler"
  ],
  "progress.sessions.kind.duel": [
   "Duel",
@@ -7896,8 +7912,8 @@
   "Klassiker"
  ],
  "progress.source.daily": [
-  "Daily challenge",
-  "Tagesaufgabe"
+  "Well-known players",
+  "Bekannte Spieler"
  ],
  "progress.source.notebook": [
   "Notebook review",
