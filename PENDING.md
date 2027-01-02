@@ -17,3 +17,4 @@
 - [ ] Idiomas nuevos (portugués de Brasil, francés, alemán, italiano, ruso; `docs/TRANSLATIONS.md`): los tradujo y revisó una IA. Falta que un ajedrecista nativo lea cada uno, el ruso primero.
 - [ ] Idiomas nuevos en las tiendas: llegan al iPhone con la primera actualización; falta traducir la ficha del App Store y la de Google Play, con el visto bueno del dueño.
 - [ ] Desafío diario (`docs/DAILY_DATA.md`): falta confirmar que la cuenta «ReyEnigma» de Chess.com es la oficial.
+- [ ] La etiqueta `ios-1.0` apunta a una compilación anterior (`786ef19`, 25/12/2026); la enviada a Apple fue la 11 (commit `3c25e6c`). Con el visto bueno del dueño, etiquetar ese commit.
