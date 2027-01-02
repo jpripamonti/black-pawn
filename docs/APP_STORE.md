@@ -41,13 +41,13 @@ What to paste in App Store Connect. The app is free, with no purchases and no ad
 
 ## What's new in version 1.1
 
-Build 15, prepared on 2027-01-02. Text approved by the owner on 2027-01-01; the languages of the listing itself still wait for approval (`PENDING.md`).
+Build 16, prepared on 2027-01-02. Text approved by the owner on 2027-01-01, "well-known player" instead of "streamer" at their request on 2027-01-02; the languages of the listing itself still wait for approval (`PENDING.md`).
 
 Spanish:
 
 ```text
 - Siete idiomas: ahora también portugués, francés, alemán, italiano y ruso.
-- Nuevo desafío diario: cada día, un error de un streamer de ajedrez. Encontrá una jugada mejor: hay más de una buena.
+- Nuevo desafío diario: cada día, un error de un jugador conocido. Encontrá una jugada mejor: hay más de una buena.
 - Duelo de aperturas: vos y otra persona, a ver quién conoce mejor la teoría.
 - En tus partidas, además de la mejor jugada, te contamos qué tenía de malo la que hiciste.
 - Al terminar una sesión podés repasar enseguida solo los errores de esa sesión.
@@ -60,7 +60,7 @@ English:
 
 ```text
 - Seven languages: now also Portuguese, French, German, Italian and Russian.
-- New daily challenge: every day, a mistake by a chess streamer. Find a better move: there is more than one good one.
+- New daily challenge: every day, a mistake by a well-known player. Find a better move: there is more than one good one.
 - Openings duel: you and another person, to see who knows the theory better.
 - In your own games, besides the best move, we tell you what was wrong with the one you played.
 - When a session ends you can go straight over the mistakes of that session alone.

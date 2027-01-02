@@ -2,7 +2,7 @@
   "id": "./",
   "name": "Black Pawn",
   "short_name": "Black Pawn",
-  "description": "Aprendé ajedrez de tus errores y de los de streamers conocidos: cuanto más cerca de la mejor jugada, más puntos.",
+  "description": "Aprendé ajedrez de tus errores y de las partidas de jugadores conocidos: cuanto más cerca de la mejor jugada, más puntos.",
   "lang": "es",
   "dir": "ltr",
   "start_url": "./",

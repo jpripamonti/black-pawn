@@ -28,8 +28,8 @@
   "Projet indépendant, sans lien avec Chess.com ni Lichess."
  ],
  "account.about.lead": [
-  "A chess trainer for learning from your mistakes and from those of well-known streamers. Free and open source.",
-  "Un entraîneur d'échecs pour apprendre de tes erreurs et de celles de streamers connus. Gratuit et open source."
+  "A chess trainer for learning from your mistakes and from the games of well-known players. Free and open source.",
+  "Un entraîneur d'échecs pour apprendre de tes erreurs et des parties de joueurs connus. Gratuit et open source."
  ],
  "account.about.licence": [
   "License",
@@ -2188,8 +2188,8 @@
   "Ta précision a été de {accuracy} %. Reviens demain : une autre position t'attend."
  ],
  "classics.daily.body.pending": [
-  "Every day, a mistake by a chess streamer, with no repeats for months. What would you play?",
-  "Chaque jour, une erreur d'un streamer d'échecs, sans répétition pendant des mois. Que jouerais-tu ?"
+  "Every day, a mistake by a well-known player, with no repeats for months. What would you play?",
+  "Chaque jour, une erreur d'un joueur connu, sans répétition pendant des mois. Que jouerais-tu ?"
  ],
  "classics.daily.error": [
   "We could not load today's challenge.",
@@ -6064,8 +6064,8 @@
   "Comment ça marche"
  ],
  "ld.lead": [
-  "Learn chess from your own mistakes and from those of well-known streamers. The closer to the best move, the more points.",
-  "Apprends les échecs grâce à tes propres erreurs et à celles de streamers connus. Plus tu es près du meilleur coup, plus tu marques de points."
+  "Learn chess from your own mistakes and from the games of well-known players. The closer to the best move, the more points.",
+  "Apprends les échecs grâce à tes propres erreurs et aux parties de joueurs connus. Plus tu es près du meilleur coup, plus tu marques de points."
  ],
  "ld.private.body": [
   "Your progress is saved in your browser: this app has no server and never receives your data. It only downloads games from Lichess or Chess.com when you ask it to.",
@@ -6084,8 +6084,8 @@
   "Tes échecs t'appartiennent"
  ],
  "ld.sources": [
-  "The positions come from fast games by streamers, from classic games and, if you like, from your public Lichess or Chess.com games.",
-  "Les positions viennent de parties rapides de streamers, de parties classiques et, si tu veux, de tes parties publiques sur Lichess ou Chess.com."
+  "The positions come from fast games by well-known players, from classic games and, if you like, from your public Lichess or Chess.com games.",
+  "Les positions viennent de parties rapides de joueurs connus, de parties classiques et, si tu veux, de tes parties publiques sur Lichess ou Chess.com."
  ],
  "ld.step": [
   "Step {n}",
@@ -6152,8 +6152,8 @@
   "Trouve le meilleur coup"
  ],
  "meta.description": [
-  "Free chess trainer, no sign-up: learn from your mistakes and from those of well-known streamers, and earn more points the closer you play to the engine's best move.",
-  "Entraîneur d'échecs gratuit, sans inscription : apprends de tes erreurs et de celles de streamers connus, et gagne d'autant plus de points que tu joues près du meilleur coup du moteur."
+  "Free chess trainer, no sign-up: learn from your mistakes and from the games of well-known players, and earn more points the closer you play to the engine's best move.",
+  "Entraîneur d'échecs gratuit, sans inscription : apprends de tes erreurs et des parties de joueurs connus, et gagne d'autant plus de points que tu joues près du meilleur coup du moteur."
  ],
  "meta.title": [
   "Black Pawn - Mistake training",

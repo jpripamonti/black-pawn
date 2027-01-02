@@ -37,6 +37,7 @@ README.md covers features and layout; this file only holds what the code does no
   since 2026-12-27; web progress belongs to jpripamonti.github.io, so moving to another domain would lose it.
 - Solo project: commit straight to `main`. Pushing `main` deploys to GitHub Pages, so push only verified work.
 - `ios/native.js` is the page's side of both apps: what differs on Android goes in `android/host.js`, never in an `if`.
+- Texts for people call the authors of the daily mistakes "jugadores conocidos" / "well-known players", never "streamers"; it covers the classic games too, so the app teaches "from your mistakes and from the games of well-known players" (owner's choice).
 - UI copy is written in es and en in the code: change both together, then translate what changed into pt, fr, de, it and ru (`docs/TRANSLATIONS.md`); `npm test` fails until all five are complete.
 - A text that mentions the browser, a tab, the page or Google needs its iPhone wording in `ios/texts.js`; the Android one is made from it, with exceptions in `android/texts.js` (tests check both).
 - In browser checks, wait for the focus or the scroll to arrive (`waitForFunction`); never read it right after the key press.

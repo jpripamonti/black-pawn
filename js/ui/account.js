@@ -294,7 +294,7 @@
       "account.install.dismissed": "Sin problema: podés instalarla cuando quieras.",
 
       "account.about.title": "Acerca de Black Pawn",
-      "account.about.lead": "Un entrenador de ajedrez para aprender de tus errores y de los de streamers conocidos. Gratis y de código abierto.",
+      "account.about.lead": "Un entrenador de ajedrez para aprender de tus errores y de las partidas de jugadores conocidos. Gratis y de código abierto.",
       "account.about.version": "Versión",
       "account.about.version.dev": "desarrollo",
       "account.about.licence": "Licencia",
@@ -547,7 +547,7 @@
       "account.install.dismissed": "No problem: you can install it whenever you like.",
 
       "account.about.title": "About Black Pawn",
-      "account.about.lead": "A chess trainer for learning from your mistakes and from those of well-known streamers. Free and open source.",
+      "account.about.lead": "A chess trainer for learning from your mistakes and from the games of well-known players. Free and open source.",
       "account.about.version": "Version",
       "account.about.version.dev": "development",
       "account.about.licence": "License",
