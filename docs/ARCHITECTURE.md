@@ -311,6 +311,7 @@ they do not add tags either.
   lossCp?, thresholdUsed?, phase?,
   reference?: { depth, lines: [{ uci, san, score /*mover POV number*/, pv: [uci...] }], origin: "precomputed"|"runtime" },
   classic?: { gameId, ply, kind: "only-move"|"tactic"|"sacrifice"|"quiet"|"endgame"|"opening", difficulty: 1|2|3, note?: {es,en} },
+  mistake?: { name },       // daily challenge: who made the move of the game, which was a mistake
   tags?: string[] }
 ```
 
@@ -511,7 +512,7 @@ selected positions with the vendored Stockfish in Node (depth ≥ 18, MultiPV 5)
 and writes `js/data/classics.data.js` (`Ludus.ClassicsData = { v, engine, games:[...] }`).
 `Ludus.Classics`: `load()` (lazy `loadScript`), `list()`, `get(id)`,
 `positions(gameId, {count, side, maxDifficulty})` → `Position[]` (each with
-`reference.lines`), `daily(dateKey)` → deterministic Position, `random(count, {exclude, later})` (`later`: FENs taken only when nothing else is left, `Profile.solvedFens()`).
+`reference.lines`), `random(count, {exclude, later})` (`later`: FENs taken only when nothing else is left, `Profile.solvedFens()`).
 
 Addendum (QA pass, backward compatible; details in `docs/CLASSICS_DATA.md`, "Display names, events and
 quoted moves"): the data also carries `names` and `events`, tables keyed by the raw PGN tag with the
@@ -578,7 +579,7 @@ messages. With service workers absent or stubbed out (automation, locked-down br
 config.js sw.js manifest.json LICENSE THIRD_PARTY_NOTICES.md js css assets vendor` into `_site` and uploads it; `browser` (same permission) runs the browser checks of `e2e.yml`; `deploy` waits for both (`pages: write`, `id-token: write`, the
 `github-pages` environment) only publishes that artifact and runs no project code. `npm start` is `scripts/dev/serve.js`: loopback only, the deploy list
 only (no `.git`, docs, scripts, data, dotfiles). `scripts/smoke-check.js` verifies: files exist, hash and stamps coherent (index.html, `CACHE_NAME`,
-`CORE_ASSETS` incl. `js/data`, `ENGINE_CACHE` / `ENGINE_FILES` against `vendor/`), no `vendor/` in the precache, a 4 MiB precache budget, the service worker's
+`CORE_ASSETS` incl. `js/data`, `ENGINE_CACHE` / `ENGINE_FILES` against `vendor/`), no `vendor/` in the precache, a 4.25 MiB precache budget, the service worker's
 deletion / `skipWaiting` rules, the CSP allow-list, no `Permissions-Policy` meta, the deploy workflow copies everything the hash and the precache cover and does
 not grant the Pages token to the job that runs project code, the deploy waits for the browser checks, and every outside action is pinned to a commit.
 `.github/workflows/e2e.yml` runs `sw.js`, `csp.js`, `gate.js`, `play-session.js` and `navigation.js` of `scripts/e2e/` in Chromium: before every deploy, on pull
@@ -699,8 +700,10 @@ this section lists the differences that matter to integrators. Per-module detail
 * **Auth**: identity comes from the userinfo endpoint through one OAuth popup (no ID token). `signIn()` doubles as
   "Reconnect". `Auth.preload()` should be called on hover/focus of the sign-in button. Never render `user().name` unescaped.
 * **Classics**: `ply` is the 0-based index of the master's move in `moves[]`; i18n prefix `cdata.`; only the protagonist's
-  side is trained; `random()`/`daily()` skip mate-in-one positions by default; `story(id)` / `movesText(id, upToPly)`
+  side is trained; `random()` skips mate-in-one positions by default; `story(id)` / `movesText(id, upToPly)`
   support a replay view; data file is lazy (`Classics.load()`).
+* **Daily** (`js/daily.js`, data in `docs/DAILY_DATA.md`): `load()`, `position(dateKey)` → the Position of that day (source "daily",
+  `mistake: { name }`: who went wrong there; `gameMoveUci` is the mistake), `byFen(fen)`, `count()`.
 * **Facts/Reader**: `Reader.createCarousel(container, opts)` needs the CSS listed in `docs/FACTS_SOURCES.md`
   ("Reader classes"); it does not advance before the reading time, and pauses on hover/focus-visible/touch/hidden tab.
   `js/facts.js` (~100 KB) is loaded eagerly; the old `ROUND_THINKING_FACTS` rotation in `app.js` is to be removed.
@@ -1173,7 +1176,7 @@ clicks the header buttons). `home.mount(#screen-home)`, `show()` (also driven by
 `startDaily()`, `openDuelSetup()`, `title: "home.title"`, pure `helpers` for tests. The hub re-renders on `language:changed`,
 `profile:changed`, `notebook:changed`, `session:completed`; the daily position loads lazily with a skeleton, an error state with a
 retry, a done state; "Next fact" only touches the fact card. Polish pass: a count in words picks `<key>.one` when it is exactly 1 (the local `tCount`; "1 día", "falta 1",
-never "1 días" or "(s)"); the daily card promises "no repeats for months", which `scripts/tests/home-ui.test.js` holds to the real cycle of `Classics.daily` (a repeat
+never "1 días" or "(s)"); the daily card promises "no repeats for months", which `scripts/tests/home-ui.test.js` holds to the real cycle of `Ludus.Daily` (a repeat
 after at least 180 days; the first one comes with the 255 eligible positions), and says tomorrow brings "another" position, never a "new" one; moves quoted in the fact card
 go through `Classics.localizeQuotedMoves` like the museum's.
 

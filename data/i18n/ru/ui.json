@@ -1963,6 +1963,10 @@
   "A combination built on checks, captures or direct threats.",
   "Комбинация из шахов, взятий или прямых угроз."
  ],
+ "cdata.opponent": [
+  "Opponent",
+  "Соперник"
+ ],
  "cdata.playing.b": [
   "You play Black",
   "Вы играете чёрными"
@@ -2184,8 +2188,8 @@
   "Ваша точность: {accuracy}%. Возвращайтесь завтра: вас ждёт новая позиция."
  ],
  "classics.daily.body.pending": [
-  "One position a day, with no repeats for months. Find the best move.",
-  "Одна позиция в день, месяцами без повторов. Найдите лучший ход."
+  "Every day, a mistake by a chess streamer, with no repeats for months. What would you play?",
+  "Каждый день — ошибка шахматного стримера, месяцами без повторов. Как бы сыграли вы?"
  ],
  "classics.daily.error": [
   "We could not load today's challenge.",
@@ -3434,6 +3438,10 @@
  "coach.think.master": [
   "You play as {name}.",
   "Ваша сторона: {name}."
+ ],
+ "coach.think.mistakeGoal": [
+  "{name} went wrong here. Find a better move: there is more than one good one.",
+  "{name} здесь ошибается. Найдите ход лучше: хороших ходов несколько."
  ],
  "coach.think.move": [
   "Move {n}",
@@ -4868,8 +4876,8 @@
   "Задача дня"
  ],
  "home.daily.source": [
-  "{game}. Move {n}. Difficulty: {difficulty}.",
-  "{game}. Ход {n}. Сложность: {difficulty}."
+  "{name} went wrong in this position. There is more than one good move.",
+  "{name} ошибается в этой позиции. Хороших ходов несколько."
  ],
  "home.daily.streak": [
   "Challenge streak: {n} days",
@@ -4910,6 +4918,10 @@
  "home.first.play": [
   "Play today's position",
   "Сыграть позицию дня"
+ ],
+ "home.first.source": [
+  "{game}. Move {n}. Difficulty: {difficulty}.",
+  "{game}. Ход {n}. Сложность: {difficulty}."
  ],
  "home.first.start": [
   "Play your first position",

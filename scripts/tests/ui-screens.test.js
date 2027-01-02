@@ -22,7 +22,7 @@ const { createFakeLocalStorage } = require("./_fakedom.js");
 const repoRoot = path.resolve(__dirname, "..", "..");
 const SCRIPTS = [
   "js/ludus.js", "js/chess.js", "js/pgn.js", "js/scoring.js", "js/settings.js", "js/profile.js",
-  "js/facts.js", "js/classics.js", "js/data/classics.data.js", "js/ui/kit.js", "js/ui/shell.js", "js/ui/home.js",
+  "js/facts.js", "js/classics.js", "js/data/classics.data.js", "js/daily.js", "js/data/daily.data.js", "js/ui/kit.js", "js/ui/shell.js", "js/ui/home.js",
 ];
 
 function createEnv({ language = "es" } = {}) {
@@ -351,7 +351,7 @@ test("daily challenge: starts a one-position daily session with its date key; do
   assert.strictEqual(spec.kind, "daily");
   assert.strictEqual(spec.positions.length, 1);
   assert.strictEqual(spec.positions[0].dailyKey, key);
-  assert.strictEqual(spec.positions[0].id, Ludus.Classics.daily(key).id, "the position is the deterministic one for today");
+  assert.strictEqual(spec.positions[0].id, Ludus.Daily.position(key).id, "the position is the deterministic one for today");
   assert.ok(String(spec.title).includes("Desafío diario"));
   // Completed: a done badge, the accuracy, no play button, a next-day hint.
   Ludus.Profile.daily.complete(key, 91);

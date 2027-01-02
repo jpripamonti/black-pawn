@@ -184,7 +184,8 @@
       "home.daily.title.done": "¡Desafío de hoy completado!",
       "home.daily.body.done": "Tu precisión fue {accuracy}%. Volvé mañana: te espera otra posición.",
       "home.daily.ask": "Juegan {side}. ¿Qué harías?",
-      "home.daily.source": "{game}. Jugada {n}. Dificultad: {difficulty}.",
+      "home.daily.source": "{name} se equivocó en esta posición. Hay más de una jugada buena.",
+      "home.first.source": "{game}. Jugada {n}. Dificultad: {difficulty}.",
       "home.daily.streak": "Racha del desafío: {n} días",
       "home.daily.streak.one": "Racha del desafío: 1 día",
       "home.daily.risk": "Completalo hoy para no perder tu racha de {n} días.",
@@ -375,7 +376,8 @@
       "home.daily.title.done": "Today's challenge is complete!",
       "home.daily.body.done": "Your accuracy was {accuracy}%. Come back tomorrow: another position is waiting.",
       "home.daily.ask": "{side} to move. What would you play?",
-      "home.daily.source": "{game}. Move {n}. Difficulty: {difficulty}.",
+      "home.daily.source": "{name} went wrong in this position. There is more than one good move.",
+      "home.first.source": "{game}. Move {n}. Difficulty: {difficulty}.",
       "home.daily.streak": "Challenge streak: {n} days",
       "home.daily.streak.one": "Challenge streak: 1 day",
       "home.daily.risk": "Complete it today to keep your {n}-day streak.",
@@ -1050,9 +1052,9 @@
   }
 
   function loadDaily(force) {
-    const Classics = L().Classics;
+    const { Classics, Daily } = L();
     const state = homeState.daily;
-    if (!Classics) {
+    if (!Classics || !Daily) {
       state.status = "error";
       renderDailySlot();
       return Promise.resolve();
@@ -1066,11 +1068,13 @@
     renderDailySlot();
     state.promise = (async () => {
       try {
-        await Classics.load();
-        const position = Classics.daily(key);
+        // The classics bring the first position of someone new and the names of the players.
+        await Promise.all([Daily.load(), Classics.load()]);
+        const position = Daily.position(key);
         if (!position) throw new Error("no daily position");
         state.position = position;
-        state.first = firstPosition(key) || position;
+        state.first = firstPosition(key);
+        if (!state.first) throw new Error("no first position");
         state.status = "ready";
       } catch (error) {
         logError("[Ludus.home] the daily challenge could not be loaded", error);
@@ -1184,11 +1188,11 @@
       kind,
       title: t("home.daily.ask", { side: t(`ui.side.${sideOfFen(position.fen)}`) }),
       board: heroBoard(position.fen, t(first ? "home.first.title" : "home.daily.board")),
-      body: t("home.daily.source", {
+      body: first ? t("home.first.source", {
         game: [players, meta.year].filter(Boolean).join(", "),
         n: meta.moveNumber,
         difficulty: Classics.difficultyLabel(position.classic.difficulty, lang()).toLowerCase(),
-      }),
+      }) : t("home.daily.source", { name: position.mistake.name }),
       notes,
       button: { key: "daily-play", icon: "play", label: t(first ? "home.first.start" : "home.first.play") },
     });

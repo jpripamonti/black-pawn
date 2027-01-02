@@ -22,6 +22,7 @@ README.md covers features and layout; this file only holds what the code does no
 - Ideas behind the opening lines: `data/openings/ideas/*.json` (es/en, moves as `[Nf3]`) -> `node scripts/dev/check-ideas.js`, then the same build.
 - Opening theory short list: `data/openings/theory.json` (lines the dataset lacks go in `data/openings/own.tsv`); after changing it run that build and `node scripts/dev/check-theory-lines.js` (Stockfish; only the new lines, `--all` for every one).
 
+- Daily challenge (mistakes of chess streamers): `data/daily/positions.json`, append-only because its order is the calendar -> `node scripts/build-daily.js`; `docs/DAILY_DATA.md`.
 - Design and contracts: `docs/ARCHITECTURE.md`; scoring: `docs/SCORING.md`; classic games data:
   `docs/CLASSICS_DATA.md`; Google sign-in setup: `docs/GOOGLE_SIGNIN.md`; iPhone app: `docs/IOS_APP.md`; Android app: `docs/ANDROID_APP.md`; App Store text: `docs/APP_STORE.md`; Google Play text, forms and pictures: `docs/GOOGLE_PLAY.md`; privacy policy: `privacy.html`; help and contact: `support.html` (its address is `supportEmail` in `config.js`).
 - Translations: `data/i18n/<lang>/` -> `node scripts/build-lang.js` -> `js/lang/<lang>.js`; terms, rules and steps in `docs/TRANSLATIONS.md`.

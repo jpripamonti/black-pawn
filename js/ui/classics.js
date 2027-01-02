@@ -117,7 +117,7 @@
       "classics.daily.eyebrow": "Desafío diario",
       "classics.daily.title.pending": "La posición de hoy",
       "classics.daily.title.done": "¡Desafío de hoy completado!",
-      "classics.daily.body.pending": "Una posición por día, sin repetirse durante meses. Encontrá la mejor jugada.",
+      "classics.daily.body.pending": "Cada día, un error de un streamer de ajedrez, sin repetirse durante meses. ¿Qué jugarías vos?",
       "classics.daily.body.done": "Tu precisión fue {accuracy}%. Volvé mañana: te espera otra posición.",
       "classics.daily.turn": "Juegan las {side}",
       "classics.daily.streak": "Racha: {n} días",
@@ -298,7 +298,7 @@
       "classics.daily.eyebrow": "Daily challenge",
       "classics.daily.title.pending": "Today's position",
       "classics.daily.title.done": "Today's challenge is complete!",
-      "classics.daily.body.pending": "One position a day, with no repeats for months. Find the best move.",
+      "classics.daily.body.pending": "Every day, a mistake by a chess streamer, with no repeats for months. What would you play?",
       "classics.daily.body.done": "Your accuracy was {accuracy}%. Come back tomorrow: another position is waiting.",
       "classics.daily.turn": "{side} to move",
       "classics.daily.streak": "Streak: {n} days",
@@ -1512,10 +1512,11 @@
     if (!force && d.status === "ready" && d.key === key) return Promise.resolve();
     if (d.promise) return d.promise;
     d.status = "loading";
-    d.promise = ensureData().then(() => {
-      const Classics = classicsApi();
+    d.promise = ensureData().then(async () => {
       try {
-        const position = Classics ? Classics.daily(key) : null;
+        const { Daily } = L();
+        await Daily.load();
+        const position = Daily.position(key);
         if (!position) throw new Error("no daily position");
         d.position = position;
         d.key = key;

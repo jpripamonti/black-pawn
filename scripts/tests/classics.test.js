@@ -378,29 +378,6 @@ test("Classics.random mixes games, honours exclude and maxDifficulty, and is rep
   assert.strictEqual(Classics.random(0).length, 0);
 });
 
-test("Classics.daily is deterministic, varies across days and validates its key", async () => {
-  await Classics.load();
-  const a = Classics.daily("2026-10-01");
-  const b = Classics.daily("2026-10-01");
-  assert.deepStrictEqual(a, b);
-  assert.ok(a && a.source === "classic" && a.reference.lines.length >= 1 && a.bestMoveUci);
-  const ids = new Set();
-  for (let day = 1; day <= 30; day += 1) {
-    ids.add(Classics.daily(`2026-11-${String(day).padStart(2, "0")}`).id);
-  }
-  assert.strictEqual(ids.size, 30, "30 consecutive days must give 30 different positions");
-  assert.notStrictEqual(Classics.daily("2026-10-01").id, Classics.daily("2026-10-02").id);
-  for (let day = 1; day <= 28; day += 1) {
-    assert.ok(Classics.daily(`2027-02-${String(day).padStart(2, "0")}`).reference.lines[0].score < 99000, "the daily challenge is never a mate in one");
-  }
-  // crossing month/year boundaries keeps working
-  assert.notStrictEqual(Classics.daily("2026-12-31").id, Classics.daily("2027-01-01").id);
-  // non-date keys and junk do not throw
-  assert.deepStrictEqual(Classics.daily("hello"), Classics.daily("hello"));
-  assert.ok(Classics.daily(undefined) && Classics.daily(null) && Classics.daily(12345));
-  Classics.daily("2026-10-05", { maxDifficulty: 1 }) && assert.strictEqual(Classics.daily("2026-10-05", { maxDifficulty: 1 }).classic.difficulty, 1);
-});
-
 test("Classics.story lists every ply with position flags", async () => {
   await Classics.load();
   const story = Classics.story("immortal-1851");
@@ -491,7 +468,6 @@ test("Classics returns nothing (and does not throw) while the data is missing", 
     assert.strictEqual(Classics.get("opera-1858"), null);
     assert.deepStrictEqual(Classics.positions("opera-1858"), []);
     assert.deepStrictEqual(Classics.random(5), []);
-    assert.strictEqual(Classics.daily("2026-01-01"), null);
     assert.strictEqual(Classics.story("opera-1858"), null);
     assert.strictEqual(Classics.isLoaded(), false);
   } finally {

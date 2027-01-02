@@ -17,7 +17,7 @@ contract is in `docs/ARCHITECTURE.md` section 14.
 | `data/classics/.cache/` | Git-ignored raw Stockfish output (resumable, deterministic rebuilds). |
 | `scripts/build-classics.js` | The builder (`--check`, `--analyze`, `--candidates` modes). |
 | `js/data/classics.data.js` | Generated, committed: `Ludus.ClassicsData` (about 270 KB, budget 700 KB). Loaded lazily by `Ludus.Classics.load()`. |
-| `js/classics.js` | `Ludus.Classics`: loader and selector (list, get, positions, random, daily, story). |
+| `js/classics.js` | `Ludus.Classics`: loader and selector (list, get, positions, random, story). |
 | `scripts/tests/classics.test.js` | Validates the data, the selector and the build tooling. Part of `npm test`. |
 
 ## Adding or changing a game
@@ -228,15 +228,6 @@ One entry per person and per event, so the two languages spell each one a single
 
 **Quoted moves and notation (CNT-006, data side).** Blurbs and moment notes quote moves ("15.Bxh7+ Kxh7 16.Qxh5+"). Each language spells the pieces its own way in the stored text: Spanish `R D T A C` (rey, dama, torre, alfil, caballo; in Spanish `R` can only be the king), English `K Q R B N`; castling, pawn moves, `x`, `+`, `#` and `=` are the same. The Spanish facts (`js/facts.js`) follow the same rule. Tests replay every quoted move from the game's own position (`scripts/tests/classics.test.js`, "texts: every quoted move replays legally...") and check that both languages quote the same moves. A person who picked another notation in Settings (`notation.style`) gets the quotes re-spelled by `Ludus.Classics.localizeQuotedMoves(text, textLang)`, which finds the quoted runs (`Ludus.Classics.quotedMoveRuns(text)`) and writes each move with `Ludus.chess.localizeSan`; screens that show a blurb or note should pass it through this function (`textLang` is the language the text was written in). Without the function the text is still right for the default setting.
 
-**The daily challenge pool (CNT-022, data side).** `Classics.daily` indexes a fixed shuffled list of the eligible positions (255 of the 260: forced mates in one are skipped), so the same position comes back after 255 days and "always different" is false. A larger pool helps: each game adds 6 to 12 positions (days before a repeat), so about 15 more games would cover a year. The copy ("without repeating for months") is the screens' owner's.
-
-**Caveat: growing the library moves every day (polish RD-4, DEFERRED).** `Classics.daily(dateKey)` is `shuffled(eligible)[days % eligible.length]`. When a game is added `eligible.length` changes, so both the shuffle and the modulus change and *every* date, past and present, gets another position (measured: 0 of 365 dates keep theirs after 12 more positions). What survives: completion is stored per date (`daily.history`), so a finished day, the streak and the best streak are untouched; what changes is *which* position a date shows (a person who opens today's challenge before an update and again after it may see a different position on the same day). This is deliberate for now, because the two properties a stateless function can have are in conflict:
-
-* "any N consecutive days never repeat" (tested: 30 different days in a row; promised by the copy "without repeating for months") needs a permutation of the pool, and a permutation of N items is not the permutation of N+12;
-* "a date keeps its position when the pool grows" is what rendezvous hashing gives (the position of a date is the one with the highest `hash(date, positionId)`; measured: 338 of 365 dates unchanged after +12 positions, the rest take one of the new positions), but every day is then an independent draw and 221 of 300 sample 30-day windows contain a repeat. Ordering the pool by a stable per-position hash and keeping `days % N` does not help at all (0 of 365 dates unchanged, the modulus still moves).
-
-A change that keeps both is possible but not small: rendezvous hashing with an exclusion window (`s(d)` = the highest-weight position that is not among `s(d-1) ... s(d-K)`, K about 120, computed forward from a fixed epoch day and memoized; a scratch simulation over a year with 12 more positions left 93% of the dates unchanged for K = 60, 89% for K = 120 and 80% for K = 200, and no position repeats within K days by construction), a fallback for dates before the epoch, a test for both properties and a decision about K. Until that is built: add games in batches (each batch reshuffles once), and for the screens' owner the cheap mitigation is to keep the id of the position served for a date in the daily record and prefer it over `Classics.daily` when it is still in the data.
-
 ## Data shape (`Ludus.ClassicsData`)
 
 ```js
@@ -304,13 +295,12 @@ Ludus.Classics.list();                             // metadata only, chronologic
 Ludus.Classics.get("opera-1858");                  // full frozen record (moves, positions, sources)
 Ludus.Classics.positions("opera-1858", { count: 6, maxDifficulty: 2, shuffle: false });
 Ludus.Classics.random(10, { exclude: [...], maxDifficulty: 3 });   // one per game before repeating
-Ludus.Classics.daily("2026-10-01");                // same position all day, N different days in a row
 Ludus.Classics.story("opera-1858");                // every ply with fen before/after, training flag, note
 Ludus.Classics.movesText("opera-1858", 12);        // "1. e4 e5 2. Nf3 ..." for display
 Ludus.game.startSession({ kind: "classic", title, mode, positions });  // section 9
 ```
 
-`random()` and `daily()` skip forced mates in one (a fine finish for a game story, a poor
+`random()` skips forced mates in one (a fine finish for a game story, a poor
 challenge on its own) unless `includeTrivial: true`. `positions()` keeps them, since a game
 is played to its end. All randomness is injectable (`{ random: fn }`) for tests.
 

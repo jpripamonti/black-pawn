@@ -1283,6 +1283,7 @@ if (require.main === module) {
 
 module.exports = {
   BUILDER_VERSION,
+  UciEngine,
   encodeScore,
   winPct,
   isMate,

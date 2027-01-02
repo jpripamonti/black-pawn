@@ -1,6 +1,6 @@
 // Tests for the copy of the home hub and the landing page (js/ui/home.js): the polish pass over its words.
 //
-// Covers: PD-1 (the daily challenge is not promised to be "different every day": the cycle of Classics.daily is measured and the
+// Covers: PD-1 (the daily challenge is not promised to be "different every day": the cycle of Ludus.Daily is measured and the
 // copy is held to it), PD-2 (rioplatense voseo, no tuteo), PD-3 (plural forms: "1 día", "1 posición", "falta 1", never "1 días" or "(s)"),
 // the terminology rules (one name per concept, American English, no contractions, no English words inside Spanish strings, no
 // ASCII "..." in place of the ellipsis) and the moves quoted in the fact card (they follow the notation setting).
@@ -18,7 +18,7 @@ const { createFakeLocalStorage } = require("./_fakedom.js");
 const repoRoot = path.resolve(__dirname, "..", "..");
 const SCRIPTS = [
   "js/ludus.js", "js/chess.js", "js/pgn.js", "js/scoring.js", "js/settings.js", "js/profile.js",
-  "js/facts.js", "js/classics.js", "js/data/classics.data.js", "js/ui/kit.js", "js/ui/home.js",
+  "js/facts.js", "js/classics.js", "js/data/classics.data.js", "js/daily.js", "js/data/daily.data.js", "js/ui/kit.js", "js/ui/home.js",
 ];
 
 function createEnv({ language = "es", config = {} } = {}) {
@@ -103,17 +103,17 @@ async function runAll() {
 
 // ---------- PD-1: the daily challenge copy ----------
 
-test("daily: the cycle of Classics.daily is measured and the copy only promises what it delivers (PD-1)", async () => {
+test("daily: the cycle of Ludus.Daily is measured and the copy only promises what it delivers (PD-1)", async () => {
   const env = createEnv();
   const { Ludus } = env;
-  await Ludus.Classics.load();
+  await Ludus.Daily.load();
   // The first day whose position was already shown on an earlier day of the run.
   const seen = new Map();
   let firstRepeat = -1;
   const start = Date.UTC(2026, 0, 1);
-  for (let day = 0; day < 900 && firstRepeat < 0; day += 1) {
+  for (let day = 0; day < 3000 && firstRepeat < 0; day += 1) {
     const key = new Date(start + day * 86400000).toISOString().slice(0, 10);
-    const position = Ludus.Classics.daily(key);
+    const position = Ludus.Daily.position(key);
     const id = position.id;
     if (seen.has(id)) firstRepeat = day;
     seen.set(id, day);
@@ -135,9 +135,11 @@ test("daily: the cycle of Classics.daily is measured and the copy only promises 
 
 test("daily: home asks the question of the position and says which game it comes from, in both languages", async () => {
   const asks = { es: /^Juegan (blancas|negras)\. ¿Qué harías\?$/, en: /^(White|Black) to move\. What would you play\?$/ };
-  const from = { es: /^.+ – .+, \d{4}\. Jugada \d+\. Dificultad: (fácil|media|difícil)\.$/, en: /^.+ – .+, \d{4}\. Move \d+\. Difficulty: (easy|medium|hard)\.$/ };
-  for (const language of ["es", "en"]) {
+  const daily = { es: /^(Nemsko|GothamChess|ReyEnigma) se equivocó en esta posición\. Hay más de una jugada buena\.$/, en: /^(Nemsko|GothamChess|ReyEnigma) went wrong in this position\. There is more than one good move\.$/ };
+  const first = { es: /^.+ – .+, \d{4}\. Jugada \d+\. Dificultad: fácil\.$/, en: /^.+ – .+, \d{4}\. Move \d+\. Difficulty: easy\.$/ };
+  for (const [language, from] of [["es", daily], ["en", daily], ["es", first], ["en", first]]) {
     const env = createEnv({ language });
+    if (from === daily) stubProfile(env.Ludus, { streak: 1, total: 1 });
     const root = await render(env);
     assert.ok(asks[language].test(text(findAll(root, byClass("home-daily-title"))[0])), text(findAll(root, byClass("home-daily-title"))[0]));
     assert.ok(from[language].test(text(findAll(root, byClass("home-daily-body"))[0])), text(findAll(root, byClass("home-daily-body"))[0]));

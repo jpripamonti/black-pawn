@@ -7,7 +7,6 @@
 //   Ludus.Classics.get(id)                the full (frozen) game record
 //   Ludus.Classics.positions(gameId, { count, side, maxDifficulty, shuffle, random })
 //   Ludus.Classics.random(count, { exclude, later, oldestFirst, maxDifficulty, gameIds, random, includeTrivial })
-//   Ludus.Classics.daily(dateKey, { maxDifficulty, includeTrivial })   same position for the same "YYYY-MM-DD"
 //   Ludus.Classics.story(gameId)          the whole game as a playable list of plies
 //   Ludus.Classics.displayName(raw, lang) / displayEvent(raw, lang)   the reader's form of a raw PGN White/Black/Event tag
 //   Ludus.Classics.localizeQuotedMoves(text, textLang)   the moves quoted inside a blurb or note, spelled as the notation setting says
@@ -104,6 +103,10 @@
     3: { es: "Difícil", en: "Hard" },
   };
 
+  // Whoever played against the streamer of a daily challenge (js/daily.js) is not named.
+  const OPPONENT = "(rival)";
+  const OPPONENT_TEXT = { es: "Rival", en: "Opponent" };
+
   const PLAYING_TEXT = {
     w: { es: "Jugás con las blancas", en: "You play White" },
     b: { es: "Jugás con las negras", en: "You play Black" },
@@ -136,6 +139,8 @@
       es[`cdata.difficulty.${n}`] = DIFFICULTY_TEXT[n].es;
       en[`cdata.difficulty.${n}`] = DIFFICULTY_TEXT[n].en;
     });
+    es["cdata.opponent"] = OPPONENT_TEXT.es;
+    en["cdata.opponent"] = OPPONENT_TEXT.en;
     Object.keys(PLAYING_TEXT).forEach((side) => {
       es[`cdata.playing.${side}`] = PLAYING_TEXT[side].es;
       en[`cdata.playing.${side}`] = PLAYING_TEXT[side].en;
@@ -202,6 +207,7 @@
   }
 
   function displayName(raw, lang) {
+    if (raw === OPPONENT) return pickLang(OPPONENT_TEXT, lang, "cdata.opponent");
     return displayForm("names", raw, lang);
   }
 
@@ -530,7 +536,7 @@
   }
 
   // A forced mate in one is a fine finish for a game story but a poor challenge on its
-  // own, so random() and daily() leave those out unless includeTrivial is set.
+  // own, so random() leaves those out unless includeTrivial is set.
   function isTrivial(pos) {
     return pos.lines[0].score >= 99000;
   }
@@ -619,49 +625,6 @@
   }
 
   // 32-bit FNV-1a: only used to seed a shuffle, so it must be stable across platforms.
-  function seedFrom(text) {
-    let h = 0x811c9dc5;
-    for (let i = 0; i < text.length; i += 1) {
-      h ^= text.charCodeAt(i);
-      h = Math.imul(h, 0x01000193) >>> 0;
-    }
-    return h >>> 0;
-  }
-
-  function mulberry32(seed) {
-    let a = seed >>> 0;
-    return function next() {
-      a = (a + 0x6d2b79f5) >>> 0;
-      let t = a;
-      t = Math.imul(t ^ (t >>> 15), t | 1);
-      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-    };
-  }
-
-  // The same date key always gives the same position, and any N consecutive
-  // calendar days (N = number of eligible positions) never repeat. Keys that
-  // are not "YYYY-MM-DD" fall back to a hash.
-  function daily(dateKey, options) {
-    const opts = options || {};
-    const p = prepare();
-    if (!p) return null;
-    const maxDifficulty = cleanMaxDifficulty(opts.maxDifficulty);
-    const eligible = p.all.filter((item) => item.pos.difficulty <= maxDifficulty && (opts.includeTrivial || !isTrivial(item.pos)));
-    if (!eligible.length) return null;
-    const key = String(dateKey === undefined || dateKey === null ? "" : dateKey).trim();
-    const order = shuffled(eligible, mulberry32(seedFrom("ludus-classics-daily-v1")));
-    let index;
-    const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(key);
-    if (match) {
-      const days = Math.floor(Date.UTC(Number(match[1]), Number(match[2]) - 1, Number(match[3])) / 86400000);
-      index = ((days % order.length) + order.length) % order.length;
-    } else {
-      index = seedFrom(`ludus-classics-daily-key:${key}`) % order.length;
-    }
-    const item = order[index];
-    return toPosition(item.game, item.pos);
-  }
 
   // ---------------------------------------------------------- game story
 
@@ -738,7 +701,6 @@
     positions,
     byFen,
     random,
-    daily,
     story,
     movesText,
     kindLabel,

@@ -1963,6 +1963,10 @@
   "A combination built on checks, captures or direct threats.",
   "Eine Kombination aus Schachgeboten, Schlagzügen oder direkten Drohungen."
  ],
+ "cdata.opponent": [
+  "Opponent",
+  "Gegner"
+ ],
  "cdata.playing.b": [
   "You play Black",
   "Du spielst Schwarz"
@@ -2184,8 +2188,8 @@
   "Deine Genauigkeit lag bei {accuracy} %. Komm morgen wieder: Dann wartet die nächste Stellung."
  ],
  "classics.daily.body.pending": [
-  "One position a day, with no repeats for months. Find the best move.",
-  "Eine Stellung pro Tag, monatelang ohne Wiederholung. Finde den besten Zug."
+  "Every day, a mistake by a chess streamer, with no repeats for months. What would you play?",
+  "Jeden Tag ein Fehler aus der Partie eines Schach-Streamers, monatelang ohne Wiederholung. Was würdest du spielen?"
  ],
  "classics.daily.error": [
   "We could not load today's challenge.",
@@ -3434,6 +3438,10 @@
  "coach.think.master": [
   "You play as {name}.",
   "Du spielst als {name}."
+ ],
+ "coach.think.mistakeGoal": [
+  "{name} went wrong here. Find a better move: there is more than one good one.",
+  "{name} hat hier danebengegriffen. Finde einen besseren Zug: Es gibt mehr als einen guten."
  ],
  "coach.think.move": [
   "Move {n}",
@@ -4868,8 +4876,8 @@
   "Tagesaufgabe"
  ],
  "home.daily.source": [
-  "{game}. Move {n}. Difficulty: {difficulty}.",
-  "{game}. Zug {n}. Schwierigkeit: {difficulty}."
+  "{name} went wrong in this position. There is more than one good move.",
+  "{name} hat in dieser Stellung danebengegriffen. Es gibt mehr als einen guten Zug."
  ],
  "home.daily.streak": [
   "Challenge streak: {n} days",
@@ -4910,6 +4918,10 @@
  "home.first.play": [
   "Play today's position",
   "Stellung des Tages spielen"
+ ],
+ "home.first.source": [
+  "{game}. Move {n}. Difficulty: {difficulty}.",
+  "{game}. Zug {n}. Schwierigkeit: {difficulty}."
  ],
  "home.first.start": [
   "Play your first position",

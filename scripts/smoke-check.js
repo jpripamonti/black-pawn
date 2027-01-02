@@ -58,6 +58,7 @@ const LOGIC_MODULES = [
   "js/audio.js",
   "js/auth.js",
   "js/classics.js",
+  "js/daily.js",
   "js/openings.js",
   "js/theory.js",
 ];
@@ -347,7 +348,7 @@ function checkVersionCoherence() {
   if (JSON.stringify(hashes) !== JSON.stringify(info.fileHashes)) fail(`sw.js FILE_HASHES does not list exactly the SHA-256 of the precached files and the translations; ${rerun}`);
   // Budget: the precache is downloaded by every first visit, in the background. Raw bytes (about a
   // quarter of that goes over the wire, gzipped); growing past this should be a decision, not an accident.
-  const PRECACHE_BUDGET_BYTES = 4 * 1024 * 1024;
+  const PRECACHE_BUDGET_BYTES = 4.25 * 1024 * 1024;
   let precacheBytes = 0;
   for (const asset of info.canonicalAssets) {
     const rel = asset === "./" ? "index.html" : asset.replace(/^\.\//, "");

@@ -5591,8 +5591,9 @@ async function evaluateRoundAnswers(base, position, answers, plan, hooks = {}) {
       rank: rank >= 0 ? rank + 1 : null,
       messages: [],
     };
-    // What was wrong with the move of the person's own game: whoever finds the right one now is told it too.
-    if (position.source === "own" && insightsApi && Number.isFinite(score) && masterUci !== lineFirstUci(lines[0])) {
+    // What was wrong with the move of the person's own game, or with the streamer's of a daily challenge: whoever finds the
+    // right one now is told it too.
+    if ((position.source === "own" || position.mistake) && insightsApi && Number.isFinite(score) && masterUci !== lineFirstUci(lines[0])) {
       try {
         const assessment = scoring.assess({ lines, userUci: masterUci, userScore: score, settings });
         const found = insightsApi.analyzeChoice({ fen, userUci: masterUci, bestUci: assessment.bestUci, assessment, lines, userPv: masterPv });
@@ -9304,22 +9305,23 @@ function normalizeSessionPositions(list, kind) {
   return out;
 }
 
-// A review of a classic brings back what the game's data says about it (the master's move, its note and its kind), so it
-// explains as much as the first time. The card keeps only the FEN and the data file may still have to be loaded: the
-// session does not wait for it, the note is needed when the answer is in.
-function attachClassicData(positions) {
-  const classics = ludusModule("Classics");
+// A review of a classic or of a daily challenge brings back what the data says about it (the move of the game, its note and
+// its kind), so it explains as much as the first time. The card keeps only the FEN and the data file may still have to be
+// loaded: the session does not wait for it, the note is needed when the answer is in.
+function attachGameData(positions) {
   const reviews = positions.filter((position) => position.source === "notebook" && !position.classic && ["classic", "daily"].includes(position.origin));
-  if (!reviews.length || !classics || typeof classics.byFen !== "function") return;
-  const attach = () => reviews.forEach((position) => {
-    const found = classics.byFen(position.fen);
-    if (!found) return;
-    ["gameMoveUci", "gameMoveSan", "gameEvalText", "classic"].forEach((key) => {
-      position[key] = found[key];
-    });
+  if (!reviews.length) return;
+  // The daily challenges were classics until 2027: a card of one is looked for in both.
+  [ludusModule("Classics"), reviews.some((position) => position.origin === "daily") ? ludusModule("Daily") : null].forEach((library) => {
+    if (!library || typeof library.byFen !== "function") return;
+    library.load().then(() => reviews.forEach((position) => {
+      const found = library.byFen(position.fen);
+      if (!found) return;
+      ["gameMoveUci", "gameMoveSan", "gameEvalText", "classic", "mistake"].forEach((key) => {
+        if (found[key] !== undefined) position[key] = found[key];
+      });
+    })).catch((error) => console.warn("[Ludus] what the data says about the reviewed positions is not available", error));
   });
-  if (classics.isLoaded()) attach();
-  else classics.load().then(attach).catch((error) => console.warn("[Ludus] the notes of the classics are not available", error));
 }
 
 function publicSessionInfo(session) {
@@ -9383,7 +9385,7 @@ async function startSession(config = {}) {
   // The very first session has no clock (unless a screen asked for one): see isFirstRun().
   const firstRun = isFirstRun();
   if (firstRun && !(cfg.options && cfg.options.clock)) STATE.clockMode = "untimed";
-  attachClassicData(positions);
+  attachGameData(positions);
   STATE.positions = positions;
   STATE.targetPositions = positions.length;
   STATE.index = 0;

@@ -362,6 +362,13 @@ test("safeGameUrl: only https links to lichess.org or chess.com become links", (
   ].forEach((site) => assert.strictEqual(Coach.safeGameUrl(site), null, String(site)));
 });
 
+test("positionModel: a daily challenge says who went wrong there", () => {
+  const { Coach } = createEnv();
+  const position = { fen: "8/8/8/8/8/8/8/K1k5 w - - 0 1", source: "daily", mistake: { name: "Nemsko" }, meta: { players: "Nemsko vs (rival)", year: "2026", sideToMove: "w" } };
+  assert.strictEqual(Coach.positionModel({ position, session: { kind: "daily" }, lang: "es" }).mistakeBy, "Nemsko");
+  assert.strictEqual(Coach.positionModel({ position: { ...position, mistake: undefined }, session: { kind: "daily" }, lang: "es" }).mistakeBy, "");
+});
+
 test("positionModel: the card of a classic, an own game and a review; nothing missing breaks it", () => {
   const { Ludus, Coach } = createEnv();
   const classicPosition = {

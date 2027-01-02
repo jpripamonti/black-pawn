@@ -613,7 +613,7 @@ async function trainScenario(browser) {
   await page.waitForSelector(".classics-daily .classics-daily-play");
   await page.locator(".classics-daily-play").click();
   info = await expectSession(page, "daily", 1);
-  assert.strictEqual(info.fens[0], await page.evaluate(() => Ludus.Classics.daily(new Date().toLocaleDateString("sv-SE")).fen));
+  assert.strictEqual(info.fens[0], await page.evaluate(() => Ludus.Daily.position(new Date().toLocaleDateString("sv-SE")).fen));
   await leaveGame(page);
   checkProblems("train", problems);
   await context.close();

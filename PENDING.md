@@ -18,3 +18,4 @@
 - [ ] Próxima actualización de la app de iPhone, después de la 1.1: tabla de posiciones con Game Center (puntos, rachas y tabla semanal; aparecer es una elección de cada persona). Los perfiles públicos con la evolución de cada uno se evalúan después, si la gente usa la tabla.
 - [ ] Idiomas nuevos (portugués de Brasil, francés, alemán, italiano, ruso; `docs/TRANSLATIONS.md`): los tradujo y revisó una IA. Falta que un ajedrecista nativo lea cada uno, el ruso primero.
 - [ ] Idiomas nuevos en las tiendas: llegan al iPhone con la primera actualización; falta traducir la ficha del App Store y la de Google Play, con el visto bueno del dueño.
+- [ ] Desafío diario nuevo (errores de streamers, `docs/DAILY_DATA.md`): la compilación 12 de iPhone es anterior y trae el viejo; decidir si la 1.1 se archiva otra vez con esto. Falta también confirmar que la cuenta «ReyEnigma» de Chess.com es la oficial.

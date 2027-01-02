@@ -38,7 +38,6 @@ finished app (regression, visual, copy). Ids (V03, C-12, ...) are the reviewers'
   independent sources for the score.
 * The new Polgar game rests on five public PGN files of two lineages plus one search result; no source page could be opened
   from the sandbox. Re-verify against chessgames.com before trusting its annotations.
-* Daily challenge: adding positions reshuffles which position is "today's"; use a stable per-position hash if that matters.
 
 * XP totals that an app version before December 2026 already folded (more than 4000 XP events), or beyond about 12,000 events, have no detail: joining a
   never-synced device whose rounds are older than that total does not add their XP.

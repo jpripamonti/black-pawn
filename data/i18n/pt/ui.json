@@ -1963,6 +1963,10 @@
   "A combination built on checks, captures or direct threats.",
   "Uma combinação feita de xeques, capturas ou ameaças diretas."
  ],
+ "cdata.opponent": [
+  "Opponent",
+  "Adversário"
+ ],
  "cdata.playing.b": [
   "You play Black",
   "Você joga de pretas"
@@ -2184,8 +2188,8 @@
   "Sua precisão foi de {accuracy}%. Volte amanhã: outra posição espera por você."
  ],
  "classics.daily.body.pending": [
-  "One position a day, with no repeats for months. Find the best move.",
-  "Uma posição por dia, sem repetições durante meses. Encontre o melhor lance."
+  "Every day, a mistake by a chess streamer, with no repeats for months. What would you play?",
+  "Todo dia, um erro de um streamer de xadrez, sem repetições durante meses. O que você jogaria?"
  ],
  "classics.daily.error": [
   "We could not load today's challenge.",
@@ -3434,6 +3438,10 @@
  "coach.think.master": [
   "You play as {name}.",
   "Você joga no lugar de {name}."
+ ],
+ "coach.think.mistakeGoal": [
+  "{name} went wrong here. Find a better move: there is more than one good one.",
+  "{name} errou aqui. Encontre um lance melhor: há mais de um bom."
  ],
  "coach.think.move": [
   "Move {n}",
@@ -4868,8 +4876,8 @@
   "Desafio do dia"
  ],
  "home.daily.source": [
-  "{game}. Move {n}. Difficulty: {difficulty}.",
-  "{game}. Lance {n}. Dificuldade: {difficulty}."
+  "{name} went wrong in this position. There is more than one good move.",
+  "{name} errou nesta posição. Há mais de um bom lance."
  ],
  "home.daily.streak": [
   "Challenge streak: {n} days",
@@ -4910,6 +4918,10 @@
  "home.first.play": [
   "Play today's position",
   "Jogar a posição de hoje"
+ ],
+ "home.first.source": [
+  "{game}. Move {n}. Difficulty: {difficulty}.",
+  "{game}. Lance {n}. Dificuldade: {difficulty}."
  ],
  "home.first.start": [
   "Play your first position",

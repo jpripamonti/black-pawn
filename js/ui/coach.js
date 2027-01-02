@@ -289,6 +289,7 @@
       "coach.duel.noMove": "Sin jugada",
       "coach.think.goal": "Encontrá la mejor jugada.",
       "coach.think.theoryGoal": "Encontrá la jugada de la teoría.",
+      "coach.think.mistakeGoal": "{name} se equivocó acá. Encontrá una jugada mejor: hay más de una buena.",
       "coach.think.theoryScoring": "La jugada de la teoría vale todos los puntos. Otra jugada, aunque sea buena, vale la mitad.",
       "coach.think.scoring": "Cuanto más cerca esté tu jugada de la del motor, más puntos.",
       "coach.think.players": "{a} contra {b}",
@@ -508,6 +509,7 @@
       "coach.duel.noMove": "No move",
       "coach.think.goal": "Find the best move.",
       "coach.think.theoryGoal": "Find the theory move.",
+      "coach.think.mistakeGoal": "{name} went wrong here. Find a better move: there is more than one good one.",
       "coach.think.theoryScoring": "The theory move earns full points. Any other move, even a good one, earns half.",
       "coach.think.scoring": "The closer your move is to the engine's choice, the more points you earn.",
       "coach.think.players": "{a} vs {b}",
@@ -899,6 +901,7 @@
       eyebrow: t(`coach.think.eyebrow.${eyebrowKind}`, {}, lang),
       title: position.theory ? openingName(position.theory, lang) : classicTitle(classic && classic.gameId, lang),
       theory: Boolean(position.theory),
+      mistakeBy: position.mistake ? position.mistake.name : "",
       event: position.theory ? "" : String(meta.event || "").trim(),
       year: String(meta.year || "").trim(),
       players: String(meta.players || "").trim(),
@@ -1305,7 +1308,8 @@
     const sides = model.players.split(/\s+vs\.?\s+/i);
     const players = sides.length === 2 ? t("coach.think.players", { a: sides[0], b: sides[1] }, lang) : model.players;
     const who = [players, model.year].filter(Boolean).join(", ");
-    const title = model.title || who || model.event;
+    // A daily challenge names only who went wrong, and the goal has already said that the person takes that place.
+    const title = model.title || (model.mistakeBy ? [model.mistakeBy, model.year].filter(Boolean).join(", ") : who) || model.event;
     const meta = [model.eyebrow, model.event !== title ? model.event : "", model.moveNumber !== null ? t("coach.think.move", { n: model.moveNumber }, lang) : ""].filter(Boolean);
 
     if (opts.duel) {
@@ -1329,7 +1333,7 @@
       title ? h("h2", { class: "co-ctx-title" }, title) : null,
       model.title && who ? h("p", { class: "co-ctx-players" }, who) : null,
       h("p", { class: "co-ctx-meta" }, meta.join(" · ")),
-      model.moverName ? h("p", { class: "co-ctx-mover" }, icon("users", 16), h("span", null, t("coach.think.master", { name: model.moverName }, lang))) : null,
+      model.moverName && !model.mistakeBy ? h("p", { class: "co-ctx-mover" }, icon("users", 16), h("span", null, t("coach.think.master", { name: model.moverName }, lang))) : null,
     ];
     if (model.link) {
       const label = t(model.link.provider === "chesscom" ? "coach.link.chesscom" : "coach.link.lichess", {}, lang);
@@ -1343,7 +1347,7 @@
     }
     el.appendChild(h("section", { class: "co-brief" },
       // The hint that tells the idea takes the place of the goal: the first line is what a phone shows.
-      h("p", { class: "co-goal" }, icon(opts.hint ? "lightbulb" : "target", 18), h("span", null, opts.hint || t(model.theory ? "coach.think.theoryGoal" : "coach.think.goal", {}, lang))),
+      h("p", { class: "co-goal" }, icon(opts.hint ? "lightbulb" : "target", 18), h("span", null, opts.hint || t(model.theory ? "coach.think.theoryGoal" : model.mistakeBy ? "coach.think.mistakeGoal" : "coach.think.goal", { name: model.mistakeBy }, lang))),
       h("div", { class: "co-ctx" }, ctx),
       h("div", { class: "co-rules" },
         h("p", null, t(model.theory ? "coach.think.theoryScoring" : "coach.think.scoring", {}, lang)),
@@ -1607,7 +1611,7 @@
     const quote = noteQuote(context, lang);
     const right = answer.uci && (playedBest(context, answer) || Boolean(answer.assessment && (answer.assessment.qualityCode === "perfect" || answer.assessment.isBest)));
     const line = right && !quote && !list.length ? bestLineText(context, lang) : "";
-    // The move of the person's own game, when it is not the one they have just played.
+    // The move of the person's own game, or the streamer's of a daily challenge, when it is not the one they have just played.
     const gameMove = context.master && Array.isArray(context.master.messages) && context.master.uci !== answer.uci ? insightTexts({ insights: context.master }, lang).filter((entry) => !list.some((other) => other.text === entry.text)) : [];
     const item = (node, words, label) => h("li", { class: "co-insight" },
       h("span", { class: "co-insight-icon", "aria-hidden": "true" }, node),
@@ -1620,7 +1624,7 @@
         lesson ? item(icon("book", 18), lesson.idea, lesson.title) : null,
         ...list.map((entry) => item(insightIcon(entry.tag, 18), entry.text, tagLabel(entry.tag, lang))),
         (lesson || gameMove.length) && line ? item(insightIcon("other", 18), line, "") : null,
-        ...gameMove.map((entry) => item(insightIcon(entry.tag, 18), entry.text, t("coach.gameMove", {}, lang))),
+        ...gameMove.map((entry) => item(insightIcon(entry.tag, 18), entry.text, context.masterName ? t("coach.masterMove", { name: context.masterName }, lang) : t("coach.gameMove", {}, lang))),
       ].filter(Boolean));
     } else if (line) {
       body = h("p", { class: "co-insight-text" }, line);

@@ -28,7 +28,7 @@ const LIBRARY_SIZE = (() => {
 })();
 const SCRIPTS = [
   "js/ludus.js", "js/chess.js", "js/pgn.js", "js/scoring.js", "js/settings.js", "js/profile.js",
-  "js/facts.js", "js/reader.js", "js/classics.js", "js/data/classics.data.js", "js/ui/kit.js", "js/ui/classics.js",
+  "js/facts.js", "js/reader.js", "js/classics.js", "js/data/classics.data.js", "js/daily.js", "js/data/daily.data.js", "js/ui/kit.js", "js/ui/classics.js",
 ];
 
 // A window with a real history (entries, state, Back and Forward) for the tests of the game page as a history entry: a traversal fires popstate and, when
@@ -858,7 +858,7 @@ test("daily strip: pending shows the play button (through the home screen when t
   const key = solo.Ludus.Screens.classics.helpers.localDateKey();
   assert.strictEqual(spec.kind, "daily");
   assert.strictEqual(spec.positions[0].dailyKey, key);
-  assert.strictEqual(spec.positions[0].id, solo.Ludus.Classics.daily(key).id);
+  assert.strictEqual(spec.positions[0].id, solo.Ludus.Daily.position(key).id);
 });
 
 test("game page: opening a card shows the replay, mirrors the hash and moves focus to the title", async () => {
