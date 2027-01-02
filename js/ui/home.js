@@ -1028,9 +1028,9 @@
   }
 
   function loadDaily(force) {
-    const { Daily } = L();
+    const { Classics, Daily } = L();
     const state = homeState.daily;
-    if (!Daily) {
+    if (!Classics || !Daily) {
       state.status = "error";
       renderDailySlot();
       return Promise.resolve();
@@ -1044,7 +1044,8 @@
     renderDailySlot();
     state.promise = (async () => {
       try {
-        await Daily.load();
+        // The other screens count on the classics that home loads (names, games to play).
+        await Promise.all([Daily.load(), Classics.load()]);
         const position = Daily.position(key);
         if (!position) throw new Error("no daily position");
         state.position = position;
